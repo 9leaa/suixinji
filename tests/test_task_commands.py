@@ -21,7 +21,16 @@ def enabled(monkeypatch):
         question = json.loads(kwargs['user_prompt'])['question']
         return {'intent': 'task', 'view': 'list', 'status': query_intent.rule_status(question), 'confidence': .9, 'reason': '清单'}
     monkeypatch.setattr(query_intent, 'complete_json', classify)
-    # Listing and numbered completion must not ask a model to pick or omit IDs.
+    from agent import query_agent
+    def synthesize(*args, **kwargs):
+        import json
+        payload = json.loads(kwargs['user_prompt'])
+        rows = [r for observation in payload['observations'] for r in observation.get('result', []) if isinstance(r, dict) and 'task_number' in r]
+        return {'final_answer': f'共 {len(rows)} 项', 'selection_scope': 'all',
+                'task_items': [{'number': row['task_number'], 'evidence_id': row['id'], 'text': row['task_label']} for row in rows],
+                'evidence_ids': [row['id'] for row in rows], 'interpretation': '按所属周期查询'}
+    monkeypatch.setattr(query_agent, '_complete_json_with_hooks', synthesize)
+    # Task writing still never uses a model to pick IDs during numbered completion.
     monkeypatch.setattr(task_cards, "complete_json", Mock(side_effect=AssertionError("unexpected model call")))
 
 

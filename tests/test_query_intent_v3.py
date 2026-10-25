@@ -251,19 +251,21 @@ def test_model_status_overrides_words(monkeypatch):
 def test_non_task_history_uses_synthesis(monkeypatch, flow):
     state, _ = flow
     monkeypatch.setattr(pipeline, 'classify_query_intent', lambda q: qi.IntentDecision('preference', 'model', view='history'))
-    monkeypatch.setattr(qa, '_history_fallback_answer', lambda *a, **k: pytest.fail('must synthesize'))
+    assert not hasattr(qa, '_history_fallback_answer')
     assert '回答' in pipeline.answer(state, 4)
 
 
-@pytest.mark.parametrize('content,template', [('登录修复任务已完成', True), ('采购苹果任务已完成', False)])
-def test_task_timeline_identity_gates_template(monkeypatch, flow, content, template):
+@pytest.mark.parametrize('content,accepted', [('登录修复任务已完成', True), ('采购苹果任务已完成', False)])
+def test_task_timeline_identity_filters_model_evidence(monkeypatch, flow, content, accepted):
     state, _ = flow
     state.question = '登录修复从开始到完成经历了什么'
     monkeypatch.setattr(pipeline, 'classify_query_intent', lambda q: qi.IntentDecision('task', 'model', view='history'))
     monkeypatch.setattr(qa, '_run_tool', lambda *a, **k: [{'id': 'm', 'memory_type': 'task', 'content': content}])
-    monkeypatch.setattr(qa, '_history_fallback_answer', lambda *a, **k: '时间线')
-    answer = pipeline.answer(state, 4)
-    assert ('时间线' in answer) == template
+    route = {'action': 'search_tasks', 'args': {'query': state.question, 'view': 'timeline'}}
+    rows = pipeline.run_tool(state, route, 'primary')
+    assert bool(rows) == accepted
+    assert bool(state.evidence) == accepted
+    assert bool(state.observations[-1]['result']) == accepted
 
 
 def test_history_filters_every_fact_before_return(monkeypatch):
@@ -283,7 +285,7 @@ def test_history_relevance_before_version_count_and_first_hit(monkeypatch):
     hits = [{'id': 'irrelevant', 'content': '采购苹果', 'score': .95}, {'id': 'many', 'content': '登录修复', 'score': .6}, {'id': 'best', 'content': '登录修复', 'score': .9}]
     monkeypatch.setattr(qa, '_memory_search_compat', lambda *a, **k: hits)
     def get(ident):
-        return SimpleNamespace(space_id='s', to_dict=lambda: {'id': ident, 'versions': [{'id': ident + str(i), 'content': '登录修复'} for i in range(3 if ident == 'many' else 1)]})
+        return SimpleNamespace(space_id='s', memory_key_version='legacy', to_dict=lambda: {'id': ident, 'versions': [{'id': ident + str(i), 'content': '登录修复'} for i in range(3 if ident == 'many' else 1)]})
     monkeypatch.setattr(qa, 'get_memory', get)
     rows = qa.memory_history('s', '登录修复', min_score=.5)
     assert [row['memory_id'] for row in rows] == ['best']
@@ -302,3 +304,14 @@ def test_non_task_list_uses_current_retrieval(kind):
     route = qi.route_for_intent(qi.IntentDecision(kind, 'model', view='list'), '有哪些', memory_min_score=.45, note_min_score=.55, top_k=5)
     assert route['action'] == 'memory_search'
     assert route['args']['memory_type'] == kind
+
+
+def test_date_note_query_keeps_model_route_and_excludes_provisional(monkeypatch, flow):
+    state, calls = flow
+    state.question = '上周记录了什么'
+    monkeypatch.setattr(pipeline, 'classify_query_intent', lambda q: qi.IntentDecision('note','model',view='list'))
+    monkeypatch.setattr(qa, 'provisional_search', lambda *a, **k: pytest.fail('unbounded provisional must not enter date evidence'))
+    pipeline.answer(state, 4)
+    assert calls[0][0] == 'semantic_search'
+    assert calls[0][1]['date_range']['expression'] == '上周'
+    assert state.context.metadata['query_constraints']['date_range']['start']

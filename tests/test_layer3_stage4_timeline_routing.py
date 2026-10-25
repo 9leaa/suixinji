@@ -16,6 +16,7 @@ def test_stage4_history_synthesis_uses_memory_history():
 def test_stage4_memory_history_prefers_relevance_before_version_count(monkeypatch):
     class Record:
         def __init__(self, memory_id, versions):
+            self.memory_key_version = "legacy"
             self.id = memory_id
             self.space_id = "space-1"
             self.versions = versions

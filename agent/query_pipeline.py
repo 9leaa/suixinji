@@ -61,6 +61,27 @@ def run_tool(state, route, stage):
     add_step(state.trace, "query_routed", input_summary={"stage": stage}, output_summary={"tool": action, "args": args})
     result = qa._run_tool(state.space_id, action, args, trace=state.trace, hook_context=state.context)
     rows = qa._evidence_items(result)
+    if action == "search_tasks" and args.get("view") == "timeline":
+        from memory.service import _task_status_hit_is_relevant, _task_status_query_anchor
+        anchor = _task_status_query_anchor(state.question)
+        accepted = [row for row in rows if row.get("memory_type") == "task" and _task_status_hit_is_relevant(row, query=state.question, anchor=anchor)]
+        add_step(state.trace, "task_timeline_identity_checked", output_summary={"accepted_ids": qa._result_ids(accepted), "rejected_ids": qa._result_ids([row for row in rows if row not in accepted])})
+        rows = result = accepted
+    if args.get("date_range") and action != "list_tasks" and any(row.get("memory_type") == "task" for row in rows):
+        from agent.query_dates import task_dates, task_date_matches
+        accepted = []
+        for row in rows:
+            if row.get("memory_type") != "task":
+                continue
+            record = qa.get_memory(row.get("memory_id") or row["id"])
+            if record is None:
+                continue
+            times = task_dates(record)
+            matches = task_date_matches(times, args["date_range"])
+            known = any(times.get(key) for key in ("recorded", "completion_recorded", "period_start", "period_end", "due"))
+            if matches or not known:
+                accepted.append({**row, "date_evidence": times, "date_matches": matches, "date_unknown": not known})
+        rows = result = accepted
     state.observations.append({"tool": action, "args": args, "result": result})
     state.evidence = merge_evidence(state.evidence, rows)
     add_step(state.trace, "retrieval_result", output_summary={"stage": stage, "tool": action, "result_count": len(rows),
@@ -106,6 +127,32 @@ def accept_answer(state, data):
     if not answer or not isinstance(ids, list) or any(not isinstance(i, str) or i not in owners for i in ids):
         add_step(state.trace, "answer_citations_rejected", status="partial", reason="invalid_answer_or_unknown_citation")
         return None
+    constraints = state.context.metadata.get("query_constraints", {}) if state.context else {}
+    inventory = constraints.get("task_inventory")
+    if inventory is not None:
+        items = data.get("task_items")
+        allowed = {item["number"]: item["id"] for item in inventory}
+        if not isinstance(items, list):
+            return None
+        selected = []
+        for item in items:
+            if not isinstance(item, dict) or type(item.get("number")) is not int or allowed.get(item["number"]) != item.get("evidence_id") or not isinstance(item.get("text"), str):
+                return None
+            selected.append(item["number"])
+        if len(selected) != len(set(selected)) or set(ids) != {item["evidence_id"] for item in items}:
+            return None
+        scope = data.get("selection_scope")
+        if scope not in {"all", "filtered"} or (scope == "all" and set(selected) != set(allowed)):
+            return None
+        # Numbering is rendered from validated model selections, never rewritten by prose.
+        if re.search(r"任务\s*\d+|(?m:^\s*\d+[.、：:])", answer):
+            return None
+        answer += "\n\n" + "\n\n".join(f"任务 {item['number']}：{item['text']}" for item in items)
+    interpretation = data.get("interpretation")
+    if constraints.get("date_range"):
+        if not isinstance(interpretation, str) or not interpretation.strip():
+            return None
+        add_step(state.trace, "query_date_interpretation", output_summary={"date_range": constraints["date_range"], "interpretation": interpretation})
     resolved = list(dict.fromkeys(parent for ident in ids for parent in sorted(owners[ident])))
     if state.context is not None:
         state.context.metadata["answer_citation_ids"] = resolved
@@ -155,6 +202,48 @@ def remedy(state, max_steps):
     return None
 
 
+def answer_inventory(state, route, decision):
+    from agent import query_agent as qa
+    from agent.query_dates import task_dates, task_date_matches
+    from memory.task_commands import _snapshot
+    from memory.workflow import stable_id
+    from memory import repository, task_cards
+    from infrastructure.redis_lock import coordinated_lock
+    context = state.context
+    owner = str(context.metadata.get("access_context", {}).get("requester") or "owner")
+    session_key = stable_id(context.tenant_id, owner, context.metadata.get("conversation_id") or state.space_id)
+    span = route["args"].get("date_range")
+    with coordinated_lock("task-list:" + stable_id(state.space_id, session_key), critical=True):
+        rows = run_tool(state, route, "primary")
+        records = [repository.get_memory(row["id"]) for row in rows]
+        snapshot = _snapshot(state.space_id, session_key, records)
+        candidates = []
+        for row, record, item in zip(rows, records, snapshot["items"]):
+            row["task_number"] = item["number"]
+            row["task_label"] = item["label"]
+            row["description"] = task_cards.project(record)["description"]
+            if span:
+                times = task_dates(record)
+                matches = task_date_matches(times, span)
+                row.update(date_evidence=times, date_matches=matches)
+                known = any(times.get(key) for key in ("recorded", "completion_recorded", "period_start", "period_end", "due"))
+                if not matches and known:
+                    continue
+                row["date_unknown"] = not known
+            candidates.append(row)
+    state.observations[-1]["result"] = candidates
+    state.evidence = candidates
+    constraints = context.metadata.setdefault("query_constraints", {})
+    constraints["task_inventory"] = [{"id": row["id"], "number": row["task_number"]} for row in candidates]
+    add_step(state.trace, "task_inventory_snapshot", output_summary={"snapshot_id": snapshot["id"], "full_count": len(rows), "candidate_count": len(candidates), "numbers": constraints["task_inventory"]})
+    if not candidates:
+        label = {"todo": "未完成", "done": "已结束"}.get(decision.status, "全部")
+        text = "该日期范围内没有找到任务记录。" if span else f"当前没有已保存的{label}任务。"
+        return finish(state, text, "empty_task_inventory")
+    text = qa._synthesize_answer(state.question, state.observations, hook_context=context, trace=state.trace)
+    return finish(state, text, "synthesis_degraded" if context.metadata.get("synthesis_degraded") else "model_first_synthesis")
+
+
 @traced('模型优先查询流程', 'agent', exclude=('state',))
 def answer(state, max_steps):
     from agent import query_agent as qa
@@ -179,6 +268,17 @@ def answer(state, max_steps):
     state.decisions["intent"] = asdict(decision)
     add_step(state.trace, "query_intent_classified", duration_ms=decision.duration_ms, output_summary=asdict(decision))
     route = route_for_intent(decision, question, memory_min_score=qa.DEFAULT_MEMORY_MIN_SCORE, note_min_score=qa.DEFAULT_QUERY_MIN_SCORE, top_k=qa.QUERY_TOP_K)
+    if decision.intent in {"task", "note"}:
+        from agent.query_dates import date_parameters
+        try:
+            span = date_parameters(question)
+        except ValueError:
+            return finish(state, "日期范围无效或暂时无法确定，请补充明确的起止日期。", "invalid_date_range")
+        if span:
+            route["args"]["date_range"] = span
+            route.pop("fallback", None)
+            state.context.metadata.setdefault("query_constraints", {})["date_range"] = span
+            add_step(state.trace, "query_date_range", output_summary=span)
     barrier = qa.wait_for_memory_barrier(state.space_id) if decision.intent != "note" else {"status": "skipped"}
     add_step(state.trace, "memory_watermark_barrier", output_summary=barrier)
     if route["action"] == "list_tasks" and barrier.get("status") == "timeout":
@@ -186,19 +286,8 @@ def answer(state, max_steps):
     if route["action"] == "list_tasks" and settings.TASK_CARDS_ENABLED:
         # A structured inventory is complete even when empty. Keep its numbered
         # snapshot so subsequent explicit completion commands target this list.
-        from memory.task_commands import render_inventory
-        from memory.workflow import stable_id
-        from memory import repository
-        context = state.context
-        owner = str(context.metadata.get("access_context", {}).get("requester") or "owner")
-        session_key = stable_id(context.tenant_id, owner, context.metadata.get("conversation_id") or state.space_id)
-        from infrastructure.redis_lock import coordinated_lock
-        with coordinated_lock("task-list:" + stable_id(state.space_id, session_key), critical=True):
-            rows = run_tool(state, route, "primary")
-            records = [repository.get_memory(row["id"]) for row in rows]
-            answer_text = render_inventory(state.space_id, session_key, records, status=decision.status)
-        return finish(state, answer_text, "task_inventory_template")
-    provisional = [{**row, "provisional": True} for row in qa.provisional_search(state.space_id, question, limit=5)]
+        return answer_inventory(state, route, decision)
+    provisional = [] if route["args"].get("date_range") else [{**row, "provisional": True} for row in qa.provisional_search(state.space_id, question, limit=5)]
     if provisional:
         # Use the same masking as normal tool results before feeding Notes to the model.
         if settings.FACT_MEMORY_ENABLED:
@@ -221,23 +310,13 @@ def answer(state, max_steps):
     if not rows and provisional and barrier.get("status") == "timeout":
         answer_text, source = qa._memory_still_updating_answer(provisional), "memory_barrier_timeout"
         add_step(state.trace, "react_remedy", output_summary={"entered": False}, reason="provisional_barrier_timeout")
-    elif not rows:
+    elif not rows and not route["args"].get("date_range"):
         add_step(state.trace, "react_remedy", output_summary={"entered": True}, reason="empty_primary_and_fallback")
         answer_text = remedy(state, max_steps)
         if answer_text:
             source = "react_remedy_answer"
     else:
         add_step(state.trace, "react_remedy", output_summary={"entered": False}, reason="nonempty_results")
-    if answer_text is None and rows and not fallback and not provisional:
-        if route["action"] == "list_tasks":
-            answer_text, source = qa._inventory_fallback_answer("list_tasks", rows), "task_inventory_template"
-        elif route.get("history") and decision.intent == "task":
-            from memory.service import _task_status_hit_is_relevant, _task_status_query_anchor
-            anchor = _task_status_query_anchor(question)
-            matches = all(row.get("memory_type") == "task" and _task_status_hit_is_relevant(row, query=question, anchor=anchor) for row in rows)
-            add_step(state.trace, "task_timeline_identity_checked", output_summary={"matched": matches})
-            if matches:
-                answer_text, source = qa._history_fallback_answer(rows, question=question), "history_template"
     if answer_text is None:
         # Synthesis validates citations; failed synthesis renders existing records.
         answer_text = qa._synthesize_answer(question, state.observations, hook_context=state.context, trace=state.trace)

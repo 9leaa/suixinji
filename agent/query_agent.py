@@ -67,6 +67,14 @@ FINAL_SYSTEM_PROMPT = """
 {"final_answer":"...","evidence_ids":["直接支撑回答的记录 ID"]}
 evidence_ids 优先使用 available_evidence_ids 中的顶层记忆或笔记 ID，不要混用卡片内部的细节或来源 ID。
 只能引用 observations 中存在的 ID；没有证据时明确无法确认。provisional 记录尚未整理，不代表权威长期状态。
+历史查询按证据说明变化过程，使用自然中文（todo=待办、done=已结束/已完成，取消或放弃不能称为完成），不要照抄检索拼接串。偏好 condition 是喜好适用时期；message_time 只是记录时间，不能把两者混淆。
+query_constraints 含 task_inventory 时，额外输出 selection_scope:"all|filtered" 和 task_items:[{"number":原编号,"evidence_id":"任务ID","text":"该任务的自然中文说明"}]。
+按问题主题筛选相关任务，无主题或日期筛选时必须列全、selection_scope=all；有筛选时为 filtered。必须保留原编号，不得重新编号或新增任务。evidence_ids 恰好等于所选任务ID。final_answer 仅写总结/口径/遗漏原因，不写任务编号列表，列表由 task_items 展示。不要在 task_items.text 中再写编号。
+query_constraints 含 date_range 时，额外输出 interpretation 字符串，说明实际采用的时间口径，并在 final_answer 中用自然中文说明。
+日期候选是宽取的，不表示满足用户选定口径：按问题选择记录时间、记录完成时间、所属周期或截止时间。
+“上周已完成”默认按 completion_recorded，并明确说“按你记录完成的时间”，不能称为精确完成发生时间；“上周记录的已完成任务”按 recorded；“上周的任务里哪些完成了”按 period；“到期/截止”按 due。另一口径会明显改变结果时简短说明。
+无合理默认且误解代价大时反问，可用 session_update.waiting_for。缺精确数据时说明可用口径/未知，不伪造日期。completion_recorded 是状态变为 done 的来源消息时间；本次不从补记原文推算真实完成日。
+
 """
 
 FINAL_SYSTEM_PROMPT += IDENTITY_EVIDENCE_RULES
@@ -1117,6 +1125,7 @@ def memory_history(
         fact_history = [{**hit, "history": True, "fact_history": True}
                         for hit in hits if str(hit.get("id", "")).startswith(("fact_", "fm_"))]
     timelines: list[dict[str, Any]] = []
+    preference_history = []
     for hit in hits:
         memory_id = str(hit.get("memory_id") or hit.get("id") or "")
         if not memory_id:
@@ -1125,8 +1134,6 @@ def memory_history(
             " ".join(str(hit.get(key) or "") for key in ("content", "subject", "predicate", "object_value", "memory_key"))
         )
         overlap = len(query_terms & hit_terms) / max(1, len(query_terms))
-        if query_terms and overlap < 0.12:
-            continue
         record = get_memory(memory_id)
         if record is None or str(record.space_id) != str(space_id):
             continue
@@ -1135,6 +1142,25 @@ def memory_history(
 
             if not memory_access_allowed(record, access_context):
                 continue
+        if record.memory_key_version == "preference-card-v1":
+            card = record.scope["preference_card"]
+            for detail in card["details"]:
+                if detail["status"] not in {"active", "history"}:
+                    continue
+                sources = detail.get("sources", [])
+                times = sorted(source["message_time"] for source in sources if source.get("message_time"))
+                preference_history.append({
+                    **detail, "id": detail["id"], "memory_id": record.id,
+                    "memory_type": "preference", "history": True,
+                    "subject": card.get("subject"), "preference_object": card.get("preference_object"),
+                    "content": "；".join(str(detail.get(key) or "") for key in ("condition", "description", "attitude")),
+                    "message_time": times[0] if times else None,
+                    "source_note_ids": list(dict.fromkeys(source["note_id"] for source in sources if source.get("note_id"))),
+                    "sources": sources,
+                })
+            continue
+        if query_terms and overlap < 0.12:
+            continue
         timeline = record.to_dict()
         timeline["_query_overlap"] = overlap
         timeline["_search_score"] = float(hit.get("score") or 0.0)
@@ -1161,7 +1187,8 @@ def memory_history(
             item["history"] = True
             item["sources"] = timeline.get("sources") or []
             rows.append(item)
-    return (fact_history + rows)[:limit] if fact_history else rows
+    preference_history.sort(key=lambda row: (row.get("message_time") or "", row["id"]))
+    return (preference_history + fact_history + rows)[:limit]
 
 
 def list_tasks(
@@ -1547,6 +1574,9 @@ def _execute_tool(space_id: str, action: str, args: dict[str, Any], *, access_co
     返回结果说明：
         返回 `Any` 类型结果；具体字段和语义由调用方按该对象约定使用。
     """
+    if action in {"semantic_search", "search_notes", "memory_note_fallback"} and args.get("date_range"):
+        from agent.query_dates import dated_notes
+        return dated_notes(space_id, args["date_range"], access_context)
     if action == "search_notes":
         return search_notes(
             space_id,
@@ -1732,78 +1762,6 @@ def _run_tool(
     return result
 
 
-def _history_fallback_answer(result: Any, *, question: str | None = None) -> str:
-    items = [item for item in _evidence_items(result) if isinstance(item, dict)]
-    if not items:
-        return "我没有找到该记忆的历史版本。"
-    seen: set[str] = set()
-    ordered = sorted(items, key=lambda x: (int(x.get("version") or 0), str(x.get("created_at") or "")))
-    statuses: list[str] = []
-    topic = ""
-    contents: list[str] = []
-    for item in ordered:
-        key = f"{item.get('memory_id') or item.get('id')}:{item.get('version')}"
-        if key in seen:
-            continue
-        seen.add(key)
-        status = str(item.get("task_status") or "").strip()
-        content = str(item.get("content") or "").strip()
-        if content:
-            contents.append(content)
-        if status and status not in statuses:
-            statuses.append(status)
-        if not topic and content:
-            topic = content
-    if statuses:
-        for token in ("待处理", "被阻塞", "已完成", "当前状态为todo", "当前状态为blocked", "当前状态为done"):
-            topic = topic.replace(token, "")
-        topic = topic.strip(" ，,。；;：:") or "该记忆"
-        if len(statuses) == 3 and statuses == ["todo", "blocked", "done"]:
-            normalized_question = _normalized_query(question or "")
-            if any(marker in normalized_question for marker in ("总结", "过程", "开始到完成")):
-                return f"{topic}先处于todo，随后进入blocked，最后转为done。"
-            return f"{topic}依次经历了todo、blocked、done。"
-        return f"{topic}依次经历了{'、'.join(statuses)}。"
-    preference_states: list[str] = []
-    preference_topics: list[str] = []
-    for content in contents:
-        text = content.strip(" ，,。；;：:")
-        if "不喜欢" in text:
-            preference_states.append("negative")
-            preference_topics.append(text.split("不喜欢", 1)[1].strip(" ，,。；;：:"))
-        elif "减少" in text:
-            preference_states.append("weakened")
-            preference_topics.append(text.split("减少", 1)[1].strip(" ，,。；;：:"))
-        elif "喜欢" in text:
-            preference_states.append("positive")
-            preference_topics.append(text.split("喜欢", 1)[1].strip(" ，,。；;：:"))
-    preference_topics = [value for value in preference_topics if value]
-    if preference_states and preference_topics:
-        preference_topic = preference_topics[-1]
-        if preference_states[0] == "positive" and preference_states[-1] == "negative":
-            if "weakened" in preference_states[1:-1]:
-                return f"你以前喜欢{preference_topic}，后来偏好减弱，现在不喜欢{preference_topic}。"
-            return f"你以前喜欢{preference_topic}，现在不喜欢{preference_topic}。"
-        if preference_states[0] == "negative" and preference_states[-1] == "positive":
-            return f"你以前不喜欢{preference_topic}，现在喜欢{preference_topic}。"
-    places: list[str] = []
-    for content in contents:
-        for marker in ("居住在", "居住于", "住在"):
-            if marker in content:
-                value = content.split(marker, 1)[1].strip(" ，,。；;：:")
-                if value:
-                    places.append(value)
-                break
-    places = list(dict.fromkeys(places))
-    normalized_question = _normalized_query(question or "")
-    if len(places) >= 2 and any(marker in normalized_question for marker in ("居住", "住在哪", "住哪里", "居住地")):
-        return f"你以前住在{places[0]}，现在住在{places[-1]}。"
-    content = str(ordered[-1].get("content") or ordered[0].get("content") or "").strip()
-    if "用户曾居住在" in content:
-        return content.replace("用户曾居住在", "你以前居住于").rstrip("。") + "。"
-    return content.rstrip("。") + "。" if content else "我找到了历史记录，但缺少可直接展示的内容。"
-
-
 def _inventory_fallback_answer(action: str, result: Any) -> str:
     items = result.get("slots", {}) if isinstance(result, dict) and action == "profile_summary" else result
     if action == "profile_summary":
@@ -1957,6 +1915,7 @@ def _synthesize_answer(question: str, observations: list[dict[str, Any]], *, hoo
     payload = {
         "question": question,
         "observations": observations,
+        "query_constraints": hook_context.metadata.get("query_constraints", {}) if hook_context else {},
         "current_user": identity_for_run(hook_context),
         "available_evidence_ids": list(dict.fromkeys(row["id"] for observation in observations
             for row in _evidence_items(observation.get("result")) if row.get("id"))),
@@ -1973,6 +1932,10 @@ def _synthesize_answer(question: str, observations: list[dict[str, Any]], *, hoo
             hook_context.metadata["synthesis_degraded"] = True
         rows = [row for observation in observations for row in _evidence_items(observation.get("result"))
                 if isinstance(row, dict)]
+        constraints = payload["query_constraints"]
+        if "task_inventory" in constraints:
+            return "暂时未能按问题筛选，以下列出候选任务（编号保留；日期和主题需核对）：\n\n" + "\n\n".join(
+                f"任务 {row['task_number']}：{row.get('task_label') or row.get('content')}" for row in rows if row.get("task_number") is not None)
         if settings.FACT_MEMORY_ENABLED and any(
             str(row.get("id", "")).startswith(("fact_", "fm_")) for row in rows
         ):

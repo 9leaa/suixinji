@@ -39,6 +39,9 @@ def resolve_range(expression, reference, timezone=None):
         start = end = date.fromisoformat(dates[0])
     elif match := re.fullmatch(r"(?:(\d{4})年)?(\d{1,2})月(\d{1,2})[日号]?", text):
         start = end = date(int(match[1] or day.year), int(match[2]), int(match[3]))
+    elif match := re.fullmatch(r"(?:(\d{4})年)?(\d{1,2})月", text):
+        year, month = int(match[1] or day.year), int(match[2])
+        start, end = date(year, month, 1), date(year, month, monthrange(year, month)[1])
     elif match := re.fullmatch(r"(上上|上|本|这|下|下下)?(?:周|星期)([一二三四五六日天])?", text):
         offset = {"上上": -2, "上": -1, "本": 0, "这": 0, "下": 1, "下下": 2, None: 0}[match[1]]
         start = day - timedelta(days=day.weekday()) + timedelta(weeks=offset)
