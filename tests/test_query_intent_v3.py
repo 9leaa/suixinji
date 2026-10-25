@@ -191,3 +191,25 @@ def test_untyped_scoring_does_not_infer_type_from_keywords(monkeypatch, other_ty
     # Equal evidence with different types receives equal relevance, even for "喜欢".
     assert retriever.score_memory('喜欢', row) == retriever.score_memory('喜欢', replace(row, memory_type=other_type))
     assert retriever.score_memory('喜欢', row, memory_type='semantic') > retriever.score_memory('喜欢', replace(row, memory_type=other_type), memory_type='semantic')
+
+
+def test_card_source_citations_resolve_to_parent_and_keep_answer(monkeypatch):
+    from agent.hooks import AgentRunContext
+    context = AgentRunContext.create(space_id='s', run_type='query')
+    observations = [{'tool': 'memory_search', 'result': [
+        {'id': 'milk', 'memory_type': 'preference', 'content': '12岁之后不喜欢喝牛奶',
+         'sources': [{'id': 'before', 'original_text': '12岁前喜欢喝牛奶'}],
+         'details': [{'id': 'change', 'sources': [{'id': 'after', 'original_text': '12岁之后不喜欢喝牛奶'}]}]},
+        {'id': 'yogurt', 'memory_type': 'preference', 'content': '抵触酸奶'},
+    ]}]
+    def model(*args, **kwargs):
+        import json
+        assert json.loads(kwargs['user_prompt'])['available_evidence_ids'] == ['milk', 'yogurt']
+        return {'final_answer': '12岁之后，记录没有更具体的时间。', 'evidence_ids': ['milk', 'before', 'after', 'change']}
+    monkeypatch.setattr(qa, '_complete_json_with_hooks', model)
+    answer = qa._synthesize_answer('什么时候开始不喜欢喝牛奶？', observations, hook_context=context)
+    assert answer == '12岁之后，记录没有更具体的时间。'
+    assert context.metadata['answer_citation_ids'] == ['milk']
+    assert not context.metadata.get('synthesis_degraded')
+    state = pipeline.AskState('s', '问题', context, {'steps': []}, evidence=observations[0]['result'])
+    assert pipeline.accept_answer(state, {'final_answer': '编造', 'evidence_ids': ['milk', 'unknown-source']}) is None

@@ -67,6 +67,7 @@ FINAL_SYSTEM_PROMPT = """
 请只基于给定 observations 回答用户问题。
 必须输出 JSON object：
 {"final_answer":"...","evidence_ids":["直接支撑回答的记录 ID"]}
+evidence_ids 优先使用 available_evidence_ids 中的顶层记忆或笔记 ID，不要混用卡片内部的细节或来源 ID。
 只能引用 observations 中存在的 ID；没有证据时明确无法确认。provisional 记录尚未整理，不代表权威长期状态。
 """
 
@@ -2446,6 +2447,8 @@ def _synthesize_answer(question: str, observations: list[dict[str, Any]], *, hoo
         "question": question,
         "observations": observations,
         "current_user": identity_for_run(hook_context),
+        "available_evidence_ids": list(dict.fromkeys(row["id"] for observation in observations
+            for row in _evidence_items(observation.get("result")) if row.get("id"))),
     }
 
     if settings.FACT_MEMORY_ENABLED and trace is not None:
@@ -2453,6 +2456,8 @@ def _synthesize_answer(question: str, observations: list[dict[str, Any]], *, hoo
         add_step(trace, "model_context", input_summary=safe(payload), reason="query_synthesis")
 
     def fallback(error):
+        add_step(trace, "answer_synthesis_degraded", status="partial", error=type(error).__name__,
+                 reason="invalid_citations" if isinstance(error, ValueError) else "model_call_failed")
         if hook_context:
             hook_context.metadata["synthesis_degraded"] = True
         rows = [row for observation in observations for row in _evidence_items(observation.get("result"))

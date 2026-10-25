@@ -80,19 +80,38 @@ def finish(state, answer, source):
     return answer
 
 
+def citation_owners(evidence):
+    """Resolve IDs visible in retrieved cards to their top-level evidence IDs."""
+    owners = {}
+    for row in evidence:
+        parent = row.get("id")
+        if not parent:
+            continue
+        owners.setdefault(parent, set()).add(parent)
+        children = [*row.get("sources", []), *row.get("details", [])]
+        for detail in row.get("details", []):
+            children.extend(detail.get("sources", []))
+        for child in children:
+            if child.get("id"):
+                owners.setdefault(child["id"], set()).add(parent)
+    return owners
+
+
 def accept_answer(state, data):
-    """Invalid references cannot authorize a generated answer."""
+    """Validate references, resolving card details and sources to their parent."""
     ids = data.get("evidence_ids")
-    available = {str(row.get("id")) for row in state.evidence if row.get("id")}
+    owners = citation_owners(state.evidence)
     answer = str(data.get("final_answer") or "").strip()
-    if not answer or not isinstance(ids, list) or any(not isinstance(i, str) or i not in available for i in ids):
+    if not answer or not isinstance(ids, list) or any(not isinstance(i, str) or i not in owners for i in ids):
+        add_step(state.trace, "answer_citations_rejected", status="partial", reason="invalid_answer_or_unknown_citation")
         return None
+    resolved = list(dict.fromkeys(parent for ident in ids for parent in sorted(owners[ident])))
     if state.context is not None:
-        state.context.metadata["answer_citation_ids"] = ids
+        state.context.metadata["answer_citation_ids"] = resolved
         update = data.get("session_update")
         if isinstance(update, dict):
             state.context.metadata["session_update"] = update
-    add_step(state.trace, "answer_evidence_cited", output_summary={"ids": ids})
+    add_step(state.trace, "answer_evidence_cited", output_summary={"ids": resolved, "model_ids": ids})
     # Keep the full evidence snapshot, including same-source records, for inspection.
     return answer if ids else "没有找到可直接支持回答的记录，暂时无法确认。"
 
