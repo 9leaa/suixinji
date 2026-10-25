@@ -211,3 +211,8 @@ def enqueue_scheduled_summary(space_id, payload, key, message_id, max_attempts):
         )
         store.update_run(ident, task_id=task_id)
     return Task(task_id, "summary", space_id, message_id, payload)
+
+
+def user_answer(answer):
+    """Remove only the diagnostic footer appended by query_agent._with_sources."""
+    return answer.split('\n\n来源（最多展示 5 条记忆和 5 条笔记）：\n', 1)[0].rstrip()

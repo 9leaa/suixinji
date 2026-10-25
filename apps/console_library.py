@@ -4,7 +4,7 @@ from dataclasses import asdict
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 
-from apps.console import authorize
+from apps.console import authorize_admin
 from apps.fact_observations import protect_history
 from infrastructure.database import session_scope
 from infrastructure.schema import Space, Note, Memory, MemorySource
@@ -49,7 +49,7 @@ def library_rows(space):
 
 @router.get('/api/console/memories')
 def memories(space: str, kind: str = '', q: str = '', offset: int = Query(0, ge=0),
-             limit: int = Query(30, ge=1, le=100), tenant=Depends(authorize)):
+             limit: int = Query(30, ge=1, le=100), tenant=Depends(authorize_admin)):
     check_space(space, tenant)
     rows = library_rows(space)
     counts = {k: sum(r['memory_type'] == k for r in rows) for k in ('preference', 'task', 'semantic', 'episodic')}
@@ -64,7 +64,7 @@ def memories(space: str, kind: str = '', q: str = '', offset: int = Query(0, ge=
 
 
 @router.get('/api/console/memory-history')
-def memory_history(space: str, ident: str, engine: str, tenant=Depends(authorize)):
+def memory_history(space: str, ident: str, engine: str, tenant=Depends(authorize_admin)):
     check_space(space, tenant)
     if engine == 'fact' and settings.FACT_MEMORY_ENABLED:
         card = fm.get(space, 'card', ident)

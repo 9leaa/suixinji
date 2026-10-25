@@ -16,6 +16,7 @@ async function authRequest(path,body){
  return data;
 }
 async function connectAccount(account){
+ if(!account.is_admin){location.replace('/chat');return}
  state.account=account;
  document.body.dataset.accountRole=account.is_admin?'admin':'user';
  document.body.classList.add('account-mode');

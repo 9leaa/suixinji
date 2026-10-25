@@ -99,7 +99,7 @@ def project_detail(run, nodes, tasks, attempts):
     return {**run, 'spans':nodes, 'tasks':tasks, 'status':status, 'duration_ms':round(elapsed, 1)}
 
 
-def search_runs(tenant, *, space='', query='', status='', since=None, until=None, offset=0, limit=30):
+def search_runs(tenant, *, space='', query='', status='', since=None, until=None, offset=0, limit=30, modes=None):
     """Filter and page at the database; status follows the linked task's current state."""
     from sqlalchemy import case, exists, func, and_, or_
     from infrastructure.schema import Task
@@ -118,6 +118,8 @@ def search_runs(tenant, *, space='', query='', status='', since=None, until=None
         (has(['retry']), 'retry'),
         else_='running').label('status')
     statement = select(runs, projected).where(runs.c.tenant_id == tenant)
+    if modes is not None:
+        statement = statement.where(runs.c.mode.in_(modes))
     if space:
         statement = statement.where(runs.c.space_id == space)
     if query:

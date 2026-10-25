@@ -170,3 +170,82 @@ def test_memory_commands_check_ownership_case_insensitively(monkeypatch, operati
     monkeypatch.setattr(repository, 'get_memory', lambda ident: SimpleNamespace(space_id='other-space'))
     with pytest.raises(ValueError, match='当前空间'):
         execute_command('my-space', '/memory ' + operation + ' other-memory new content')
+
+
+def test_separate_pages_and_admin_only_memory_library(accounts):
+    anonymous = TestClient(app)
+    assert anonymous.get('/chat').status_code == 200
+    response = anonymous.get('/admin', follow_redirects=False)
+    assert response.status_code == 303 and response.headers['location'] == '/chat?next=admin'
+    user, _ = register('alice')
+    for path in ['/admin', '/console', '/fact-memory']:
+        response = user.get(path, follow_redirects=False)
+        assert response.status_code == 303 and response.headers['location'] == '/chat'
+    for path in ['/api/console/memories?space=foo', '/api/console/memory-history?space=foo&ident=id&engine=legacy']:
+        assert user.get(path).status_code == 403
+    with accounts.begin() as conn:
+        conn.execute(store.accounts.update().where(store.accounts.c.username == 'alice').values(is_admin=True))
+    assert user.get('/admin').status_code == 200
+    assert '用户视图' in user.get('/admin').text
+    assert user.get('/fact-memory').status_code == 200
+
+
+def test_chat_fields_and_cross_account_isolation(accounts, monkeypatch):
+    from repositories.postgres import lifecycle
+    client, _ = register('alice')
+    other, _ = register('bob')
+    tenant = store.find_account('alice')['tenant_id']
+    private = {'id': 'private', 'mode': 'ask', 'text': 'hello', 'answer': 'reply', 'status': 'error', 'error': 'secret stack',
+               'config_json': {'secret': 'key'}, 'spans': [{'input_json': 'prompt'}], 'tasks': ['task'], 'space_id': 'space'}
+    monkeypatch.setattr(lifecycle, 'detail', lambda ident, scope: private if scope == tenant else None)
+    monkeypatch.setattr(lifecycle, 'search_runs', lambda scope, **kw: {'items': [private] if scope == tenant else [], 'total': 1 if scope == tenant else 0})
+    result = client.get('/api/chat/messages/private')
+    assert result.headers['cache-control'] == 'no-store'
+    assert result.json() == {'id': 'private', 'text': 'hello', 'answer': 'reply', 'created_at': None, 'status': 'failed'}
+    assert other.get('/api/chat/messages/private').status_code == 404
+    assert other.get('/api/chat/messages').json() == {'items': [], 'total': 0}
+    assert client.get('/api/chat/messages?offset=-1').status_code == 422
+    with accounts.begin() as conn:
+        conn.execute(store.accounts.update().where(store.accounts.c.username == 'alice').values(is_admin=True))
+    assert client.get('/api/chat/messages/private').json() == result.json()
+
+
+@pytest.mark.parametrize('command', ['/status', '/trace latest', '/memory consolidate', '/memory stats', '/help'])
+def test_user_cannot_send_diagnostic_commands(accounts, command):
+    client, _ = register('alice')
+    assert client.post('/api/chat/messages', json={'text': command}).status_code == 403
+    assert client.post('/api/console/messages', json={'text': command}).status_code == 403
+
+
+def test_chat_submit_only_returns_message_id(accounts, monkeypatch):
+    from apps import chat
+    client, _ = register('alice')
+    mock = Mock(return_value={'trace_id': 'message', 'task_id': 'internal-task'})
+    monkeypatch.setattr(chat, 'send', mock)
+    response = client.post('/api/chat/messages', json={'text': 'hello', 'space_id': 'forged'})
+    assert response.status_code == 202 and response.json() == {'id': 'message'}
+    assert mock.call_args.args[0].mode == 'ask'
+    assert client.post('/api/chat/messages', json={'text': 'hi'}, headers={'X-Suixinji-Request': ''}).status_code == 403
+
+
+def test_chat_hides_generated_source_footer_and_confirms_ingest():
+    from apps.chat import public_message
+    from apps.console_commands import user_answer
+    raw = '你喜欢茶。\n\n来源（最多展示 5 条记忆和 5 条笔记）：\n- memory:secret｜preference｜sources=1'
+    assert user_answer(raw) == '你喜欢茶。'
+    assert user_answer('请解释“来源（研究背景）”的含义。') == '请解释“来源（研究背景）”的含义。'
+    assert public_message({'id': 'a', 'mode': 'ingest', 'status': 'completed'})['answer'] == '已记下，之后可以随时提问。'
+
+
+def test_chat_does_not_expose_admin_command_results(accounts, monkeypatch):
+    from apps.chat import CHAT_MODES
+    from repositories.postgres import lifecycle
+    client, _ = register('alice')
+    with accounts.begin() as conn:
+        conn.execute(store.accounts.update().where(store.accounts.c.username == 'alice').values(is_admin=True))
+    monkeypatch.setattr(lifecycle, 'detail', lambda *args: {'id': 'diagnostic', 'mode': '/status', 'answer': 'internal config'})
+    assert client.get('/api/chat/messages/diagnostic').status_code == 404
+    search = Mock(return_value={'items': [], 'total': 0})
+    monkeypatch.setattr(lifecycle, 'search_runs', search)
+    assert client.get('/api/chat/messages').status_code == 200
+    assert search.call_args.kwargs['modes'] == CHAT_MODES

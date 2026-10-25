@@ -1,7 +1,5 @@
 """Authenticated review UI/API for semantic/event consolidation."""
-from pathlib import Path
-from fastapi import APIRouter, Depends, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import Request, APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from apps.console import authorize_admin
@@ -34,10 +32,9 @@ class Operation(BaseModel):
 
 
 @router.get("/fact-memory", include_in_schema=False)
-def page():
-    if not settings.FACT_MEMORY_ENABLED:
-        raise HTTPException(404)
-    return FileResponse(Path(__file__).parent / "console_static" / "fact-memory.html")
+def page(request: Request):
+    from apps.console import admin_page
+    return admin_page(request, 'fact-memory.html')
 
 
 @router.get("/api/fact-memory/{space_id}")

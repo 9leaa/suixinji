@@ -8,7 +8,7 @@ from typing import Literal
 import uuid
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field, field_validator
 
 from core.lifecycle import resume, span, safe
@@ -74,16 +74,33 @@ def update_profile(request: AliasInput, tenant=Depends(authorize), http_request:
     return {'user_id': request.user_id, 'alias': request.alias}
 
 
-@router.get('/console', include_in_schema=False)
-def page():
+def admin_page(request: Request, filename='index.html'):
     if os.getenv('SUIXINJI_CONSOLE_ENABLED') != '1':
         raise HTTPException(404)
-    return FileResponse(STATIC / 'index.html', headers={'Cache-Control':'no-store'})
+    if accounts_enabled():
+        from repositories.postgres.console_auth import resolve_session
+        from apps.console_auth import COOKIE
+        account = resolve_session(request.cookies.get(COOKIE))
+        if not account:
+            return RedirectResponse('/chat?next=admin', status_code=303, headers={'Cache-Control': 'no-store'})
+        if not account['is_admin']:
+            return RedirectResponse('/chat', status_code=303, headers={'Cache-Control': 'no-store'})
+    return FileResponse(STATIC / filename, headers={'Cache-Control': 'no-store'})
+
+
+@router.get('/admin', include_in_schema=False)
+def admin(request: Request):
+    return admin_page(request)
+
+
+@router.get('/console', include_in_schema=False)
+def page(request: Request):
+    return admin_page(request)
 
 
 @router.get('/console/assets/{name}', include_in_schema=False)
 def asset(name: str):
-    if name not in {'app.js','style.css','fact-observations.js','console-review.js','console-auth.js'}:
+    if name not in {'app.js','style.css','fact-observations.js','console-review.js','console-auth.js','chat.js','chat.css'}:
         raise HTTPException(404)
     return FileResponse(STATIC / name, headers={'Cache-Control': 'no-store'})
 
@@ -119,7 +136,7 @@ def send(request: Message, tenant=Depends(authorize), http_request: Request = No
         request = request.model_copy(update={'user_id': account['user_id'], 'space_id': account['space_id']})
         if not account['is_admin'] and request.text.strip().startswith('/'):
             head = request.text.strip().split()[0]
-            if head not in {'/ask', '/summary', '/memory', '/type', '/tag', '/filter', '/feedback'}:
+            if head not in {'/ask', '/summary', '/type', '/tag', '/filter', '/feedback'}:
                 raise HTTPException(403, '此命令未向普通用户开放')
     from apps.receiver import InboxCommand, receive
     from apps.api import ReceiveRequest, TestApiContext, _check_rate_limit
@@ -132,6 +149,8 @@ def send(request: Message, tenant=Depends(authorize), http_request: Request = No
     from core.sensitive import assess_sensitive_text
     sensitive=assess_sensitive_text(request.text)
     route=route_message(request.text,request.mode) if not sensitive.blocks_storage else {'task_type':'query','mode':'rejected','payload':{}}
+    if account and not account['is_admin'] and route['payload'].get('console_command', '').startswith('/memory'):
+        raise HTTPException(403, '此命令仅供管理员使用')
     mode=route['task_type']
     trace_id=uuid.uuid4().hex
     message_id='console-'+trace_id
@@ -183,7 +202,7 @@ def commands(tenant=Depends(authorize), http_request: Request = None):
     rows = available_commands()
     account = current_account(http_request)
     if account and not account['is_admin']:
-        rows = [r for r in rows if r['command'].split()[0] not in {'/status', '/trace', '/summary_auto', '/help'}]
+        rows = [r for r in rows if r['command'].split()[0] in {'普通消息', '任务清单', '完成任务', '/ask', '/summary', '/type', '/tag', '/filter', '/feedback'}]
     return rows
 
 
@@ -214,6 +233,8 @@ def visible_run(row, request):
     if not account or account['is_admin']:
         return row
     visible = {k: row.get(k) for k in ('id', 'space_id', 'mode', 'text', 'created_at', 'answer', 'status', 'duration_ms')}
+    from apps.console_commands import user_answer
+    visible['answer'] = user_answer(row.get('answer') or '')
     visible.update(spans=[], tasks=[], config_json={}, error='处理失败，请稍后重试' if row.get('error') else None)
     return visible
 

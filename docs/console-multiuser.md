@@ -66,3 +66,13 @@ SUIXINJI_CONSOLE_COOKIE_SECURE=false
 - 本次修改的 Python 文件 Ruff 检查及前端 JavaScript 语法检查通过；全库 Ruff 仍报告原有未跟踪 `eval/` 脚本的 14 项问题，本次未改动这些脚本。
 
 这轮不迁移旧账号数据，不扩展全站管理员权限，不代表服务器部署验收。
+
+## 用户页面与管理页面
+
+账号模式下，`/chat` 是用户入口：登录、记录/提问、消息历史、常用命令、修改密码与退出。公开注册沿用默认关闭；通过 `scripts/console_account.py` 创建账号。`/admin` 保留完整控制台，原 `/console` 是兼容入口。普通用户访问管理页会返回聊天页，未登录先登录；管理员登录后进入管理页，可用“用户视图”切换。
+
+聊天 API `/api/chat/*` 仅返回消息、回答和简化状态；隐藏查询代理附加的内部来源编号，以及管理命令历史。管理页仍可查看完整来源、执行链路和诊断。普通用户不能调用记忆库/版本/审批接口，不能执行 `/memory`、`/status`、`/trace` 等管理命令。日常可用 `/ask`、`/summary`、`/type`、`/tag`、`/filter`、`/feedback`；任务清单与完成任务可直接用自然语言提问。
+
+管理员权限仍然限定在当前账号的数据空间，本次没有增加跨账号查看权限。新页面和旧面板共享账号、Cookie 和后端，不新增容器或数据库迁移。
+
+本地手工测试可以设置 `SUIXINJI_CONSOLE_PORT=18120`，使用现有测试环境启动 `scripts/run_console.py`。工作区与后续开发分支隔离，测试地址为 `http://127.0.0.1:18120/chat` 和 `/admin`。验证普通账号被拦截访问管理页、普通消息可以记录和召回、管理员可切换两种视图。上线保持 `SUIXINJI_CONSOLE_REGISTRATION_ENABLED=false`、`SUIXINJI_CONSOLE_COOKIE_SECURE=true`。

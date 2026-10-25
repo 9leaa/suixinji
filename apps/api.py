@@ -247,10 +247,13 @@ app.include_router(console_auth_router)
 @app.middleware("http")
 async def console_no_store(request, call_next):
     response = await call_next(request)
-    if request.url.path.startswith(('/api/console/', '/api/fact-memory/')):
+    if request.url.path.startswith(('/api/console/', '/api/fact-memory/', '/api/chat/')):
         response.headers['Cache-Control'] = 'no-store'
         response.headers['X-Content-Type-Options'] = 'nosniff'
-    if request.url.path in {'/console', '/fact-memory'}:
+    if request.url.path in {'/console', '/fact-memory', '/chat', '/admin'}:
         response.headers['Content-Security-Policy'] = "frame-ancestors 'self'"
         response.headers['Referrer-Policy'] = 'same-origin'
     return response
+
+from apps.chat import router as chat_router
+app.include_router(chat_router)
