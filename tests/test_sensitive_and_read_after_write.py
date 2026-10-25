@@ -47,7 +47,7 @@ def test_sensitive_query_returns_locally_without_model_or_embedding(monkeypatch)
     assert "不会保存或检索" in answer
 
 
-def test_query_reads_provisional_note_without_waiting_for_model(monkeypatch):
+def test_query_merges_provisional_note_and_queries_memory(monkeypatch):
     """函数功能：`test_query_reads_provisional_note_without_waiting_for_model` 负责验证 query reads provisional note without waiting for model 场景，服务于本文件职责：敏感拦截与读后写一致性。
     传参：
         monkeypatch: monkeypatch 参数，由调用方传入。
@@ -71,13 +71,18 @@ def test_query_reads_provisional_note_without_waiting_for_model(monkeypatch):
         }
     ]
     monkeypatch.setattr(query_agent, "load_index", lambda space_id: notes)
-    monkeypatch.setattr(query_agent, "complete_json", lambda **kwargs: (_ for _ in ()).throw(AssertionError("must not wait for model")))
+    from agent import query_intent
+    monkeypatch.setattr(query_intent, "complete_json", lambda **k: {"intent": "preference", "confidence": .9, "reason": "饮料"})
+    calls = []
+    monkeypatch.setattr(query_agent, "memory_search", lambda *a, **k: calls.append(k) or [{"id": "mem-tea", "memory_type": "preference", "content": "喜欢乌龙茶"}])
+    monkeypatch.setattr(query_agent, "complete_json", lambda **k: {"final_answer": "喜欢乌龙茶", "evidence_ids": ["mem-tea", "note-new"]})
     monkeypatch.setattr(query_agent, "embed_text", lambda text: (_ for _ in ()).throw(AssertionError("must not embed")))
 
     answer = query_agent.answer_question("space-1", "我喜欢喝什么？")
 
     assert "乌龙茶" in answer
-    assert "后台完善分类" in answer
+    assert calls
+    assert "memory:mem-tea" in answer
     assert "note:note-new" in answer
 
 

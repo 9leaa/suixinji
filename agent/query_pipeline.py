@@ -1,0 +1,216 @@
+"""Stages for the legacy /ask entry point; independent from ASK V2."""
+from dataclasses import dataclass, field, asdict
+import json
+import re
+import shlex
+
+from agent.query_intent import classify_query_intent, route_for_intent
+from core import settings
+from core.answer_grounding import identity_for_run
+from core.lifecycle import traced
+from memory.trace import add_step, finish_trace, start_trace
+
+
+@dataclass
+class AskState:
+    space_id: str
+    question: str
+    context: object
+    trace: dict
+    observations: list = field(default_factory=list)
+    evidence: list = field(default_factory=list)
+    decisions: dict = field(default_factory=dict)
+
+
+def exact_route(question):
+    """Only explicit command syntax bypasses the model."""
+    for command, key in (("type", "type"), ("类型", "type"), ("tag", "tags"), ("标签", "tags")):
+        match = re.fullmatch(r"/" + command + r"\s+(.+)", question)
+        if match:
+            value = match[1].strip()
+            return {"action": "filter_notes", "args": {key: [value] if key == "tags" else value, "limit": 30}}
+    text = question.removeprefix("/filter ")
+    if not re.fullmatch(r"(?:type|tag|tags)\s*=.+", text):
+        return None
+    args = {"limit": 30}
+    try:
+        for token in shlex.split(text):
+            key, value = token.split("=", 1)
+            if key not in {"type", "tag", "tags"} or not value:
+                return None
+            args["type" if key == "type" else "tags"] = value if key == "type" else value.split(",")
+    except ValueError:
+        return None
+    return {"action": "filter_notes", "args": args}
+
+
+def merge_evidence(current, rows):
+    from agent import query_agent as qa
+    merged = {}
+    for row in current + qa._evidence_items(rows):
+        ident = row.get("id") or row.get("memory_id")
+        if ident:
+            merged[("memory" if row.get("memory_type") else "note", ident)] = row
+    return list(merged.values())
+
+
+def run_tool(state, route, stage):
+    from agent import query_agent as qa
+    action, args = route["action"], route["args"]
+    add_step(state.trace, "query_routed", input_summary={"stage": stage}, output_summary={"tool": action, "args": args})
+    result = qa._run_tool(state.space_id, action, args, trace=state.trace, hook_context=state.context)
+    rows = qa._evidence_items(result)
+    state.observations.append({"tool": action, "args": args, "result": result})
+    state.evidence = merge_evidence(state.evidence, rows)
+    add_step(state.trace, "retrieval_result", output_summary={"stage": stage, "tool": action, "result_count": len(rows),
+             "records": [{k: row.get(k) for k in ("id", "score", "memory_type")} for row in rows]})
+    return rows
+
+
+def finish(state, answer, source):
+    from agent import query_agent as qa
+    cited_ids = state.context.metadata.get("answer_citation_ids") if state.context is not None else None
+    sources = state.evidence if cited_ids is None else [row for row in state.evidence if row.get("id") in cited_ids]
+    answer = qa._with_sources(answer, sources)
+    qa._log_final_answer(state.space_id, answer, source=source, observations=state.observations)
+    qa._store_answer_evidence(state.context, answer_source=source, selected_evidence=state.evidence, observations=state.observations)
+    add_step(state.trace, "answer_generated", output_summary={"source": source, "evidence_ids": qa._result_ids(sources), "retrieved_ids": qa._result_ids(state.evidence)})
+    add_step(state.trace, "answer_returned", output_summary={"answer_len": len(answer), **({"answer": answer} if settings.FACT_MEMORY_ENABLED else {})})
+    finish_trace(state.trace)
+    return answer
+
+
+def accept_answer(state, data):
+    """Invalid references cannot authorize a generated answer."""
+    ids = data.get("evidence_ids")
+    available = {str(row.get("id")) for row in state.evidence if row.get("id")}
+    answer = str(data.get("final_answer") or "").strip()
+    if not answer or not isinstance(ids, list) or any(not isinstance(i, str) or i not in available for i in ids):
+        return None
+    if state.context is not None:
+        state.context.metadata["answer_citation_ids"] = ids
+        update = data.get("session_update")
+        if isinstance(update, dict):
+            state.context.metadata["session_update"] = update
+    add_step(state.trace, "answer_evidence_cited", output_summary={"ids": ids})
+    # Keep the full evidence snapshot, including same-source records, for inspection.
+    return answer if ids else "没有找到可直接支持回答的记录，暂时无法确认。"
+
+
+@traced('空结果补救', 'agent', exclude=('state',))
+def remedy(state, max_steps):
+    from agent import query_agent as qa
+    tools = {"search_notes", "get_note", "get_related_notes", "search_memories", "search_tasks"}
+    seen = set()
+    def fingerprint(action, args):
+        aliases = {"semantic_search": "search_notes", "memory_note_fallback": "search_notes", "memory_search": "search_memories", "task_status_search": "search_tasks"}
+        return aliases.get(action, action), str(args.get("query", args.get("note_id", ""))).strip()
+    for observation in state.observations:
+        seen.add(fingerprint(observation["tool"], observation["args"]))
+    for step in range(min(2, max(1, max_steps))):
+        try:
+            data = qa._complete_json_with_hooks(state.context, name="query_react", system_prompt=qa.REMEDY_SYSTEM_PROMPT,
+                user_prompt=json.dumps({"question": state.question, "observations": state.observations, "current_user": identity_for_run(state.context)}, ensure_ascii=False),
+                llm_task="query_complex_reasoning")
+        except Exception as error:
+            add_step(state.trace, "react_remedy", status="partial", error=type(error).__name__, output_summary={"step": step + 1})
+            break
+        if data.get("final_answer"):
+            answer = accept_answer(state, data)
+            add_step(state.trace, "react_remedy", output_summary={"step": step + 1, "direct_answer": answer is not None}, reason="answer" if answer else "invalid_citations")
+            if answer:
+                return answer
+            continue
+        action, args = data.get("action"), data.get("args")
+        if action not in tools or not isinstance(args, dict):
+            add_step(state.trace, "react_remedy", status="partial", reason="invalid_tool", output_summary={"step": step + 1})
+            continue
+        key = fingerprint(action, args)
+        if key in seen:
+            add_step(state.trace, "react_remedy", status="partial", reason="duplicate_query", output_summary={"step": step + 1, "tool": action, "args": args})
+            continue
+        seen.add(key)
+        rows = run_tool(state, {"action": action, "args": args}, "remedy")
+        add_step(state.trace, "react_remedy", output_summary={"step": step + 1, "tool": action, "args": args, "result_count": len(rows), "direct_answer": False})
+    return None
+
+
+@traced('模型优先查询流程', 'agent', exclude=('state',))
+def answer(state, max_steps):
+    from agent import query_agent as qa
+    question = state.question
+    session = state.context.session if state.context is not None else None
+    add_step(state.trace, "ask_intake", output_summary={"question_len": len(question), "session_restored": bool(session)})
+    if not question:
+        add_step(state.trace, "ask_precheck", reason="empty_question")
+        return finish(state, "你想问什么？可以这样发：/ask 上次说的那件事是什么", "empty_question")
+    if qa.mentions_sensitive_topic(question):
+        add_step(state.trace, "ask_precheck", reason="sensitive_topic")
+        return finish(state, "为保护安全，随心记不会保存或检索密码、密钥、令牌、身份证号、银行卡号等敏感凭据。", "sensitive_query_blocked")
+    if settings.ASK_V2_SHADOW:
+        from agent.ask_workflow import build_shadow_plan
+        try:
+            shadow = build_shadow_plan(question, hook_context=state.context)
+            add_step(state.trace, "ask_plan_generated", status="partial", output_summary={"shadow": True, "unit_count": len(shadow.units), "answer_mode": shadow.answer_mode, "intents": [unit.intent for unit in shadow.units]}, reason="ask_v2_shadow")
+        except Exception as error:
+            add_step(state.trace, "ask_plan_generated", status="partial", error=type(error).__name__, reason="ask_v2_shadow_failed")
+    route = exact_route(question)
+    add_step(state.trace, "ask_precheck", reason="explicit_filter" if route else "not_intercepted")
+    if route:
+        rows = run_tool(state, route, "precheck")
+        return finish(state, qa._fallback_answer(state.observations), "explicit_filter")
+    if session:
+        state.observations.append({"tool": "session_context", "args": {}, "result": {
+            key: session[key] for key in ("current_intent", "waiting_for", "pending_operation", "conversation_summary") if session.get(key) is not None}})
+    decision = classify_query_intent(question)
+    state.decisions["intent"] = asdict(decision)
+    add_step(state.trace, "query_intent_classified", duration_ms=decision.duration_ms, output_summary=asdict(decision))
+    route = route_for_intent(decision, question, memory_min_score=qa.DEFAULT_MEMORY_MIN_SCORE, note_min_score=qa.DEFAULT_QUERY_MIN_SCORE, top_k=qa.QUERY_TOP_K)
+    barrier = qa.wait_for_memory_barrier(state.space_id) if decision.intent != "note" else {"status": "skipped"}
+    add_step(state.trace, "memory_watermark_barrier", output_summary=barrier)
+    provisional = [{**row, "provisional": True} for row in qa.provisional_search(state.space_id, question, limit=5)]
+    if provisional:
+        # Use the same masking as normal tool results before feeding Notes to the model.
+        if settings.FACT_MEMORY_ENABLED:
+            from memory.fact_memory import mask_note
+            provisional = [mask_note(state.space_id, row) for row in provisional]
+        state.observations.append({"tool": "provisional_search", "args": {"query": question}, "result": provisional})
+        state.evidence = merge_evidence(state.evidence, provisional)
+    rows = run_tool(state, route, "primary")
+    if route.get("also"):
+        rows += run_tool(state, route["also"], "primary")
+    fallback = not rows and bool(route.get("fallback"))
+    if fallback:
+        if decision.intent == "note":
+            barrier = qa.wait_for_memory_barrier(state.space_id)
+            add_step(state.trace, "memory_watermark_barrier", output_summary=barrier)
+        rows = run_tool(state, route["fallback"], "fallback")
+    add_step(state.trace, "evidence_supplement", output_summary={"executed": fallback, "result_count": len(rows)}, reason="empty_primary" if fallback else "not_needed")
+    answer_text = None
+    source = "model_first_synthesis"
+    if not rows and provisional and barrier.get("status") == "timeout":
+        answer_text, source = qa._memory_still_updating_answer(provisional), "memory_barrier_timeout"
+        add_step(state.trace, "react_remedy", output_summary={"entered": False}, reason="provisional_barrier_timeout")
+    elif not rows:
+        add_step(state.trace, "react_remedy", output_summary={"entered": True}, reason="empty_primary_and_fallback")
+        answer_text = remedy(state, max_steps)
+        if answer_text:
+            source = "react_remedy_answer"
+    else:
+        add_step(state.trace, "react_remedy", output_summary={"entered": False}, reason="nonempty_results")
+    if answer_text is None and rows and not fallback and not provisional:
+        if route["action"] == "list_tasks":
+            answer_text, source = qa._inventory_fallback_answer("list_tasks", rows), "task_inventory_template"
+        elif route.get("history"):
+            answer_text, source = qa._history_fallback_answer(rows, question=question), "history_template"
+    if answer_text is None:
+        # Synthesis validates citations; failed synthesis renders existing records.
+        answer_text = qa._synthesize_answer(question, state.observations, hook_context=state.context, trace=state.trace)
+        if state.context and state.context.metadata.get("synthesis_degraded"):
+            source = "synthesis_degraded"
+    return finish(state, answer_text, source)
+
+
+def run(space_id, question, max_steps, context):
+    state = AskState(space_id, question.strip(), context, start_trace("memory_query", space_id, query_len=len(question)))
+    return answer(state, max_steps)

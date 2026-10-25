@@ -14,8 +14,7 @@ from typing import TYPE_CHECKING, Any
 
 from agent.hooks import AgentRunContext, get_default_hook_manager
 from agent.query_intent import classify_query_intent, is_task_inventory_question, route_for_intent
-from agent.query_planner import build_query_plan
-from agent.query_route_features import should_call_query_intent_llm, structural_route
+from agent.query_route_features import structural_route
 from core import settings
 from core.answer_grounding import IDENTITY_EVIDENCE_RULES, identity_for_run
 from core.llm_client import complete_json, embed_text
@@ -26,8 +25,8 @@ from core.taxonomy import is_valid_tag, is_valid_type, normalize_tag, normalize_
 from memory.service import memory_search, task_status_search
 from memory.access import AccessContext
 from memory.repository import get_memory, get_memory_timeline, list_memory_decisions, list_memories
-from memory.consistency import wait_for_memory_barrier
-from memory.trace import add_step, finish_trace, start_trace
+from memory.consistency import wait_for_memory_barrier as wait_for_memory_barrier
+from memory.trace import add_step, start_trace
 from storage.note_storage import is_note_queryable, load_index
 from storage.vector_store import search_related
 
@@ -87,12 +86,25 @@ REACT_SYSTEM_PROMPT = f"""
 - 回答要自然、简洁，必要时引用笔记标题或时间。
 """
 
+REMEDY_SYSTEM_PROMPT = """
+你是随心记的空结果补查助手。先检查 observations 中已经执行的工具和查询，禁止重复同一工具和同一查询。
+每步只输出 JSON：
+{"action":"工具名","args":{},"thought":"还缺什么证据"}
+或 {"final_answer":"回答","evidence_ids":["实际证据 ID"]}。
+可用工具：search_notes(query,type,tags,days,limit,min_score)、get_note(note_id)、
+get_related_notes(note_id,limit)、search_memories(query,memory_types,time_scope,limit,min_score)、
+search_tasks(query,view,status,limit,min_score)。
+memory_types 可选 preference、semantic、episodic；time_scope 为 current/history/all；view 为 current/timeline。
+只基于实际证据回答；没有证据时说明无法确认。不要把 provisional 笔记当作已确认的长期状态。
+""" + IDENTITY_EVIDENCE_RULES
+
 FINAL_SYSTEM_PROMPT = """
 你是“随心记 Agent”的最终回答器。
 
 请只基于给定 observations 回答用户问题。
 必须输出 JSON object：
-{"final_answer":"..."}
+{"final_answer":"...","evidence_ids":["直接支撑回答的记录 ID"]}
+只能引用 observations 中存在的 ID；没有证据时明确无法确认。provisional 记录尚未整理，不代表权威长期状态。
 """
 
 REACT_SYSTEM_PROMPT += IDENTITY_EVIDENCE_RULES
@@ -365,8 +377,6 @@ def _intent_route(question: str, *, trace: dict[str, Any] | None = None) -> dict
     """
     if not settings.QUERY_INTENT_MODEL_ENABLED:
         return None
-    if settings.QUERY_ROUTER_V2_ENABLED and settings.QUERY_ROUTER_LLM_ON_UNCERTAIN and not should_call_query_intent_llm(question):
-        return None
     intent = classify_query_intent(question)
     if intent is None:
         add_step(trace, "query_intent_classified", status="partial", reason="invalid_or_unavailable_model_output")
@@ -376,10 +386,7 @@ def _intent_route(question: str, *, trace: dict[str, Any] | None = None) -> dict
         "query_intent_classified",
         output_summary={
             "intent": intent.intent,
-            "time_scope": intent.time_scope,
             "confidence": intent.confidence,
-            "complexity": intent.complexity,
-            "strategies": list(intent.strategies),
         },
         reason="fast_structured_classifier",
     )
@@ -2737,6 +2744,8 @@ def _synthesize_answer(question: str, observations: list[dict[str, Any]], *, hoo
         add_step(trace, "model_context", input_summary=safe(payload), reason="query_synthesis")
 
     def fallback(error):
+        if hook_context:
+            hook_context.metadata["synthesis_degraded"] = True
         rows = [row for observation in observations for row in _evidence_items(observation.get("result"))
                 if isinstance(row, dict)]
         if settings.FACT_MEMORY_ENABLED and any(
@@ -2765,534 +2774,26 @@ def _synthesize_answer(question: str, observations: list[dict[str, Any]], *, hoo
     except Exception as error:
         return fallback(error)
 
-    return str(data.get("final_answer") or "").strip() or fallback(ValueError("empty synthesis"))
+    from agent.query_pipeline import AskState, accept_answer
+    evidence = [row for observation in observations for row in _evidence_items(observation.get("result")) if row.get("id")]
+    state = AskState("", question, hook_context, trace, observations=observations, evidence=evidence)
+    answer = accept_answer(state, data)
+    return answer if answer is not None else fallback(ValueError("invalid synthesis or citations"))
 
 
 def _answer_question_impl(space_id: str, question: str, max_steps: int, hook_context: AgentRunContext | None) -> str:
-    """函数功能：`_answer_question_impl` 负责处理 answer question impl，服务于本文件职责：问答主编排。
-    传参：
-        space_id: 业务空间标识，用于隔离不同会话或租户下的数据，类型为 `str`。
-        question: 用户问题文本，类型为 `str`。
-        max_steps: max steps 参数，由调用方传入，类型为 `int`。
-        hook_context: hook context 参数，由调用方传入，类型为 `AgentRunContext | None`。
-    返回结果说明：
-        返回 `str`，通常是格式化后的文本、标识或路径。
-    """
-    question = question.strip()
-    max_steps = max(1, min(int(max_steps), 4))
-    trace = start_trace("memory_query", space_id, query_len=len(question))
-    add_step(trace, "query_received", input_summary={"question_len": len(question), "max_steps": max_steps})
-    with observe(
-        "query.answer_question",
-        space_id=space_id,
-        extra={"question_len": len(question), "max_steps": max_steps},
-    ):
+    if settings.ASK_V2_ENABLED:
+        from agent.ask_workflow import answer_question_v2
+        from agent.query_pipeline import AskState, finish
+        question = question.strip()
+        trace = start_trace("memory_query", space_id, query_len=len(question))
         if not question:
-            answer = "你想问什么？可以这样发：/ask 上次说的那件事是什么"
-            _log_final_answer(space_id, answer, source="empty_question")
-            add_step(trace, "answer_returned", output_summary={"answer_len": len(answer)}, reason="empty_question")
-            finish_trace(trace)
-            _store_answer_evidence(hook_context, answer_source="empty_question", selected_evidence=[], observations=[])
-            return answer
-
-        if mentions_sensitive_topic(question):
-            answer = "为保护安全，随心记不会保存或检索密码、密钥、令牌、身份证号、银行卡号等敏感凭据。"
-            _log_final_answer(space_id, answer, source="sensitive_query_blocked")
-            add_step(
-                trace,
-                "query_blocked",
-                status="discarded",
-                output_summary={"reason": "sensitive_topic"},
-                reason="sensitive_topic",
-            )
-            add_step(trace, "answer_returned", output_summary={"answer_len": len(answer),
-                         **({"answer": answer} if settings.FACT_MEMORY_ENABLED else {})})
-            finish_trace(trace)
-            _store_answer_evidence(hook_context, answer_source="sensitive_query_blocked", selected_evidence=[], observations=[])
-            return answer
-
-        if settings.ASK_V2_ENABLED:
-            from agent.ask_workflow import answer_question_v2
-
-            outcome = answer_question_v2(space_id, question, hook_context=hook_context, trace=trace)
-            answer = _with_sources(outcome.answer, outcome.selected_records)
-            _log_final_answer(space_id, answer, source=outcome.answer_source, observations=outcome.observations)
-            add_step(
-                trace,
-                "answer_generated",
-                output_summary={"answer_len": len(answer), "unit_count": len(outcome.plan.units)},
-                reason=outcome.answer_source,
-            )
-            add_step(trace, "answer_returned", output_summary={"answer_len": len(answer),
-                         **({"answer": answer} if settings.FACT_MEMORY_ENABLED else {})})
-            finish_trace(trace)
-            _store_answer_evidence(
-                hook_context,
-                answer_source=outcome.answer_source,
-                selected_evidence=outcome.selected_records,
-                observations=outcome.observations,
-            )
-            return answer
-
-        if settings.ASK_V2_SHADOW:
-            try:
-                from agent.ask_workflow import build_shadow_plan
-
-                shadow_plan = build_shadow_plan(question, hook_context=hook_context)
-                add_step(
-                    trace,
-                    "ask_plan_generated",
-                    status="partial",
-                    output_summary={
-                        "shadow": True,
-                        "unit_count": len(shadow_plan.units),
-                        "answer_mode": shadow_plan.answer_mode,
-                        "intents": [unit.intent for unit in shadow_plan.units],
-                    },
-                    reason="ask_v2_shadow",
-                )
-            except Exception as exc:
-                add_step(trace, "ask_plan_generated", status="partial", error=f"{type(exc).__name__}: {exc}", reason="ask_v2_shadow_failed")
-
-        observations: list[dict[str, Any]] = []
-        selected_evidence: list[dict[str, Any]] = []
-        query_plan = build_query_plan(question)
-        add_step(
-            trace,
-            "query_plan",
-            output_summary={
-                "complexity": query_plan.complexity,
-                "use_query_rewrite": query_plan.use_query_rewrite,
-                "use_decomposition": query_plan.use_decomposition,
-                "use_step_back": query_plan.use_step_back,
-                "variant_count": len(query_plan.retrieval_queries),
-                "routing_state": query_plan.routing_state,
-                "routing_confidence": query_plan.routing_confidence,
-                "routing_reasons": list(query_plan.routing_reasons),
-            },
-            reason="conditional_complex_query_features",
-        )
-        if hook_context is not None and hook_context.session:
-            session_context = {
-                key: hook_context.session.get(key)
-                for key in ("current_intent", "waiting_for", "pending_operation", "conversation_summary")
-                if hook_context.session.get(key) is not None
-            }
-            if session_context:
-                observations.append({"thought": "恢复上一轮临时会话。", "tool": "session_context", "args": {}, "result": session_context})
-
-        try:
-            provisional = provisional_search(space_id, question, limit=5)
-            fast_route = _deterministic_route(question) or _intent_route(question, trace=trace)
-            model_plan = fast_route.get("query_plan") if isinstance(fast_route, dict) else None
-            if isinstance(model_plan, dict):
-                query_plan = build_query_plan(question, model_plan=model_plan)
-                add_step(
-                    trace,
-                    "query_plan_model",
-                    output_summary={
-                        "complexity": query_plan.complexity,
-                        "routing_state": query_plan.routing_state,
-                        "variant_count": len(query_plan.retrieval_queries),
-                        "strategies": {
-                            "rewrite": query_plan.use_query_rewrite,
-                            "decomposition": query_plan.use_decomposition,
-                            "step_back": query_plan.use_step_back,
-                        },
-                    },
-                    reason="validated_fast_llm_plan",
-                )
-            if fast_route is not None and str(fast_route.get("action")) == "memory_prefetch":
-                # 结构化意图已判断它不属于有界 Memory 优先快路径，因此继续走常规 memory-prefetch/ReAct 流程。
-                fast_route = None
-            if (
-                fast_route is not None
-                and str(fast_route.get("action")) in {"memory_search", "task_status_search"}
-                and query_plan.complexity == "complex"
-                and query_plan.routing_state == "complex"
-            ):
-                # 复杂状态问题需要有界多查询召回；只按类型走快路径可能提前返回一个主题，遮住对比问题的另一半。
-                fast_route = None
-            if provisional:
-                observations.append(
-                    {
-                        "thought": "新笔记已本地落库，后台增强尚未结束。",
-                        "tool": "provisional_search",
-                        "args": {"query_len": len(question), "limit": 5},
-                        "result": provisional,
-                    }
-                )
-                add_step(
-                    trace,
-                    "query_routed",
-                    output_summary={"tool": "provisional_search", "safe_args": {"query_len": len(question), "limit": 5}},
-                    reason="read_after_write",
-                )
-                add_step(trace, "note_search", output_summary={"result_count": len(provisional), "ids": _result_ids(provisional)})
-                # 立即回答路径刻意不依赖查询意图和向量可用性；这里的词法命中就是刚持久化的 Note。
-                # 若等待 Memory worker 或调用模型，用户追问时可能误以为刚才的消息丢失。
-                add_step(trace, "evidence_selected", output_summary={"ids": _result_ids(provisional)})
-                add_step(trace, "rerank", output_summary={"strategy": "local_lexical_recency", "ids": _result_ids(provisional)})
-                answer = _with_sources(_provisional_answer(provisional), provisional)
-                _log_final_answer(space_id, answer, source="provisional_read_after_write", observations=observations)
-                add_step(trace, "answer_generated", output_summary={"answer_len": len(answer)}, reason="no_llm_wait")
-                add_step(trace, "answer_returned", output_summary={"answer_len": len(answer),
-                         **({"answer": answer} if settings.FACT_MEMORY_ENABLED else {})})
-                finish_trace(trace)
-                _store_answer_evidence(
-                    hook_context, answer_source="provisional_read_after_write", selected_evidence=provisional, observations=observations
-                )
-                return answer
-
-            if fast_route is not None:
-                action = str(fast_route["action"])
-                args = dict(fast_route["args"])
-                barrier: dict[str, Any] | None = None
-                if action in {"memory_search", "task_status_search"}:
-                    barrier = wait_for_memory_barrier(space_id)
-                    add_step(
-                        trace,
-                        "memory_watermark_barrier",
-                        status="partial" if barrier.get("status") == "timeout" else "success",
-                        output_summary=barrier,
-                        reason="memory_first_read_after_write",
-                    )
-                add_step(
-                    trace,
-                    "query_routed",
-                    output_summary={"tool": action, "safe_args": _safe_tool_args(action, args)},
-                    reason=f"fast_path:{fast_route['reason']}",
-                )
-                result = _run_tool(space_id, action, args, trace=trace, hook_context=hook_context)
-                observations.append(
-                    {
-                        "thought": f"确定性快速路由：{fast_route['reason']}",
-                        "tool": action,
-                        "args": _safe_tool_args(action, args),
-                        "result": result,
-                    }
-                )
-                fallback = fast_route.get("fallback")
-                fallback_used = False
-                if not result and isinstance(fallback, dict):
-                    fallback_action = str(fallback["action"])
-                    fallback_args = dict(fallback["args"])
-                    fallback_result = _run_tool(
-                        space_id,
-                        fallback_action,
-                        fallback_args,
-                        trace=trace,
-                        hook_context=hook_context,
-                    )
-                    observations.append(
-                        {
-                            "thought": "快速路径主存储无结果，使用受限降级查询。",
-                            "tool": fallback_action,
-                            "args": _safe_tool_args(fallback_action, fallback_args),
-                            "result": fallback_result,
-                        }
-                    )
-                    result = fallback_result
-                    fallback_used = True
-                if not result and barrier is not None and barrier.get("status") == "timeout":
-                    answer = _with_sources(_memory_still_updating_answer(provisional), selected_evidence)
-                    _log_final_answer(space_id, answer, source="memory_barrier_timeout", observations=observations)
-                    add_step(trace, "answer_generated", output_summary={"answer_len": len(answer)}, reason="memory_barrier_timeout")
-                    add_step(trace, "answer_returned", output_summary={"answer_len": len(answer),
-                         **({"answer": answer} if settings.FACT_MEMORY_ENABLED else {})})
-                    finish_trace(trace)
-                    _store_answer_evidence(
-                        hook_context, answer_source="memory_barrier_timeout", selected_evidence=selected_evidence, observations=observations
-                    )
-                    return answer
-                if not result and provisional:
-                    result = provisional
-                if result:
-                    selected_evidence = _merge_evidence(selected_evidence, result)
-                add_step(trace, "evidence_selected", output_summary={"ids": _result_ids(result)})
-                add_step(trace, "rerank", output_summary={"strategy": "fast_path_tool_order", "ids": _result_ids(result)})
-                if action == "memory_history" and result and not any(
-                    row.get("fact_history") for row in _evidence_items(result) if isinstance(row, dict)
-                ):
-                    answer = _history_fallback_answer(result, question=question)
-                    reason = "history_deterministic_timeline"
-                elif action in {"list_tasks", "list_recent_episodes", "profile_summary"} and result and not fallback_used:
-                    answer = _inventory_fallback_answer(action, result)
-                    reason = "structured_inventory_template"
-                elif fast_route["synthesize"] and result:
-                    answer = _synthesize_answer(question, observations, hook_context=hook_context, trace=trace)
-                    reason = "fast_path_single_synthesis"
-                else:
-                    answer = _fallback_answer(observations)
-                    reason = "fast_path_deterministic_answer"
-                if hook_context and hook_context.metadata.get("synthesis_degraded"):
-                    reason = "fact_synthesis_degraded"
-                answer = _with_sources(answer, selected_evidence)
-                _log_final_answer(space_id, answer, source=reason, observations=observations)
-                add_step(trace, "answer_generated", output_summary={"answer_len": len(answer)}, reason=reason,
-                         status="partial" if reason == "fact_synthesis_degraded" else "success")
-                add_step(trace, "answer_returned", output_summary={"answer_len": len(answer),
-                         **({"answer": answer} if settings.FACT_MEMORY_ENABLED else {})})
-                finish_trace(trace)
-                _store_answer_evidence(hook_context, answer_source=reason, selected_evidence=selected_evidence, observations=observations)
-                return answer
-
-            add_step(
-                trace,
-                "query_routed",
-                output_summary={
-                    "tool": "memory_search",
-                    "safe_args": {"tool": "memory_search", "query_len": len(question), "limit": 5, "min_score": DEFAULT_MEMORY_MIN_SCORE},
-                },
-                reason="prefetch_active_memory",
-            )
-            # 先做一次简单查询
-            memory_prefetch = _run_tool(
-                space_id,
-                "memory_search",
-                {"query": question, "limit": 5, "min_score": DEFAULT_MEMORY_MIN_SCORE},
-                trace=trace,
-                hook_context=hook_context,
-            )
-            # 复杂查询变体也用于弱但非空的召回和多主题拆解；这样能补救看似合理但不完整的候选，同时不影响简单查询。
-            # 确实是复杂查询，已经生成检索变体，元查询结果较弱时，进行扩展查询
-            should_expand = (
-                query_plan.complexity == "complex"
-                and bool(query_plan.retrieval_queries)
-                and (_low_quality_memory_result(memory_prefetch) or query_plan.use_decomposition or query_plan.use_step_back)
-            )
-            executed_variant_count = 0
-            skipped_variant_count = 0
-            if should_expand:
-                result_groups: list[list[dict[str, Any]]] = [memory_prefetch] if isinstance(memory_prefetch, list) else []
-                for variant in query_plan.retrieval_queries:
-                    if variant == question:
-                        skipped_variant_count += 1
-                        continue
-                    is_step_back = variant.endswith(
-                        (
-                            "背景与原因",
-                            "历史变化与趋势",
-                            "共同点、差异与适用场景",
-                            "方法、步骤与注意事项",
-                            "上位概念、背景与约束",
-                        )
-                    )
-                    is_rewrite = variant == query_plan.rewritten_query
-                    if is_rewrite and not settings.QUERY_REWRITE_ENABLED:
-                        skipped_variant_count += 1
-                        continue
-                    if is_step_back and not settings.QUERY_STEP_BACK_ENABLED:
-                        skipped_variant_count += 1
-                        continue
-                    if not is_rewrite and not is_step_back and not settings.QUERY_DECOMPOSITION_ENABLED:
-                        skipped_variant_count += 1
-                        continue
-                    executed_variant_count += 1
-                    variant_result = _run_tool(
-                        space_id,
-                        "memory_search",
-                        {"query": variant, "limit": 5, "min_score": DEFAULT_MEMORY_MIN_SCORE},
-                        trace=trace,
-                        hook_context=hook_context,
-                    )
-                    add_step(
-                        trace,
-                        "query_variant",
-                        output_summary={"query_len": len(variant), "result_count": len(variant_result or [])},
-                        reason="query_rewrite_or_complex_recall",
-                    )
-                    if isinstance(variant_result, list) and variant_result:
-                        result_groups.append(variant_result)
-                        observations.append(
-                            {
-                                "thought": "复杂查询使用受限检索变体补充召回。",
-                                "tool": "memory_search",
-                                "args": {"query_len": len(variant), "limit": 5, "min_score": DEFAULT_MEMORY_MIN_SCORE},
-                                "result": variant_result,
-                            }
-                        )
-                # 原始排名高、多个子问题都命中、自身检索分数高
-                if result_groups:
-                    memory_prefetch = _fuse_memory_results(result_groups, limit=5)
-            add_step(
-                trace,
-                "query_plan_executed",
-                output_summary={
-                    "planned_variant_count": len(query_plan.retrieval_queries),
-                    "executed_variant_count": executed_variant_count,
-                    "skipped_variant_count": skipped_variant_count,
-                    "expansion_gate": should_expand,
-                },
-                reason="bounded_variant_execution",
-            )
-            if memory_prefetch:
-                selected_evidence = _merge_evidence(selected_evidence, memory_prefetch)
-                observations.append(
-                    {
-                        "thought": "先召回最新 active 长期记忆。",
-                        "tool": "memory_search",
-                        "args": {"query_len": len(question), "limit": 5, "min_score": DEFAULT_MEMORY_MIN_SCORE},
-                        "result": memory_prefetch,
-                    }
-                )
-                add_step(trace, "evidence_selected", output_summary={"ids": _result_ids(memory_prefetch)})
-
-            # 多子句问题即使命中某个 Memory，也可能还需要原始 Note 语境；该补充限定在计划变体内，保证普通查询仍以 Memory 优先。
-            if query_plan.complexity == "complex" and query_plan.use_decomposition and settings.COMPLEX_QUERY_NOTE_AUGMENT_ENABLED:
-                note_limit = max(1, min(int(settings.COMPLEX_QUERY_NOTE_AUGMENT_LIMIT), QUERY_TOP_K))
-                for variant in dict.fromkeys(query_plan.retrieval_queries):
-                    note_result = _run_tool(
-                        space_id,
-                        "memory_note_fallback",
-                        {"query": variant, "limit": note_limit, "min_score": DEFAULT_QUERY_MIN_SCORE},
-                        trace=trace,
-                        hook_context=hook_context,
-                    )
-                    add_step(
-                        trace,
-                        "query_variant_note",
-                        output_summary={"query_len": len(variant), "result_count": len(note_result or [])},
-                        reason="complex_clause_note_augmentation",
-                    )
-                    if isinstance(note_result, list) and note_result:
-                        selected_evidence = _merge_evidence(selected_evidence, note_result)
-                        observations.append(
-                            {
-                                "thought": "复杂查询按子句补充原始笔记证据。",
-                                "tool": "memory_note_fallback",
-                                "args": {"query_len": len(variant), "limit": note_limit, "min_score": DEFAULT_QUERY_MIN_SCORE},
-                                "result": note_result,
-                            }
-                        )
-                add_step(
-                    trace,
-                    "evidence_selected",
-                    output_summary={"ids": _result_ids(selected_evidence)},
-                    reason="memory_and_note_clause_coverage",
-                )
-
-            react_llm_task = "query_complex_reasoning" if query_plan.complexity == "complex" or max_steps > 2 else "query_routing"
-            # ReAct主体
-            for step in range(max_steps):
-                payload = {
-                    "question": question,
-                    "step": step + 1,
-                    "observations": observations,
-                    "current_user": identity_for_run(hook_context),
-                }
-
-                if settings.FACT_MEMORY_ENABLED:
-                    from core.lifecycle import safe
-                    add_step(trace, "model_context", input_summary=safe(payload), reason="query_react")
-                try:
-                    decision = _complete_json_with_hooks(
-                        hook_context,
-                        name="query_react",
-                        system_prompt=REACT_SYSTEM_PROMPT,
-                        user_prompt=json.dumps(payload, ensure_ascii=False, indent=2),
-                        model_role="fast" if react_llm_task == "query_routing" else "strong",
-                        llm_task=react_llm_task,
-                    )
-                except Exception as exc:
-                    if not observations:
-                        raise
-                    answer = _with_sources(_fallback_answer(observations), selected_evidence)
-                    _log_final_answer(space_id, answer, source="react_fallback_after_error", observations=observations)
-                    add_step(trace, "answer_generated", output_summary={"answer_len": len(answer)}, reason="react_fallback_after_error")
-                    add_step(trace, "answer_returned", output_summary={"answer_len": len(answer),
-                         **({"answer": answer} if settings.FACT_MEMORY_ENABLED else {})})
-                    finish_trace(trace)
-                    log_event(
-                        "query.react_fallback",
-                        level="warning",
-                        status="success",
-                        space_id=space_id,
-                        error=f"{type(exc).__name__}: {exc}",
-                        extra={"observation_count": len(observations)},
-                    )
-                    _store_answer_evidence(
-                        hook_context,
-                        answer_source="react_fallback_after_error",
-                        selected_evidence=selected_evidence,
-                        observations=observations,
-                    )
-                    return answer
-
-                final_answer = str(decision.get("final_answer") or "").strip()
-                if hook_context is not None and "session_update" in decision:
-                    update = decision.get("session_update")
-                    hook_context.metadata["session_update"] = update if isinstance(update, dict) else {}
-                if final_answer and observations:
-                    cited_evidence = _cited_evidence(observations, decision.get("evidence_ids"))
-                    source_evidence = cited_evidence or selected_evidence
-                    add_step(
-                        trace,
-                        "answer_evidence_cited",
-                        output_summary={"ids": _result_ids(source_evidence)},
-                        reason="llm_citations" if cited_evidence else "selected_evidence_fallback",
-                    )
-                    answer = _with_sources(final_answer, source_evidence)
-                    _log_final_answer(space_id, answer, source="react_final", observations=observations)
-                    add_step(trace, "answer_generated", output_summary={"answer_len": len(final_answer)}, reason="react_final")
-                    add_step(trace, "answer_returned", output_summary={"answer_len": len(answer),
-                         **({"answer": answer} if settings.FACT_MEMORY_ENABLED else {})})
-                    finish_trace(trace)
-                    _store_answer_evidence(
-                        hook_context, answer_source="react_final", selected_evidence=source_evidence, observations=observations
-                    )
-                    return answer
-
-                action = decision.get("action")
-                args = decision.get("args") or {}
-
-                if not action:
-                    action = "search_notes"
-                    args = {
-                        "query": question,
-                        "limit": QUERY_TOP_K,
-                        "min_score": DEFAULT_QUERY_MIN_SCORE,
-                    }
-
-                if not isinstance(args, dict):
-                    args = {}
-
-                add_step(
-                    trace,
-                    "query_routed",
-                    input_summary={"step": step + 1},
-                    output_summary={"tool": action, "safe_args": _safe_tool_args(str(action), args)},
-                    reason=str(decision.get("thought") or ""),
-                )
-
-                result = _run_tool(space_id, str(action), args, trace=trace, hook_context=hook_context)
-                observations.append(
-                    {
-                        "thought": decision.get("thought"),
-                        "tool": action,
-                        "args": args,
-                        "result": result,
-                    }
-                )
-                if result:
-                    selected_evidence = _merge_evidence(selected_evidence, result)
-                add_step(trace, "evidence_selected", output_summary={"ids": _result_ids(result)})
-                add_step(trace, "rerank", output_summary={"strategy": "tool_order", "ids": _result_ids(result)})
-
-            answer = _with_sources(_synthesize_answer(question, observations, hook_context=hook_context, trace=trace), selected_evidence)
-            _log_final_answer(space_id, answer, source="synthesized", observations=observations)
-            add_step(trace, "answer_generated", output_summary={"answer_len": len(answer)}, reason="synthesized")
-            add_step(trace, "answer_returned", output_summary={"answer_len": len(answer),
-                         **({"answer": answer} if settings.FACT_MEMORY_ENABLED else {})})
-            finish_trace(trace)
-            _store_answer_evidence(
-                hook_context, answer_source="synthesized", selected_evidence=selected_evidence, observations=observations
-            )
-            return answer
-        except Exception as exc:
-            add_step(trace, "answer_failed", status="failed", error=str(exc))
-            finish_trace(trace, status="failed")
-            raise
+            return finish(AskState(space_id, question, hook_context, trace), "你想问什么？可以这样发：/ask 上次说的那件事是什么", "empty_question")
+        outcome = answer_question_v2(space_id, question, hook_context=hook_context, trace=trace)
+        state = AskState(space_id, question, hook_context, trace, observations=outcome.observations, evidence=outcome.selected_records)
+        return finish(state, outcome.answer, outcome.answer_source)
+    from agent.query_pipeline import run
+    return run(space_id, question, max_steps, hook_context)
 
 
 def _run_answer_question_with_context(
@@ -3355,7 +2856,11 @@ def answer_question(
     task_answer = handle_task_command(space_id, question, tenant_id=tenant_id, user_id=user_id,
         message_id=message_id, conversation_id=conversation_id, access_context=access_context)
     if task_answer is not None:
-        return task_answer
+        from agent.query_pipeline import AskState, finish
+        trace = start_trace("memory_query", space_id, query_len=len(question))
+        add_step(trace, "ask_intake", output_summary={"question_len": len(question)})
+        add_step(trace, "ask_precheck", reason="task_command")
+        return finish(AskState(space_id, question, None, trace), task_answer, "task_command")
     answer, _ = _run_answer_question_with_context(
         space_id,
         question,

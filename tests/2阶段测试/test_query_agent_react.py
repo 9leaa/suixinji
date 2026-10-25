@@ -60,7 +60,7 @@ def test_answer_question_fast_routes_current_task_then_synthesizes_once(monkeypa
         """
         prompts.append(json.loads(user_prompt))
         assert model_role == "balanced"
-        return {"final_answer": "你现在有 1 个任务：测试任务。"}
+        return {"final_answer": "你现在有 1 个任务：测试任务。", "evidence_ids": ["task-1"]}
 
     monkeypatch.setattr(query_agent, "complete_json", fake_complete_json)
     monkeypatch.setattr(query_agent, "load_index", lambda space_id: list(NOTES))
@@ -71,39 +71,21 @@ def test_answer_question_fast_routes_current_task_then_synthesizes_once(monkeypa
     assert "来源（最多展示 5 条记忆和 5 条笔记）：" in answer
     assert "note:task-1" in answer
     assert len(prompts) == 1
-    assert prompts[0]["observations"][0]["tool"] == "task_status_search"
+    assert prompts[0]["observations"][0]["tool"] == "list_tasks"
     assert prompts[0]["observations"][1]["tool"] == "filter_notes"
     assert prompts[0]["observations"][1]["result"][0]["id"] == "task-1"
 
 
-def test_answer_question_defaults_to_search_notes_when_llm_returns_no_action(monkeypatch):
-    """函数功能：`test_answer_question_defaults_to_search_notes_when_llm_returns_no_action` 负责验证 answer question defaults to search notes when llm returns no action 场景，服务于本文件职责：早期 ReAct 查询流程。
-    传参：
-        monkeypatch: monkeypatch 参数，由调用方传入。
-    返回结果说明：
-        无显式返回值；主要通过副作用、状态更新、持久化写入或断言体现结果。
-    """
+def test_empty_results_invalid_remedy_action_does_not_invent_tool(monkeypatch):
+    from agent import query_intent
+    monkeypatch.setattr(query_intent, "complete_json", lambda **k: {"intent": "note", "confidence": .9, "reason": "原文"})
     calls = []
-    decisions = iter(
-        [
-            {"thought": "没有明确动作。"},
-            {"final_answer": "找到语义结果。"},
-        ]
-    )
-
-    monkeypatch.setattr(query_agent, "complete_json", lambda system_prompt, user_prompt, model_role=None: next(decisions))
-    monkeypatch.setattr(
-        query_agent,
-        "search_notes",
-        lambda space_id, query, *, note_type=None, tags=None, days=None, match_all_tags=True, limit=10, min_score=0.0: calls.append((space_id, query, limit, min_score))
-        or [{"id": "semantic-1", "title": "语义结果", "summary": "相关内容。"}],
-    )
-
+    monkeypatch.setattr(query_agent, "provisional_search", lambda *a, **k: [])
+    monkeypatch.setattr(query_agent, "_run_tool", lambda space, action, args, **k: calls.append(action) or [])
+    monkeypatch.setattr(query_agent, "_complete_json_with_hooks", lambda *a, **k: {"thought": "没有明确动作"})
     answer = query_agent.answer_question(SPACE_ID, "上次说的总结功能是什么？", max_steps=1)
-
-    assert answer.startswith("找到语义结果。")
-    assert "note:semantic-1" in answer
-    assert calls == [(SPACE_ID, "上次说的总结功能是什么？", 5, query_agent.DEFAULT_QUERY_MIN_SCORE)]
+    assert calls == ["semantic_search", "memory_search"]
+    assert answer
 
 
 def test_synthesize_answer_falls_back_when_llm_fails():

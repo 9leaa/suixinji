@@ -3539,7 +3539,7 @@ def search_memories(
         if access_context is not None:
             candidates = [item for item in candidates if memory_access_allowed(item, access_context)]
         scored = sorted(
-            ((item, score_memory(query, item)) for item in candidates),
+            ((item, score_memory(query, item, memory_type=effective_memory_type)) for item in candidates),
             key=lambda item: (item[1], item[0].updated_at, item[0].id),
             reverse=True,
         )
@@ -3558,7 +3558,7 @@ def search_memories(
         maximum_rrf = max((hit.final_score for hit in hits), default=0.0)
         ranked: list[tuple[MemoryRecord, float, MemoryRetrievalHit]] = []
         for hit in hits:
-            policy = score_memory(query, hit.memory)
+            policy = score_memory(query, hit.memory, memory_type=effective_memory_type)
             rrf = hit.final_score / maximum_rrf if maximum_rrf > 0 else 0.0
             channel_count = _hit_channel_count(hit)
             fused_signal = min(1.0, rrf + 0.04 * max(0, channel_count - 1))

@@ -188,7 +188,7 @@ def _recency_score(memory: MemoryRecord) -> float:
     return max(0.1, 1.0 - age_days / 365)
 
 
-def score_memory(query: str, memory: MemoryRecord) -> float:
+def score_memory(query: str, memory: MemoryRecord, *, memory_type: str | None = None) -> float:
     """函数功能：`score_memory` 负责评分 memory，服务于本文件职责：长期记忆检索。
     传参：
         query: 检索或查询文本，类型为 `str`。
@@ -214,7 +214,7 @@ def score_memory(query: str, memory: MemoryRecord) -> float:
         memory.memory_key or "",
     )
     topic_similarity = max(_overlap_score(query, value) for value in searchable_fields)
-    intent_similarity = _intent_score(query, memory)
+    intent_similarity = 0.0 if memory_type else _intent_score(query, memory)
     if (
         memory.memory_type == "preference"
         and query_polarity in {"positive", "negative"}
@@ -227,7 +227,7 @@ def score_memory(query: str, memory: MemoryRecord) -> float:
         return 0.0
 
     status_factor = 1.0
-    expected_type = _query_memory_type(query)
+    expected_type = memory_type or _query_memory_type(query)
     if expected_type is not None and memory.memory_type != expected_type:
         # 明确结构化意图是确定性约束，不是软语义偏好；为不完美表达保留小 fallback 分，但不能让同标签事实排在目标任务前。
         status_factor *= 0.35

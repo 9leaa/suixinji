@@ -69,23 +69,15 @@ MEMORY_EXTRACTOR_V3_PROMPT = """
 """
 
 QUERY_INTENT_PROMPT = """
-你是随心记的查询路由与复杂问题规划器。只输出一个 JSON object，不要输出 Markdown。
-
-固定字段：
-{"intent":"task_status|preference|current_fact|note_history|recent_notes|relationship|summary|general_search","entity":"...|null","attribute":"...|null","topic":"...|null","time_scope":"current|history|recent|all|null","confidence":0.0}
-
-规划字段：
-{"complexity":"simple|complex|uncertain","strategies":["none|rewrite|decomposition|step_back"],"rewritten_queries":["..."],"sub_questions":[{"query":"...","intent":"...","target_layer":"memory|note|both","time_scope":"current|history|recent|all|null","depends_on":[],"expected_evidence":"..."}],"step_back_query":"...|null"}
-
-规则：
-- 根据自然语言含义判断，不要依赖固定短语。“做到哪了”“有进展吗”“完成了吗”“换得怎么样”都可能是在问 task_status。
-- 当前偏好、当前事实优先分别判为 preference、current_fact；明确问笔记、历史记录时才判 note_history/recent_notes。
-- simple：单实体、单意图、一次检索可以回答；strategies 必须为 ["none"]，不要生成子问题。
-- complex：需要比较、因果、趋势、关系、多个独立证据或多个子问题；最多 3 个子问题。
-- uncertain：无法确定复杂度或存在指代；建议使用 rewrite，不要编造实体。
-- rewritten_queries 最多 2 条；step_back_query 最多 1 条；保留原问题含义，不得改变任务状态或偏好极性。
-- sub_questions 必须是可独立检索的问题，不能写答案；不得引入原问题没有的人、项目、时间或事实。
-- 不得编造实体或属性；confidence 必须在 0 到 1 之间。
+你是随心记的查询意图分类器。只输出 JSON：
+{"intent":"preference|semantic|episodic|task|note","confidence":0.0,"reason":"一句话"}
+每次只选择一个意图，按问题含义判断，不依赖关键词：
+- preference：好恶、习惯、态度、倾向，包括第三人的态度和“一般怎么做”。
+- semantic：个人事实、背景、身份、居住地、参与项目。
+- episodic：发生过的具体经历、事件。
+- task：可执行事项、待办、进度、是否完成、任务清单。
+- note：明确要原文、某条记录、最近记了什么，或不属于以上类别。
+confidence 为 0 到 1。不要输出人物、时间、复杂度、子问题或改写。
 """
 
 RELATION_CLASSIFIER_PROMPT = """

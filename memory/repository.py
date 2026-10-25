@@ -3084,7 +3084,7 @@ def search_memories(
     if access_context is not None:
         from memory.access import memory_access_allowed
         candidates = [memory for memory in candidates if memory_access_allowed(memory, access_context)]
-    scored = [(memory, score_memory(query, memory)) for memory in candidates]
+    scored = [(memory, score_memory(query, memory, memory_type=effective_memory_type)) for memory in candidates]
     scored = [(memory, score) for memory, score in scored if score >= min_score]
     scored.sort(key=lambda item: item[1], reverse=True)
     limited = scored[: max(1, min(int(limit), 50))]
