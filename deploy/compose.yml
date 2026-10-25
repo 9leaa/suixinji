@@ -1,0 +1,76 @@
+name: suixinji
+x-app: &app
+  image: ${APP_IMAGE:?set APP_IMAGE}
+  env_file: app.env
+  restart: unless-stopped
+  volumes:
+    - ./data:/app/data
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: '3'}
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+  stop_grace_period: 60s
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: suixinji
+      POSTGRES_USER: suixinji
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    command: [postgres, -c, shared_buffers=32MB, -c, max_connections=40, -c, work_mem=2MB]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U suixinji -d suixinji']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging:
+      options: {max-size: 10m, max-file: '3'}
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?required}
+    command: [sh, -c, 'exec redis-server --appendonly yes --maxmemory 48mb --maxmemory-policy noeviction --requirepass "$$REDIS_PASSWORD"']
+    volumes: [redisdata:/data]
+    mem_limit: 96m
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging:
+      options: {max-size: 10m, max-file: '3'}
+  api:
+    <<: *app
+    command: [uvicorn, 'apps.api:app', --host, 0.0.0.0, --port, '8000', --proxy-headers, --forwarded-allow-ips, '*']
+    environment: {SUIXINJI_PROCESS_ROLE: api}
+    ports: ['127.0.0.1:18080:8000']
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+  worker:
+    <<: *app
+    command: [python, -m, apps.worker, adaptive, --worker-id, public-console]
+    environment: {SUIXINJI_PROCESS_ROLE: worker-adaptive}
+    mem_limit: 448m
+  relay:
+    <<: *app
+    command: [python, -m, apps.outbox_relay]
+    environment: {SUIXINJI_PROCESS_ROLE: outbox-relay}
+    mem_limit: 160m
+  scheduler:
+    <<: *app
+    command: [python, -m, apps.scheduler]
+    environment: {SUIXINJI_PROCESS_ROLE: scheduler}
+    mem_limit: 192m
+volumes:
+  pgdata:
+  redisdata:

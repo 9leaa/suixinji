@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+environments
+output
+.playwright-cli
+__pycache__
+**/__pycache__
+.pytest_cache
+.ruff_cache
+data
+backups
+eval
+*.zip
