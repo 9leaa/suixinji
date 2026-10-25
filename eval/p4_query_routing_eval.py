@@ -1,6 +1,6 @@
 """文件作用：P4 查询路由评测。
 
-项目关系：本文件依赖 `agent.query_planner`；被 暂无静态导入方或仅作为入口脚本执行。
+项目关系：本文件依赖 `eval.legacy_query.query_planner`；被 暂无静态导入方或仅作为入口脚本执行。
 """
 
 
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent.query_planner import build_query_plan
+from eval.legacy_query.query_planner import build_query_plan
 
 
 DATASET_PATH = ROOT / "eval" / "data" / "p4_query_routing_v1.json"

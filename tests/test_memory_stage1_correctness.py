@@ -113,8 +113,8 @@ def test_negative_preference_does_not_answer_positive_preference_query() -> None
     process_note_memory({"id": "note-like", "space_id": "space-1", "text": "我喜欢喝牛奶"})
     process_note_memory({"id": "note-dislike", "space_id": "space-1", "text": "我讨厌喝牛奶"})
 
-    assert search_memories("space-1", "我喜欢喝什么", mark_access=False) == []
-    negative = search_memories("space-1", "我不喜欢喝什么", mark_access=False)
+    assert search_memories("space-1", "我喜欢喝什么", memory_type="preference", mark_access=False) == []
+    negative = search_memories("space-1", "我不喜欢喝什么", memory_type="preference", mark_access=False)
     assert negative and "讨厌喝牛奶" in negative[0][0].content
 
 

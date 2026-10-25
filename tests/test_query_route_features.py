@@ -1,13 +1,13 @@
 """文件作用：复杂度和子句特征提取。
 
-项目关系：本文件依赖 `agent.query_planner`、`agent.query_route_features`、`core`；被 暂无静态导入方或仅作为入口脚本执行。
+项目关系：本文件依赖 `eval.legacy_query.query_planner`、`eval.legacy_query.query_route_features`、`core`；被 暂无静态导入方或仅作为入口脚本执行。
 """
 
 
 from __future__ import annotations
 
-from agent.query_planner import build_query_plan
-from agent.query_route_features import (
+from eval.legacy_query.query_planner import build_query_plan
+from eval.legacy_query.query_route_features import (
     extract_route_features,
     should_call_query_intent_llm,
     structural_route,

@@ -1,6 +1,6 @@
 """文件作用：问答主编排。
 
-项目关系：本文件依赖 `agent.hooks`、`agent.query_intent`、`agent.query_planner`、`agent.query_route_features` 等 16 个模块；被 `apps.handlers`、`bot.feishu_bot`、`runtime.executor`、`scripts.smoke_distributed_hooks`。
+项目关系：提供查询工具和回答接口；主流程由 agent.query_pipeline 编排。
 """
 
 from __future__ import annotations
@@ -13,8 +13,7 @@ from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
 from agent.hooks import AgentRunContext, get_default_hook_manager
-from agent.query_intent import classify_query_intent, is_task_inventory_question, route_for_intent
-from agent.query_route_features import structural_route
+from agent.query_intent import is_history_question
 from core import settings
 from core.answer_grounding import IDENTITY_EVIDENCE_RULES, identity_for_run
 from core.llm_client import complete_json, embed_text
@@ -50,42 +49,6 @@ DEFAULT_QUERY_MIN_SCORE = QUERY_MIN_SCORE
 DEFAULT_MEMORY_MIN_SCORE = MEMORY_QUERY_MIN_SCORE
 
 
-REACT_SYSTEM_PROMPT = f"""
-你是“随心记 Agent”的查询助手。
-
-你可以使用工具查询用户的历史笔记，然后回答问题。
-
-可用工具（按业务对象命名；底层 Exact、FTS、Lexical、Vector 和 RRF 由工具内部完成）：
-1. search_notes(query, type, tags, days, limit, min_score): 统一查询原始 Note。query 可为空；type 只能是任务、学习、灵感、资料、生活、情绪之一；tags、days 是可选过滤条件。
-2. get_note(note_id): 按 id 读取一条候选 Note 的详细内容；正文受回答上下文长度限制。
-3. get_related_notes(note_id, limit): 查看一条 Note 指向和被指向的关联 Note。
-4. search_memories(query, memory_types, time_scope, limit, min_score): 查询长期偏好、语义事实和情景经历。memory_types 可选 preference、semantic、episodic；time_scope 可选 current、history、all。
-5. search_tasks(query, view, status, limit, min_score): 专门查询 Task。view=current 返回当前权威状态，view=timeline 返回任务演进；status 可选 todo、done。
-
-每一步只能输出 JSON object。
-
-如果需要调用工具，输出：
-{{"thought":"为什么要调用这个工具","action":"search_notes","args":{{"query":"用户问题","limit":{QUERY_TOP_K},"min_score":{QUERY_MIN_SCORE}}}}}
-
-如果已经有足够证据回答，输出：
-{{"thought":"为什么可以回答","final_answer":"基于笔记的回答","evidence_ids":["memory 或 note 的 id"]}}
-
-规则：
-- 查询“哪条笔记、原文、正文、Note、固定 type/tags、最近几天的记录”时调用 search_notes；不要选择底层检索算法。
-- 用户明确提供真实 note_id 时，可直接调用 get_note 或 get_related_notes；只有未提供 note_id 时才先调用 search_notes。
-- 查询“我的偏好/习惯、个人事实/长期背景、已经发生的个人经历”时调用 search_memories，即使这些信息最初来自 Note。偏好用 preference，事实/背景用 semantic，经历/事件用 episodic。
-- 查询任务、待办、进度和完成情况，调用 search_tasks(view=current)。Task 只表示可执行事项及其状态；“我负责什么、我的背景是什么”属于 semantic，不属于 Task。
-- 查询任务变化、过程、历史或从开始到完成的时间线，调用 search_tasks(view=timeline)。
-- semantic 记忆是追加式事实。回答“现在”的语义问题时，必须比较证据中的时间与明确的变化表述；不得把较早事实当作当前结论，也不得无证据推断覆盖关系。
-- 如果用户问“和某条笔记相关的有哪些”但未提供 note_id，先 search_notes 找候选，再 get_related_notes。
-- 回答只能基于 observations，不要编造。
-- 输出 final_answer 时，必须给出直接支撑该回答的 evidence_ids；只能填写 observations 中实际出现过的 id。若没有直接证据，返回空数组并明确说明无法确认。
-- 如果没有找到相关笔记，要明确说没找到。
-- observations 中如果存在 session_context，它表示上一轮临时会话状态；可据此理解“一周”“这个”等承接回答。
-- 如果回答后需要等待用户补充信息，可额外输出 session_update，例如 {{"waiting_for":"summary_range","current_intent":"summary"}}；不再需要时输出空对象。
-- 回答要自然、简洁，必要时引用笔记标题或时间。
-"""
-
 REMEDY_SYSTEM_PROMPT = """
 你是随心记的空结果补查助手。先检查 observations 中已经执行的工具和查询，禁止重复同一工具和同一查询。
 每步只输出 JSON：
@@ -107,29 +70,7 @@ FINAL_SYSTEM_PROMPT = """
 只能引用 observations 中存在的 ID；没有证据时明确无法确认。provisional 记录尚未整理，不代表权威长期状态。
 """
 
-REACT_SYSTEM_PROMPT += IDENTITY_EVIDENCE_RULES
 FINAL_SYSTEM_PROMPT += IDENTITY_EVIDENCE_RULES
-
-_COMPLEX_QUERY_MARKERS = ("比较", "为什么", "结合", "关联", "之间", "变化", "趋势", "总结", "归纳", "多次")
-_CURRENT_PREFERENCE_MARKERS = ("喜欢", "讨厌", "偏好", "习惯", "过敏", "避开")
-_CURRENT_TASK_MARKERS = (
-    "当前待办",
-    "现在的任务",
-    "有哪些任务",
-    "要做什么",
-    "任务进度",
-    "待办是什么",
-    "当前状态",
-    "什么状态",
-    "进展如何",
-    "是否完成",
-    "有没有完成",
-    "做到哪",
-)
-_CURRENT_FACT_MARKERS = ("住在哪里", "住哪", "现在住", "目前住", "正在学习", "重点做什么", "重点是什么", "当前重点", "当前项目", "focus")
-_HISTORY_MARKERS = ("历史", "之前", "以前", "最初", "变化", "变成", "经历", "完成前", "过去", "版本")
-_LIST_MARKERS = ("列出", "列表", "所有任务", "任务清单", "最近几件", "最近的经历", "概括画像", "用户画像", "个人画像")
-
 
 def _clip(text: str | None, limit: int = 500) -> str:
     """函数功能：`_clip` 负责处理 clip，服务于本文件职责：问答主编排。
@@ -212,193 +153,6 @@ def _normalized_query(value: str) -> str:
     return " ".join(value.strip().casefold().rstrip("?？").split())
 
 
-def _deterministic_route(question: str) -> dict[str, Any] | None:
-    """函数功能：`_deterministic_route` 负责路由 deterministic，服务于本文件职责：问答主编排。
-    传参：
-        question: 用户问题文本，类型为 `str`。
-    返回结果说明：
-        返回 `dict[str, Any] | None`，表示结构化结果、载荷或状态映射。
-    """
-    normalized = _normalized_query(question)
-    type_match = re.fullmatch(r"/(?:type|类型)\s+(.+)", normalized)
-    tag_match = re.fullmatch(r"/(?:tag|标签)\s+(.+)", normalized)
-    if type_match:
-        return {
-            "action": "filter_notes",
-            "args": {"type": type_match.group(1).strip(), "limit": 30},
-            "synthesize": False,
-            "reason": "explicit_type_filter",
-        }
-    if tag_match:
-        return {
-            "action": "filter_notes",
-            "args": {"tags": [tag_match.group(1).strip()], "limit": 30},
-            "synthesize": False,
-            "reason": "explicit_tag_filter",
-        }
-
-    natural_type = re.search(r"(?:type|类型)\s*(?:是|=|:|：)?\s*([^\s，。？?]+)", normalized)
-    natural_tag = re.search(r"(?:tag|标签)\s*(?:是|=|:|：)?\s*([^\s，。？?]+)", normalized)
-    if natural_type and is_valid_type(natural_type.group(1)):
-        return {
-            "action": "filter_notes",
-            "args": {"type": natural_type.group(1), "limit": 30},
-            "synthesize": False,
-            "reason": "structured_type_filter",
-        }
-    if natural_tag and is_valid_tag(natural_tag.group(1)):
-        return {
-            "action": "filter_notes",
-            "args": {"tags": [natural_tag.group(1)], "limit": 30},
-            "synthesize": False,
-            "reason": "structured_tag_filter",
-        }
-    # Generic words such as “总结” describe the requested answer format, not
-    # necessarily a version/timeline query.  Only explicit lifecycle or
-    # process wording selects the history timeline fast path; otherwise a
-    # normal semantic search can still find the relevant note.
-    history_synthesis = any(marker in normalized for marker in ("状态变化", "经历了哪些", "从开始到完成", "开始到完成", "过程"))
-    current_fact_ask = any(marker in normalized for marker in ("现在", "当前", "目前", "focus", "重点是什么", "当前重点"))
-    if history_synthesis:
-        return {
-            "action": "memory_history",
-            "args": {"query": normalized, "limit": 10},
-            "synthesize": True,
-            "reason": "history_synthesis_timeline",
-        }
-    if any(marker in normalized for marker in _LIST_MARKERS):
-        constraints = parse_list_constraints(normalized, default_limit=3)
-        list_limit = int(constraints["limit"])
-        if constraints["memory_type"] == "episodic":
-            return {
-                "action": "list_recent_episodes",
-                "args": {"limit": list_limit, "query": normalized},
-                "synthesize": True,
-                "reason": "episode_inventory",
-            }
-        if constraints["memory_type"] == "task":
-            return {
-                "action": "list_tasks",
-                "args": {"limit": list_limit, "status": constraints["status"], "query": normalized},
-                "fallback": {"action": "filter_notes", "args": {"type": "任务", "limit": 30}},
-                "synthesize": True,
-                "reason": "task_inventory",
-            }
-        return {
-            "action": "profile_summary",
-            "args": {"query": normalized, "limit": list_limit},
-            "synthesize": True,
-            "reason": "profile_summary",
-        }
-    if (
-        any(marker in normalized for marker in _HISTORY_MARKERS)
-        and not current_fact_ask
-        and not any(marker in normalized for marker in ("比较", "结合", "关联", "趋势", "总结", "归纳", "多次"))
-    ):
-        return {
-            "action": "memory_history",
-            "args": {"query": normalized, "limit": 10},
-            "synthesize": True,
-            "reason": "explicit_history_timeline",
-        }
-    if "最近" in normalized and any(marker in normalized for marker in ("笔记", "记录", "记了", "写了")):
-        return {
-            "action": "list_recent",
-            "args": {"days": 7, "limit": 10},
-            "synthesize": False,
-            "reason": "recent_notes",
-        }
-    if any(marker in normalized for marker in _CURRENT_PREFERENCE_MARKERS):
-        return {
-            "action": "memory_search",
-            "args": {"query": normalized, "memory_type": "preference", "limit": 5, "min_score": DEFAULT_MEMORY_MIN_SCORE},
-            "fallback": {
-                "action": "memory_note_fallback",
-                "args": {"query": normalized, "limit": QUERY_TOP_K, "min_score": DEFAULT_QUERY_MIN_SCORE},
-            },
-            "synthesize": True,
-            "reason": "current_preference",
-        }
-    if any(marker in normalized for marker in _CURRENT_TASK_MARKERS):
-        fallback: dict[str, Any] = {
-            "action": "memory_note_fallback",
-            "args": {"query": normalized, "limit": QUERY_TOP_K, "min_score": DEFAULT_QUERY_MIN_SCORE},
-        }
-        if is_task_inventory_question(normalized):
-            fallback = {
-                "action": "filter_notes",
-                "args": {"type": "任务", "limit": 30},
-            }
-        return {
-            "action": "task_status_search",
-            "args": {"query": normalized, "memory_type": "task", "limit": 8, "min_score": DEFAULT_MEMORY_MIN_SCORE},
-            "fallback": fallback,
-            "synthesize": True,
-            "reason": "current_task",
-        }
-    if any(marker in normalized for marker in _CURRENT_FACT_MARKERS):
-        return {
-            "action": "memory_search",
-            "args": {"query": normalized, "memory_type": None if settings.FACT_MEMORY_ENABLED else "semantic",
-                     "limit": 8 if settings.FACT_MEMORY_ENABLED else 5, "min_score": DEFAULT_MEMORY_MIN_SCORE},
-            "fallback": {
-                "action": "memory_note_fallback",
-                "args": {"query": normalized, "limit": QUERY_TOP_K, "min_score": DEFAULT_QUERY_MIN_SCORE},
-            },
-            "synthesize": True,
-            "reason": "current_fact",
-        }
-    _, structural_decision = structural_route(normalized)
-    if len(normalized) <= 60 and structural_decision.complexity == "simple":
-        if settings.FACT_MEMORY_ENABLED:
-            return {
-                "action": "memory_search",
-                "args": {"query": normalized, "limit": 8, "min_score": DEFAULT_MEMORY_MIN_SCORE},
-                "fallback": {"action": "memory_note_fallback",
-                             "args": {"query": normalized, "limit": QUERY_TOP_K, "min_score": DEFAULT_QUERY_MIN_SCORE}},
-                "synthesize": True, "reason": "single_hop_fact_evidence",
-            }
-        return {
-            "action": "semantic_search",
-            "args": {"query": normalized, "top_k": QUERY_TOP_K, "min_score": DEFAULT_QUERY_MIN_SCORE},
-            "synthesize": True,
-            "reason": "single_hop_semantic",
-        }
-    return None
-
-
-def _intent_route(question: str, *, trace: dict[str, Any] | None = None) -> dict[str, Any] | None:
-    """函数功能：`_intent_route` 负责路由 intent，服务于本文件职责：问答主编排。
-    传参：
-        question: 用户问题文本，类型为 `str`。
-        trace: trace 参数，由调用方传入，类型为 `dict[str, Any] | None`，默认值为 `None`。
-    返回结果说明：
-        返回 `dict[str, Any] | None`，表示结构化结果、载荷或状态映射。
-    """
-    if not settings.QUERY_INTENT_MODEL_ENABLED:
-        return None
-    intent = classify_query_intent(question)
-    if intent is None:
-        add_step(trace, "query_intent_classified", status="partial", reason="invalid_or_unavailable_model_output")
-        return None
-    add_step(
-        trace,
-        "query_intent_classified",
-        output_summary={
-            "intent": intent.intent,
-            "confidence": intent.confidence,
-        },
-        reason="fast_structured_classifier",
-    )
-    return route_for_intent(
-        intent,
-        question,
-        memory_min_score=DEFAULT_MEMORY_MIN_SCORE,
-        note_min_score=DEFAULT_QUERY_MIN_SCORE,
-        top_k=QUERY_TOP_K,
-    )
-
-
 def _safe_tool_args(action: str, args: dict[str, Any]) -> dict[str, Any]:
     """函数功能：`_safe_tool_args` 负责处理 safe tool args，服务于本文件职责：问答主编排。
     传参：
@@ -446,24 +200,6 @@ def _result_ids(result: Any) -> list[str]:
         if item_id:
             ids.append(str(item_id))
     return list(dict.fromkeys(ids))[:10]
-
-
-def _low_quality_memory_result(result: Any) -> bool:
-    """函数功能：`_low_quality_memory_result` 负责处理 low quality memory result，服务于本文件职责：问答主编排。
-    传参：
-        result: 上游步骤返回的结果对象，类型为 `Any`。
-    返回结果说明：
-        返回 `bool`，表示判断、写入或处理是否成功。
-    """
-    if not isinstance(result, list) or not result:
-        return True
-    scores = [float(item.get("score") or 0.0) for item in result if isinstance(item, dict)]
-    if not scores:
-        return True
-    top = scores[0]
-    if top < 0.58:
-        return True
-    return len(scores) > 1 and top < 0.75 and top - scores[1] < 0.04
 
 
 def _fuse_memory_results(groups: list[list[dict[str, Any]]], *, limit: int = 5) -> list[dict[str, Any]]:
@@ -556,32 +292,6 @@ def _merge_evidence(current: list[dict[str, Any]], result: Any) -> list[dict[str
             merged.append(item)
             seen.add(item_id)
     return merged
-
-
-def _cited_evidence(observations: list[dict[str, Any]], evidence_ids: Any) -> list[dict[str, Any]]:
-    """函数功能：`_cited_evidence` 负责处理 cited evidence，服务于本文件职责：问答主编排。
-    传参：
-        observations: observations 参数，由调用方传入，类型为 `list[dict[str, Any]]`。
-        evidence_ids: evidence ids 参数，由调用方传入，类型为 `Any`。
-    返回结果说明：
-        返回 `list[dict[str, Any]]`，表示按条件筛选、构造或查询得到的列表。
-    """
-    if not isinstance(evidence_ids, list):
-        return []
-    available: dict[str, dict[str, Any]] = {}
-    for observation in observations:
-        for item in _evidence_items(observation.get("result")):
-            item_id = str(item.get("id") or "")
-            if item_id and item_id not in available:
-                available[item_id] = item
-    cited: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for evidence_id in evidence_ids:
-        item_id = str(evidence_id or "")
-        if item_id and item_id in available and item_id not in seen:
-            cited.append(available[item_id])
-            seen.add(item_id)
-    return cited
 
 
 def _source_lines(
@@ -1312,8 +1022,7 @@ def _query_current_intent(question: str) -> bool:
 def _query_history_intent(question: str, route: dict[str, Any] | None = None) -> bool:
     if route and route.get("action") == "memory_history":
         return True
-    normalized = _normalized_query(question)
-    return any(marker in normalized for marker in ("历史", "之前", "以前", "最初", "变化", "变成", "经历", "完成前", "过去", "版本"))
+    return is_history_question(question)
 
 
 def _query_ambiguous_reference(question: str) -> bool:
@@ -2918,7 +2627,7 @@ def answer_question_result(
         if mentions_sensitive_topic(question):
             answer = "为保护安全，随心记不会保存或检索密码、密钥、令牌、身份证号、银行卡号等敏感凭据。"
             return AnswerResult("restricted", answer, "sensitive_topic", decision=AnswerDecision("restricted", "sensitive_topic"))
-        route = _deterministic_route(question)
+        route = {"action": "memory_history"} if is_history_question(question) else None
         evidence_limit = max(5, min(max_steps * 2, 20))
         fetched_evidence = _memory_search_compat(space_id, question, min_score=0.0, limit=evidence_limit, access_context=context)
         rewrites = _mixed_language_query_rewrites(question)

@@ -1,6 +1,6 @@
 """文件作用：查询 Trace、来源及展示裁剪。
 
-项目关系：本文件依赖 `agent`、`agent.query_planner`、`memory.trace`；被 暂无静态导入方或仅作为入口脚本执行。
+项目关系：本文件依赖 `agent`、`memory.trace`；被 暂无静态导入方或仅作为入口脚本执行。
 """
 
 

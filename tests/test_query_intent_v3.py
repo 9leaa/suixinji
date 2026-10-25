@@ -159,8 +159,6 @@ def memory_record():
 
 def test_explicit_type_skips_keyword_bonus_and_keyword_penalty(monkeypatch):
     from memory import retriever
-    monkeypatch.setattr(retriever, '_intent_score', lambda *a: pytest.fail('upstream type is authoritative'))
-    monkeypatch.setattr(retriever, '_query_memory_type', lambda *a: pytest.fail('must not infer type again'))
     assert retriever.score_memory('项目偏好', memory_record(), memory_type='semantic') > 0
 
 
@@ -182,3 +180,14 @@ def test_repository_passes_explicit_type_to_scoring(monkeypatch, backend, mode):
     monkeypatch.setattr(retriever, 'score_memory', lambda q, r, **k: seen.append(k) or .9)
     assert repo.search_memories('s', '项目偏好', query_spec=MemoryQuerySpec(memory_type='semantic'), mark_access=False)
     assert seen == [{'memory_type': 'semantic'}]
+
+
+@pytest.mark.parametrize('other_type', ['episodic', 'preference', 'task'])
+def test_untyped_scoring_does_not_infer_type_from_keywords(monkeypatch, other_type):
+    from dataclasses import replace
+    from memory import retriever
+    monkeypatch.setattr(retriever, '_overlap_score', lambda *args: .7)
+    row = memory_record()
+    # Equal evidence with different types receives equal relevance, even for "喜欢".
+    assert retriever.score_memory('喜欢', row) == retriever.score_memory('喜欢', replace(row, memory_type=other_type))
+    assert retriever.score_memory('喜欢', row, memory_type='semantic') > retriever.score_memory('喜欢', replace(row, memory_type=other_type), memory_type='semantic')

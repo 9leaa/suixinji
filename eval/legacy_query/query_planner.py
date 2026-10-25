@@ -1,7 +1,4 @@
-"""文件作用：查询计划。
-
-项目关系：本文件依赖 `agent.query_route_features`、`core`；被 `agent.query_agent`、`eval.large_live_retrieval_eval`、`eval.p4_query_routing_eval`、`eval.resume_memory_system_benchmark` 等 8 个模块。
-"""
+"""Retired structural planner, retained only for reproducible offline benchmarks."""
 
 
 
@@ -13,7 +10,7 @@ from dataclasses import dataclass
 import re
 from typing import Any, Mapping
 
-from agent.query_route_features import classify_structural_route, extract_route_features
+from eval.legacy_query.query_route_features import classify_structural_route, extract_route_features
 from core import settings
 
 

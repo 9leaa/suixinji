@@ -1,6 +1,6 @@
 """文件作用：评测脚本，负责 resume memory system benchmark 场景的数据构造、执行或指标汇总。
 
-项目关系：本文件依赖 `agent.query_planner`、`core.sensitive`、`memory`、`memory.candidate_validator` 等 7 个模块；被 暂无静态导入方或仅作为入口脚本执行。
+项目关系：本文件依赖 `eval.legacy_query.query_planner`、`core.sensitive`、`memory`、`memory.candidate_validator` 等 7 个模块；被 暂无静态导入方或仅作为入口脚本执行。
 """
 
 
@@ -31,7 +31,6 @@ SAFE_ENV = {
     "SUIXINJI_MEMORY_EXTRACTOR_SCHEMA_V3_ENABLED": "true",
     "SUIXINJI_MEMORY_CANONICAL_KEY_V3_ENABLED": "true",
     "SUIXINJI_MEMORY_RELATION_GUARD_V3_ENABLED": "true",
-    "SUIXINJI_QUERY_INTENT_MODEL_ENABLED": "false",
     "SUIXINJI_QUERY_ROUTER_LLM_ON_UNCERTAIN": "false",
     "SUIXINJI_QUERY_ROUTER_LLM_ON_LOW_RECALL": "false",
 }
@@ -43,7 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent.query_planner import build_query_plan
+from eval.legacy_query.query_planner import build_query_plan
 from core.sensitive import contains_sensitive_data, redact_sensitive_text
 from memory import repository as memory_repository
 from memory import trace as memory_trace

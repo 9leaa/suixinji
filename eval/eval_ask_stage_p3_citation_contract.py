@@ -16,7 +16,7 @@ ROOT = Path.cwd()
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent.query_agent import REACT_SYSTEM_PROMPT
+from agent.query_agent import REMEDY_SYSTEM_PROMPT
 from core.llm_client import complete_json
 
 NO_ANSWER_MARKERS = ("没有找到", "无法确认", "没有足够", "暂无", "未找到")
@@ -97,7 +97,7 @@ def evaluate_case(case: dict[str, Any], retries: int) -> dict[str, Any]:
         one = time.perf_counter()
         try:
             output = complete_json(
-                REACT_SYSTEM_PROMPT,
+                REMEDY_SYSTEM_PROMPT,
                 json.dumps(payload, ensure_ascii=False, indent=2),
                 model_role="strong",
                 llm_task="query_complex_reasoning",

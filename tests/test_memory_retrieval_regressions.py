@@ -368,24 +368,15 @@ def test_status_penalties_multiply_and_access_count_does_not_rank():
     assert score_memory(query, popular) == score_memory(query, active)
 
 
-def test_current_task_fast_route_uses_task_status_search():
-    from agent.query_agent import _deterministic_route
-
-    route = _deterministic_route("我的毕业论文任务进展如何")
-    assert route is not None
+def test_task_model_route_uses_task_status_search():
+    from agent.query_intent import IntentDecision, route_for_intent
+    route = route_for_intent(IntentDecision('task', 'model'), "我的毕业论文任务进展如何", memory_min_score=.45, note_min_score=.55, top_k=5)
     assert route["action"] == "task_status_search"
 
 
-def test_semantic_search_fallback_remains_note_lookup(monkeypatch):
-    from agent import ask_planner, query_agent
-
-    monkeypatch.setattr(
-        query_agent,
-        "_deterministic_route",
-        lambda _question: {"action": "semantic_search", "args": {"query": "自然语言"}},
-    )
+def test_unmatched_fallback_remains_note_lookup():
+    from agent import ask_planner
     plan = ask_planner.deterministic_fallback_plan("自然语言问题")
-
     assert plan.units[0].intent == "note_lookup"
     assert plan.units[0].memory_type is None
 

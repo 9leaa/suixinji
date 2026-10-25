@@ -88,10 +88,20 @@ def is_task_inventory_question(question: str) -> bool:
 
 
 
+def is_history_question(question: str) -> bool:
+    """Explicit timelines take precedence; current-state questions stay current."""
+    text = question.casefold()
+    if any(word in text for word in ("状态变化", "经历了哪些", "从开始到完成", "开始到完成", "过程")):
+        return True
+    if any(word in text for word in ("现在", "当前", "目前", "focus", "重点是什么")):
+        return False
+    return any(word in text for word in ("历史", "以前", "曾经", "之前", "最初", "变化", "变成", "完成前", "过去", "版本"))
+
+
 def route_for_intent(intent, question: str, *, memory_min_score: float, note_min_score: float, top_k: int):
     """Intent chooses the store; lifecycle wording selects its existing history view."""
     kind = intent.intent
-    history = any(word in question for word in ("状态变化", "经历了哪些", "从开始到完成", "开始到完成", "过程", "历史", "以前", "曾经", "之前"))
+    history = is_history_question(question)
     note = {"action": "semantic_search", "args": {"query": question, "top_k": top_k, "min_score": note_min_score}}
     memory = {"action": "memory_search", "args": {"query": question, "limit": top_k, "min_score": memory_min_score}}
     if kind is None:

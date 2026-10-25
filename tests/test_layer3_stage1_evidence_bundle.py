@@ -17,7 +17,7 @@ def test_answer_question_result_reads_structured_evidence_bundle(monkeypatch):
     返回结果说明：
         无显式返回值；主要通过副作用、状态更新、持久化写入或断言体现结果。
     """
-    monkeypatch.setattr(query_agent, "_deterministic_route", lambda _question: None)
+    monkeypatch.setattr(query_agent, "is_history_question", lambda _question: False)
     monkeypatch.setattr(
         query_agent,
         "_memory_search_compat",
@@ -74,7 +74,7 @@ def test_answer_question_result_keeps_direct_history_answers_as_answered(monkeyp
     返回结果说明：
         无显式返回值；主要通过副作用、状态更新、持久化写入或断言体现结果。
     """
-    monkeypatch.setattr(query_agent, "_deterministic_route", lambda _question: {"action": "memory_history"})
+    monkeypatch.setattr(query_agent, "is_history_question", lambda _question: True)
     monkeypatch.setattr(query_agent, "_memory_search_compat", lambda *_args, **_kwargs: [])
     monkeypatch.setattr(
         query_agent,

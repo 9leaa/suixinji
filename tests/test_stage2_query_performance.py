@@ -8,33 +8,16 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from agent import query_agent
 from core import llm_client, settings
 from infrastructure import redis_cache
 
 
-def test_common_query_fast_path_coverage_is_at_least_70_percent() -> None:
-    """函数功能：`test_common_query_fast_path_coverage_is_at_least_70_percent` 负责验证 common query fast path coverage is at least 70 percent 场景，服务于本文件职责：Stage 2 查询性能指标。
-    传参：
-        无。
-    返回结果说明：
-        无返回值；主要通过副作用、状态更新、持久化写入或断言体现结果。
-    """
-    common_queries = (
-        "/type 学习",
-        "/tag 饮食",
-        "最近一周记了什么",
-        "我现在喜欢喝什么",
-        "我讨厌吃什么",
-        "当前待办是什么",
-        "我现在住在哪里",
-        "上次记录的数据库索引是什么",
-        "找一下项目部署记录",
-        "比较最近三个月的学习和任务变化趋势",
-    )
-    routed = [query for query in common_queries if query_agent._deterministic_route(query) is not None]
-    assert len(routed) / len(common_queries) >= 0.7
-    assert query_agent._deterministic_route(common_queries[-1]) is None
+def test_only_explicit_commands_bypass_model() -> None:
+    from agent.query_pipeline import exact_route
+    assert exact_route('/type 学习') is not None
+    assert exact_route('/tag 饮食') is not None
+    for question in ('李娜对民宿是什么态度？', '我现在喜欢喝什么', '找一下项目部署记录', '比较学习和任务变化趋势'):
+        assert exact_route(question) is None
 
 
 def test_embedding_cache_avoids_duplicate_external_call(monkeypatch) -> None:

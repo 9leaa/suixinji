@@ -566,12 +566,13 @@ def answer_question_v2(
         )
     answer_started = time.perf_counter()
     from agent.answer_models import AnswerDecision
-    from agent.query_agent import _deterministic_route, decide_answer
+    from agent.query_agent import decide_answer
     current_evidence, history_evidence, has_resolution_conflict = _decision_evidence_from_execution(plan, execution)
     if has_resolution_conflict:
         decision = AnswerDecision("conflict", "unit_resolution_conflict")
     else:
-        decision = decide_answer(question, _deterministic_route(question), None,
+        route = {"action": "memory_history"} if plan.answer_mode == "timeline" else None
+        decision = decide_answer(question, route, None,
             current_evidence=current_evidence, history_evidence=history_evidence)
     rendered_claims: list[dict[str, Any]] = []
     answer_contract = {"status": "not_applicable", "attempts": 0, "failure_reason": None}

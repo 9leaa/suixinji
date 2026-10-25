@@ -575,33 +575,19 @@ def test_task_inventory_is_bounded_and_acl_filtered(monkeypatch):
     assert [row["id"] for row in records] == ["visible"]
 
 
-def test_planner_provider_failure_uses_deterministic_read_plan(monkeypatch):
-    from agent import ask_planner, query_agent
-
+def test_planner_provider_failure_uses_shared_failure_rules(monkeypatch):
+    from agent import ask_planner
     monkeypatch.setattr(ask_planner, "complete_json", lambda **_: (_ for _ in ()).throw(RuntimeError("provider unavailable")))
-    monkeypatch.setattr(query_agent, "_deterministic_route", lambda question: {
-        "action": "memory_search",
-        "args": {"memory_type": "preference"},
-    })
     plan = ask_planner.plan_ask("我现在喜欢咖啡吗？")
-
     assert plan.units[0].intent == "preference_current"
     assert plan.units[0].memory_type == "preference"
     assert plan.units[0].evidence_mode == "current_state"
 
 
-def test_deterministic_fallback_maps_history_and_inventory(monkeypatch):
-    from agent import ask_planner, query_agent
-
-    monkeypatch.setattr(query_agent, "_deterministic_route", lambda question: {
-        "action": "memory_history", "args": {"query": question},
-    })
+def test_deterministic_fallback_maps_history_and_inventory():
+    from agent import ask_planner
     assert ask_planner.deterministic_fallback_plan("项目经历了哪些变化？").units[0].intent == "memory_history"
-
-    monkeypatch.setattr(query_agent, "_deterministic_route", lambda question: {
-        "action": "list_tasks", "args": {"limit": 3},
-    })
-    assert ask_planner.deterministic_fallback_plan("列出当前项目").units[0].intent == "task_inventory"
+    assert ask_planner.deterministic_fallback_plan("列出当前有哪些任务").units[0].intent == "task_inventory"
 
 
 def test_v2_blocks_sensitive_query_before_execution(monkeypatch):

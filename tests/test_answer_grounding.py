@@ -28,7 +28,7 @@ def test_unknown_identity_stays_unknown():
 
 def test_all_generation_prompts_share_identity_and_evidence_rules():
     from agent.ask_workflow import ASK_ANSWER_PROMPT, ASK_ANSWER_CONTRACT_REPAIR_PROMPT
-    for prompt in (query_agent.REACT_SYSTEM_PROMPT, query_agent.FINAL_SYSTEM_PROMPT,
+    for prompt in (query_agent.REMEDY_SYSTEM_PROMPT, query_agent.FINAL_SYSTEM_PROMPT,
                    ASK_ANSWER_PROMPT, ASK_ANSWER_CONTRACT_REPAIR_PROMPT,
                    projection._FACET_PROJECTION_PROMPT, projection._FINAL_PROFILE_PROMPT):
         assert grounding.IDENTITY_EVIDENCE_RULES in prompt

@@ -1,6 +1,6 @@
 """文件作用：大规模真实检索评测。
 
-项目关系：本文件依赖 `agent`、`agent.query_planner`、`core`、`core.config` 等 13 个模块；被 暂无静态导入方或仅作为入口脚本执行。
+项目关系：本文件依赖 `agent`、`eval.legacy_query.query_planner`、`core`、`core.config` 等 13 个模块；被 暂无静态导入方或仅作为入口脚本执行。
 """
 
 
@@ -23,7 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from agent import query_agent
-from agent.query_planner import build_query_plan
+from eval.legacy_query.query_planner import build_query_plan
 from core import llm_client
 from core.config import get_embedding_config
 from core.sensitive import mentions_sensitive_topic

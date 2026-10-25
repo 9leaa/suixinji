@@ -950,7 +950,8 @@ class CaseRunner:
                 session.delete(row)
 
     def run(self) -> dict[str, Any]:
-        from agent.query_agent import _deterministic_route, answer_question_result, memory_history
+        from agent.query_agent import answer_question_result, memory_history
+        from agent.query_intent import is_history_question
         from agent.ask_workflow import answer_question_v2
         from memory.service import memory_search
         from repositories.postgres.memory import hybrid_search_memory_hits
@@ -978,7 +979,7 @@ class CaseRunner:
         query = str(inp.get("query") or "")
         expected = self.case.get("expected") or {}
         try:
-            route = _deterministic_route(query)
+            route = {"action": "memory_history"} if is_history_question(query) else None
         except Exception as exc:
             route = None
             errors.append({"stage": "route_diagnostic", "type": type(exc).__name__, "message": str(exc)})

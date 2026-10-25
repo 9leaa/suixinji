@@ -8,7 +8,7 @@ from agent import query_agent
 
 
 def test_react_prompt_exposes_business_tools_only():
-    prompt = query_agent.REACT_SYSTEM_PROMPT
+    prompt = query_agent.REMEDY_SYSTEM_PROMPT
 
     for signature in (
         "search_notes(query",

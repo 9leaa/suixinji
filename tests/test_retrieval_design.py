@@ -1,12 +1,12 @@
 """文件作用：Note 与 Memory 混合检索、引用和覆盖。
 
-项目关系：本文件依赖 `agent.query_planner`、`memory.models`、`memory.policies.preference`、`memory.retriever`；被 暂无静态导入方或仅作为入口脚本执行。
+项目关系：本文件依赖 `eval.legacy_query.query_planner`、`memory.models`、`memory.policies.preference`、`memory.retriever`；被 暂无静态导入方或仅作为入口脚本执行。
 """
 
 
 from __future__ import annotations
 
-from agent.query_planner import build_query_plan
+from eval.legacy_query.query_planner import build_query_plan
 
 
 def test_simple_query_keeps_fast_path():

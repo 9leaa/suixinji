@@ -139,37 +139,6 @@ def _overlap_score(query: str, content: str) -> float:
     return round(named_score if q_named else cjk_score, 4)
 
 
-def _query_memory_type(query: str) -> str | None:
-    """函数功能：`_query_memory_type` 负责查询 memory type，服务于本文件职责：长期记忆检索。
-    传参：
-        query: 检索或查询文本，类型为 `str`。
-    返回结果说明：
-        返回 `str | None`；未命中或无需处理时可返回 `None`。
-    """
-    value = str(query or "")
-    preference = any(marker in value for marker in ("喜欢", "不喜欢", "偏好", "讨厌", "避开", "过敏"))
-    task_status_question = any(
-        marker in value
-        for marker in ("任务状态", "是什么状态", "状态如何", "状态怎么样", "当前状态", "目前状态", "task status")
-    ) and not any(marker in value for marker in ("状态记忆", "状态层", "状态或结论"))
-    task = any(marker in value for marker in ("待办", "任务", "要做", "需要处理", "进度", "完成", "取消", "task status")) or task_status_question
-    semantic = any(marker in value for marker in ("结论", "事实", "关注", "背景", "住哪", "住在"))
-    matched = [name for name, enabled in (("preference", preference), ("task", task), ("semantic", semantic)) if enabled]
-    return matched[0] if len(matched) == 1 else None
-
-
-def _intent_score(query: str, memory: MemoryRecord) -> float:
-    """函数功能：`_intent_score` 负责评分 intent，服务于本文件职责：长期记忆检索。
-    传参：
-        query: 检索或查询文本，类型为 `str`。
-        memory: memory 参数，由调用方传入，类型为 `MemoryRecord`。
-    返回结果说明：
-        返回 `float`，表示计算得到的数值结果。
-    """
-    expected = _query_memory_type(query)
-    return 1.0 if expected is not None and memory.memory_type == expected else 0.0
-
-
 def _recency_score(memory: MemoryRecord) -> float:
     """函数功能：`_recency_score` 负责评分 recency，服务于本文件职责：长期记忆检索。
     传参：
@@ -214,20 +183,20 @@ def score_memory(query: str, memory: MemoryRecord, *, memory_type: str | None = 
         memory.memory_key or "",
     )
     topic_similarity = max(_overlap_score(query, value) for value in searchable_fields)
-    intent_similarity = 0.0 if memory_type else _intent_score(query, memory)
     if (
-        memory.memory_type == "preference"
+        memory_type == "preference"
+        and memory.memory_type == "preference"
         and query_polarity in {"positive", "negative"}
         and (query_polarity == memory_polarity or memory.memory_key_version == 'preference-card-v1')
-        and intent_similarity > 0
     ):
-        # “我不喜欢喝什么”会刻意省略具体对象；保留 polarity 和 type 匹配，让相关负偏好越过检索阈值，同时避免相反偏好被误命中。
+        # The caller supplied the type. Preserve object-free preference queries
+        # without inferring a type or awarding a keyword-based type bonus.
         topic_similarity = max(topic_similarity, 0.45)
-    if topic_similarity <= 0 and intent_similarity <= 0:
+    if topic_similarity <= 0:
         return 0.0
 
     status_factor = 1.0
-    expected_type = memory_type or _query_memory_type(query)
+    expected_type = memory_type
     if expected_type is not None and memory.memory_type != expected_type:
         # 明确结构化意图是确定性约束，不是软语义偏好；为不完美表达保留小 fallback 分，但不能让同标签事实排在目标任务前。
         status_factor *= 0.35
@@ -247,7 +216,6 @@ def score_memory(query: str, memory: MemoryRecord, *, memory_type: str | None = 
     # a self-reinforcing loop where previously returned rows keep rising.
     final = (
         0.75 * topic_similarity
-        + 0.08 * intent_similarity
         + 0.07 * memory.importance
         + 0.05 * _recency_score(memory)
         + 0.05 * memory.confidence

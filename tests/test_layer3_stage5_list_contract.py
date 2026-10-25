@@ -9,12 +9,8 @@ def _record(**fields):
     return SimpleNamespace(to_dict=lambda: dict(fields))
 
 
-def test_stage5_route_parses_three_item_limit():
-    route = query_agent._deterministic_route("列出我当前三个项目的状态。")
-
-    assert route is not None
-    assert route["action"] == "list_tasks"
-    assert route["args"]["limit"] == 3
+def test_stage5_parser_retains_three_item_limit():
+    assert query_agent.parse_list_constraints("列出我当前三个项目的状态。")["limit"] == 3
 
 
 def test_stage5_list_tasks_prefers_complete_current_items_and_dedupes(monkeypatch):

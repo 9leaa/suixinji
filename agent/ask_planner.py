@@ -78,8 +78,8 @@ def _fallback_multi_goal_units(question: str) -> list[QueryUnit]:
 
 
 def deterministic_fallback_plan(question: str) -> AskPlan:
-    """Translate the legacy deterministic router into the same bounded AskPlan contract."""
-    from agent.query_agent import _deterministic_route
+    """Use the shared failure rules only after the V2 planner fails."""
+    from agent.query_intent import rule_intent, is_history_question, is_task_inventory_question
 
     multi_units = _fallback_multi_goal_units(question)
     if multi_units:
@@ -87,27 +87,21 @@ def deterministic_fallback_plan(question: str) -> AskPlan:
             original_query=question, units=multi_units, answer_mode="summary",
         ), question=question)
 
-    route = _deterministic_route(question) or {}
-    args = route.get("args") if isinstance(route.get("args"), Mapping) else {}
-    action = str(route.get("action") or "")
-    memory_type = str(args.get("memory_type") or "")
-    intent_map = {
-        "memory_history": ("memory_history", None, "history", "timeline"),
-        "list_tasks": ("task_inventory", "task", "current", "inventory"),
-        "task_status_search": ("task_state", "task", "current", "current_state"),
-        "list_recent_episodes": ("episodic_history", "episodic", "recent", "timeline"),
-        # Legacy semantic_search searches Notes; it is not semantic Memory.
-        "semantic_search": ("note_lookup", None, "all", "source_quote"),
-    }
-    if action == "memory_search":
-        intent_map["memory_search"] = {
-            "task": ("task_state", "task", "current", "current_state"),
+    kind = rule_intent(question)
+    if is_history_question(question):
+        intent, resolved_type, time_mode, evidence_mode = "memory_history", kind, "history", "timeline"
+    elif kind == "task":
+        inventory = is_task_inventory_question(question)
+        intent, resolved_type, time_mode, evidence_mode = (
+            "task_inventory" if inventory else "task_state", "task", "current",
+            "inventory" if inventory else "current_state",
+        )
+    else:
+        intent, resolved_type, time_mode, evidence_mode = {
             "preference": ("preference_current", "preference", "current", "current_state"),
             "semantic": ("semantic_current", "semantic", "current", "current_state"),
-        }.get(memory_type, ("note_lookup", None, "all", "source_quote"))
-    intent, resolved_type, time_mode, evidence_mode = intent_map.get(
-        action, ("note_lookup", None, "all", "source_quote")
-    )
+            "episodic": ("episodic_history", "episodic", "history", "timeline"),
+        }.get(kind, ("note_lookup", None, "all", "source_quote"))
     plan = AskPlan(
         original_query=question,
         units=[QueryUnit(

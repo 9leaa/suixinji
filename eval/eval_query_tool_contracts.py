@@ -20,13 +20,13 @@ if not (ROOT / "agent").exists():
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent.query_agent import DEFAULT_QUERY_MIN_SCORE, REACT_SYSTEM_PROMPT
+from agent.query_agent import DEFAULT_QUERY_MIN_SCORE, REMEDY_SYSTEM_PROMPT
 from core.settings import QUERY_TOP_K
 from core.llm_client import complete_json
 
 
 def legacy_prompt() -> str:
-    source = subprocess.check_output(["git", "show", "HEAD:agent/query_agent.py"], cwd=ROOT, text=True)
+    source = subprocess.check_output(["git", "show", "bba7f20:agent/query_agent.py"], cwd=ROOT, text=True)
     for node in ast.parse(source).body:
         if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "REACT_SYSTEM_PROMPT" for t in node.targets):
             return eval(
@@ -311,7 +311,7 @@ def main() -> None:
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     cases = build_cases()
-    prompts = {"legacy": legacy_prompt(), "new": REACT_SYSTEM_PROMPT}
+    prompts = {"legacy": legacy_prompt(), "new": REMEDY_SYSTEM_PROMPT}
     tasks = [(variant, case) for variant in ("legacy", "new") for case in cases]
     results = []
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:

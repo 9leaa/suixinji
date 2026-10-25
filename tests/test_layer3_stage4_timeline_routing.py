@@ -4,19 +4,13 @@ from agent import query_agent
 
 
 def test_stage4_current_focus_question_with_previous_marker_is_not_history():
-    route = query_agent._deterministic_route("之前说的那个当前重点是什么来着？")
-
-    assert route is not None
-    assert route["action"] == "memory_search"
-    assert route["args"]["memory_type"] == "semantic"
+    from agent.query_intent import is_history_question
+    assert not is_history_question("之前说的那个当前重点是什么来着？")
 
 
 def test_stage4_history_synthesis_uses_memory_history():
-    route = query_agent._deterministic_route("总结上下文工程实验从开始到完成的过程。")
-
-    assert route is not None
-    assert route["action"] == "memory_history"
-    assert route["reason"] == "history_synthesis_timeline"
+    from agent.query_intent import is_history_question
+    assert is_history_question("总结上下文工程实验从开始到完成的过程。")
 
 
 def test_stage4_memory_history_prefers_versioned_timeline(monkeypatch):

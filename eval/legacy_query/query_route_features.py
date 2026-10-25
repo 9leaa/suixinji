@@ -1,7 +1,4 @@
-"""文件作用：查询路由特征。
-
-项目关系：本文件依赖 无直接本地模块依赖；被 `agent.query_agent`、`agent.query_planner`、`tests.test_query_route_features`。
-"""
+"""Retired complexity features for offline historical benchmarks only."""
 
 
 
