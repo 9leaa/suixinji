@@ -13,7 +13,7 @@ def test_stage4_history_synthesis_uses_memory_history():
     assert is_history_question("总结上下文工程实验从开始到完成的过程。")
 
 
-def test_stage4_memory_history_prefers_versioned_timeline(monkeypatch):
+def test_stage4_memory_history_prefers_relevance_before_version_count(monkeypatch):
     class Record:
         def __init__(self, memory_id, versions):
             self.id = memory_id
@@ -46,4 +46,4 @@ def test_stage4_memory_history_prefers_versioned_timeline(monkeypatch):
     rows = query_agent.memory_history("space-1", "总结上下文工程实验从开始到完成的过程")
 
     assert rows
-    assert {row["memory_id"] for row in rows} == {"m1"}
+    assert {row["memory_id"] for row in rows} == {"m6"}

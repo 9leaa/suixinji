@@ -64,7 +64,7 @@ def run_tool(state, route, stage):
     state.observations.append({"tool": action, "args": args, "result": result})
     state.evidence = merge_evidence(state.evidence, rows)
     add_step(state.trace, "retrieval_result", output_summary={"stage": stage, "tool": action, "result_count": len(rows),
-             "records": [{k: row.get(k) for k in ("id", "score", "memory_type")} for row in rows]})
+             "records": [{k: row.get(k) for k in ("id", "score", "lexical_score", "semantic_score", "memory_type")} for row in rows]})
     return rows
 
 
@@ -181,6 +181,23 @@ def answer(state, max_steps):
     route = route_for_intent(decision, question, memory_min_score=qa.DEFAULT_MEMORY_MIN_SCORE, note_min_score=qa.DEFAULT_QUERY_MIN_SCORE, top_k=qa.QUERY_TOP_K)
     barrier = qa.wait_for_memory_barrier(state.space_id) if decision.intent != "note" else {"status": "skipped"}
     add_step(state.trace, "memory_watermark_barrier", output_summary=barrier)
+    if route["action"] == "list_tasks" and barrier.get("status") == "timeout":
+        return finish(state, "还有消息正在处理，暂时无法确认完整任务清单，请稍后重试。", "memory_barrier_timeout")
+    if route["action"] == "list_tasks" and settings.TASK_CARDS_ENABLED:
+        # A structured inventory is complete even when empty. Keep its numbered
+        # snapshot so subsequent explicit completion commands target this list.
+        from memory.task_commands import render_inventory
+        from memory.workflow import stable_id
+        from memory import repository
+        context = state.context
+        owner = str(context.metadata.get("access_context", {}).get("requester") or "owner")
+        session_key = stable_id(context.tenant_id, owner, context.metadata.get("conversation_id") or state.space_id)
+        from infrastructure.redis_lock import coordinated_lock
+        with coordinated_lock("task-list:" + stable_id(state.space_id, session_key), critical=True):
+            rows = run_tool(state, route, "primary")
+            records = [repository.get_memory(row["id"]) for row in rows]
+            answer_text = render_inventory(state.space_id, session_key, records, status=decision.status)
+        return finish(state, answer_text, "task_inventory_template")
     provisional = [{**row, "provisional": True} for row in qa.provisional_search(state.space_id, question, limit=5)]
     if provisional:
         # Use the same masking as normal tool results before feeding Notes to the model.
@@ -214,8 +231,13 @@ def answer(state, max_steps):
     if answer_text is None and rows and not fallback and not provisional:
         if route["action"] == "list_tasks":
             answer_text, source = qa._inventory_fallback_answer("list_tasks", rows), "task_inventory_template"
-        elif route.get("history"):
-            answer_text, source = qa._history_fallback_answer(rows, question=question), "history_template"
+        elif route.get("history") and decision.intent == "task":
+            from memory.service import _task_status_hit_is_relevant, _task_status_query_anchor
+            anchor = _task_status_query_anchor(question)
+            matches = all(row.get("memory_type") == "task" and _task_status_hit_is_relevant(row, query=question, anchor=anchor) for row in rows)
+            add_step(state.trace, "task_timeline_identity_checked", output_summary={"matched": matches})
+            if matches:
+                answer_text, source = qa._history_fallback_answer(rows, question=question), "history_template"
     if answer_text is None:
         # Synthesis validates citations; failed synthesis renders existing records.
         answer_text = qa._synthesize_answer(question, state.observations, hook_context=state.context, trace=state.trace)

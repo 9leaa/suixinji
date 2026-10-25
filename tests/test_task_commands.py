@@ -15,6 +15,12 @@ from agent.query_agent import answer_question
 def enabled(monkeypatch):
     monkeypatch.setattr(settings, "TASK_CARDS_ENABLED", True)
     monkeypatch.setattr(commands, "wait_for_memory_barrier", lambda *a: {"status": "ready"})
+    from agent import query_intent
+    def classify(**kwargs):
+        import json
+        question = json.loads(kwargs['user_prompt'])['question']
+        return {'intent': 'task', 'view': 'list', 'status': query_intent.rule_status(question), 'confidence': .9, 'reason': '清单'}
+    monkeypatch.setattr(query_intent, 'complete_json', classify)
     # Listing and numbered completion must not ask a model to pick or omit IDs.
     monkeypatch.setattr(task_cards, "complete_json", Mock(side_effect=AssertionError("unexpected model call")))
 
@@ -123,7 +129,8 @@ def test_deleted_snapshot_target_never_rebinds_to_new_task():
 
 def test_barrier_does_not_claim_incomplete_list_is_complete(monkeypatch):
     seed(1)
-    monkeypatch.setattr(commands, "wait_for_memory_barrier", lambda *a: {"status": "timeout"})
+    from agent import query_agent
+    monkeypatch.setattr(query_agent, "wait_for_memory_barrier", lambda *a: {"status": "timeout"})
     assert "正在处理" in answer_question("s", "列出未完成任务")
     assert not store.list_items("s", "task_list_snapshot")
 
@@ -351,3 +358,21 @@ def test_named_concurrent_edit_rejected(monkeypatch):
 @pytest.mark.parametrize("text", ["合同打印好了", "刚才那个发送任务完成了", "演示文稿审核结束了", "把打印合同标记完成"])
 def test_named_routing(text):
     assert commands.parse_command(text) == {"action": "complete_named"}
+
+
+def test_model_selected_done_list_excludes_todo():
+    seed(1, status='todo')
+    seed(2, status='done')
+    result = answer_question('s', '我已经完成了哪些任务')
+    assert '提交第2份测试报告' in result
+    assert '提交第1份测试报告' not in result
+    assert '共 1 项' in result
+
+
+def test_natural_todo_inventory_reaches_classifier(monkeypatch):
+    from agent import query_intent
+    classifier = Mock(return_value={'intent': 'task', 'view': 'list', 'status': 'todo', 'confidence': .9, 'reason': '未完成清单'})
+    monkeypatch.setattr(query_intent, 'complete_json', classifier)
+    seed(1)
+    assert '共 1 项' in answer_question('s', '我还有哪些没完成的任务？')
+    classifier.assert_called_once()

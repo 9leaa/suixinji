@@ -1100,19 +1100,24 @@ def _sorted_business_items(items: list[dict[str, Any]], *, limit: int) -> list[d
 
 
 def memory_history(
-    space_id: str, query: str, *, limit: int = 10, memory_type: str | None = None, access_context: Any = None
+    space_id: str, query: str, *, limit: int = 10, memory_type: str | None = None, min_score: float = DEFAULT_MEMORY_MIN_SCORE, access_context: Any = None
 ) -> list[dict[str, Any]]:
     # Use the existing search -> get_memory API pair so this helper works
     # against both SQLite and PostgreSQL repository implementations without a
     # separate timeline-only contract.
     query_terms = _lexical_terms(query)
-    hits = _memory_search_compat(space_id, query, memory_type=memory_type, min_score=0.0, limit=limit, access_context=access_context)
+    hits = _memory_search_compat(space_id, query, memory_type=memory_type, min_score=min_score, limit=limit, access_context=access_context)
+    from core.lifecycle import event
+    for hit in hits:
+        hit["_history_relevant"] = (float(hit.get("lexical_score") or 0) > 0 or float(hit.get("semantic_score") or 0) >= .4) if "lexical_score" in hit or "semantic_score" in hit else float(hit.get("score") or 0) >= min_score
+        event("history_relevance_checked", output={key: hit.get(key) for key in ("id", "score", "lexical_score", "semantic_score", "_history_relevant")})
+    hits = [hit for hit in hits if hit["_history_relevant"]]
     fact_history = []
     if settings.FACT_MEMORY_ENABLED:
         fact_history = [{**hit, "history": True, "fact_history": True}
                         for hit in hits if str(hit.get("id", "")).startswith(("fact_", "fm_"))]
     timelines: list[dict[str, Any]] = []
-    for hit_index, hit in enumerate(hits):
+    for hit in hits:
         memory_id = str(hit.get("memory_id") or hit.get("id") or "")
         if not memory_id:
             continue
@@ -1120,7 +1125,7 @@ def memory_history(
             " ".join(str(hit.get(key) or "") for key in ("content", "subject", "predicate", "object_value", "memory_key"))
         )
         overlap = len(query_terms & hit_terms) / max(1, len(query_terms))
-        if hit_index > 0 and query_terms and overlap < 0.12:
+        if query_terms and overlap < 0.12:
             continue
         record = get_memory(memory_id)
         if record is None or str(record.space_id) != str(space_id):
@@ -1134,14 +1139,11 @@ def memory_history(
         timeline["_query_overlap"] = overlap
         timeline["_search_score"] = float(hit.get("score") or 0.0)
         timelines.append(timeline)
-    versioned = [timeline for timeline in timelines if len(timeline.get("versions") or []) > 1]
-    if versioned:
-        timelines = versioned
     timelines.sort(
         key=lambda timeline: (
+            float(timeline.get("_search_score") or 0.0),
             len(timeline.get("versions") or []),
             float(timeline.get("_query_overlap") or 0.0),
-            float(timeline.get("_search_score") or 0.0),
             str(timeline.get("updated_at") or ""),
         ),
         reverse=True,
@@ -1165,6 +1167,13 @@ def memory_history(
 def list_tasks(
     space_id: str, *, limit: int = 30, access_context: Any = None, status: str | None = None, query: str = ""
 ) -> list[dict[str, Any]]:
+    if settings.TASK_CARDS_ENABLED:
+        from memory import task_cards, task_commands
+        owner = str((access_context or {}).get("requester") or "owner") if isinstance(access_context, dict) else str(getattr(access_context, "requester", None) or "owner")
+        records = [record for record in task_cards.records(space_id, owner)
+                   if task_commands._allowed(record, space_id, owner, access_context)
+                   and (status is None or record.task_status == status)]
+        return [record.to_dict() for record in sorted(records, key=lambda record: (record.created_at, record.id))]
     fetch_limit = max(max(1, min(int(limit), 100)) * 4, 30)
     records = list_memories(space_id, status="active", memory_type="task", limit=fetch_limit)
     if access_context is not None:
@@ -1434,6 +1443,7 @@ def search_memories(
                         query_text,
                         limit=bounded_limit,
                         memory_type=memory_type,
+                        min_score=min_score,
                         access_context=access_context,
                     ),
                 )
@@ -1444,6 +1454,7 @@ def search_memories(
                     space_id,
                     query_text,
                     limit=bounded_limit,
+                    min_score=min_score,
                     access_context=access_context,
                 )
                 if str(row.get("memory_type") or "") != "task"
@@ -1513,6 +1524,7 @@ def search_tasks(
                 query_text,
                 limit=bounded_limit,
                 memory_type="task",
+                min_score=min_score,
                 access_context=access_context,
             )
             if str(row.get("memory_type") or "") == "task"
@@ -1632,6 +1644,7 @@ def _execute_tool(space_id: str, action: str, args: dict[str, Any], *, access_co
             str(args.get("query", "")),
             limit=args.get("limit", 10),
             memory_type=args.get("memory_type"),
+            min_score=args.get("min_score", DEFAULT_MEMORY_MIN_SCORE),
             access_context=access_context,
         )
     if action == "list_tasks":
@@ -2008,6 +2021,7 @@ def _run_answer_question_with_context(
     message_id: str | None = None,
     task_id: str | None = None,
     access_context: dict[str, Any] | AccessContext | None = None,
+    conversation_id: str | None = None,
 ) -> tuple[str, AgentRunContext]:
     context = AgentRunContext.create(
         space_id=space_id,
@@ -2017,6 +2031,7 @@ def _run_answer_question_with_context(
         message_id=message_id,
         task_id=task_id,
         metadata={
+            "conversation_id": conversation_id,
             "question_len": len(question),
             "max_steps": max_steps,
             "access_context": _memory_access_context(access_context, requester=user_id or "owner"),
@@ -2056,7 +2071,7 @@ def answer_question(
     """
     from memory.task_commands import handle_task_command
     task_answer = handle_task_command(space_id, question, tenant_id=tenant_id, user_id=user_id,
-        message_id=message_id, conversation_id=conversation_id, access_context=access_context)
+        message_id=message_id, conversation_id=conversation_id, access_context=access_context, allow_list=False)
     if task_answer is not None:
         from agent.query_pipeline import AskState, finish
         trace = start_trace("memory_query", space_id, query_len=len(question))
@@ -2072,5 +2087,6 @@ def answer_question(
         message_id=message_id,
         task_id=task_id,
         access_context=access_context,
+        conversation_id=conversation_id,
     )
     return answer

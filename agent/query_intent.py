@@ -29,6 +29,10 @@ class IntentDecision:
     raw_output: str = ""
     reason: str = ""
     duration_ms: int = 0
+    view: str = "current"
+    view_source: str = "model"
+    status: str | None = None
+    status_source: str | None = None
 
 
 def rule_intent(question: str) -> str | None:
@@ -57,8 +61,21 @@ def classify_query_intent(question: str) -> IntentDecision:
         )
         raw = json.dumps(data, ensure_ascii=False)[:2000]
         parsed = QueryIntent.model_validate(data)
+        view = data.get("view")
+        view_ok = view in ("current", "history", "list")
+        if not view_ok:
+            view = rule_view(question)
+        status = None
+        status_source = None
+        if parsed.intent == "task" and view == "list":
+            status_ok = "status" in data and data["status"] in ("todo", "done", None)
+            status = data["status"] if status_ok else rule_status(question)
+            status_source = "model" if status_ok else "rule_fallback"
         return IntentDecision(parsed.intent, "model", parsed.confidence,
                               raw_output=raw, reason=parsed.reason,
+                              view=view, view_source="model" if view_ok else "rule_fallback",
+                              fallback_reason=None if view_ok else "missing_view" if "view" not in data else "invalid_view",
+                              status=status, status_source=status_source,
                               duration_ms=int((time.perf_counter() - started) * 1000))
     except ValidationError as error:
         types = {item["type"] for item in error.errors()}
@@ -71,37 +88,37 @@ def classify_query_intent(question: str) -> IntentDecision:
     kind = rule_intent(question)
     return IntentDecision(kind, "rule_fallback" if kind else "rule_unmatched",
                           fallback_reason=failure, raw_output=raw,
+                          view=rule_view(question), view_source="rule_fallback",
+                          status=rule_status(question) if kind == "task" and rule_view(question) == "list" else None,
+                          status_source="rule_fallback" if kind == "task" and rule_view(question) == "list" else None,
                           duration_ms=int((time.perf_counter() - started) * 1000))
 
 
-def is_task_inventory_question(question: str) -> bool:
-    """函数功能：`is_task_inventory_question` 负责判断是否为 task inventory question，服务于本文件职责：查询意图识别。
-    传参：
-        question: 用户问题文本，类型为 `str`。
-    返回结果说明：
-        返回 `bool`，表示判断、写入或处理是否成功。
-    """
-    compact = re.sub(r"\s+", "", str(question or "")).casefold()
-    has_task_noun = any(marker in compact for marker in ("任务", "待办", "todo"))
-    has_listing_cue = any(marker in compact for marker in ("哪些", "有什么", "有啥", "清单", "列表", "列出"))
-    return has_task_noun and has_listing_cue
-
-
-
 def is_history_question(question: str) -> bool:
-    """Explicit timelines take precedence; current-state questions stay current."""
     text = question.casefold()
-    if any(word in text for word in ("状态变化", "经历了哪些", "从开始到完成", "开始到完成", "过程")):
-        return True
-    if any(word in text for word in ("现在", "当前", "目前", "focus", "重点是什么")):
-        return False
-    return any(word in text for word in ("历史", "以前", "曾经", "之前", "最初", "变化", "变成", "完成前", "过去", "版本"))
+    return any(word in text for word in ("变化", "经历了哪些", "从开始到完成", "开始到完成", "前后")) or bool(re.search(r"以前.*现在", text))
+
+
+def rule_view(question: str) -> str:
+    if is_history_question(question):
+        return "history"
+    if any(word in question for word in ("哪些", "清单", "列表", "列出")):
+        return "list"
+    return "current"
+
+
+def rule_status(question: str) -> str | None:
+    if re.search(r"(?:没|未|还没|尚未)(?:有)?(?:完成|做完)", question) or "待办" in question:
+        return "todo"
+    if any(word in question for word in ("已完成", "已经完成", "做完了", "取消", "放弃")):
+        return "done"
+    return None
 
 
 def route_for_intent(intent, question: str, *, memory_min_score: float, note_min_score: float, top_k: int):
-    """Intent chooses the store; lifecycle wording selects its existing history view."""
+    """Use the classifier decision; only classification failure invokes rules."""
     kind = intent.intent
-    history = is_history_question(question)
+    history = intent.view == "history"
     note = {"action": "semantic_search", "args": {"query": question, "top_k": top_k, "min_score": note_min_score}}
     memory = {"action": "memory_search", "args": {"query": question, "limit": top_k, "min_score": memory_min_score}}
     if kind is None:
@@ -111,8 +128,8 @@ def route_for_intent(intent, question: str, *, memory_min_score: float, note_min
     if kind == "task":
         if history:
             return {"action": "search_tasks", "args": {"query": question, "view": "timeline", "limit": 10}, "fallback": note, "history": True}
-        if is_task_inventory_question(question):
-            return {"action": "list_tasks", "args": {"query": question, "limit": 30},
+        if intent.view == "list":
+            return {"action": "list_tasks", "args": {"query": question, "limit": 30, "status": intent.status},
                     "fallback": {"action": "filter_notes", "args": {"type": "任务", "limit": 30}}}
         return {"action": "task_status_search", "args": {"query": question, "limit": 8}, "fallback": note}
     return {"action": "memory_history" if history else "memory_search",

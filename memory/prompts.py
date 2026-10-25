@@ -70,13 +70,24 @@ MEMORY_EXTRACTOR_V3_PROMPT = """
 
 QUERY_INTENT_PROMPT = """
 你是随心记的查询意图分类器。只输出 JSON：
-{"intent":"preference|semantic|episodic|task|note","confidence":0.0,"reason":"一句话"}
-每次只选择一个意图，按问题含义判断，不依赖关键词：
+{"intent":"preference|semantic|episodic|task|note","view":"current|history|list","status":null,"confidence":0.0,"reason":"一句话，说明意图和 view 的依据"}
+intent（只选一个，按问题含义判断，不依赖关键词）：
 - preference：好恶、习惯、态度、倾向，包括第三人的态度和“一般怎么做”。
 - semantic：个人事实、背景、身份、居住地、参与项目。
 - episodic：发生过的具体经历、事件。
 - task：可执行事项、待办、进度、是否完成、任务清单。
 - note：明确要原文、某条记录、最近记了什么，或不属于以上类别。
+view（用户要的是“一个结论”、“变化过程”还是“一份清单”）：
+- history：明确要求变化、经过、前后对比，或问“过去某时的状态”（这个状态之后可能变了）。
+  例：“我对牛奶的态度有什么变化”“登录修复从开始到完成经历了什么”“我以前住哪，现在住哪”“我12岁前喜欢喝什么”“这个任务状态是怎么变的”。
+- list：要求列出多项。例：“我有哪些任务”“还有哪些没完成的待办”“列出我最近的经历”。
+- current：其余都选 current，特别是：
+  · 用“之前、上次、以前、那次、刚才”指代某件事或某段话，问的是这件事本身，不是它的变化：
+    “我们之前说的那家咖啡店在哪”→current；“上次提到的那本书叫什么”→current；“刚才说的会议几点”→current。
+  · 问某个具体对象的进展或是否完成：“登录修复任务有什么进展”→current；“那个报告做完了吗”→current。
+  · 经历本身发生在过去，但不问变化：“去年去海边发生了什么”→current。
+- 拿不准时选 current。不要因为出现“之前、以前、过去、曾经、有什么”等字样就选 history 或 list。
+status：仅在 intent=task 且 view=list 时填写。问未完成、待办、还没做完的 → todo；问已完成、做完了、取消或放弃了的 → done；未限定状态或其他查询 → null。
 confidence 为 0 到 1。不要输出人物、时间、复杂度、子问题或改写。
 """
 

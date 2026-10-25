@@ -102,14 +102,20 @@ def _snapshot(space_id, session, records):
 
 def _list(space_id, session, owner, access_context):
     records = _all_todos(space_id, owner, access_context)
+    return render_inventory(space_id, session, records, status="todo")
+
+
+def render_inventory(space_id, session, records, *, status):
     snapshot = _snapshot(space_id, session, records)
+    label = {"todo": "未完成", "done": "已结束"}.get(status, "全部")
     if not records:
-        return "当前没有已保存的未完成任务。"
-    lines = [f"当前已保存的未完成任务共 {len(records)} 项，以下全部列出："]
+        return f"当前没有已保存的{label}任务。"
+    lines = [f"当前已保存的{label}任务共 {len(records)} 项，以下全部列出："]
     for item, record in zip(snapshot["items"], records):
         description = task_cards.project(record)["description"]
         lines.append(f"任务 {item['number']}：{item['label']}" + (f"\n  {description}" if description else ""))
-    lines.append("可以按名称说“合同打印好了”，或回复“任务1、任务5请标记完成”。编号对应本次清单；重新列出后以新清单为准。")
+    if status == "todo":
+        lines.append("可以按名称说“合同打印好了”，或回复“任务1、任务5请标记完成”。编号对应本次清单；重新列出后以新清单为准。")
     return "\n\n".join(lines)
 
 
@@ -227,11 +233,11 @@ def _execute_operation(space_id, session, owner, access_context, operation_id, o
 
 
 @traced("任务清单 · 查询或完成", "memory")
-def handle_task_command(space_id, text, *, tenant_id="default", user_id=None, message_id=None, conversation_id=None, access_context=None):
+def handle_task_command(space_id, text, *, tenant_id="default", user_id=None, message_id=None, conversation_id=None, access_context=None, allow_list=True):
     if not settings.TASK_CARDS_ENABLED:
         return None
     command = parse_command(text)
-    if command is None:
+    if command is None or (command["action"] == "list" and not allow_list):
         return None
     owner = str(user_id or "owner")
     session = stable_id(tenant_id, owner, conversation_id or space_id)

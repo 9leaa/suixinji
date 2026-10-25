@@ -122,7 +122,7 @@ def test_remedy_blocks_repeat_and_unknown_citations(monkeypatch, flow):
 
 @pytest.mark.parametrize('kind,tool', [('preference', 'memory_history'), ('semantic', 'memory_history'), ('episodic', 'memory_history'), ('task', 'search_tasks')])
 def test_history_remains_in_same_intent(kind, tool):
-    route = qi.route_for_intent(qi.IntentDecision(kind, 'model'), '从开始到完成的过程', memory_min_score=.45, note_min_score=.55, top_k=5)
+    route = qi.route_for_intent(qi.IntentDecision(kind, 'model', view='history'), '从开始到完成的过程', memory_min_score=.45, note_min_score=.55, top_k=5)
     assert route['action'] == tool
     assert route['history']
 
@@ -213,3 +213,92 @@ def test_card_source_citations_resolve_to_parent_and_keep_answer(monkeypatch):
     assert not context.metadata.get('synthesis_degraded')
     state = pipeline.AskState('s', '问题', context, {'steps': []}, evidence=observations[0]['result'])
     assert pipeline.accept_answer(state, {'final_answer': '编造', 'evidence_ids': ['milk', 'unknown-source']}) is None
+
+
+@pytest.mark.parametrize('view,tool', [('current', 'task_status_search'), ('history', 'search_tasks'), ('list', 'list_tasks')])
+def test_view_routes_without_keyword_override(view, tool):
+    route = qi.route_for_intent(qi.IntentDecision('task', 'model', view=view, status='todo'), '之前有什么进展', memory_min_score=.45, note_min_score=.55, top_k=5)
+    assert route['action'] == tool
+    if view == 'list':
+        assert route['args']['status'] == 'todo'
+
+
+@pytest.mark.parametrize('question,expected', [('我们之前说的书叫什么', 'current'), ('我以前住哪', 'current'), ('曾经提到的咖啡店在哪', 'current'), ('去年去海边发生了什么', 'current'), ('我以前住哪，现在住哪', 'history'), ('牛奶态度有什么变化', 'history'), ('登录修复从开始到完成经历了什么', 'history')])
+def test_failed_classifier_view_is_narrow(monkeypatch, question, expected):
+    monkeypatch.setattr(qi, 'complete_json', lambda **k: (_ for _ in ()).throw(TimeoutError()))
+    result = qi.classify_query_intent(question)
+    assert result.view == expected
+    assert result.view_source == 'rule_fallback'
+
+
+def test_missing_view_keeps_model_intent(monkeypatch):
+    monkeypatch.setattr(qi, 'complete_json', lambda **k: {'intent': 'semantic', 'confidence': .9, 'reason': '事实'})
+    result = qi.classify_query_intent('之前说的任务负责人是谁')
+    assert (result.intent, result.intent_source, result.view, result.view_source, result.fallback_reason) == ('semantic', 'model', 'current', 'rule_fallback', 'missing_view')
+
+
+@pytest.mark.parametrize('question,status', [('我还有哪些没完成的任务', 'todo'), ('我还没做完的有哪些', 'todo'), ('列出尚未完成的任务', 'todo'), ('我已经完成了哪些任务', 'done'), ('哪些取消了', 'done'), ('我有哪些任务', None)])
+def test_status_fallback_negation_first(question, status):
+    assert qi.rule_status(question) == status
+
+
+def test_model_status_overrides_words(monkeypatch):
+    monkeypatch.setattr(qi, 'complete_json', lambda **k: {'intent': 'task', 'view': 'list', 'status': 'todo', 'confidence': .9, 'reason': '未完成'})
+    result = qi.classify_query_intent('没有做完的有哪些')
+    assert (result.status, result.status_source, result.view_source) == ('todo', 'model', 'model')
+
+
+def test_non_task_history_uses_synthesis(monkeypatch, flow):
+    state, _ = flow
+    monkeypatch.setattr(pipeline, 'classify_query_intent', lambda q: qi.IntentDecision('preference', 'model', view='history'))
+    monkeypatch.setattr(qa, '_history_fallback_answer', lambda *a, **k: pytest.fail('must synthesize'))
+    assert '回答' in pipeline.answer(state, 4)
+
+
+@pytest.mark.parametrize('content,template', [('登录修复任务已完成', True), ('采购苹果任务已完成', False)])
+def test_task_timeline_identity_gates_template(monkeypatch, flow, content, template):
+    state, _ = flow
+    state.question = '登录修复从开始到完成经历了什么'
+    monkeypatch.setattr(pipeline, 'classify_query_intent', lambda q: qi.IntentDecision('task', 'model', view='history'))
+    monkeypatch.setattr(qa, '_run_tool', lambda *a, **k: [{'id': 'm', 'memory_type': 'task', 'content': content}])
+    monkeypatch.setattr(qa, '_history_fallback_answer', lambda *a, **k: '时间线')
+    answer = pipeline.answer(state, 4)
+    assert ('时间线' in answer) == template
+
+
+def test_history_filters_every_fact_before_return(monkeypatch):
+    monkeypatch.setattr(qa.settings, 'FACT_MEMORY_ENABLED', True)
+    monkeypatch.setattr(qa, '_memory_search_compat', lambda *a, **k: [
+        {'id': 'fact_bad', 'lexical_score': 0, 'semantic_score': .39, 'score': .9},
+        {'id': 'fact_kept', 'lexical_score': 0, 'semantic_score': .403, 'score': .1},
+        {'id': 'fact_lexical', 'lexical_score': .1, 'semantic_score': .1},
+    ])
+    monkeypatch.setattr(qa, 'get_memory', lambda *a: None)
+    assert [row['id'] for row in qa.memory_history('s', '咖啡店')] == ['fact_kept', 'fact_lexical']
+
+
+def test_history_relevance_before_version_count_and_first_hit(monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(qa.settings, 'FACT_MEMORY_ENABLED', False)
+    hits = [{'id': 'irrelevant', 'content': '采购苹果', 'score': .95}, {'id': 'many', 'content': '登录修复', 'score': .6}, {'id': 'best', 'content': '登录修复', 'score': .9}]
+    monkeypatch.setattr(qa, '_memory_search_compat', lambda *a, **k: hits)
+    def get(ident):
+        return SimpleNamespace(space_id='s', to_dict=lambda: {'id': ident, 'versions': [{'id': ident + str(i), 'content': '登录修复'} for i in range(3 if ident == 'many' else 1)]})
+    monkeypatch.setattr(qa, 'get_memory', get)
+    rows = qa.memory_history('s', '登录修复', min_score=.5)
+    assert [row['memory_id'] for row in rows] == ['best']
+    assert qa.memory_history('s', '登录修复', min_score=1) == []
+
+
+def test_list_tasks_filters_actual_records(monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(qa, 'list_memories', lambda *a, **k: [SimpleNamespace(to_dict=lambda s=s: {'id': s, 'task_status': s}) for s in ('todo', 'done')])
+    assert [r['id'] for r in qa.list_tasks('s', status='todo')] == ['todo']
+    assert [r['id'] for r in qa.list_tasks('s', status='done')] == ['done']
+
+
+@pytest.mark.parametrize('kind', ['semantic', 'episodic', 'preference'])
+def test_non_task_list_uses_current_retrieval(kind):
+    route = qi.route_for_intent(qi.IntentDecision(kind, 'model', view='list'), '有哪些', memory_min_score=.45, note_min_score=.55, top_k=5)
+    assert route['action'] == 'memory_search'
+    assert route['args']['memory_type'] == kind
