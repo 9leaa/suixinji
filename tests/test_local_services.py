@@ -32,4 +32,4 @@ def test_test_profile_never_starts_feishu_receiver():
 def test_production_bind_comes_from_profile():
     roles = services.roles('production', {'SUIXINJI_API_HOST': '127.0.0.1', 'SUIXINJI_API_PORT': '18000'})
     assert roles['api'][-4:] == ['--host', '127.0.0.1', '--port', '18000']
-    assert 'receiver' in roles
+    assert 'receiver' not in roles

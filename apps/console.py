@@ -125,7 +125,7 @@ def config(tenant=Depends(authorize), http_request: Request = None):
         except Exception as exc:
             dependencies[name]=type(exc).__name__
     return {'diagnostics': True, 'tenant_id':tenant, 'dependencies':dependencies, 'fake_externals':s.FAKE_EXTERNALS,
-            'ask_v2':s.ASK_V2_ENABLED, 'ask_v2_shadow':s.ASK_V2_SHADOW, 'extractor':s.MEMORY_EXTRACTOR_MODE, 'storage':s.STORAGE_BACKEND,
+            'query_flow':'model_first', 'extractor':s.MEMORY_EXTRACTOR_MODE, 'storage':s.STORAGE_BACKEND,
             'queue':s.TASK_QUEUE_BACKEND, 'preference_cards':s.PREFERENCE_CARDS_ENABLED, 'fact_memory':s.FACT_MEMORY_ENABLED}
 
 
@@ -155,7 +155,7 @@ def send(request: Message, tenant=Depends(authorize), http_request: Request = No
     trace_id=uuid.uuid4().hex
     message_id='console-'+trace_id
     store.create_run(id=trace_id,tenant_id=tenant,space_id=request.space_id,message_id=message_id,
-                     mode=route['mode'],text='[敏感内容已拦截]' if sensitive.blocks_storage else safe(request.text),config_json={'fake_externals':s.FAKE_EXTERNALS,'ask_v2':s.ASK_V2_ENABLED,'extractor':s.MEMORY_EXTRACTOR_MODE,'preference_cards':s.PREFERENCE_CARDS_ENABLED})
+                     mode=route['mode'],text='[敏感内容已拦截]' if sensitive.blocks_storage else safe(request.text),config_json={'fake_externals':s.FAKE_EXTERNALS,'query_flow':'model_first','extractor':s.MEMORY_EXTRACTOR_MODE,'preference_cards':s.PREFERENCE_CARDS_ENABLED})
     if sensitive.blocks_storage:
         with resume({'trace_id':trace_id}), span('敏感内容拦截', 'ingress', {'category':sensitive.category}) as observation:
             reply='检测到疑似密码、密钥或高风险身份信息：内容未保存到业务表，也未发送给模型。'

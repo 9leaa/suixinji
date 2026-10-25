@@ -1,68 +1,20 @@
 """文件作用：Note 与 Memory 混合检索、引用和覆盖。
 
-项目关系：本文件依赖 `eval.legacy_query.query_planner`、`memory.models`、`memory.policies.preference`、`memory.retriever`；被 暂无静态导入方或仅作为入口脚本执行。
+项目关系：本文件依赖 `memory.models`、`memory.policies.preference`、`memory.retriever`；被 暂无静态导入方或仅作为入口脚本执行。
 """
 
 
 from __future__ import annotations
 
-from eval.legacy_query.query_planner import build_query_plan
-
-
-def test_simple_query_keeps_fast_path():
-    """函数功能：`test_simple_query_keeps_fast_path` 负责验证 simple query keeps fast path 场景，服务于本文件职责：Note 与 Memory 混合检索、引用和覆盖。
-    传参：
-        无。
-    返回结果说明：
-        无显式返回值；主要通过副作用、状态更新、持久化写入或断言体现结果。
-    """
-    plan = build_query_plan("我现在住在哪里")
-    assert plan.complexity == "simple"
-    assert plan.retrieval_queries == ()
-    assert not plan.use_query_rewrite
-    assert not plan.use_decomposition
-    assert not plan.use_step_back
-
-
-def test_complex_query_enables_bounded_step_back():
-    """函数功能：`test_complex_query_enables_bounded_step_back` 负责验证 complex query enables bounded step back 场景，服务于本文件职责：Note 与 Memory 混合检索、引用和覆盖。
-    传参：
-        无。
-    返回结果说明：
-        无显式返回值；主要通过副作用、状态更新、持久化写入或断言体现结果。
-    """
-    plan = build_query_plan("为什么我最近的RAG学习进度变化了，结合之前的记录总结原因")
-    assert plan.complexity == "complex"
-    assert plan.use_step_back
-    assert len(plan.retrieval_queries) <= 4
-    assert any(query.endswith("背景与原因") for query in plan.retrieval_queries)
 
 
 
-def test_english_step_back_is_complex():
-    """函数功能：`test_english_step_back_is_complex` 负责验证 english step back is complex 场景，服务于本文件职责：Note 与 Memory 混合检索、引用和覆盖。
-    传参：
-        无。
-    返回结果说明：
-        无显式返回值；主要通过副作用、状态更新、持久化写入或断言体现结果。
-    """
-    plan = build_query_plan("对这个主题做step-back分析后给出结论")
-    assert plan.complexity == "complex"
-    assert plan.use_step_back
-    assert any(query.endswith("上位概念、背景与约束") for query in plan.retrieval_queries)
 
 
-def test_comparison_is_decomposed_into_topics():
-    """函数功能：`test_comparison_is_decomposed_into_topics` 负责验证 comparison is decomposed into topics 场景，服务于本文件职责：Note 与 Memory 混合检索、引用和覆盖。
-    传参：
-        无。
-    返回结果说明：
-        无显式返回值；主要通过副作用、状态更新、持久化写入或断言体现结果。
-    """
-    plan = build_query_plan("比较Canonical Key和SQL索引的当前结论")
-    assert plan.use_decomposition
-    assert "Canonical Key" in plan.retrieval_queries
-    assert "SQL索引" in plan.retrieval_queries
+
+
+
+
 
 
 def test_preference_question_has_neutral_query_polarity():

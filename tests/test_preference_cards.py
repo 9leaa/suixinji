@@ -170,11 +170,9 @@ def test_stale_snapshot_cannot_drop_new_details():
 
 
 def test_history_and_ask_evidence_do_not_leak_forgotten_details():
-    from agent.ask_executor import _as_evidence
     write('我喜欢咖啡')
     hit = memory_search('s', '咖啡', memory_type='preference')[0]
-    item = _as_evidence(hit, tool='memory_search', role='supporting')
-    assert item.preference_details[0]['sources'][0]['original_text'] == '我喜欢咖啡'
+    assert hit['details'][0]['sources'][0]['original_text'] == '我喜欢咖啡'
     write('请忘记我喜欢咖啡', 'forget')
     assert repo.get_memory_timeline('s') == []
     serialized = cards.find_card('s', '用户', '咖啡').to_dict()
@@ -260,13 +258,9 @@ def test_export_replacements_are_json_safe(tmp_path):
 
 
 def test_related_card_survives_final_evidence_filter():
-    from agent.ask_executor import _record_relevant_to_unit
-    from agent.ask_models import QueryUnit
     write('我喜欢咖啡')
     write('我喜欢拿铁', 'n2')
     hits = memory_search('s', '我喜欢咖啡吗', memory_type='preference')
-    unit = QueryUnit(id='u1', question='我喜欢咖啡吗', intent='preference_current', topic='咖啡')
-    assert all(_record_relevant_to_unit(unit, hit) for hit in hits)
     assert len(hits) == 2
 
 

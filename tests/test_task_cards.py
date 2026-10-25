@@ -47,8 +47,6 @@ def test_description_update_keeps_identity_sources_and_version_log(monkeypatch):
     assert any('网络断了' in v.content for v in record.versions)
     hits=service.memory_search('s','周报',memory_type='task',min_score=0)
     assert hits[0]['description']==second['description']
-    from agent.ask_executor import _as_evidence
-    assert _as_evidence(hits[0],tool='memory_search',role='supporting').task_card['description']==second['description']
 
 
 @pytest.mark.parametrize('text',['周报已完成','周报取消，不再提交','放弃提交周报'])

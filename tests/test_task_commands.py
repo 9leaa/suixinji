@@ -196,12 +196,12 @@ def test_long_delivery_preserves_all_text_and_numbers(monkeypatch):
 
 
 def test_structured_query_entry_uses_complete_inventory():
-    from agent.query_agent import answer_question_result
+    from agent.query_agent import answer_question
 
     for n in range(15):
         seed(n)
-    result = answer_question_result("s", "列出未完成任务")
-    assert result.reason_code == "task_command" and "共 15 项" in result.answer
+    result = answer_question("s", "列出未完成任务")
+    assert "共 15 项" in result
 
 
 def test_local_worker_forwards_task_owner(monkeypatch):

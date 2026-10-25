@@ -37,7 +37,7 @@
 
 饮料偏好真实写入后查询得到两条记忆；自然即时查询时后台已完成整理，因此另用隔离笔记模拟 `enriching` 状态。运行 `6f42008fb59b4e918e32a96b05039a31` 同时包含一条 provisional 笔记与两条记忆，答案引用两个有效记忆 ID。模拟状态随后恢复；该结果属于受控集成验证，不代表自然并发竞态已经复现。
 
-## 本地运行范围
+## 首次实现验收时的运行范围（历史记录）
 
 仅重启测试服务，并在忽略的测试环境配置中启用意图模型。验收临时控制台使用回环地址 18081 与测试数据库，结束后停止；常规测试控制台仍为 18080。未重启生产服务、未发布、未向 MA-Relay 发送消息。控制台截图为 `output/ask-model-first/console-verified.png`。
 
@@ -49,6 +49,63 @@
 - 删除已无调用的 `QUERY_INTENT_MODEL_ENABLED` 配置及示例，模型分类不再受该旧开关控制。
 - 旧复杂度规划器及特征模块移出 `agent/`，放入 `eval/legacy_query/`，仅供历史离线基准复现；应用不再导入。历史评测的原始结果不变，调用脚本及测试已迁移。
 
-此次清理未重启服务或重跑控制台，前面的控制台结果属于清理前提交；本次以自动回归测试验证调用迁移和评分变化。
+该轮清理提交时未重启服务。随后已按用户要求部署到本机生产和测试；引用校验修复也已部署。以下最新状态覆盖前面的阶段记录。
 
 清理后验证：`make test PYTHON=.venv/bin/python` 为 **921 passed、38 skipped、5 warnings**；现存已跟踪 Python 文件及新增离线模块的 Ruff 检查通过，`git diff --check` 通过。新增回归断言覆盖未指定类型时，关键词不能使某种记忆类型获得额外分数。
+
+
+## 最新：按 MA-Relay #9 收敛为单一查询流程
+
+用户要求暂不修改历史查询措辞。当前唯一问答入口为 `answer_question → query_pipeline.run`，已删除 ASK V2 入口、影子模式、额外预检索的结构化回答接口，以及上一轮迁入离线评测目录的旧复杂度规划器。
+
+保留当前主流程调用的查询工具、证据快照、任务命令和记忆写入模块；保留历史数据集、报告和原始运行记录。混合测试文件中只删除旧流程专属用例，偏好／任务来源与遗忘校验迁到当前检索返回值。
+
+### 删除文件清单
+
+- `agent/ask_executor.py`
+- `agent/ask_models.py`
+- `agent/ask_plan_validator.py`
+- `agent/ask_planner.py`
+- `agent/ask_workflow.py`
+- `agent/cross_encoder_reranker.py`
+- `agent/evidence_resolver.py`
+- `agent/fact_resolver.py`
+- `agent/note_reranker.py`
+- `eval/external/ask_v2/run_full_lifecycle_eval.py`
+- `eval/external/longmemeval/run_longmemeval_oracle.py`
+- `eval/external/longmemeval/run_longmemeval_s_retrieval_v2.py`
+- `eval/large_live_retrieval_eval.py`
+- `eval/layer3/run_layer3_eval.py`
+- `eval/legacy_query/__init__.py`
+- `eval/legacy_query/query_planner.py`
+- `eval/legacy_query/query_route_features.py`
+- `eval/p4_query_routing_eval.py`
+- `eval/resume_memory_system_benchmark.py`
+- `eval/run_massive_memory_benchmark.py`
+- `tests/test_ask_v2_workflow.py`
+- `tests/test_evidence_resolver.py`
+- `tests/test_layer3_cycle1_repair.py`
+- `tests/test_layer3_stage0_evaluator.py`
+- `tests/test_layer3_stage1_evidence_bundle.py`
+- `tests/test_layer3_stage2_seed_vectors.py`
+- `tests/test_layer3_stage3_answer_decision.py`
+- `tests/test_layer3_stage6_conflict_contract.py`
+- `tests/test_layer3_stage7_structured_claims.py`
+- `tests/test_layer3_v2_evidence_exposure.py`
+- `tests/test_layer3_v2_history_claim_groups.py`
+- `tests/test_layer3_v2_mixed_language.py`
+- `tests/test_layer3_v2_no_answer_gate.py`
+- `tests/test_longmemeval_v2_resilience.py`
+- `tests/test_note_reranker.py`
+- `tests/test_query_route_features.py`
+
+### 删除的旧接口和辅助函数
+
+`_answer_is_no_answer`, `_candidate_topic_text`, `_clarification_answer`, `_conflict_answer`, `_evidence_identity_key`, `_fuse_memory_results`, `_item_query_overlap`, `_mixed_language_query_rewrites`, `_parse_list_limit`, `_query_ambiguous_reference`, `_query_conflict_intent`, `_query_current_intent`, `_query_history_intent`, `_query_requested_attribute`, `_relevant_evidence_items`, `_selected_evidence_answer`, `_stale_history_fallback`, `_supported_claims_from_bundle`, `_timeline_claim_groups`, `_topic_compatible`, `answer_question_result`, `decide_answer`, `get_note_for_evidence`, `parse_list_constraints`
+
+### 环境与进程
+
+- 两套 `.env` 清理 ASK V2、旧意图开关、旧复杂度／分解／改写开关；继续保留现用意图模型超时、整理屏障和记忆写入配置。环境配置不入库。
+- 当前飞书接收进程实际为 PID 26800，已停止；relay 中的 23467 是旧 PID。`local_services.py` 已删除 receiver 启动项。
+- 18120 的旧控制台确认为 PID 5206，已停止。当前控制台仍为 18080。
+- 自动记忆整理继续关闭。

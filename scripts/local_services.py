@@ -42,7 +42,6 @@ def roles(profile, env):
         'scheduler': [python, '-m', 'apps.scheduler'],
         'api': [python, '-m', 'uvicorn', 'apps.api:app', '--host', env.get('SUIXINJI_API_HOST', '127.0.0.1'),
                 '--port', env.get('SUIXINJI_API_PORT', '18000')],
-        'receiver': [python, '-m', 'bot.feishu_bot'],
     }
     for role in ('ingest', 'query', 'summary', 'memory', 'memory_embedding', 'semantic_profile_projection', 'enrichment', 'delivery'):
         result['worker-' + role.replace('_', '-')] = [python, '-m', 'apps.worker', role]
@@ -77,9 +76,6 @@ def manage(profile, action):
                 path.unlink(missing_ok=True)
         elif not running:
             role_env = {**env, 'SUIXINJI_PROCESS_ROLE': 'api' if role == 'console' else role}
-            if role == 'receiver' and env.get('FEISHU_PROXY_URL'):
-                role_env.update(HTTP_PROXY=env['FEISHU_PROXY_URL'], HTTPS_PROXY=env['FEISHU_PROXY_URL'],
-                                NO_PROXY='127.0.0.1,localhost,::1')
             with (log_dir / (role + '.log')).open('ab') as log:
                 proc = subprocess.Popen(command, cwd=directory, env=role_env,
                                         stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)

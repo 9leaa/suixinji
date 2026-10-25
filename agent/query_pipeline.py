@@ -6,6 +6,7 @@ import shlex
 
 from agent.query_intent import classify_query_intent, route_for_intent
 from core import settings
+from core.sensitive import mentions_sensitive_topic
 from core.answer_grounding import identity_for_run
 from core.lifecycle import traced
 from memory.trace import add_step, finish_trace, start_trace
@@ -163,16 +164,9 @@ def answer(state, max_steps):
     if not question:
         add_step(state.trace, "ask_precheck", reason="empty_question")
         return finish(state, "你想问什么？可以这样发：/ask 上次说的那件事是什么", "empty_question")
-    if qa.mentions_sensitive_topic(question):
+    if mentions_sensitive_topic(question):
         add_step(state.trace, "ask_precheck", reason="sensitive_topic")
         return finish(state, "为保护安全，随心记不会保存或检索密码、密钥、令牌、身份证号、银行卡号等敏感凭据。", "sensitive_query_blocked")
-    if settings.ASK_V2_SHADOW:
-        from agent.ask_workflow import build_shadow_plan
-        try:
-            shadow = build_shadow_plan(question, hook_context=state.context)
-            add_step(state.trace, "ask_plan_generated", status="partial", output_summary={"shadow": True, "unit_count": len(shadow.units), "answer_mode": shadow.answer_mode, "intents": [unit.intent for unit in shadow.units]}, reason="ask_v2_shadow")
-        except Exception as error:
-            add_step(state.trace, "ask_plan_generated", status="partial", error=type(error).__name__, reason="ask_v2_shadow_failed")
     route = exact_route(question)
     add_step(state.trace, "ask_precheck", reason="explicit_filter" if route else "not_intercepted")
     if route:

@@ -9,8 +9,6 @@ def _record(**fields):
     return SimpleNamespace(to_dict=lambda: dict(fields))
 
 
-def test_stage5_parser_retains_three_item_limit():
-    assert query_agent.parse_list_constraints("列出我当前三个项目的状态。")["limit"] == 3
 
 
 def test_stage5_list_tasks_prefers_complete_current_items_and_dedupes(monkeypatch):
@@ -45,13 +43,3 @@ def test_stage5_list_recent_episodes_orders_by_business_time(monkeypatch):
     rows = query_agent.list_recent_episodes("space-1", limit=2)
 
     assert [row["id"] for row in rows] == ["m1", "m2"]
-
-
-def test_stage5_parser_and_profile_slots_are_structured(monkeypatch):
-    constraints = query_agent.parse_list_constraints("列出当前两个项目的状态")
-    assert constraints == {"limit": 2, "memory_type": "task", "status": None, "recent": False}
-
-    rows = {"slots": {"task": [{"id": "m1", "memory_type": "task", "content": "项目:todo"}]}}
-    assert query_agent._result_ids(rows) == ["m1"]
-    bundle = query_agent._build_evidence_bundle([], [{"tool": "profile_summary", "result": rows}])
-    assert [item.id for item in bundle.items] == ["m1"]

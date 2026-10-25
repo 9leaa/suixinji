@@ -374,23 +374,8 @@ def test_task_model_route_uses_task_status_search():
     assert route["action"] == "task_status_search"
 
 
-def test_unmatched_fallback_remains_note_lookup():
-    from agent import ask_planner
-    plan = ask_planner.deterministic_fallback_plan("自然语言问题")
-    assert plan.units[0].intent == "note_lookup"
-    assert plan.units[0].memory_type is None
 
 
-def test_variant_fusion_keeps_original_and_accepts_secondary_lane():
-    from agent.ask_executor import _merge_records
-
-    primary = [{"id": f"primary-{index}"} for index in range(8)]
-    secondary = [{"id": f"secondary-{index}"} for index in range(3)]
-    merged = _merge_records([primary, secondary], limit=8)
-    ids = [item["id"] for item in merged]
-
-    assert ids[:4] == [f"primary-{index}" for index in range(4)]
-    assert "secondary-0" in ids
 
 
 def test_query_spec_projects_task_family_without_authorizing_updates():
