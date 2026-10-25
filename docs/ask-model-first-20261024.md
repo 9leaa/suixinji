@@ -109,3 +109,12 @@
 - 当前飞书接收进程实际为 PID 26800，已停止；relay 中的 23467 是旧 PID。`local_services.py` 已删除 receiver 启动项。
 - 18120 的旧控制台确认为 PID 5206，已停止。当前控制台仍为 18080。
 - 自动记忆整理继续关闭。
+
+### 最终验证与部署状态
+
+- 代码提交：`ea98e83`，已重启本机 production 和 test 服务加载；并非仅重启测试环境。现在共 15 个服务正常运行，不含飞书 receiver。
+- 全量测试：806 passed、38 skipped、5 warnings；数量下降来自删除旧流程专属测试。已跟踪 Python 文件 Ruff、控制台 JavaScript 语法及 diff 空白检查均通过。
+- 控制台真实请求 `f3c908daafa64d1ab1ed28da057edf31`：查询“我啥时候开始不喜欢喝牛奶的”，状态 completed，`query_flow=model_first`；1 次意图分类、2 次模型结构化生成（分类＋回答）、0 个 V2／影子节点。正确回答“12岁之后”，引用牛奶卡片，未触发答案降级。
+- API `/health` 返回 ok，18080 控制台 HTTP 200；确认飞书接收进程数为 0，18120 无监听。
+- 验收使用临时账号会话，验证后已撤销；未更改原消息和原运行记录。证据位于 `output/ask-model-first/single-pipeline-smoke.json`。
+- 工作区原有未跟踪评测草稿和结果未纳入此提交；本次清理清单针对已跟踪旧实现及相关测试／执行脚本。
