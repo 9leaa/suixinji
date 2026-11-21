@@ -2,6 +2,7 @@
 // Context always follows the inspected run, never the message compose form.
 function currentSpace(){return state.section==='consolidation'?state.consolidationSpace:state.run?.space_id||$('#space').value}
 function businessNode(n){
+ if(isQueryFlowNode(n))return true;
  if(n.status==='error'||n.status==='failed'||n.status==='interrupted')return true;
  if(n.metadata_json?.snapshot)return true;
  if(n.kind==='memory'&&/关联检索|校验|合并决策|任务清单/.test(n.name))return false;

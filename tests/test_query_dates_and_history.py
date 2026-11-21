@@ -77,3 +77,40 @@ def test_date_interpretation_required_and_traced():
     assert pipeline.accept_answer(state,data) is None
     assert pipeline.accept_answer(state,{**data,'interpretation':'recorded'})
     assert any(step['step']=='query_date_interpretation' for step in state.trace['steps'])
+
+
+def test_history_filter_trace_explains_actual_rejection(monkeypatch):
+    question = '官网登录的问题从开始到修好经历了什么？'
+    rows = [{'id': 'v1', 'memory_id': 'login', 'memory_type': 'task',
+             'content': '用户；修好官网登录的问题；待办；10月30日前要修好官网登录的问题，还没开始做。'}]
+    monkeypatch.setattr(qa, '_run_tool', lambda *a, **k: rows)
+    state = pipeline.AskState('s', question, None, {'steps': []})
+    assert pipeline.run_tool(state, {'action': 'search_tasks', 'args': {'view': 'timeline'}}, 'primary') == []
+    step = next(s for s in state.trace['steps'] if s['step'] == 'task_timeline_identity_checked')
+    result = step['output_summary']
+    assert result['input_count'] == 1 and result['output_count'] == 0
+    decision = result['decisions'][0]
+    assert decision['memory_id'] == 'login'
+    assert decision['anchor'] == '官网登录问题从开始到修好'
+    assert decision['overlap'] == .3 and decision['threshold'] == .45
+    assert decision['score_fallback_eligible'] is False
+
+
+def test_history_trace_distinguishes_gate_from_rank_selection(monkeypatch):
+    from core import lifecycle
+    events = []
+    monkeypatch.setattr(lifecycle, 'event', lambda name, **kw: events.append((name, kw.get('output'))))
+    monkeypatch.setattr(qa.settings, 'FACT_MEMORY_ENABLED', False)
+    hits = [{'id': ident, 'content': content, 'score': score} for ident, content, score in
+            [('unrelated', '厨房收纳盒', .95), ('lower', '登录修复', .6), ('selected', '登录修复', .9)]]
+    monkeypatch.setattr(qa, '_memory_search_compat', lambda *a, **k: hits)
+    monkeypatch.setattr(qa, 'get_memory', lambda ident: SimpleNamespace(space_id='s', memory_key_version='legacy',
+        to_dict=lambda: {'id': ident, 'memory_type': 'task', 'versions': [{'id': ident+'-v1', 'content': '登录修复'}]}))
+    result = qa.memory_history('s', '登录修复')
+    assert result[0]['memory_id'] == 'selected'
+    decisions = next(data['decisions'] for name, data in events if name == 'history_candidates_selected')
+    assert decisions[0]['reason'] == '词法重合度低于 0.12'
+    assert '排序未进入首条' in decisions[1]['reason']
+    assert decisions[2]['accepted']
+    expanded = next(data for name, data in events if name == 'history_versions_expanded')
+    assert expanded['records'][0]['memory_id'] == 'selected'

@@ -1125,6 +1125,7 @@ def memory_history(
         fact_history = [{**hit, "history": True, "fact_history": True}
                         for hit in hits if str(hit.get("id", "")).startswith(("fact_", "fm_"))]
     timelines: list[dict[str, Any]] = []
+    history_decisions = []
     preference_history = []
     for hit in hits:
         memory_id = str(hit.get("memory_id") or hit.get("id") or "")
@@ -1159,6 +1160,10 @@ def memory_history(
                     "sources": sources,
                 })
             continue
+        history_decisions.append({"id": memory_id, "content": hit.get("content"), "overlap": overlap,
+                                  "score": float(hit.get("score") or 0.0), "threshold": 0.12,
+                                  "accepted": not query_terms or overlap >= 0.12,
+                                  "reason": "词法重合度通过" if not query_terms or overlap >= 0.12 else "词法重合度低于 0.12"})
         if query_terms and overlap < 0.12:
             continue
         timeline = record.to_dict()
@@ -1174,6 +1179,14 @@ def memory_history(
         ),
         reverse=True,
     )
+    selected_ids = {timeline["id"] for timeline in timelines[:1]}
+    for decision in history_decisions:
+        if decision["accepted"]:
+            decision["accepted"] = decision["id"] in selected_ids
+            decision["reason"] = "按检索分数、版本数、词法重合度、更新时间排序，选中首条" if decision["accepted"] else "通过门槛但排序未进入首条；不代表模型判断无关"
+    event("history_candidates_selected", inputs={"query": query}, output={"decisions": history_decisions,
+          "input_count": len(history_decisions), "output_count": len(selected_ids),
+          "method": "固定规则筛选及排序，只展开排名首条普通记忆的版本链"})
     if timelines:
         timelines = timelines[:1]
     rows: list[dict[str, Any]] = []
@@ -1187,6 +1200,9 @@ def memory_history(
             item["history"] = True
             item["sources"] = timeline.get("sources") or []
             rows.append(item)
+    event("history_versions_expanded", output={"memory_ids": sorted(selected_ids), "records": rows,
+          "input_count": len(timelines), "output_count": len(rows), "returned_count": min(limit, len(preference_history) + len(fact_history) + len(rows)),
+          "method": "读取选中记忆的历史版本；展开结果还需经过后续过滤", "limit": limit})
     preference_history.sort(key=lambda row: (row.get("message_time") or "", row["id"]))
     return (preference_history + fact_history + rows)[:limit]
 

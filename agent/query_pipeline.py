@@ -62,10 +62,16 @@ def run_tool(state, route, stage):
     result = qa._run_tool(state.space_id, action, args, trace=state.trace, hook_context=state.context)
     rows = qa._evidence_items(result)
     if action == "search_tasks" and args.get("view") == "timeline":
-        from memory.service import _task_status_hit_is_relevant, _task_status_query_anchor
+        from memory.service import _task_status_relevance_decision, _task_status_query_anchor
         anchor = _task_status_query_anchor(state.question)
-        accepted = [row for row in rows if row.get("memory_type") == "task" and _task_status_hit_is_relevant(row, query=state.question, anchor=anchor)]
-        add_step(state.trace, "task_timeline_identity_checked", output_summary={"accepted_ids": qa._result_ids(accepted), "rejected_ids": qa._result_ids([row for row in rows if row not in accepted])})
+        decisions = [{"id": row.get("id"), "memory_id": row.get("memory_id"), "content": row.get("content"),
+                      **(_task_status_relevance_decision(row, query=state.question, anchor=anchor)
+                         if row.get("memory_type") == "task" else {"accepted": False, "reason": "不是任务类型"})} for row in rows]
+        accepted = [row for row, decision in zip(rows, decisions) if decision["accepted"]]
+        add_step(state.trace, "task_timeline_identity_checked", input_summary={"query": state.question}, output_summary={
+            "accepted_ids": qa._result_ids(accepted), "rejected_ids": [d["id"] for d in decisions if not d["accepted"]],
+            "input_count": len(rows), "output_count": len(accepted), "decisions": decisions,
+            "method": "固定规则，不调用模型；主题连续匹配或文字重合度 ≥ 0.45；无主题时检索分数 ≥ 0.62"})
         rows = result = accepted
     if args.get("date_range") and action != "list_tasks" and any(row.get("memory_type") == "task" for row in rows):
         from agent.query_dates import task_dates, task_date_matches
@@ -304,7 +310,7 @@ def answer(state, max_steps):
             barrier = qa.wait_for_memory_barrier(state.space_id)
             add_step(state.trace, "memory_watermark_barrier", output_summary=barrier)
         rows = run_tool(state, route["fallback"], "fallback")
-    add_step(state.trace, "evidence_supplement", output_summary={"executed": fallback, "result_count": len(rows)}, reason="empty_primary" if fallback else "not_needed")
+    add_step(state.trace, "evidence_supplement", output_summary={"executed": fallback, "result_count": len(rows), "method": "主检索过滤后为空才触发备用检索", "fallback_tool": route.get("fallback", {}).get("action")}, reason="empty_primary" if fallback else "not_needed")
     answer_text = None
     source = "model_first_synthesis"
     if not rows and provisional and barrier.get("status") == "timeout":

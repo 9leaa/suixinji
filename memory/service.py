@@ -811,10 +811,10 @@ def _memory_identity_text(item: dict[str, Any]) -> str:
     return normalize_content(" ".join(str(value or "") for value in values))
 
 
-def _task_status_hit_is_relevant(item: dict[str, Any], *, query: str, anchor: str) -> bool:
+def _task_status_relevance_decision(item: dict[str, Any], *, query: str, anchor: str) -> dict[str, Any]:
     identity = _memory_identity_text(item)
     if anchor and anchor in identity:
-        return True
+        return {"accepted": True, "reason": "主题连续匹配", "anchor": anchor, "anchor_match": True, "threshold": 0.45}
     # Inserted modifiers are common in natural language: a user may ask for
     # “潜水资格证结业考核”, while the evidence says “潜水资格证线下结业考核”.
     # A contiguous-substring gate rejects that valid evidence. Reuse the same
@@ -834,10 +834,17 @@ def _task_status_hit_is_relevant(item: dict[str, Any], *, query: str, anchor: st
         default=0.0,
     )
     if overlap >= 0.45:
-        return True
+        return {"accepted": True, "reason": "文字重合度达到门槛", "anchor": anchor, "anchor_match": False, "overlap": overlap, "threshold": 0.45}
     # A type-filtered vector score around the global threshold is often a
     # generic completed task, not evidence for the user's named topic.
-    return not anchor and float(item.get("score") or 0.0) >= 0.62
+    accepted = not anchor and float(item.get("score") or 0.0) >= 0.62
+    return {"accepted": accepted, "reason": "无主题且检索分数达到门槛" if accepted else "主题未连续匹配，文字重合度不足，分数兜底未通过",
+            "anchor": anchor, "anchor_match": False, "overlap": overlap, "threshold": 0.45,
+            "score_fallback_eligible": not bool(anchor), "score": item.get("score"), "score_threshold": 0.62}
+
+
+def _task_status_hit_is_relevant(item: dict[str, Any], *, query: str, anchor: str) -> bool:
+    return _task_status_relevance_decision(item, query=query, anchor=anchor)["accepted"]
 
 
 def task_status_search(
