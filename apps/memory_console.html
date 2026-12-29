@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>随心记 · 记忆可观测与数据飞轮工作台</title>
+  <link rel="stylesheet" href="/static/console.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">记</div>
+      <div>
+        <h1>记忆引擎可观测与数据飞轮 Studio</h1>
+        <p>PG+pgvector 海量测试库 · Langfuse 瀑布流 · Mem0/Zep 溯源图谱 · Braintrust 飞轮对比台</p>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="workbench" onclick="switchTab('workbench')">交互与 Trace 瀑布流</button>
+      <button class="nav-tab" data-tab="graph" onclick="switchTab('graph')">记忆图谱与时间轴</button>
+      <button class="nav-tab" data-tab="flywheel" onclick="switchTab('flywheel')">数据飞轮与实验对比</button>
+      <button class="nav-tab" data-tab="tasks" onclick="switchTab('tasks')">动态四象限时间旅行</button>
+    </nav>
+    <div class="top-controls">
+      <select id="spaceSelect" class="space-select" onchange="onSpaceChange()" title="切换测试空间"></select>
+      <button class="btn" onclick="refreshAll()">刷新</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">当前测试库原话</div><div class="kpi-value" id="kpiNotes">0</div><div class="kpi-sub">支持修订与局部脱敏</div></div>
+      <div class="kpi-card"><div class="kpi-label">活跃结构化记忆卡</div><div class="kpi-value" id="kpiMemories">0</div><div class="kpi-sub">每条均绑原文证据</div></div>
+      <div class="kpi-card"><div class="kpi-label">空间同步水位</div><div class="kpi-value" id="kpiWatermark">0 / 0</div><div class="kpi-sub" id="kpiWatermarkSub">加载中…</div></div>
+      <div class="kpi-card"><div class="kpi-label">在线神经引擎</div><div class="kpi-value" id="kpiEmbed">—</div><div class="kpi-sub" id="kpiEmbedSub">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">本次会话 Trace</div><div class="kpi-value" id="kpiTraces">0</div><div class="kpi-sub">全阶段点击可回放</div></div>
+    </section>
+
+    <!-- Tab 1: 交互沙盒 + Langfuse/Phoenix 双栏 Trace 瀑布流 -->
+    <section id="view-workbench" class="grid-workbench">
+      <div>
+        <div class="card">
+          <div class="card-head"><div><h2 class="card-title">向海量测试库提问（实时体验神经精排）</h2><p class="card-desc">点下方推荐难例或自由提问，可实时开关精排/调阈值并做 👍/👎 飞轮标注</p></div></div>
+          <div class="row">
+            <input id="askInput" class="input" style="flex:1" placeholder="自由提问，如：我最新履历放哪了？做模块去除对照时用的是哪个骨干？" onkeydown="if(event.key==='Enter')submitAsk()" />
+            <button class="btn btn-primary" onclick="submitAsk()">检索观测</button>
+          </div>
+          <div class="row" style="margin-top:8px;font-size:12px;color:var(--muted)">
+            <label class="row" style="gap:4px;cursor:pointer"><input type="checkbox" id="askRerankToggle" checked /> 开启 Cross-Encoder 精排</label>
+            <span style="margin-left:auto">拒答门控阈值：<strong id="askAbstainVal">0.28</strong></span>
+            <input type="range" id="askAbstainSlider" min="0.05" max="0.70" step="0.02" value="0.28" style="width:92px" oninput="$('askAbstainVal').textContent=this.value" />
+          </div>
+          <div id="promptChipsBox" class="row" style="margin-top:8px;gap:5px"></div>
+          <div id="askAnswerBox" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h2 class="card-title">写入新原话（体验实时演化）</h2></div></div>
+          <textarea id="noteInput" rows="2" placeholder="输入任意事实、偏好或待办，测试实时落库与因果演化…"></textarea>
+          <div class="row" style="margin-top:7px">
+            <input id="noteEventTime" class="input" style="flex:1" placeholder="可选 event_time，如 2022-05-01T10:00:00+08:00" />
+            <button class="btn btn-primary" onclick="submitNote()">写入并追踪</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">测试库数据浏览</h2>
+            <input id="browserSearchInput" class="input" style="width:170px;padding:4px 8px;font-size:12px" placeholder="关键词过滤记忆/原话…" oninput="filterBrowserList()" />
+          </div>
+          <div class="row" style="justify-content:space-between;margin-bottom:6px"><strong style="font-size:12.5px">记忆卡</strong><span id="memoriesCountPill" class="pill">0</span></div>
+          <div id="memoriesList" class="list scroll-box" style="max-height:220px;margin-bottom:12px"></div>
+          <div class="row" style="justify-content:space-between;margin-bottom:6px"><strong style="font-size:12.5px">原始记录（原话证据）</strong><span id="notesCountPill" class="pill">0</span></div>
+          <div id="notesList" class="list scroll-box" style="max-height:220px"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">Langfuse / Phoenix 风格双栏 Trace 瀑布流与审查台</h2><p class="card-desc">左：阶段时间轴 Gantt 瀑布（点击切换 Span） · 右：精排升降位斜率图 + 相关性进度条 + 原始 JSON</p></div>
+          </div>
+          <div class="grid-waterfall">
+            <div id="waterfallList" class="list"></div>
+            <div id="spanInspector" class="inspector-pane"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2 class="card-title">操作轨迹回放</h2><span class="pill">点击任意轨迹还原全阶段</span></div>
+          <div id="traceHistoryList" class="list scroll-box" style="max-height:200px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Mem0 / Zep 风格记忆溯源图谱与双时间轴 -->
+    <section id="view-graph" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div><h2 class="card-title">Mem0 / Zep 风格 · 记忆溯源关系图谱</h2><p class="card-desc">点击任意节点高亮「主题标签 ↔ 结构化记忆卡 ↔ 原话证据」完整链路</p></div>
+          <div class="row">
+            <span id="graphStatsPill" class="pill pill-blue">—</span>
+            <select id="graphTypeFilter" class="input" style="width:130px;padding:5px 8px" onchange="loadMemoryGraph()">
+              <option value="">全部记忆类型</option>
+              <option value="semantic">事实 (semantic)</option>
+              <option value="preference">偏好 (preference)</option>
+              <option value="task">待办 (task)</option>
+              <option value="episodic">经历 (episodic)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-workbench" style="grid-template-columns:minmax(0,1fr) 340px">
+          <div id="graphCanvas" class="graph-svg-wrap"></div>
+          <div id="graphNodeInspector" class="inspector-pane"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2 class="card-title">双时间演变轴（Bi-Temporal Timeline：现实发生时间 vs 系统入库时间）</h2></div></div>
+        <div id="biTemporalList" class="list scroll-box"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Braintrust / NeMo 风格数据飞轮与实验对比台 -->
+    <section id="view-flywheel" class="hidden">
+      <div id="flywheelSummary" class="kpi-grid"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><div><h2 class="card-title">多轮迭代跃升曲线（Iter 0 → Iter 5）</h2><p class="card-desc">中文盲测常/难集 + 国际公开榜单 LoCoMo-10 & LongMemEval-S</p></div></div>
+          <div id="flywheelChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2 class="card-title">⚡ 在线可运行飞轮调参实验室（Live Playground）</h2><p class="card-desc">实时调整检索/精排/拒答参数，在 PG 测试库跑一轮真实实验并直接对比 Diff</p></div></div>
+          <div class="list">
+            <div class="row"><input id="liveExpName" class="input" style="flex:1" value="在线实验 · 高敏精排测试" /><select id="liveExpSpace" class="input" style="flex:1"></select></div>
+            <div class="row" style="font-size:12.5px">
+              <label class="row" style="gap:5px"><input type="checkbox" id="liveExpRerank" checked /> 启用 Cross-Encoder 精排</label>
+              <span>Top-K：<input id="liveExpTopK" type="number" min="3" max="15" value="8" style="width:54px;padding:3px 6px;border:1px solid var(--border);border-radius:6px" /></span>
+            </div>
+            <div class="row" style="font-size:12px;color:var(--muted)">
+              <span>精排过滤阈值 <strong id="liveMinPVal">0.01</strong></span>
+              <input type="range" id="liveExpMinProb" min="0.00" max="0.30" step="0.01" value="0.01" style="flex:1" oninput="$('liveMinPVal').textContent=this.value" />
+              <span>拒答门控 <strong id="liveAbsVal">0.35</strong></span>
+              <input type="range" id="liveExpAbstain" min="0.05" max="0.70" step="0.02" value="0.35" style="flex:1" oninput="$('liveAbsVal').textContent=this.value" />
+            </div>
+            <button id="btnRunLiveExp" class="btn btn-emerald" onclick="runLiveExperimentNow()">⚡ 立即在线跑一轮飞轮实验</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><h2 class="card-title">Braintrust 风格 · 实验 A vs B 并排对比 Diff 与错误根因热力图</h2><p class="card-desc">逐题对比修复成功（Wins）、退化（Regressions）与顽固错题，点任意题直达沙盒复现</p></div>
+          <div class="row">
+            <span style="font-size:12px;color:var(--muted)">基线 A：</span><select id="diffExpA" class="input" style="width:220px;padding:5px 8px" onchange="loadExperimentDiff()"></select>
+            <span style="font-size:12px;color:var(--muted)">对比 B：</span><select id="diffExpB" class="input" style="width:220px;padding:5px 8px" onchange="loadExperimentDiff()"></select>
+          </div>
+        </div>
+        <div id="diffScorecards" class="diff-score-grid"></div>
+        <div class="grid-2">
+          <div>
+            <strong style="font-size:12.5px;display:block;margin-bottom:6px">实验 B 错误根因热力矩阵（问题类别 × 失败阶段）</strong>
+            <div id="errorHeatmapBox" style="margin-bottom:14px"></div>
+            <strong style="font-size:12.5px;display:block;margin-bottom:6px">人工在线反馈沉淀的黄金难例集（Online → Offline Flywheel）</strong>
+            <div id="humanFeedbackBox" class="list scroll-box" style="max-height:220px"></div>
+          </div>
+          <div>
+            <strong style="font-size:12.5px;display:block;margin-bottom:6px">逐题 Diff 明细（退化 / 顽固难例 / 修复成功）</strong>
+            <div id="diffCasesBox" class="list scroll-box" style="max-height:380px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 动态四象限待办时间旅行 -->
+    <section id="view-tasks" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div><h2 class="card-title">动态四象限待办矩阵 · <code>as_of</code> 时间旅行模拟器</h2><p class="card-desc" id="asOfHint">切换模拟日期，亲眼观察临近截止的任务自动升舱进入 Q1 紧急象限</p></div>
+          <div class="row">
+            <input type="date" id="asOfDateInput" class="input" style="width:160px;padding:5px 8px" onchange="refreshTasksWithAsOf()" />
+            <button class="btn btn-sm" onclick="$('asOfDateInput').value='';refreshTasksWithAsOf()">回到今天</button>
+          </div>
+        </div>
+        <div id="quadrantsGrid" class="quad-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 版本历史弹窗 -->
+  <div id="historyModal" class="modal-backdrop hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="modal-box">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 id="modalTitle" style="margin:0">版本演变历史</h3><button class="btn btn-sm" onclick="$('historyModal').classList.add('hidden')">关闭</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 人工反馈标注弹窗 (Online-to-Offline Data Flywheel) -->
+  <div id="feedbackModal" class="modal-backdrop hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="modal-box">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">👎 标记失败并沉淀至飞轮黄金难例库</h3><button class="btn btn-sm" onclick="$('feedbackModal').classList.add('hidden')">取消</button></div>
+      <div class="item-box" style="margin-bottom:10px;font-size:12.5px"><strong>问题：</strong><span id="fbQuestion"></span></div>
+      <div class="list">
+        <label style="font-size:12px;font-weight:600">失败根因分类</label>
+        <select id="fbType" class="input">
+          <option value="recall_miss">召回漏检（压根没搜出来）</option>
+          <option value="rerank_drop">精排压低（搜出来了但排在后面）</option>
+          <option value="unanswerable_false_positive">无答案幻觉（没记过却瞎回答）</option>
+          <option value="gate_over_abstain">门控误拒（明明有证据却拒答）</option>
+          <option value="temporal_error">时间/历史版本错乱</option>
+        </select>
+        <label style="font-size:12px;font-weight:600">期望正确答案或应命中的关键原话</label>
+        <textarea id="fbExpected" rows="2" placeholder="填你期望系统回答的内容或关键线索…"></textarea>
+        <label style="font-size:12px;font-weight:600">备注说明（可选）</label>
+        <input id="fbNotes" class="input" placeholder="如：属于同义词改写 / 干扰项太强" />
+        <button class="btn btn-primary" onclick="saveNegativeFeedback()">保存至黄金难例数据集</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/console_core.js"></script>
+  <script src="/static/console_waterfall.js"></script>
+  <script src="/static/console_graph.js"></script>
+  <script src="/static/console_flywheel.js"></script>
+  <script>window.addEventListener("DOMContentLoaded", initApp);</script>
+</body>
+</html>

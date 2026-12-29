@@ -37,6 +37,7 @@ from memory.models import (
     MemoryRelation,
     MemorySource,
     MemoryVersion,
+    VersionConflictError,
     memory_key_for,
     new_id,
     normalize_content,
@@ -381,6 +382,95 @@ def _init_db(db_path: str | Path | None = None) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_memory_traces_space
             ON memory_traces(space_id, finished_at);
+
+            CREATE TABLE IF NOT EXISTS raw_notes (
+                note_id TEXT PRIMARY KEY,
+                space_id TEXT NOT NULL,
+                user_id TEXT NOT NULL DEFAULT 'owner',
+                content TEXT NOT NULL,
+                source_type TEXT NOT NULL DEFAULT 'cli',
+                revision INTEGER NOT NULL DEFAULT 1,
+                sequence_no INTEGER NOT NULL DEFAULT 0,
+                is_forgotten INTEGER NOT NULL DEFAULT 0,
+                forgotten_spans_json TEXT NOT NULL DEFAULT '[]',
+                event_time TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_raw_notes_space_time
+            ON raw_notes(space_id, is_forgotten, created_at DESC);
+
+            CREATE INDEX IF NOT EXISTS idx_raw_notes_space_seq
+            ON raw_notes(space_id, sequence_no);
+
+            CREATE VIRTUAL TABLE IF NOT EXISTS notes_fts USING fts5(
+                note_id UNINDEXED,
+                space_id UNINDEXED,
+                segmented_text
+            );
+
+            CREATE VIRTUAL TABLE IF NOT EXISTS memories_fts USING fts5(
+                memory_id UNINDEXED,
+                space_id UNINDEXED,
+                memory_type UNINDEXED,
+                segmented_title,
+                segmented_body
+            );
+
+            CREATE TABLE IF NOT EXISTS vector_records (
+                collection TEXT NOT NULL,
+                doc_id TEXT NOT NULL,
+                space_id TEXT NOT NULL,
+                vector_json TEXT NOT NULL,
+                norm REAL NOT NULL,
+                metadata_json TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                PRIMARY KEY (collection, doc_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_vector_records_filter
+            ON vector_records(collection, space_id);
+
+            CREATE TABLE IF NOT EXISTS ingest_jobs (
+                job_id TEXT PRIMARY KEY,
+                space_id TEXT NOT NULL,
+                note_id TEXT NOT NULL,
+                sequence_no INTEGER NOT NULL DEFAULT 0,
+                actor_id TEXT NOT NULL DEFAULT 'owner',
+                idempotency_key TEXT NOT NULL DEFAULT '',
+                status TEXT NOT NULL DEFAULT 'queued',
+                attempts INTEGER NOT NULL DEFAULT 0,
+                error_message TEXT NOT NULL DEFAULT '',
+                result_json TEXT NOT NULL DEFAULT '{}',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_ingest_jobs_status_space
+            ON ingest_jobs(status, space_id, sequence_no ASC, created_at ASC);
+
+            CREATE INDEX IF NOT EXISTS idx_ingest_jobs_note
+            ON ingest_jobs(space_id, note_id);
+
+            CREATE TABLE IF NOT EXISTS space_watermarks (
+                space_id TEXT PRIMARY KEY,
+                last_sequence_no INTEGER NOT NULL DEFAULT 0,
+                note_watermark INTEGER NOT NULL DEFAULT 0,
+                memory_watermark INTEGER NOT NULL DEFAULT 0,
+                memory_gap_sequence_no INTEGER,
+                failed_note_ids_json TEXT NOT NULL DEFAULT '[]',
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS idempotency_records (
+                space_id TEXT NOT NULL,
+                idempotency_key TEXT NOT NULL,
+                record_id TEXT NOT NULL,
+                result_json TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                PRIMARY KEY (space_id, idempotency_key)
+            );
             """
         )
         _ensure_column(conn, "memories", "subject", "TEXT")
@@ -388,16 +478,31 @@ def _init_db(db_path: str | Path | None = None) -> None:
         _ensure_column(conn, "memories", "object_value", "TEXT")
         _ensure_column(conn, "memories", "memory_key", "TEXT")
         _ensure_column(conn, "memories", "memory_key_version", "TEXT NOT NULL DEFAULT 'memory-key-v2'")
+        _ensure_column(conn, "memories", "title", "TEXT")
+        _ensure_column(conn, "memories", "event_time", "TEXT")
+        _ensure_column(conn, "memories", "user_locked", "INTEGER NOT NULL DEFAULT 0")
+        _ensure_column(conn, "memories", "assertion_kind", "TEXT NOT NULL DEFAULT 'stated'")
+        _ensure_column(conn, "memories", "permalink", "TEXT")
+        _ensure_column(conn, "memories", "tags_json", "TEXT NOT NULL DEFAULT '[]'")
+        _ensure_column(conn, "memories", "rejected_inferences_json", "TEXT NOT NULL DEFAULT '[]'")
         conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS ix_preference_card_identity ON memories(space_id,memory_key) WHERE memory_key_version = 'preference-card-v1'")
         _ensure_column(conn, "memories", "polarity", "TEXT")
         _ensure_column(conn, "memories", "scope_json", "TEXT NOT NULL DEFAULT '{}'")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_memories_space_key_status ON memories(space_id, memory_key, status)")
         _ensure_column(conn, "memories", "last_confirmed_at", "TEXT")
+        _ensure_column(conn, "memory_sources", "note_revision", "INTEGER NOT NULL DEFAULT 1")
+        _ensure_column(conn, "memory_sources", "quote", "TEXT NOT NULL DEFAULT ''")
         _ensure_column(conn, "memory_versions", "task_status", "TEXT")
         _ensure_column(conn, "memory_versions", "confidence", "REAL")
         _ensure_column(conn, "memory_versions", "importance", "REAL")
         _ensure_column(conn, "memory_versions", "valid_from", "TEXT")
         _ensure_column(conn, "memory_versions", "valid_until", "TEXT")
+        _ensure_column(conn, "memory_versions", "title", "TEXT")
+        _ensure_column(conn, "memory_versions", "payload_json", "TEXT NOT NULL DEFAULT '{}'")
+        _ensure_column(conn, "memory_versions", "assertion_kind", "TEXT NOT NULL DEFAULT 'stated'")
+        _ensure_column(conn, "memory_versions", "actor_id", "TEXT NOT NULL DEFAULT 'owner'")
+        _ensure_column(conn, "memory_versions", "origin", "TEXT NOT NULL DEFAULT 'system'")
+        _ensure_column(conn, "memory_versions", "evidences_json", "TEXT NOT NULL DEFAULT '[]'")
         _ensure_column(conn, "memory_decisions", "policy_version", "TEXT NOT NULL DEFAULT 'memory-policy-v1'")
         _ensure_column(conn, "memory_decisions", "adjudicator_version", "TEXT NOT NULL DEFAULT 'memory-adjudicator-v1'")
         _ensure_column(conn, "memory_decisions", "model", "TEXT")
@@ -456,6 +561,10 @@ def _memory_from_row(row: sqlite3.Row, *, sources: list[MemorySource] | None = N
         memory_key_version=row["memory_key_version"] if "memory_key_version" in row.keys() else MEMORY_KEY_VERSION,
         polarity=row["polarity"] or None,
         scope=project_legacy_task_scope(row["task_status"], scope if isinstance(scope, dict) else {}),
+        title=row["title"] if "title" in row.keys() else None,
+        event_time=row["event_time"] if "event_time" in row.keys() else None,
+        user_locked=bool(row["user_locked"]) if "user_locked" in row.keys() else False,
+        assertion_kind=str(row["assertion_kind"] or "stated") if "assertion_kind" in row.keys() else "stated",
         sources=sources or [],
         versions=versions or [],
     )
@@ -749,10 +858,20 @@ def _load_sources(conn: sqlite3.Connection, memory_id: str) -> list[MemorySource
         返回 `list[MemorySource]`，表示按条件筛选、构造或查询得到的列表。
     """
     rows = conn.execute(
-        "SELECT memory_id, note_id, relation, created_at FROM memory_sources WHERE memory_id = ? ORDER BY created_at",
+        "SELECT memory_id, note_id, relation, created_at, note_revision, quote FROM memory_sources WHERE memory_id = ? ORDER BY created_at",
         (memory_id,),
     ).fetchall()
-    return [MemorySource(memory_id=row["memory_id"], note_id=row["note_id"], relation=row["relation"], created_at=row["created_at"]) for row in rows]
+    return [
+        MemorySource(
+            memory_id=row["memory_id"],
+            note_id=row["note_id"],
+            relation=row["relation"],
+            created_at=row["created_at"],
+            note_revision=int(row["note_revision"] or 1),
+            quote=str(row["quote"] or ""),
+        )
+        for row in rows
+    ]
 
 
 def _load_versions(conn: sqlite3.Connection, memory_id: str) -> list[MemoryVersion]:
@@ -1412,6 +1531,9 @@ def update_memory(
     last_confirmed_at: str | None = None,
     reason: str | None = None,
     source_note_id: str | None = None,
+    expected_version: int | None = None,
+    space_id: str | None = None,
+    user_locked: bool | None = None,
     db_path: str | Path | None = None,
 ) -> MemoryRecord | None:
     """函数功能：`update_memory` 负责更新 memory，服务于本文件职责：本地 SQLite Memory repository。
@@ -1426,6 +1548,9 @@ def update_memory(
         last_confirmed_at: last confirmed at 参数，由调用方传入，类型为 `str | None`，默认值为 `None`。
         reason: reason 参数，由调用方传入，类型为 `str | None`，默认值为 `None`。
         source_note_id: source note id 参数，由调用方传入，类型为 `str | None`，默认值为 `None`。
+        expected_version: 乐观锁期望版本，不匹配时抛出 VersionConflictError，类型为 `int | None`。
+        space_id: 可选空间校验边界，类型为 `str | None`。
+        user_locked: 可选用户锁定标记，类型为 `bool | None`。
         db_path: db path 参数，由调用方传入，类型为 `str | Path | None`，默认值为 `None`。
     返回结果说明：
         返回 `MemoryRecord | None`；未命中或无需处理时可返回 `None`。
@@ -1440,10 +1565,20 @@ def update_memory(
             返回 `bool`，表示判断、写入或处理是否成功。
         """
         with _connect(db_path) as conn:
-            row = conn.execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
+            conn.execute("BEGIN IMMEDIATE")
+            if space_id is not None:
+                row = conn.execute(
+                    "SELECT * FROM memories WHERE id = ? AND space_id = ?",
+                    (memory_id, space_id),
+                ).fetchone()
+            else:
+                row = conn.execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
             if row is None:
                 return False
-            next_version = int(row["current_version"] or 1) + 1
+            current_ver = int(row["current_version"] or 1)
+            if expected_version is not None and current_ver != int(expected_version):
+                raise VersionConflictError(memory_id, int(expected_version), current_ver)
+            next_version = current_ver + 1
             next_content = content if content is not None else str(row["content"])
             next_status = status if status is not None else str(row["status"])
             if next_status not in MEMORY_STATUSES:
@@ -1453,6 +1588,7 @@ def update_memory(
             next_confidence = float(confidence) if confidence is not None else float(row["confidence"])
             next_importance = float(importance) if importance is not None else float(row["importance"])
             next_confirmed = last_confirmed_at if last_confirmed_at is not None else row["last_confirmed_at"]
+            next_user_locked = int(bool(user_locked)) if user_locked is not None else int(row["user_locked"] or 0)
             next_memory_key = (
                 row["memory_key"]
                 if row["memory_key_version"] in {"memory-key-v3", "preference-card-v1"} and row["memory_key"]
@@ -1466,13 +1602,13 @@ def update_memory(
             )
             next_polarity = row["polarity"]
             now = utc_now_iso()
-            conn.execute(
+            cur = conn.execute(
                 """
                 UPDATE memories
                 SET content = ?, normalized_content = ?, status = ?, task_status = ?,
                     memory_key = ?, polarity = ?, valid_until = ?, confidence = ?, importance = ?, last_confirmed_at = ?,
-                    updated_at = ?, current_version = ?
-                WHERE id = ?
+                    user_locked = ?, updated_at = ?, current_version = ?
+                WHERE id = ? AND current_version = ?
                 """,
                 (
                     next_content,
@@ -1485,11 +1621,17 @@ def update_memory(
                     next_confidence,
                     next_importance,
                     next_confirmed,
+                    next_user_locked,
                     now,
                     next_version,
                     memory_id,
+                    current_ver,
                 ),
             )
+            if cur.rowcount != 1:
+                actual_row = conn.execute("SELECT current_version FROM memories WHERE id = ?", (memory_id,)).fetchone()
+                actual_ver = int(actual_row["current_version"]) if actual_row else -1
+                raise VersionConflictError(memory_id, current_ver, actual_ver)
             _add_version(
                 conn,
                 memory_id,

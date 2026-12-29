@@ -1,0 +1,322 @@
+[
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.08,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.14,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.2,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.28,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.38,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.8333
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.08,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.14,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.2,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.28,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.38,
+    "dev_context_recall": 0.9804,
+    "dev_full_hit": 0.9722,
+    "dev_unans_abstain": 0.8333
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.08,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.14,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.2,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.28,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.38,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.8333
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.08,
+    "dev_context_recall": 0.902,
+    "dev_full_hit": 0.8611,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.14,
+    "dev_context_recall": 0.902,
+    "dev_full_hit": 0.8611,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.2,
+    "dev_context_recall": 0.902,
+    "dev_full_hit": 0.8611,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.28,
+    "dev_context_recall": 0.902,
+    "dev_full_hit": 0.8611,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.38,
+    "dev_context_recall": 0.902,
+    "dev_full_hit": 0.8611,
+    "dev_unans_abstain": 0.8333
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.08,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.14,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.2,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.28,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.01,
+    "abstain_threshold": 0.38,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.8333
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.08,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.14,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.2,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.28,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.03,
+    "abstain_threshold": 0.38,
+    "dev_context_recall": 0.9608,
+    "dev_full_hit": 0.9444,
+    "dev_unans_abstain": 0.8333
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.08,
+    "dev_context_recall": 0.9412,
+    "dev_full_hit": 0.9167,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.14,
+    "dev_context_recall": 0.9412,
+    "dev_full_hit": 0.9167,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.2,
+    "dev_context_recall": 0.9412,
+    "dev_full_hit": 0.9167,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.28,
+    "dev_context_recall": 0.9412,
+    "dev_full_hit": 0.9167,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.06,
+    "abstain_threshold": 0.38,
+    "dev_context_recall": 0.9412,
+    "dev_full_hit": 0.9167,
+    "dev_unans_abstain": 0.8333
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.08,
+    "dev_context_recall": 0.8824,
+    "dev_full_hit": 0.8333,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.14,
+    "dev_context_recall": 0.8824,
+    "dev_full_hit": 0.8333,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.2,
+    "dev_context_recall": 0.8824,
+    "dev_full_hit": 0.8333,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.28,
+    "dev_context_recall": 0.8824,
+    "dev_full_hit": 0.8333,
+    "dev_unans_abstain": 0.6667
+  },
+  {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "rerank_min_prob": 0.12,
+    "abstain_threshold": 0.38,
+    "dev_context_recall": 0.8824,
+    "dev_full_hit": 0.8333,
+    "dev_unans_abstain": 0.8333
+  }
+]

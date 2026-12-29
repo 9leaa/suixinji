@@ -1,14 +1,60 @@
 """Deterministic calendar tools shared by memory writes and time-range queries."""
 
 from calendar import monthrange
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 import os
 import re
 from zoneinfo import ZoneInfo
 
+BEIJING_TZ = timezone(timedelta(hours=8), name="CST")
+
 
 def timezone_name(explicit=None):
     return explicit or os.getenv("SUIXINJI_TIMEZONE", "Asia/Shanghai")
+
+
+def beijing_now() -> datetime:
+    """Return current wall-clock datetime anchored to Beijing Time (UTC+8)."""
+    return datetime.now(BEIJING_TZ)
+
+
+def to_beijing(dt: datetime) -> datetime:
+    """Convert an aware datetime to Beijing Time, or attach Beijing Time if naive."""
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=BEIJING_TZ)
+    return dt.astimezone(BEIJING_TZ)
+
+
+def beijing_now_iso() -> str:
+    """Return current Beijing Time as second-precision ISO-8601 string with `+08:00`."""
+    return beijing_now().replace(microsecond=0).isoformat()
+
+
+def parse_iso_datetime(value: str | None, *, date_end_of_day: bool = True) -> datetime | None:
+    """Parse an ISO-8601 datetime or `YYYY-MM-DD` date string into Beijing Time (`+08:00`)."""
+    if not value or not str(value).strip():
+        return None
+    raw = str(value).strip()
+    if len(raw) == 10 and raw[4] == "-" and raw[7] == "-":
+        try:
+            dt = datetime.strptime(raw, "%Y-%m-%d")
+            if date_end_of_day:
+                dt = dt.replace(hour=23, minute=59, second=59)
+            return dt.replace(tzinfo=BEIJING_TZ)
+        except ValueError:
+            return None
+    if raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    try:
+        return to_beijing(datetime.fromisoformat(raw))
+    except ValueError:
+        try:
+            dt = datetime.strptime(raw[:10], "%Y-%m-%d")
+            if date_end_of_day:
+                dt = dt.replace(hour=23, minute=59, second=59)
+            return dt.replace(tzinfo=BEIJING_TZ)
+        except ValueError:
+            return None
 
 
 def local_time(reference, timezone=None):

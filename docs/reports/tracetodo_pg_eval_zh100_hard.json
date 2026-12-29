@@ -1,0 +1,362 @@
+{
+  "audit": {
+    "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+    "spaces": 10,
+    "questions": 100,
+    "missing_refs": {
+      "notes": 0,
+      "memories": 0,
+      "versions": 0
+    },
+    "date_annotation_mismatches": 0,
+    "static_quadrant_mismatches": 2,
+    "live_as_of_quadrant_mismatches": 0
+  },
+  "top_k": 8,
+  "baseline": {
+    "all": {
+      "split": "all",
+      "total_questions": 100,
+      "search": {
+        "questions": 60,
+        "pool_group_recall": 0.2824,
+        "fused_group_recall": 0.2824,
+        "context_group_recall": 0.2824,
+        "context_all_groups_hit_rate": 0.2333
+      },
+      "notes_by_date": {
+        "questions": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "exact_match": 0.0,
+        "order_exact_match": 0.0
+      },
+      "tasks": {
+        "questions": 15,
+        "precision": 0.7833,
+        "recall": 0.9333,
+        "exact_match": 0.7333
+      },
+      "unanswerable": {
+        "questions": 10,
+        "abstain_rate": 0.9
+      },
+      "by_category": {
+        "daily_notes": {
+          "questions": 15,
+          "full_hit_rate": 0.0
+        },
+        "multi_evidence": {
+          "questions": 15,
+          "full_hit_rate": 0.1333,
+          "group_recall": 0.4
+        },
+        "single_fact": {
+          "questions": 25,
+          "full_hit_rate": 0.08,
+          "group_recall": 0.08
+        },
+        "state_history": {
+          "questions": 20,
+          "full_hit_rate": 0.5,
+          "group_recall": 0.3333
+        },
+        "task_state_quadrant": {
+          "questions": 15,
+          "full_hit_rate": 0.7333
+        },
+        "unanswerable": {
+          "questions": 10,
+          "full_hit_rate": 0.9
+        }
+      }
+    },
+    "dev": {
+      "split": "dev",
+      "total_questions": 60,
+      "search": {
+        "questions": 36,
+        "pool_group_recall": 0.3137,
+        "fused_group_recall": 0.3137,
+        "context_group_recall": 0.3137,
+        "context_all_groups_hit_rate": 0.25
+      },
+      "notes_by_date": {
+        "questions": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "exact_match": 0.0,
+        "order_exact_match": 0.0
+      },
+      "tasks": {
+        "questions": 9,
+        "precision": 0.8472,
+        "recall": 1.0,
+        "exact_match": 0.7778
+      },
+      "unanswerable": {
+        "questions": 6,
+        "abstain_rate": 0.8333
+      },
+      "by_category": {
+        "daily_notes": {
+          "questions": 9,
+          "full_hit_rate": 0.0
+        },
+        "multi_evidence": {
+          "questions": 9,
+          "full_hit_rate": 0.1111,
+          "group_recall": 0.4444
+        },
+        "single_fact": {
+          "questions": 15,
+          "full_hit_rate": 0.1333,
+          "group_recall": 0.1333
+        },
+        "state_history": {
+          "questions": 12,
+          "full_hit_rate": 0.5,
+          "group_recall": 0.3333
+        },
+        "task_state_quadrant": {
+          "questions": 9,
+          "full_hit_rate": 0.7778
+        },
+        "unanswerable": {
+          "questions": 6,
+          "full_hit_rate": 0.8333
+        }
+      }
+    },
+    "test": {
+      "split": "test",
+      "total_questions": 40,
+      "search": {
+        "questions": 24,
+        "pool_group_recall": 0.2353,
+        "fused_group_recall": 0.2353,
+        "context_group_recall": 0.2353,
+        "context_all_groups_hit_rate": 0.2083
+      },
+      "notes_by_date": {
+        "questions": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "exact_match": 0.0,
+        "order_exact_match": 0.0
+      },
+      "tasks": {
+        "questions": 6,
+        "precision": 0.6875,
+        "recall": 0.8333,
+        "exact_match": 0.6667
+      },
+      "unanswerable": {
+        "questions": 4,
+        "abstain_rate": 1.0
+      },
+      "by_category": {
+        "daily_notes": {
+          "questions": 6,
+          "full_hit_rate": 0.0
+        },
+        "multi_evidence": {
+          "questions": 6,
+          "full_hit_rate": 0.1667,
+          "group_recall": 0.3333
+        },
+        "single_fact": {
+          "questions": 10,
+          "full_hit_rate": 0.0,
+          "group_recall": 0.0
+        },
+        "state_history": {
+          "questions": 8,
+          "full_hit_rate": 0.5,
+          "group_recall": 0.3333
+        },
+        "task_state_quadrant": {
+          "questions": 6,
+          "full_hit_rate": 0.6667
+        },
+        "unanswerable": {
+          "questions": 4,
+          "full_hit_rate": 1.0
+        }
+      }
+    }
+  },
+  "merged": {
+    "all": {
+      "split": "all",
+      "total_questions": 100,
+      "search": {
+        "questions": 60,
+        "pool_group_recall": 0.8235,
+        "fused_group_recall": 0.7765,
+        "context_group_recall": 0.7765,
+        "context_all_groups_hit_rate": 0.7
+      },
+      "notes_by_date": {
+        "questions": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": 1.0,
+        "order_exact_match": 1.0
+      },
+      "tasks": {
+        "questions": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": 1.0
+      },
+      "unanswerable": {
+        "questions": 10,
+        "abstain_rate": 0.4
+      },
+      "by_category": {
+        "daily_notes": {
+          "questions": 15,
+          "full_hit_rate": 1.0
+        },
+        "multi_evidence": {
+          "questions": 15,
+          "full_hit_rate": 0.5333,
+          "group_recall": 0.7333
+        },
+        "single_fact": {
+          "questions": 25,
+          "full_hit_rate": 0.56,
+          "group_recall": 0.56
+        },
+        "state_history": {
+          "questions": 20,
+          "full_hit_rate": 1.0,
+          "group_recall": 1.0
+        },
+        "task_state_quadrant": {
+          "questions": 15,
+          "full_hit_rate": 1.0
+        },
+        "unanswerable": {
+          "questions": 10,
+          "full_hit_rate": 0.4
+        }
+      }
+    },
+    "dev": {
+      "split": "dev",
+      "total_questions": 60,
+      "search": {
+        "questions": 36,
+        "pool_group_recall": 0.8039,
+        "fused_group_recall": 0.7647,
+        "context_group_recall": 0.7647,
+        "context_all_groups_hit_rate": 0.6667
+      },
+      "notes_by_date": {
+        "questions": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": 1.0,
+        "order_exact_match": 1.0
+      },
+      "tasks": {
+        "questions": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": 1.0
+      },
+      "unanswerable": {
+        "questions": 6,
+        "abstain_rate": 0.6667
+      },
+      "by_category": {
+        "daily_notes": {
+          "questions": 9,
+          "full_hit_rate": 1.0
+        },
+        "multi_evidence": {
+          "questions": 9,
+          "full_hit_rate": 0.5556,
+          "group_recall": 0.7778
+        },
+        "single_fact": {
+          "questions": 15,
+          "full_hit_rate": 0.4667,
+          "group_recall": 0.4667
+        },
+        "state_history": {
+          "questions": 12,
+          "full_hit_rate": 1.0,
+          "group_recall": 1.0
+        },
+        "task_state_quadrant": {
+          "questions": 9,
+          "full_hit_rate": 1.0
+        },
+        "unanswerable": {
+          "questions": 6,
+          "full_hit_rate": 0.6667
+        }
+      }
+    },
+    "test": {
+      "split": "test",
+      "total_questions": 40,
+      "search": {
+        "questions": 24,
+        "pool_group_recall": 0.8529,
+        "fused_group_recall": 0.7941,
+        "context_group_recall": 0.7941,
+        "context_all_groups_hit_rate": 0.75
+      },
+      "notes_by_date": {
+        "questions": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": 1.0,
+        "order_exact_match": 1.0
+      },
+      "tasks": {
+        "questions": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": 1.0
+      },
+      "unanswerable": {
+        "questions": 4,
+        "abstain_rate": 0.0
+      },
+      "by_category": {
+        "daily_notes": {
+          "questions": 6,
+          "full_hit_rate": 1.0
+        },
+        "multi_evidence": {
+          "questions": 6,
+          "full_hit_rate": 0.5,
+          "group_recall": 0.6667
+        },
+        "single_fact": {
+          "questions": 10,
+          "full_hit_rate": 0.7,
+          "group_recall": 0.7
+        },
+        "state_history": {
+          "questions": 8,
+          "full_hit_rate": 1.0,
+          "group_recall": 1.0
+        },
+        "task_state_quadrant": {
+          "questions": 6,
+          "full_hit_rate": 1.0
+        },
+        "unanswerable": {
+          "questions": 4,
+          "full_hit_rate": 0.0
+        }
+      }
+    }
+  }
+}

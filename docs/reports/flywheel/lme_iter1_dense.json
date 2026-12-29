@@ -1,0 +1,375 @@
+{
+  "benchmark": "LongMemEval-S",
+  "stage": "iter1_dense",
+  "duration_sec": 17.89,
+  "evaluated_questions": 110,
+  "retrieval": {
+    "answerable_questions": 100,
+    "recall@1": 0.579,
+    "recall@3": 0.8425,
+    "recall@5": 0.8973,
+    "recall@10": 0.9575,
+    "ndcg@5": 0.8481,
+    "ndcg@10": 0.8716,
+    "by_question_type": {
+      "knowledge-update": {
+        "count": 15,
+        "recall@1": 0.5,
+        "recall@5": 0.9333,
+        "recall@10": 1.0,
+        "ndcg@5": 0.9188
+      },
+      "multi-session": {
+        "count": 18,
+        "recall@1": 0.4019,
+        "recall@5": 0.9204,
+        "recall@10": 0.9861,
+        "ndcg@5": 0.9003
+      },
+      "single-session-assistant": {
+        "count": 20,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "single-session-preference": {
+        "count": 10,
+        "recall@1": 0.5,
+        "recall@5": 0.7,
+        "recall@10": 0.8,
+        "ndcg@5": 0.6131
+      },
+      "single-session-user": {
+        "count": 17,
+        "recall@1": 0.5882,
+        "recall@5": 0.8824,
+        "recall@10": 1.0,
+        "ndcg@5": 0.7425
+      },
+      "temporal-reasoning": {
+        "count": 20,
+        "recall@1": 0.4083,
+        "recall@5": 0.8583,
+        "recall@10": 0.9,
+        "ndcg@5": 0.8032
+      }
+    }
+  },
+  "qa": {
+    "enabled": false
+  },
+  "sample_failures": [
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "cf22b7bf",
+      "question_type": "knowledge-update",
+      "question": "How much weight have I lost since I started going to the gym consistently?",
+      "gold_sessions": [
+        "answer_ae3a122b_1",
+        "answer_ae3a122b_2"
+      ],
+      "top5_retrieved": [
+        "answer_ae3a122b_1",
+        "36d5bbde_1",
+        "8064b6ca",
+        "ultrachat_51616",
+        "457e26bf"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "7e974930",
+      "question_type": "knowledge-update",
+      "question": "How much did I earn at the Downtown Farmers Market on my most recent visit?",
+      "gold_sessions": [
+        "answer_c9f5693c_1",
+        "answer_c9f5693c_2"
+      ],
+      "top5_retrieved": [
+        "answer_c9f5693c_1",
+        "a1e169b1",
+        "898ce7a5_1",
+        "118c28ee",
+        "ultrachat_113430"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_7fce9456",
+      "question_type": "multi-session",
+      "question": "How many properties did I view before making an offer on the townhouse in the Brookside neighborhood?",
+      "gold_sessions": [
+        "answer_a679a86a_1",
+        "answer_a679a86a_2",
+        "answer_a679a86a_3",
+        "answer_a679a86a_4",
+        "answer_a679a86a_5"
+      ],
+      "top5_retrieved": [
+        "answer_a679a86a_5",
+        "answer_a679a86a_4",
+        "answer_a679a86a_1",
+        "answer_a679a86a_2",
+        "f2f2a606_1"
+      ],
+      "recall@5": 0.8
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "00ca467f",
+      "question_type": "multi-session",
+      "question": "How many doctor's appointments did I go to in March?",
+      "gold_sessions": [
+        "answer_39900a0a_1",
+        "answer_39900a0a_2",
+        "answer_39900a0a_3"
+      ],
+      "top5_retrieved": [
+        "4951c0b9_1",
+        "answer_39900a0a_1",
+        "answer_39900a0a_2",
+        "e4cb6c56",
+        "7d1de770_2"
+      ],
+      "recall@5": 0.6667
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "e3038f8c",
+      "question_type": "multi-session",
+      "question": "How many rare items do I have in total?",
+      "gold_sessions": [
+        "answer_b6018747_1",
+        "answer_b6018747_2",
+        "answer_b6018747_3",
+        "answer_b6018747_4"
+      ],
+      "top5_retrieved": [
+        "a3d8e134_2",
+        "answer_b6018747_1",
+        "45918b44_1",
+        "answer_b6018747_4",
+        "sharegpt_hgGAUvu_0"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_194be4b3",
+      "question_type": "multi-session",
+      "question": "How many musical instruments do I currently own?",
+      "gold_sessions": [
+        "answer_3826dc55_1",
+        "answer_3826dc55_2",
+        "answer_3826dc55_3",
+        "answer_3826dc55_4",
+        "answer_3826dc55_5"
+      ],
+      "top5_retrieved": [
+        "answer_3826dc55_2",
+        "407031a9_2",
+        "answer_3826dc55_3",
+        "answer_3826dc55_5",
+        "762a4ba1_1"
+      ],
+      "recall@5": 0.6
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "a89d7624",
+      "question_type": "single-session-preference",
+      "question": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+      "gold_sessions": [
+        "answer_8f15ac24"
+      ],
+      "top5_retrieved": [
+        "99f2f5b1_1",
+        "sharegpt_lxjNrXL_11",
+        "a479a7d6_4",
+        "3cb41ab8_4",
+        "082fc07f_1"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "1c0ddc50",
+      "question_type": "single-session-preference",
+      "question": "Can you suggest some activities I can do during my commute to work?",
+      "gold_sessions": [
+        "answer_8da8c7e0"
+      ],
+      "top5_retrieved": [
+        "2aa70c9c_1",
+        "99883f38_1",
+        "b33e89b5_1",
+        "sharegpt_ikJXzOG_0",
+        "2566382f_2"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "d6233ab6",
+      "question_type": "single-session-preference",
+      "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+      "gold_sessions": [
+        "answer_b0fac439"
+      ],
+      "top5_retrieved": [
+        "f916c63a_2",
+        "sharegpt_xni9yYO_6",
+        "0e726047",
+        "e419b7c3_4",
+        "32f28c7b_1"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "60d45044",
+      "question_type": "single-session-user",
+      "question": "What type of rice is my favorite?",
+      "gold_sessions": [
+        "answer_9cddca88"
+      ],
+      "top5_retrieved": [
+        "025c9e24_1",
+        "f90c44e6_2",
+        "sharegpt_42tUQ8S_0",
+        "446173bb_1",
+        "26bc645b_5"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "b86304ba",
+      "question_type": "single-session-user",
+      "question": "How much is the painting of a sunset worth in terms of the amount I paid for it?",
+      "gold_sessions": [
+        "answer_645b0329"
+      ],
+      "top5_retrieved": [
+        "8e9425ef_1",
+        "ae00973d_4",
+        "sharegpt_xGoJZ6Z_0",
+        "65f3c006_1",
+        "ultrachat_328696"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_d31cdae3",
+      "question_type": "temporal-reasoning",
+      "question": "Which trip did the narrator take first, the solo trip to Europe or the family road trip across the American Southwest?",
+      "gold_sessions": [
+        "answer_8464304d_1",
+        "answer_8464304d_2"
+      ],
+      "top5_retrieved": [
+        "ultrachat_324099",
+        "answer_8464304d_2",
+        "de695a4e",
+        "55033f6f",
+        "sharegpt_LcJNQmj_0"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_93f6379c",
+      "question_type": "temporal-reasoning",
+      "question": "Which group did I join first, 'Page Turners' or 'Marketing Professionals'?",
+      "gold_sessions": [
+        "answer_544fe66c_1",
+        "answer_544fe66c_2",
+        "answer_544fe66c_3"
+      ],
+      "top5_retrieved": [
+        "answer_544fe66c_2",
+        "answer_544fe66c_3",
+        "sharegpt_y7eQRmk_0",
+        "aee99715",
+        "sharegpt_EpJp627_15"
+      ],
+      "recall@5": 0.6667
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "a3045048",
+      "question_type": "temporal-reasoning",
+      "question": "How many days before my best friend's birthday party did I order her gift?",
+      "gold_sessions": [
+        "answer_016f6bd4_1",
+        "answer_016f6bd4_2"
+      ],
+      "top5_retrieved": [
+        "aaf71ce2_2",
+        "answer_016f6bd4_1",
+        "2def525b_1",
+        "d837b5fa",
+        "sharegpt_YblmreD_53"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_fe651585",
+      "question_type": "temporal-reasoning",
+      "question": "Who became a parent first, Rachel or Alex?",
+      "gold_sessions": [
+        "answer_65600ff6_1",
+        "answer_65600ff6_2"
+      ],
+      "top5_retrieved": [
+        "answer_65600ff6_2",
+        "41dc34c4",
+        "sharegpt_gupA3qh_0",
+        "sharegpt_mJ7MnQS_219",
+        "sharegpt_izuEpAx_20"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "eac54add",
+      "question_type": "temporal-reasoning",
+      "question": "What was the significant buisiness milestone I mentioned four weeks ago?",
+      "gold_sessions": [
+        "answer_0d4d0348_1",
+        "answer_0d4d0348_2"
+      ],
+      "top5_retrieved": [
+        "ultrachat_133409",
+        "e552e1f9_2",
+        "e58109ed_2",
+        "7bb01253",
+        "answer_0d4d0348_1"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_68e94288",
+      "question_type": "temporal-reasoning",
+      "question": "What was the social media activity I participated 5 days ago?",
+      "gold_sessions": [
+        "answer_9793daa4_1",
+        "answer_9793daa4_2"
+      ],
+      "top5_retrieved": [
+        "ba80721c",
+        "2a2c0a7e_3",
+        "sharegpt_wWUI4SO_7",
+        "answer_9793daa4_1",
+        "b9373746_2"
+      ],
+      "recall@5": 0.5
+    }
+  ]
+}

@@ -56,6 +56,44 @@ SLOT_SEMANTIC_PREDICATES = {
 }
 
 
+class MemoryDomainError(Exception):
+    """Base domain error for memory mutations and access control."""
+
+
+class VersionConflictError(MemoryDomainError):
+    """Raised when optimistic CAS `expected_version` mismatches persisted version."""
+
+    def __init__(self, memory_id: str, expected: int, actual: int) -> None:
+        super().__init__(
+            f"Version conflict on {memory_id}: expected v{expected}, current is v{actual}"
+        )
+        self.memory_id = memory_id
+        self.expected = expected
+        self.actual = actual
+
+
+class StaleSourceRevisionError(MemoryDomainError):
+    """Raised inside a write transaction when a cited raw note was revised or forgotten."""
+
+    def __init__(self, note_id: str, expected_revision: int, actual_revision: int, *, forgotten: bool = False) -> None:
+        state = "forgotten" if forgotten else f"rev {actual_revision}"
+        super().__init__(
+            f"Stale source revision on {note_id}: expected rev {expected_revision}, current is {state}"
+        )
+        self.note_id = note_id
+        self.expected_revision = expected_revision
+        self.actual_revision = actual_revision
+        self.forgotten = forgotten
+
+
+class PermissionDeniedError(MemoryDomainError):
+    """Raised on cross-space or unauthorized memory/note access without leaking content."""
+
+
+class UserLockedError(MemoryDomainError):
+    """Raised when automatic updates attempt to overwrite a user-locked memory."""
+
+
 def utc_now_iso() -> str:
     """函数功能：`utc_now_iso` 负责处理 UTC 时间 now iso，服务于本文件职责：Memory 领域模型与常量。
     传参：
@@ -317,6 +355,8 @@ class MemorySource:
     note_id: str
     relation: str
     created_at: str
+    note_revision: int = 1
+    quote: str = ""
 
 
 @dataclass(frozen=True)
@@ -423,6 +463,10 @@ class MemoryRecord:
     polarity: str | None = None
     scope: dict[str, Any] = field(default_factory=dict)
     memory_key_version: str = MEMORY_KEY_VERSION
+    title: str | None = None
+    event_time: str | None = None
+    user_locked: bool = False
+    assertion_kind: str = "stated"
 
     @property
     def effective_memory_key(self) -> str:

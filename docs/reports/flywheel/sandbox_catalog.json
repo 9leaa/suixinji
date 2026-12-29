@@ -1,0 +1,5207 @@
+{
+  "dataset": "TraceTodo 中文召回评测集 · 干扰版",
+  "embed_backend": "gpu_neural",
+  "embed_model": "BAAI/bge-m3",
+  "spaces": [
+    {
+      "space_id": "test_mega_all_domains",
+      "orig_space_id": "mega",
+      "label": "🌐 全领域海量综合测试库（800 原话 / 500 记忆卡）",
+      "notes_count": 800,
+      "memories_count": 500,
+      "versions_count": 510,
+      "sample_questions": [
+        {
+          "question_id": "internship_01",
+          "question": "第一段实习哪天结束？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": "第一段实习在2026年10月15日结束。",
+            "evidence_groups": [
+              {
+                "label": "第一段实习结束",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "internship_02",
+          "question": "我去哪儿找更新后的履历？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": "新版简历放在网盘的求职材料目录。",
+            "evidence_groups": [
+              {
+                "label": "求职材料存放位置",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "thesis_01",
+          "question": "做模块去除对照时用的是哪个骨干？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": "消融实验统一使用 ResNet-18 作为基线。",
+            "evidence_groups": [
+              {
+                "label": "消融实验基线",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "thesis_02",
+          "question": "我是哪天把第一版稿子给导师的？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": "论文初稿于2026年10月21日交给导师。",
+            "evidence_groups": [
+              {
+                "label": "论文初稿提交",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "travel_01",
+          "question": "去首都的那趟动车我在哪个站上车？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": "去北京的高铁从杭州东站出发。",
+            "evidence_groups": [
+              {
+                "label": "北京高铁出发站",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "travel_02",
+          "question": "住的那家酒店最晚几点得离开房间？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": "这次出差酒店固定在中午十二点前退房。",
+            "evidence_groups": [
+              {
+                "label": "酒店退房",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "community_01",
+          "question": "我们聚在什么地方讨论书？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": "周末读书会在青荷社区三楼阅览室。",
+            "evidence_groups": [
+              {
+                "label": "读书会地点",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "community_02",
+          "question": "旧物集市最后收到了多少善款？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": "社区义卖最终募得1860元。",
+            "evidence_groups": [
+              {
+                "label": "义卖结算金额",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "rental_01",
+          "question": "新租的房子从哪天起算房租？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": "新房租约从2026年11月1日开始。",
+            "evidence_groups": [
+              {
+                "label": "新租约起始日",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "rental_02",
+          "question": "这套新房我交多少押金？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": "新房押金交了4200元。",
+            "evidence_groups": [
+              {
+                "label": "押金金额",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "fitness_01",
+          "question": "我的半马号码是多少？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": "半程马拉松的号码布编号是 H2176。",
+            "evidence_groups": [
+              {
+                "label": "半马参赛号",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "fitness_02",
+          "question": "参加早起跑步活动该去哪儿碰头？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": "晨跑队在南湖公园东门集合。",
+            "evidence_groups": [
+              {
+                "label": "晨跑集合点",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "family_01",
+          "question": "家庭聚会约的是几点开席？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": "周末家宴预订的是晚上六点半开始。",
+            "evidence_groups": [
+              {
+                "label": "聚餐开始时间",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "family_02",
+          "question": "家里备的原味发酵乳买哪家的？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": "要买原味酸奶时选青禾牧场。",
+            "evidence_groups": [
+              {
+                "label": "酸奶购买品牌",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "oncall_01",
+          "question": "支付那条报警在系统里用什么编号找？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": "支付回调告警的编号是 PAY_4029。",
+            "evidence_groups": [
+              {
+                "label": "支付告警编号",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "oncall_02",
+          "question": "线上回执为什么突然收不到了？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": "支付回调失败是因为证书过期。",
+            "evidence_groups": [
+              {
+                "label": "回调故障根因",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_internship",
+      "orig_space_id": "eval_internship",
+      "label": "💼 实习与求职空间",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "internship_01",
+          "question": "第一段实习哪天结束？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": "第一段实习在2026年10月15日结束。",
+            "evidence_groups": [
+              {
+                "label": "第一段实习结束",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "internship_02",
+          "question": "我去哪儿找更新后的履历？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": "新版简历放在网盘的求职材料目录。",
+            "evidence_groups": [
+              {
+                "label": "求职材料存放位置",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "internship_03",
+          "question": "我那次招聘在线考试考了什么？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": "秋招笔试以两道 SQL 题和一道算法题为主。",
+            "evidence_groups": [
+              {
+                "label": "秋招笔试题型",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_fact2"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_fact2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "internship_04",
+          "question": "我喝咖啡和喝茶各有什么讲究？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "午饭前喜欢喝冰美式，午后不喝咖啡。",
+              "不喜欢喝浓茶，清淡的花草茶可以接受。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "咖啡",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "茶",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "internship_05",
+          "question": "我下午能不能喝咖啡，浓茶又是怎么说的？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "午饭前喜欢喝冰美式，午后不喝咖啡。",
+              "不喜欢喝浓茶，清淡的花草茶可以接受。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "咖啡",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "茶",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "internship_06",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": "上海",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_internship_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "internship_07",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "成都",
+              "current": "上海",
+              "previous_commute_from": "成都"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_internship_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_internship_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "internship_08",
+          "question": "我11月8日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "第一段实习在2026年10月15日结束。",
+              "秋招笔试以两道 SQL 题和一道算法题为主。",
+              "午饭前喜欢喝冰美式，午后不喝咖啡。",
+              "不喜欢喝浓茶，清淡的花草茶可以接受。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "发送秋招申请，截止时间是11月10日8点。",
+              "校对简历第二版，截止时间是11月10日8点。",
+              "预约体检时段，截止时间是11月9日18点。",
+              "整理旧招聘海报，我还没做。",
+              "补交上次笔试材料，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_internship_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_internship_fact0",
+              "note_internship_fact2",
+              "note_internship_pref0",
+              "note_internship_pref1",
+              "note_internship_day_distractor",
+              "note_internship_task0",
+              "note_internship_task1",
+              "note_internship_task2",
+              "note_internship_task3",
+              "note_internship_task4"
+            ],
+            "expected_ids_order": [
+              "note_internship_fact0",
+              "note_internship_fact2",
+              "note_internship_pref0",
+              "note_internship_pref1",
+              "note_internship_day_distractor",
+              "note_internship_task0",
+              "note_internship_task1",
+              "note_internship_task2",
+              "note_internship_task3",
+              "note_internship_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-08T00:00:00+08:00",
+              "end_exclusive": "2026-11-09T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "internship_09",
+          "question": "目前还有哪些任务没完成？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "发送秋招申请",
+              "校对简历第二版",
+              "预约体检时段",
+              "整理旧招聘海报"
+            ],
+            "evidence_groups": [
+              {
+                "label": "发送秋招申请",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_task0"
+                  }
+                ]
+              },
+              {
+                "label": "校对简历第二版",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_task1"
+                  }
+                ]
+              },
+              {
+                "label": "预约体检时段",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_task2"
+                  }
+                ]
+              },
+              {
+                "label": "整理旧招聘海报",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_internship_task3"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_internship_task0",
+              "mem_internship_task1",
+              "mem_internship_task2",
+              "mem_internship_task3"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "internship_10",
+          "question": "第二段实习的面试地点在哪里？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "dev",
+          "answerable": false,
+          "as_of": "2026-11-09T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_thesis",
+      "orig_space_id": "eval_thesis",
+      "label": "🎓 论文与实验空间",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "thesis_01",
+          "question": "做模块去除对照时用的是哪个骨干？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": "消融实验统一使用 ResNet-18 作为基线。",
+            "evidence_groups": [
+              {
+                "label": "消融实验基线",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "thesis_02",
+          "question": "我是哪天把第一版稿子给导师的？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": "论文初稿于2026年10月21日交给导师。",
+            "evidence_groups": [
+              {
+                "label": "论文初稿提交",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "thesis_03",
+          "question": "我对论文写作顺序和实验图风格分别有什么偏好？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "我习惯用浅背景和深蓝色标注画实验图。",
+              "我写论文时喜欢先列结果，再补方法部分。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "画图",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "写作",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "thesis_04",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": "杭州",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_thesis_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "thesis_05",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "南京",
+              "current": "杭州",
+              "previous_commute_from": "南京"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_thesis_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_thesis_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "thesis_06",
+          "question": "我11月9日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "消融实验统一使用 ResNet-18 作为基线。",
+              "这次实验只使用 17、29、43 三个随机种子。",
+              "我习惯用浅背景和深蓝色标注画实验图。",
+              "我写论文时喜欢先列结果，再补方法部分。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "提交消融实验表，截止时间是11月11日8点。",
+              "重写方法章节，截止时间是11月11日8点。",
+              "预约组会彩排，截止时间是11月10日18点。",
+              "整理旧图例模板，我还没做。",
+              "跑完基线第二轮，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_thesis_fact0",
+              "note_thesis_fact2",
+              "note_thesis_pref0",
+              "note_thesis_pref1",
+              "note_thesis_day_distractor",
+              "note_thesis_task0",
+              "note_thesis_task1",
+              "note_thesis_task2",
+              "note_thesis_task3",
+              "note_thesis_task4"
+            ],
+            "expected_ids_order": [
+              "note_thesis_fact0",
+              "note_thesis_fact2",
+              "note_thesis_pref0",
+              "note_thesis_pref1",
+              "note_thesis_day_distractor",
+              "note_thesis_task0",
+              "note_thesis_task1",
+              "note_thesis_task2",
+              "note_thesis_task3",
+              "note_thesis_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-09T00:00:00+08:00",
+              "end_exclusive": "2026-11-10T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "thesis_07",
+          "question": "今天到目前为止我录入了什么？按时间列原话。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "补做无关模型对照这件事已经撤销。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_thesis_task5"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_thesis_task5"
+            ],
+            "expected_ids_order": [
+              "note_thesis_task5"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-10T00:00:00+08:00",
+              "end_exclusive": "2026-11-10T12:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "thesis_08",
+          "question": "之前标记已经完成的任务有哪些？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "跑完基线第二轮"
+            ],
+            "evidence_groups": [
+              {
+                "label": "跑完基线第二轮",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_thesis_task4"
+            ],
+            "filters": {
+              "task_status": "done",
+              "close_reason": "completed",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "thesis_09",
+          "question": "现在还有哪些Q2任务没做完？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "重写方法章节"
+            ],
+            "evidence_groups": [
+              {
+                "label": "重写方法章节",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_thesis_task1"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_thesis_task1"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": [
+                "Q2"
+              ]
+            }
+          }
+        },
+        {
+          "question_id": "thesis_10",
+          "question": "导师要求论文最终投到哪一本期刊？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "dev",
+          "answerable": false,
+          "as_of": "2026-11-10T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_travel",
+      "orig_space_id": "eval_travel",
+      "label": "✈️ 出差与旅行规划空间",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "travel_01",
+          "question": "去首都的那趟动车我在哪个站上车？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": "去北京的高铁从杭州东站出发。",
+            "evidence_groups": [
+              {
+                "label": "北京高铁出发站",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "travel_02",
+          "question": "住的那家酒店最晚几点得离开房间？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": "这次出差酒店固定在中午十二点前退房。",
+            "evidence_groups": [
+              {
+                "label": "酒店退房",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "travel_03",
+          "question": "哪天约了和客户见面？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": "客户见面安排在2026年10月28日。",
+            "evidence_groups": [
+              {
+                "label": "会见客户日期",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_fact2"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_fact2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "travel_04",
+          "question": "我选高铁座位和酒店房间分别有什么要求？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "坐高铁喜欢靠窗，尽量别选过道。",
+              "住酒店要安静，临街的房间我不喜欢。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "座位",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "住宿",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "travel_05",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": "深圳",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_travel_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "travel_06",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "武汉",
+              "current": "深圳",
+              "previous_commute_from": "武汉"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_travel_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_travel_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "travel_07",
+          "question": "我11月10日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "去北京的高铁从杭州东站出发。",
+              "客户见面安排在2026年10月28日。",
+              "坐高铁喜欢靠窗，尽量别选过道。",
+              "住酒店要安静，临街的房间我不喜欢。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "确认客户会议议程，截止时间是11月12日8点。",
+              "起草出差报销说明，截止时间是11月12日8点。",
+              "领取已寄到的交通卡，截止时间是11月11日18点。",
+              "整理上次旅行照片，我还没做。",
+              "完成酒店预订，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_travel_fact0",
+              "note_travel_fact2",
+              "note_travel_pref0",
+              "note_travel_pref1",
+              "note_travel_day_distractor",
+              "note_travel_task0",
+              "note_travel_task1",
+              "note_travel_task2",
+              "note_travel_task3",
+              "note_travel_task4"
+            ],
+            "expected_ids_order": [
+              "note_travel_fact0",
+              "note_travel_fact2",
+              "note_travel_pref0",
+              "note_travel_pref1",
+              "note_travel_day_distractor",
+              "note_travel_task0",
+              "note_travel_task1",
+              "note_travel_task2",
+              "note_travel_task3",
+              "note_travel_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-10T00:00:00+08:00",
+              "end_exclusive": "2026-11-11T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "travel_08",
+          "question": "今天到目前为止我录入了什么？按时间列原话。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "取消机场接驳预约这件事已经撤销。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_travel_task5"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_travel_task5"
+            ],
+            "expected_ids_order": [
+              "note_travel_task5"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-11T00:00:00+08:00",
+              "end_exclusive": "2026-11-11T12:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "travel_09",
+          "question": "目前还有哪些任务没完成？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "确认客户会议议程",
+              "起草出差报销说明",
+              "领取已寄到的交通卡",
+              "整理上次旅行照片"
+            ],
+            "evidence_groups": [
+              {
+                "label": "确认客户会议议程",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_task0"
+                  }
+                ]
+              },
+              {
+                "label": "起草出差报销说明",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_task1"
+                  }
+                ]
+              },
+              {
+                "label": "领取已寄到的交通卡",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_task2"
+                  }
+                ]
+              },
+              {
+                "label": "整理上次旅行照片",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_travel_task3"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_travel_task0",
+              "mem_travel_task1",
+              "mem_travel_task2",
+              "mem_travel_task3"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "travel_10",
+          "question": "这次出差酒店预订的房间号是多少？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "dev",
+          "answerable": false,
+          "as_of": "2026-11-11T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_community",
+      "orig_space_id": "eval_community",
+      "label": "📁 测试空间 · eval_community",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "community_01",
+          "question": "我们聚在什么地方讨论书？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": "周末读书会在青荷社区三楼阅览室。",
+            "evidence_groups": [
+              {
+                "label": "读书会地点",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "community_02",
+          "question": "旧物集市最后收到了多少善款？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": "社区义卖最终募得1860元。",
+            "evidence_groups": [
+              {
+                "label": "义卖结算金额",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "community_03",
+          "question": "活动签到安排和志愿者通知各有什么习惯？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "我偏好把签到安排在活动开始前半小时。",
+              "我喜欢先发简短文字提醒，再发详细附件。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "活动流程",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "志愿者沟通",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "community_04",
+          "question": "我想复用之前活动的签到和沟通偏好，有哪些？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "我偏好把签到安排在活动开始前半小时。",
+              "我喜欢先发简短文字提醒，再发详细附件。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "活动流程",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "志愿者沟通",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "community_05",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": "广州",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_community_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "community_06",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "佛山",
+              "current": "广州",
+              "previous_commute_from": "佛山"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_community_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_community_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "community_07",
+          "question": "我11月11日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "周末读书会在青荷社区三楼阅览室。",
+              "活动帐篷在2026年10月30日签收。",
+              "我偏好把签到安排在活动开始前半小时。",
+              "我喜欢先发简短文字提醒，再发详细附件。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "提交社区场地申请，截止时间是11月13日8点。",
+              "撰写读书会主持稿，截止时间是11月13日8点。",
+              "取回打印的报名表，截止时间是11月12日18点。",
+              "归档往期照片，我还没做。",
+              "付清帐篷尾款，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_community_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_community_fact0",
+              "note_community_fact2",
+              "note_community_pref0",
+              "note_community_pref1",
+              "note_community_day_distractor",
+              "note_community_task0",
+              "note_community_task1",
+              "note_community_task2",
+              "note_community_task3",
+              "note_community_task4"
+            ],
+            "expected_ids_order": [
+              "note_community_fact0",
+              "note_community_fact2",
+              "note_community_pref0",
+              "note_community_pref1",
+              "note_community_day_distractor",
+              "note_community_task0",
+              "note_community_task1",
+              "note_community_task2",
+              "note_community_task3",
+              "note_community_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-11T00:00:00+08:00",
+              "end_exclusive": "2026-11-12T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "community_08",
+          "question": "目前还有哪些任务没完成？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "提交社区场地申请",
+              "撰写读书会主持稿",
+              "取回打印的报名表",
+              "归档往期照片"
+            ],
+            "evidence_groups": [
+              {
+                "label": "提交社区场地申请",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_task0"
+                  }
+                ]
+              },
+              {
+                "label": "撰写读书会主持稿",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_task1"
+                  }
+                ]
+              },
+              {
+                "label": "取回打印的报名表",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_task2"
+                  }
+                ]
+              },
+              {
+                "label": "归档往期照片",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_task3"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_community_task0",
+              "mem_community_task1",
+              "mem_community_task2",
+              "mem_community_task3"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "community_09",
+          "question": "现在还有哪些Q4任务没做完？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "归档往期照片"
+            ],
+            "evidence_groups": [
+              {
+                "label": "归档往期照片",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_community_task3"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_community_task3"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": [
+                "Q4"
+              ]
+            }
+          }
+        },
+        {
+          "question_id": "community_10",
+          "question": "这次读书会主持人叫什么名字？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "dev",
+          "answerable": false,
+          "as_of": "2026-11-12T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_rental",
+      "orig_space_id": "eval_rental",
+      "label": "📁 测试空间 · eval_rental",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "rental_01",
+          "question": "新租的房子从哪天起算房租？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": "新房租约从2026年11月1日开始。",
+            "evidence_groups": [
+              {
+                "label": "新租约起始日",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "rental_02",
+          "question": "这套新房我交多少押金？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": "新房押金交了4200元。",
+            "evidence_groups": [
+              {
+                "label": "押金金额",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "rental_03",
+          "question": "进屋后去哪里看用电读数？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": "新房电表在进门右侧的白色柜子里。",
+            "evidence_groups": [
+              {
+                "label": "电表位置",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_fact2"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_fact2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "rental_04",
+          "question": "我对租房采光和楼层有哪些要求？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "租房我更喜欢客厅朝南，日照好一点。",
+              "我不考虑顶楼，低两层以上都可以看看。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "采光",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "楼层",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "rental_05",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": "西安",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_rental_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "rental_06",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "重庆",
+              "current": "西安",
+              "previous_commute_from": "重庆"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_rental_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_rental_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "rental_07",
+          "question": "我11月12日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "新房租约从2026年11月1日开始。",
+              "新房电表在进门右侧的白色柜子里。",
+              "租房我更喜欢客厅朝南，日照好一点。",
+              "我不考虑顶楼，低两层以上都可以看看。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "签字确认搬家合同，截止时间是11月14日8点。",
+              "挑选书房置物架，截止时间是11月14日8点。",
+              "领取门禁钥匙，截止时间是11月13日18点。",
+              "整理旧房收纳照片，我还没做。",
+              "结清旧房水费，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_rental_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_rental_fact0",
+              "note_rental_fact2",
+              "note_rental_pref0",
+              "note_rental_pref1",
+              "note_rental_day_distractor",
+              "note_rental_task0",
+              "note_rental_task1",
+              "note_rental_task2",
+              "note_rental_task3",
+              "note_rental_task4"
+            ],
+            "expected_ids_order": [
+              "note_rental_fact0",
+              "note_rental_fact2",
+              "note_rental_pref0",
+              "note_rental_pref1",
+              "note_rental_day_distractor",
+              "note_rental_task0",
+              "note_rental_task1",
+              "note_rental_task2",
+              "note_rental_task3",
+              "note_rental_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-12T00:00:00+08:00",
+              "end_exclusive": "2026-11-13T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "rental_08",
+          "question": "目前还有哪些任务没完成？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "签字确认搬家合同",
+              "挑选书房置物架",
+              "领取门禁钥匙",
+              "整理旧房收纳照片"
+            ],
+            "evidence_groups": [
+              {
+                "label": "签字确认搬家合同",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_task0"
+                  }
+                ]
+              },
+              {
+                "label": "挑选书房置物架",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_task1"
+                  }
+                ]
+              },
+              {
+                "label": "领取门禁钥匙",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_task2"
+                  }
+                ]
+              },
+              {
+                "label": "整理旧房收纳照片",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_task3"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_rental_task0",
+              "mem_rental_task1",
+              "mem_rental_task2",
+              "mem_rental_task3"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "rental_09",
+          "question": "现在还有哪些Q1和Q2任务没做完？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "签字确认搬家合同",
+              "挑选书房置物架"
+            ],
+            "evidence_groups": [
+              {
+                "label": "签字确认搬家合同",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_task0"
+                  }
+                ]
+              },
+              {
+                "label": "挑选书房置物架",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_rental_task1"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_rental_task0",
+              "mem_rental_task1"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": [
+                "Q1",
+                "Q2"
+              ]
+            }
+          }
+        },
+        {
+          "question_id": "rental_10",
+          "question": "新租约的房东手机号是多少？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "dev",
+          "answerable": false,
+          "as_of": "2026-11-13T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_fitness",
+      "orig_space_id": "eval_fitness",
+      "label": "🏃 健身与作息空间",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "fitness_01",
+          "question": "我的半马号码是多少？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": "半程马拉松的号码布编号是 H2176。",
+            "evidence_groups": [
+              {
+                "label": "半马参赛号",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "fitness_02",
+          "question": "参加早起跑步活动该去哪儿碰头？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": "晨跑队在南湖公园东门集合。",
+            "evidence_groups": [
+              {
+                "label": "晨跑集合点",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "fitness_03",
+          "question": "我喜欢什么时候跑，训练完主要记哪些指标？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "夏天我更喜欢清晨跑步，不爱中午出门。",
+              "我喜欢记录公里配速，心率只看整体趋势。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "跑步时段",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "训练记录",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "fitness_04",
+          "question": "我的跑步时段和记录习惯分别是什么？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "夏天我更喜欢清晨跑步，不爱中午出门。",
+              "我喜欢记录公里配速，心率只看整体趋势。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "跑步时段",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "训练记录",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "fitness_05",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": "苏州",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_fitness_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "fitness_06",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "长沙",
+              "current": "苏州",
+              "previous_commute_from": "长沙"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_fitness_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_fitness_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "fitness_07",
+          "question": "我11月13日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "半程马拉松的号码布编号是 H2176。",
+              "本轮体测安排在2026年11月2日。",
+              "夏天我更喜欢清晨跑步，不爱中午出门。",
+              "我喜欢记录公里配速，心率只看整体趋势。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "确认半马参赛声明，截止时间是11月15日8点。",
+              "安排下个月力量计划，截止时间是11月15日8点。",
+              "取回送修的运动手表，截止时间是11月14日18点。",
+              "整理上赛季照片，我还没做。",
+              "交回训练营计时芯片，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_fitness_fact0",
+              "note_fitness_fact2",
+              "note_fitness_pref0",
+              "note_fitness_pref1",
+              "note_fitness_day_distractor",
+              "note_fitness_task0",
+              "note_fitness_task1",
+              "note_fitness_task2",
+              "note_fitness_task3",
+              "note_fitness_task4"
+            ],
+            "expected_ids_order": [
+              "note_fitness_fact0",
+              "note_fitness_fact2",
+              "note_fitness_pref0",
+              "note_fitness_pref1",
+              "note_fitness_day_distractor",
+              "note_fitness_task0",
+              "note_fitness_task1",
+              "note_fitness_task2",
+              "note_fitness_task3",
+              "note_fitness_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-13T00:00:00+08:00",
+              "end_exclusive": "2026-11-14T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "fitness_08",
+          "question": "今天到目前为止我录入了什么？按时间列原话。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "取消周日游泳预约这件事已经撤销。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_fitness_task5"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_fitness_task5"
+            ],
+            "expected_ids_order": [
+              "note_fitness_task5"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-14T00:00:00+08:00",
+              "end_exclusive": "2026-11-14T12:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "fitness_09",
+          "question": "目前还有哪些任务没完成？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "dev",
+          "answerable": true,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "确认半马参赛声明",
+              "安排下个月力量计划",
+              "取回送修的运动手表",
+              "整理上赛季照片"
+            ],
+            "evidence_groups": [
+              {
+                "label": "确认半马参赛声明",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_task0"
+                  }
+                ]
+              },
+              {
+                "label": "安排下个月力量计划",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_task1"
+                  }
+                ]
+              },
+              {
+                "label": "取回送修的运动手表",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_task2"
+                  }
+                ]
+              },
+              {
+                "label": "整理上赛季照片",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_fitness_task3"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_fitness_task0",
+              "mem_fitness_task1",
+              "mem_fitness_task2",
+              "mem_fitness_task3"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "fitness_10",
+          "question": "我过去半马的个人最好完赛时间是多少？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "dev",
+          "answerable": false,
+          "as_of": "2026-11-14T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_family",
+      "orig_space_id": "eval_family",
+      "label": "🏠 家庭聚餐与生活空间",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "family_01",
+          "question": "家庭聚会约的是几点开席？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": "周末家宴预订的是晚上六点半开始。",
+            "evidence_groups": [
+              {
+                "label": "聚餐开始时间",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "family_02",
+          "question": "家里备的原味发酵乳买哪家的？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": "要买原味酸奶时选青禾牧场。",
+            "evidence_groups": [
+              {
+                "label": "酸奶购买品牌",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "family_03",
+          "question": "什么时候去拿庆生蛋糕？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": "生日蛋糕约在2026年11月3日取货。",
+            "evidence_groups": [
+              {
+                "label": "蛋糕取货日",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_fact2"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_fact2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "family_04",
+          "question": "家里聚餐订座和选甜品分别有哪些偏好？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "我喜欢微甜的红豆点心，尽量不选奶油很多的。",
+              "聚餐我喜欢圆桌，位置离厨房稍远。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "甜品",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "订位",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "family_05",
+          "question": "我想按自己的习惯选桌子和餐后甜点，怎么选？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "我喜欢微甜的红豆点心，尽量不选奶油很多的。",
+              "聚餐我喜欢圆桌，位置离厨房稍远。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "甜品",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "订位",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "family_06",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": "青岛",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_family_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "family_07",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "济南",
+              "current": "青岛",
+              "previous_commute_from": "济南"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_family_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_family_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "family_08",
+          "question": "我11月14日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "周末家宴预订的是晚上六点半开始。",
+              "生日蛋糕约在2026年11月3日取货。",
+              "我喜欢微甜的红豆点心，尽量不选奶油很多的。",
+              "聚餐我喜欢圆桌，位置离厨房稍远。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "确认餐厅包间人数，截止时间是11月16日8点。",
+              "拟一份下周采购清单，截止时间是11月16日8点。",
+              "取回外婆的配镜单，截止时间是11月15日18点。",
+              "整理旧菜单照片，我还没做。",
+              "付清本次水果款，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_family_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_family_fact0",
+              "note_family_fact2",
+              "note_family_pref0",
+              "note_family_pref1",
+              "note_family_day_distractor",
+              "note_family_task0",
+              "note_family_task1",
+              "note_family_task2",
+              "note_family_task3",
+              "note_family_task4"
+            ],
+            "expected_ids_order": [
+              "note_family_fact0",
+              "note_family_fact2",
+              "note_family_pref0",
+              "note_family_pref1",
+              "note_family_day_distractor",
+              "note_family_task0",
+              "note_family_task1",
+              "note_family_task2",
+              "note_family_task3",
+              "note_family_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-14T00:00:00+08:00",
+              "end_exclusive": "2026-11-15T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "family_09",
+          "question": "目前还有哪些任务没完成？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "确认餐厅包间人数",
+              "拟一份下周采购清单",
+              "取回外婆的配镜单",
+              "整理旧菜单照片"
+            ],
+            "evidence_groups": [
+              {
+                "label": "确认餐厅包间人数",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_task0"
+                  }
+                ]
+              },
+              {
+                "label": "拟一份下周采购清单",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_task1"
+                  }
+                ]
+              },
+              {
+                "label": "取回外婆的配镜单",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_task2"
+                  }
+                ]
+              },
+              {
+                "label": "整理旧菜单照片",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_family_task3"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_family_task0",
+              "mem_family_task1",
+              "mem_family_task2",
+              "mem_family_task3"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "family_10",
+          "question": "这次家宴餐厅的包间编号是多少？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "test",
+          "answerable": false,
+          "as_of": "2026-11-15T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_oncall",
+      "orig_space_id": "eval_oncall",
+      "label": "🚨 线上值班与故障空间",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "oncall_01",
+          "question": "支付那条报警在系统里用什么编号找？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": "支付回调告警的编号是 PAY_4029。",
+            "evidence_groups": [
+              {
+                "label": "支付告警编号",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "oncall_02",
+          "question": "线上回执为什么突然收不到了？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": "支付回调失败是因为证书过期。",
+            "evidence_groups": [
+              {
+                "label": "回调故障根因",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "oncall_03",
+          "question": "告警怎么通知我，值班交接又该怎么写？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "P1 告警我希望先电话通知。",
+              "值班交接我喜欢用简短清单写清责任人。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "告警通知",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "交接方式",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "oncall_04",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": "北京",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_oncall_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "oncall_05",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "天津",
+              "current": "北京",
+              "previous_commute_from": "天津"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_oncall_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_oncall_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "oncall_06",
+          "question": "我11月15日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "支付回调告警的编号是 PAY_4029。",
+              "支付故障复盘会在2026年11月4日举行。",
+              "P1 告警我希望先电话通知。",
+              "值班交接我喜欢用简短清单写清责任人。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "完成支付证书轮换复核，截止时间是11月17日8点。",
+              "编写下周值班交接清单，截止时间是11月17日8点。",
+              "领取机房临时门卡，截止时间是11月16日18点。",
+              "归档旧告警截图，我还没做。",
+              "提交支付回调修复，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_oncall_fact0",
+              "note_oncall_fact2",
+              "note_oncall_pref0",
+              "note_oncall_pref1",
+              "note_oncall_day_distractor",
+              "note_oncall_task0",
+              "note_oncall_task1",
+              "note_oncall_task2",
+              "note_oncall_task3",
+              "note_oncall_task4"
+            ],
+            "expected_ids_order": [
+              "note_oncall_fact0",
+              "note_oncall_fact2",
+              "note_oncall_pref0",
+              "note_oncall_pref1",
+              "note_oncall_day_distractor",
+              "note_oncall_task0",
+              "note_oncall_task1",
+              "note_oncall_task2",
+              "note_oncall_task3",
+              "note_oncall_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-15T00:00:00+08:00",
+              "end_exclusive": "2026-11-16T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "oncall_07",
+          "question": "今天到目前为止我录入了什么？按时间列原话。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "取消重复的巡检申请这件事已经撤销。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_oncall_task5"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_oncall_task5"
+            ],
+            "expected_ids_order": [
+              "note_oncall_task5"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-16T00:00:00+08:00",
+              "end_exclusive": "2026-11-16T12:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "oncall_08",
+          "question": "有哪些任务是我取消掉的？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "取消重复的巡检申请"
+            ],
+            "evidence_groups": [
+              {
+                "label": "取消重复的巡检申请",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_task5"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_oncall_task5"
+            ],
+            "filters": {
+              "task_status": "done",
+              "close_reason": "cancelled",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "oncall_09",
+          "question": "现在还有哪些Q3任务没做完？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "领取机房临时门卡"
+            ],
+            "evidence_groups": [
+              {
+                "label": "领取机房临时门卡",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_oncall_task2"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_oncall_task2"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": [
+                "Q3"
+              ]
+            }
+          }
+        },
+        {
+          "question_id": "oncall_10",
+          "question": "那次支付回调故障一共影响了多少笔订单？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "test",
+          "answerable": false,
+          "as_of": "2026-11-16T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_workshop",
+      "orig_space_id": "eval_workshop",
+      "label": "📁 测试空间 · eval_workshop",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "workshop_01",
+          "question": "送展的手作杯涂的是什么颜色的釉？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": "那件参展陶杯用了豆青釉。",
+            "evidence_groups": [
+              {
+                "label": "陶杯上釉颜色",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "workshop_02",
+          "question": "展览结束到哪儿把东西领回来？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": "展后取作品去白鹭展厅的西侧仓库。",
+            "evidence_groups": [
+              {
+                "label": "作品展取件位置",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "workshop_03",
+          "question": "那幅木刻作品几号送过去的？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": "木版画在2026年11月5日送到了展厅。",
+            "evidence_groups": [
+              {
+                "label": "木版画送展日期",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_fact2"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_fact2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "workshop_04",
+          "question": "陶杯纹理和展台光线分别选什么风格？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "我喜欢保留陶杯表面的拉坯纹。",
+              "我喜欢偏暖的展台灯光，白光太刺眼。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "陶器纹理",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "展台灯光",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "workshop_05",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": "厦门",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_workshop_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "workshop_06",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "合肥",
+              "current": "厦门",
+              "previous_commute_from": "合肥"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_workshop_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_workshop_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "workshop_07",
+          "question": "我11月16日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "那件参展陶杯用了豆青釉。",
+              "木版画在2026年11月5日送到了展厅。",
+              "我喜欢保留陶杯表面的拉坯纹。",
+              "我喜欢偏暖的展台灯光，白光太刺眼。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "提交作品展布展清单，截止时间是11月18日8点。",
+              "给参展作品准备说明卡，截止时间是11月18日8点。",
+              "取回借出的切割垫，截止时间是11月17日18点。",
+              "收纳练习用的旧木板，我还没做。",
+              "交齐木版画登记材料，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_workshop_fact0",
+              "note_workshop_fact2",
+              "note_workshop_pref0",
+              "note_workshop_pref1",
+              "note_workshop_day_distractor",
+              "note_workshop_task0",
+              "note_workshop_task1",
+              "note_workshop_task2",
+              "note_workshop_task3",
+              "note_workshop_task4"
+            ],
+            "expected_ids_order": [
+              "note_workshop_fact0",
+              "note_workshop_fact2",
+              "note_workshop_pref0",
+              "note_workshop_pref1",
+              "note_workshop_day_distractor",
+              "note_workshop_task0",
+              "note_workshop_task1",
+              "note_workshop_task2",
+              "note_workshop_task3",
+              "note_workshop_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-16T00:00:00+08:00",
+              "end_exclusive": "2026-11-17T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "workshop_08",
+          "question": "今天到目前为止我录入了什么？按时间列原话。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "取消备用展架预订这件事已经撤销。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_workshop_task5"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_workshop_task5"
+            ],
+            "expected_ids_order": [
+              "note_workshop_task5"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-17T00:00:00+08:00",
+              "end_exclusive": "2026-11-17T12:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "workshop_09",
+          "question": "目前还有哪些任务没完成？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "提交作品展布展清单",
+              "给参展作品准备说明卡",
+              "取回借出的切割垫",
+              "收纳练习用的旧木板"
+            ],
+            "evidence_groups": [
+              {
+                "label": "提交作品展布展清单",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_task0"
+                  }
+                ]
+              },
+              {
+                "label": "给参展作品准备说明卡",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_task1"
+                  }
+                ]
+              },
+              {
+                "label": "取回借出的切割垫",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_task2"
+                  }
+                ]
+              },
+              {
+                "label": "收纳练习用的旧木板",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_workshop_task3"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_workshop_task0",
+              "mem_workshop_task1",
+              "mem_workshop_task2",
+              "mem_workshop_task3"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "workshop_10",
+          "question": "参展陶杯最后卖了多少钱？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "test",
+          "answerable": false,
+          "as_of": "2026-11-17T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "space_id": "test_eval_language",
+      "orig_space_id": "eval_language",
+      "label": "🗣️ 语言学习空间",
+      "notes_count": 80,
+      "memories_count": 50,
+      "versions_count": 51,
+      "sample_questions": [
+        {
+          "question_id": "language_01",
+          "question": "做耳朵听写训练用哪本书？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": "口语课配套听写用《新完全掌握 N3 听力》。",
+            "evidence_groups": [
+              {
+                "label": "日语听写教材",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_fact0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_fact0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "language_02",
+          "question": "考口试我该去哪个校区、哪间教室？",
+          "category": "single_fact",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": "口语考试在星桥校区 A201。",
+            "evidence_groups": [
+              {
+                "label": "口语考试地点",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_fact1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_fact1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "language_03",
+          "question": "我想复习单词并练口语，各自按什么习惯来？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "我喜欢早上用十分钟复习词卡。",
+              "我希望说完一段再一起纠错。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "背单词",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "口语纠错",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "language_04",
+          "question": "词卡复习和口语纠错分别怎么安排？",
+          "category": "multi_evidence",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "我喜欢早上用十分钟复习词卡。",
+              "我希望说完一段再一起纠错。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "背单词",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_pref0"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "口语纠错",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_pref1"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_pref1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "language_05",
+          "question": "我目前常住哪个城市？",
+          "category": "state_history",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": "福州",
+            "evidence_groups": [
+              {
+                "label": "当前城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_language_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "language_06",
+          "question": "我最早记下常住哪个城市？那时日常通勤从哪儿出发？后来又搬去了哪里？",
+          "category": "state_history",
+          "route": "search",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": {
+              "previous": "宁波",
+              "current": "福州",
+              "previous_commute_from": "宁波"
+            },
+            "evidence_groups": [
+              {
+                "label": "旧居住城市和旧通勤出发城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_city_old"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_language_residence",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "label": "新城市",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_city_new"
+                  },
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_residence"
+                  },
+                  {
+                    "kind": "memory_version",
+                    "id": "mem_language_residence",
+                    "version": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "language_07",
+          "question": "我11月17日当天说了什么？把那天的原话都列出来。",
+          "category": "daily_notes",
+          "route": "notes_by_date",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "口语课配套听写用《新完全掌握 N3 听力》。",
+              "第一次日语模考在2026年11月6日。",
+              "我喜欢早上用十分钟复习词卡。",
+              "我希望说完一段再一起纠错。",
+              "前天的事情先放在原来的安排里，等周末再统一看。",
+              "上传日语考试报名凭证，截止时间是11月19日8点。",
+              "整理口语练习提纲，截止时间是11月19日8点。",
+              "到教务处领准考证，截止时间是11月18日18点。",
+              "归档练习写过的旧词卡，我还没做。",
+              "完成第一次听力模考，已经处理完了。"
+            ],
+            "evidence_groups": [
+              {
+                "label": "原话 1",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_fact0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 2",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_fact2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 3",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_pref0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 4",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_pref1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 5",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_day_distractor"
+                  }
+                ]
+              },
+              {
+                "label": "原话 6",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_task0"
+                  }
+                ]
+              },
+              {
+                "label": "原话 7",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_task1"
+                  }
+                ]
+              },
+              {
+                "label": "原话 8",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_task2"
+                  }
+                ]
+              },
+              {
+                "label": "原话 9",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_task3"
+                  }
+                ]
+              },
+              {
+                "label": "原话 10",
+                "any_of": [
+                  {
+                    "kind": "raw_note",
+                    "id": "note_language_task4"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "note_language_fact0",
+              "note_language_fact2",
+              "note_language_pref0",
+              "note_language_pref1",
+              "note_language_day_distractor",
+              "note_language_task0",
+              "note_language_task1",
+              "note_language_task2",
+              "note_language_task3",
+              "note_language_task4"
+            ],
+            "expected_ids_order": [
+              "note_language_fact0",
+              "note_language_fact2",
+              "note_language_pref0",
+              "note_language_pref1",
+              "note_language_day_distractor",
+              "note_language_task0",
+              "note_language_task1",
+              "note_language_task2",
+              "note_language_task3",
+              "note_language_task4"
+            ],
+            "filters": {
+              "time_field": "created_at",
+              "start_inclusive": "2026-11-17T00:00:00+08:00",
+              "end_exclusive": "2026-11-18T00:00:00+08:00"
+            }
+          }
+        },
+        {
+          "question_id": "language_08",
+          "question": "目前还有哪些任务没完成？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "上传日语考试报名凭证",
+              "整理口语练习提纲",
+              "到教务处领准考证",
+              "归档练习写过的旧词卡"
+            ],
+            "evidence_groups": [
+              {
+                "label": "上传日语考试报名凭证",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_task0"
+                  }
+                ]
+              },
+              {
+                "label": "整理口语练习提纲",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_task1"
+                  }
+                ]
+              },
+              {
+                "label": "到教务处领准考证",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_task2"
+                  }
+                ]
+              },
+              {
+                "label": "归档练习写过的旧词卡",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_task3"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_language_task0",
+              "mem_language_task1",
+              "mem_language_task2",
+              "mem_language_task3"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": []
+            }
+          }
+        },
+        {
+          "question_id": "language_09",
+          "question": "现在还有哪些 Q1 任务没做完？",
+          "category": "task_state_quadrant",
+          "route": "tasks",
+          "split": "test",
+          "answerable": true,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": [
+              "上传日语考试报名凭证"
+            ],
+            "evidence_groups": [
+              {
+                "label": "上传日语考试报名凭证",
+                "any_of": [
+                  {
+                    "kind": "memory",
+                    "id": "mem_language_task0"
+                  }
+                ]
+              }
+            ],
+            "expected_ids": [
+              "mem_language_task0"
+            ],
+            "filters": {
+              "task_status": "todo",
+              "quadrants": [
+                "Q1"
+              ]
+            }
+          }
+        },
+        {
+          "question_id": "language_10",
+          "question": "这次日语口语考试总分是多少？",
+          "category": "unanswerable",
+          "route": "search",
+          "split": "test",
+          "answerable": false,
+          "as_of": "2026-11-18T12:00:00+08:00",
+          "gold": {
+            "answer": null,
+            "evidence_groups": []
+          }
+        }
+      ]
+    }
+  ]
+}

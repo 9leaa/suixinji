@@ -1,0 +1,517 @@
+{
+  "benchmark": "LongMemEval-S",
+  "stage": "iter0_lexical",
+  "duration_sec": 0.74,
+  "evaluated_questions": 110,
+  "retrieval": {
+    "answerable_questions": 100,
+    "recall@1": 0.5573,
+    "recall@3": 0.7732,
+    "recall@5": 0.8223,
+    "recall@10": 0.8675,
+    "ndcg@5": 0.7875,
+    "ndcg@10": 0.8059,
+    "by_question_type": {
+      "knowledge-update": {
+        "count": 15,
+        "recall@1": 0.4333,
+        "recall@5": 0.8667,
+        "recall@10": 0.9,
+        "ndcg@5": 0.8424
+      },
+      "multi-session": {
+        "count": 18,
+        "recall@1": 0.3833,
+        "recall@5": 0.8093,
+        "recall@10": 0.875,
+        "ndcg@5": 0.7954
+      },
+      "single-session-assistant": {
+        "count": 20,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "single-session-preference": {
+        "count": 10,
+        "recall@1": 0.5,
+        "recall@5": 0.8,
+        "recall@10": 0.8,
+        "ndcg@5": 0.6562
+      },
+      "single-session-user": {
+        "count": 17,
+        "recall@1": 0.4706,
+        "recall@5": 0.6471,
+        "recall@10": 0.7059,
+        "ndcg@5": 0.5558
+      },
+      "temporal-reasoning": {
+        "count": 20,
+        "recall@1": 0.4667,
+        "recall@5": 0.7833,
+        "recall@10": 0.875,
+        "ndcg@5": 0.7894
+      }
+    }
+  },
+  "qa": {
+    "enabled": false
+  },
+  "sample_failures": [
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "07741c45",
+      "question_type": "knowledge-update",
+      "question": "Where do I currently keep my old sneakers?",
+      "gold_sessions": [
+        "answer_7e9ad7b4_1",
+        "answer_7e9ad7b4_2"
+      ],
+      "top5_retrieved": [
+        "answer_7e9ad7b4_2",
+        "af4a2fd1",
+        "9918640f",
+        "d0fc2426",
+        "ultrachat_173840"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "c4ea545c",
+      "question_type": "knowledge-update",
+      "question": "Do I go to the gym more frequently than I did previously?",
+      "gold_sessions": [
+        "answer_d3bf812b_1",
+        "answer_d3bf812b_2"
+      ],
+      "top5_retrieved": [
+        "sharegpt_I0uNTjm_16",
+        "answer_d3bf812b_2",
+        "ultrachat_324444",
+        "sharegpt_vAsigme_0",
+        "b2d284b1"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "cf22b7bf",
+      "question_type": "knowledge-update",
+      "question": "How much weight have I lost since I started going to the gym consistently?",
+      "gold_sessions": [
+        "answer_ae3a122b_1",
+        "answer_ae3a122b_2"
+      ],
+      "top5_retrieved": [
+        "36d5bbde_1",
+        "22fe1c93",
+        "answer_ae3a122b_1",
+        "8ab0292c_1",
+        "8064b6ca"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "7e974930",
+      "question_type": "knowledge-update",
+      "question": "How much did I earn at the Downtown Farmers Market on my most recent visit?",
+      "gold_sessions": [
+        "answer_c9f5693c_1",
+        "answer_c9f5693c_2"
+      ],
+      "top5_retrieved": [
+        "answer_c9f5693c_1",
+        "ultrachat_380252",
+        "ultrachat_463158",
+        "ultrachat_113430",
+        "sharegpt_JuRT16T_0"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_7fce9456",
+      "question_type": "multi-session",
+      "question": "How many properties did I view before making an offer on the townhouse in the Brookside neighborhood?",
+      "gold_sessions": [
+        "answer_a679a86a_1",
+        "answer_a679a86a_2",
+        "answer_a679a86a_3",
+        "answer_a679a86a_4",
+        "answer_a679a86a_5"
+      ],
+      "top5_retrieved": [
+        "answer_a679a86a_5",
+        "8297fefd_1",
+        "3d98b7e6_1",
+        "e49ed9d3_2",
+        "f2f2a606_1"
+      ],
+      "recall@5": 0.2
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "a08a253f",
+      "question_type": "multi-session",
+      "question": "How many days a week do I attend fitness classes?",
+      "gold_sessions": [
+        "answer_47152166_1",
+        "answer_47152166_2"
+      ],
+      "top5_retrieved": [
+        "answer_47152166_1",
+        "ultrachat_242484",
+        "sharegpt_VNGQOXw_0",
+        "b1d9eb66_4",
+        "798fa5f2"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "ef66a6e5",
+      "question_type": "multi-session",
+      "question": "How many sports have I played competitively in the past?",
+      "gold_sessions": [
+        "answer_f7fd1029_1",
+        "answer_f7fd1029_2"
+      ],
+      "top5_retrieved": [
+        "answer_f7fd1029_2",
+        "afb58af0",
+        "ultrachat_393184",
+        "sharegpt_VCP7qSA_0",
+        "75b61326"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "e3038f8c",
+      "question_type": "multi-session",
+      "question": "How many rare items do I have in total?",
+      "gold_sessions": [
+        "answer_b6018747_1",
+        "answer_b6018747_2",
+        "answer_b6018747_3",
+        "answer_b6018747_4"
+      ],
+      "top5_retrieved": [
+        "a3d8e134_2",
+        "sharegpt_WxCMnMO_5",
+        "answer_b6018747_4",
+        "answer_b6018747_1",
+        "sharegpt_hgGAUvu_0"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_372c3eed",
+      "question_type": "multi-session",
+      "question": "How many years in total did I spend in formal education from high school to the completion of my Bachelor's degree?",
+      "gold_sessions": [
+        "answer_35c5419d_1",
+        "answer_35c5419d_2",
+        "answer_35c5419d_3"
+      ],
+      "top5_retrieved": [
+        "sharegpt_2hMUduQ_1",
+        "answer_35c5419d_3",
+        "afffd8ec_3",
+        "ultrachat_290513",
+        "answer_35c5419d_1"
+      ],
+      "recall@5": 0.6667
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_194be4b3",
+      "question_type": "multi-session",
+      "question": "How many musical instruments do I currently own?",
+      "gold_sessions": [
+        "answer_3826dc55_1",
+        "answer_3826dc55_2",
+        "answer_3826dc55_3",
+        "answer_3826dc55_4",
+        "answer_3826dc55_5"
+      ],
+      "top5_retrieved": [
+        "answer_3826dc55_4",
+        "ultrachat_58180",
+        "sharegpt_8VxdQuI_0",
+        "ea3db78e_2",
+        "sharegpt_UbMVpdp_137"
+      ],
+      "recall@5": 0.2
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "a89d7624",
+      "question_type": "single-session-preference",
+      "question": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+      "gold_sessions": [
+        "answer_8f15ac24"
+      ],
+      "top5_retrieved": [
+        "99f2f5b1_1",
+        "a479a7d6_4",
+        "39a056ae",
+        "02f70006_1",
+        "ultrachat_30787"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "07b6f563",
+      "question_type": "single-session-preference",
+      "question": "Can you suggest some useful accessories for my phone?",
+      "gold_sessions": [
+        "answer_d03098f9"
+      ],
+      "top5_retrieved": [
+        "66ab6260",
+        "5e7b1c98_1",
+        "sharegpt_2WSs9xO_0",
+        "ultrachat_352196",
+        "13b79e39_2"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "c14c00dd",
+      "question_type": "single-session-user",
+      "question": "What brand of shampoo do I currently use?",
+      "gold_sessions": [
+        "answer_304511ce"
+      ],
+      "top5_retrieved": [
+        "sharegpt_FfqJ2xI_0",
+        "sharegpt_vXWOUqx_11",
+        "ultrachat_272210",
+        "sharegpt_gU0qvZu_0",
+        "sharegpt_QXDcy4j_0"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "8ebdbe50",
+      "question_type": "single-session-user",
+      "question": "What certification did I complete last month?",
+      "gold_sessions": [
+        "answer_8ad8a34f"
+      ],
+      "top5_retrieved": [
+        "27d378b2_3",
+        "sharegpt_63UtcGZ_0",
+        "795534dc_3",
+        "0908f614",
+        "03b4d5d8_2"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "ccb36322",
+      "question_type": "single-session-user",
+      "question": "What is the name of the music streaming service have I been using lately?",
+      "gold_sessions": [
+        "answer_f1fbb330"
+      ],
+      "top5_retrieved": [
+        "sharegpt_iQp7qQ2_0",
+        "06d1a1a0",
+        "8b1019b8_1",
+        "bdcee74e_3",
+        "162ff451"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "60d45044",
+      "question_type": "single-session-user",
+      "question": "What type of rice is my favorite?",
+      "gold_sessions": [
+        "answer_9cddca88"
+      ],
+      "top5_retrieved": [
+        "fcc6d66d_1",
+        "f90c44e6_2",
+        "446173bb_1",
+        "af4d4ecd_2",
+        "025c9e24_1"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "c19f7a0b",
+      "question_type": "single-session-user",
+      "question": "What time do I usually get home from work on weeknights?",
+      "gold_sessions": [
+        "answer_f442ccbe"
+      ],
+      "top5_retrieved": [
+        "c9292210_2",
+        "58ab5fc5",
+        "81ba81ab",
+        "ultrachat_352431",
+        "2fd445a2_3"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "b86304ba",
+      "question_type": "single-session-user",
+      "question": "How much is the painting of a sunset worth in terms of the amount I paid for it?",
+      "gold_sessions": [
+        "answer_645b0329"
+      ],
+      "top5_retrieved": [
+        "ultrachat_10525",
+        "918c4788_1",
+        "091aa510_1",
+        "8e9425ef_1",
+        "3b73120a_1"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_93f6379c",
+      "question_type": "temporal-reasoning",
+      "question": "Which group did I join first, 'Page Turners' or 'Marketing Professionals'?",
+      "gold_sessions": [
+        "answer_544fe66c_1",
+        "answer_544fe66c_2",
+        "answer_544fe66c_3"
+      ],
+      "top5_retrieved": [
+        "answer_544fe66c_2",
+        "answer_544fe66c_3",
+        "sharegpt_y7eQRmk_0",
+        "ultrachat_443550",
+        "aee99715"
+      ],
+      "recall@5": 0.6667
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "2c63a862",
+      "question_type": "temporal-reasoning",
+      "question": "How many days did it take for me to find a house I loved after starting to work with Rachel?",
+      "gold_sessions": [
+        "answer_d39b7977_1",
+        "answer_d39b7977_2"
+      ],
+      "top5_retrieved": [
+        "answer_d39b7977_1",
+        "33baaaab_1",
+        "ultrachat_308865",
+        "0fccc817_1",
+        "ad175dc4_2"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_fa19884d",
+      "question_type": "temporal-reasoning",
+      "question": "What is the artist that I started to listen to last Friday?",
+      "gold_sessions": [
+        "answer_ff201787_1",
+        "answer_ff201787_2"
+      ],
+      "top5_retrieved": [
+        "5f9dd782",
+        "ultrachat_525919",
+        "answer_ff201787_2",
+        "f7a61595_3",
+        "040615bc_1"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_2f56ae70",
+      "question_type": "temporal-reasoning",
+      "question": "Which streaming service did I start using most recently?",
+      "gold_sessions": [
+        "answer_7a36e820_1",
+        "answer_7a36e820_2",
+        "answer_7a36e820_3"
+      ],
+      "top5_retrieved": [
+        "3aac691d_2",
+        "sharegpt_BZ0hFLo_0",
+        "ultrachat_556731",
+        "541ecc45_2",
+        "sharegpt_uuHXa4U_0"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_fe651585",
+      "question_type": "temporal-reasoning",
+      "question": "Who became a parent first, Rachel or Alex?",
+      "gold_sessions": [
+        "answer_65600ff6_1",
+        "answer_65600ff6_2"
+      ],
+      "top5_retrieved": [
+        "answer_65600ff6_2",
+        "ultrachat_576354",
+        "sharegpt_gupA3qh_0",
+        "0dde26d4_4",
+        "sharegpt_9IAVLQi_0"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "eac54add",
+      "question_type": "temporal-reasoning",
+      "question": "What was the significant buisiness milestone I mentioned four weeks ago?",
+      "gold_sessions": [
+        "answer_0d4d0348_1",
+        "answer_0d4d0348_2"
+      ],
+      "top5_retrieved": [
+        "7bb01253",
+        "7966888b_2",
+        "2ea6fda4_1",
+        "c3023a45_5",
+        "28269633_2"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_68e94288",
+      "question_type": "temporal-reasoning",
+      "question": "What was the social media activity I participated 5 days ago?",
+      "gold_sessions": [
+        "answer_9793daa4_1",
+        "answer_9793daa4_2"
+      ],
+      "top5_retrieved": [
+        "answer_9793daa4_1",
+        "ultrachat_396489",
+        "6551be60_1",
+        "cff08ec1_1",
+        "d8454317_7"
+      ],
+      "recall@5": 0.5
+    }
+  ]
+}

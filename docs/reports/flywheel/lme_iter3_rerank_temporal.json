@@ -1,0 +1,186 @@
+{
+  "benchmark": "LongMemEval-S",
+  "stage": "iter3_rerank_temporal",
+  "duration_sec": 120.59,
+  "evaluated_questions": 110,
+  "retrieval": {
+    "answerable_questions": 100,
+    "recall@1": 0.6948,
+    "recall@3": 0.9553,
+    "recall@5": 0.9727,
+    "recall@10": 0.978,
+    "ndcg@5": 0.9626,
+    "ndcg@10": 0.9653,
+    "by_question_type": {
+      "knowledge-update": {
+        "count": 15,
+        "recall@1": 0.5,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "multi-session": {
+        "count": 18,
+        "recall@1": 0.4343,
+        "recall@5": 0.9593,
+        "recall@10": 0.9889,
+        "ndcg@5": 0.9663
+      },
+      "single-session-assistant": {
+        "count": 20,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "single-session-preference": {
+        "count": 10,
+        "recall@1": 0.8,
+        "recall@5": 0.9,
+        "recall@10": 0.9,
+        "ndcg@5": 0.85
+      },
+      "single-session-user": {
+        "count": 17,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "temporal-reasoning": {
+        "count": 20,
+        "recall@1": 0.4583,
+        "recall@5": 0.95,
+        "recall@10": 0.95,
+        "ndcg@5": 0.9184
+      }
+    }
+  },
+  "qa": {
+    "enabled": true,
+    "model": "qwen3.8-flash",
+    "evaluated_count": 110,
+    "overall_judge_acc": 0.7636,
+    "by_question_type": {
+      "knowledge-update": {
+        "count": 20,
+        "judge_acc": 0.8
+      },
+      "multi-session": {
+        "count": 20,
+        "judge_acc": 0.55
+      },
+      "single-session-assistant": {
+        "count": 20,
+        "judge_acc": 0.85
+      },
+      "single-session-preference": {
+        "count": 10,
+        "judge_acc": 0.2
+      },
+      "single-session-user": {
+        "count": 20,
+        "judge_acc": 1.0
+      },
+      "temporal-reasoning": {
+        "count": 20,
+        "judge_acc": 0.9
+      }
+    }
+  },
+  "sample_failures": [
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_372c3eed",
+      "question_type": "multi-session",
+      "question": "How many years in total did I spend in formal education from high school to the completion of my Bachelor's degree?",
+      "gold_sessions": [
+        "answer_35c5419d_1",
+        "answer_35c5419d_2",
+        "answer_35c5419d_3"
+      ],
+      "top5_retrieved": [
+        "answer_35c5419d_3",
+        "answer_35c5419d_1",
+        "sharegpt_6VqlSoL_25",
+        "ultrachat_290513",
+        "4d04b866"
+      ],
+      "recall@5": 0.6667
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_194be4b3",
+      "question_type": "multi-session",
+      "question": "How many musical instruments do I currently own?",
+      "gold_sessions": [
+        "answer_3826dc55_1",
+        "answer_3826dc55_2",
+        "answer_3826dc55_3",
+        "answer_3826dc55_4",
+        "answer_3826dc55_5"
+      ],
+      "top5_retrieved": [
+        "answer_3826dc55_4",
+        "answer_3826dc55_5",
+        "answer_3826dc55_3",
+        "ultrachat_474217",
+        "ultrachat_385467"
+      ],
+      "recall@5": 0.6
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "d6233ab6",
+      "question_type": "single-session-preference",
+      "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+      "gold_sessions": [
+        "answer_b0fac439"
+      ],
+      "top5_retrieved": [
+        "ultrachat_125013",
+        "f916c63a_2",
+        "ultrachat_457634",
+        "ecfd2047_1",
+        "32f28c7b_1"
+      ],
+      "recall@5": 0.0
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "eac54add",
+      "question_type": "temporal-reasoning",
+      "question": "What was the significant buisiness milestone I mentioned four weeks ago?",
+      "gold_sessions": [
+        "answer_0d4d0348_1",
+        "answer_0d4d0348_2"
+      ],
+      "top5_retrieved": [
+        "7bb01253",
+        "ultrachat_133409",
+        "8f2e0a53_2",
+        "369695b4_2",
+        "answer_0d4d0348_2"
+      ],
+      "recall@5": 0.5
+    },
+    {
+      "dataset": "LongMemEval-S",
+      "question_id": "gpt4_68e94288",
+      "question_type": "temporal-reasoning",
+      "question": "What was the social media activity I participated 5 days ago?",
+      "gold_sessions": [
+        "answer_9793daa4_1",
+        "answer_9793daa4_2"
+      ],
+      "top5_retrieved": [
+        "answer_9793daa4_1",
+        "ultrachat_396489",
+        "c99dcd81",
+        "ba80721c",
+        "cff08ec1_1"
+      ],
+      "recall@5": 0.5
+    }
+  ]
+}

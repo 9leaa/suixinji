@@ -61,12 +61,15 @@ def wait_for_memory_barrier(
         elapsed_ms = int((monotonic_fn() - started) * 1000)
         remaining_ms = timeout - elapsed_ms
         if remaining_ms <= 0:
+            gap_seq = latest.get("memory_gap_sequence_no")
             return {
                 "status": "timeout",
                 "reason": "memory_watermark_lagging",
                 "waited_ms": min(timeout, elapsed_ms),
                 "note_watermark": int(latest.get("note_watermark") or 0),
                 "memory_watermark": int(latest.get("memory_watermark") or 0),
+                "memory_gap_sequence_no": int(gap_seq) if gap_seq is not None else None,
+                "has_memory_gap": gap_seq is not None,
             }
         sleep_fn(min(max(0.001, poll_interval_seconds), remaining_ms / 1000))
         refreshed = progress_loader(space_id)
@@ -74,9 +77,12 @@ def wait_for_memory_barrier(
             return {"status": "skipped", "reason": "space_not_found", "waited_ms": int((monotonic_fn() - started) * 1000)}
         latest = refreshed
 
+    gap_seq = latest.get("memory_gap_sequence_no")
     return {
         "status": "ready",
         "waited_ms": int((monotonic_fn() - started) * 1000),
         "note_watermark": int(latest.get("note_watermark") or 0),
         "memory_watermark": int(latest.get("memory_watermark") or 0),
+        "memory_gap_sequence_no": int(gap_seq) if gap_seq is not None else None,
+        "has_memory_gap": gap_seq is not None,
     }
