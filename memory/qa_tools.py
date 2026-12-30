@@ -15,7 +15,7 @@ from memory.pg_evidence_store import RawNoteRecord, mapping_to_note, mappings_to
 from memory.pg_hybrid_retrieval import PostgresHybridRetriever
 
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=96)]
-Handle = Annotated[str, StringConstraints(pattern=r"^[EH][1-9][0-9]?$")]
+Handle = Annotated[str, StringConstraints(pattern=r"^[EH][1-9][0-9]{0,2}$")]
 OWNER = AccessContext(requester="owner", owner_id="owner")
 
 
@@ -55,6 +55,8 @@ class ByTime(Period):
 class Profile(Strict):
     tool: Literal["get_profile"]
     subject: Label
+    kind: Literal["all", "preference", "fact"] = "all"
+    topic: Label | None = None
 
 
 class Tasks(Strict):
@@ -80,7 +82,7 @@ TOOLS = {
     "search_by_time": "查一段时间的笔记清单，发生时间用 event，录入时间用 created。",
     "get_related_notes": "仅沿明确给出的卡片引用或关联边查其他来源笔记。无法按话题或关键词搜索。",
     "query_tasks": "任务与状态清单。todo 待办、done 已完成、cancelled 已取消、closed 两者合计、all 全部。可筛选象限与负责人。",
-    "get_profile": "人物当前有效的个人信息、工作、生活习惯或偏好。本人填 user。",
+    "get_profile": "人物当前有效的个人信息、工作、生活习惯或偏好。本人填 user；仅查喜好/偏好时 kind 填 preference，问具体领域可填 topic（如 饮食/运动/摄影）。",
     "get_memory_history": "追溯同一张卡片历次修改和旧值，必须选带 card 的 handle。",
     "aggregate_events": "按人和时间统计去重事件次数。topic 为原文短关键词，可用 other_topics 补充其他匹配词，取并集。",
 }
@@ -119,10 +121,25 @@ class Batch:
 
 
 def _label(card):
+    from memory.preference_themes import _TOPIC_SUBJECTS, is_non_user_memory
+    from memory.profile_view import subject_id
+
     payload = card["payload"]
     if card["memory_type"] == "task":
         return " ".join(str(payload.get(k) or "") for k in ("task_status", "close_reason", "quadrant", "assignee")) + " " + card["title"]
-    return card["memory_type"] + " " + card["summary"][:220]
+    non_user, nu_label, _, _ = is_non_user_memory(card)
+    if non_user and nu_label:
+        owner_tag = f"主体:{nu_label} "
+    else:
+        raw_subj = str(payload.get("subject") or "").strip()
+        norm_subj = subject_id(raw_subj)
+        if norm_subj == "user" and raw_subj.casefold() not in _TOPIC_SUBJECTS:
+            owner_tag = "主体:本人 "
+        elif raw_subj and raw_subj.casefold() not in _TOPIC_SUBJECTS:
+            owner_tag = f"主体:{raw_subj} "
+        else:
+            owner_tag = ""
+    return owner_tag + card["memory_type"] + " " + card["summary"][:200]
 
 
 class ReadTools:
@@ -203,10 +220,62 @@ class ReadTools:
             )
             return Batch(self.card_sources(cards), {"matching_tasks": total, "more": total > len(cards)})
         if isinstance(action, Profile):
+            from memory.preference_themes import PreferenceThemeOrganizer
+            from memory.profile_view import subject_id
+
             result = self.ret.profile(self.sid, action.subject, access_context=OWNER)
-            return Batch(
-                self.card_sources(result["items"][:10]), {"conflicts": len(result["conflicts"]), "more": len(result["items"]) > 10}
-            )
+            all_items = list(result["items"])
+            if action.kind == "preference":
+                selected_all = [c for c in all_items if c.get("memory_type") == "preference"]
+            elif action.kind == "fact":
+                selected_all = [c for c in all_items if c.get("memory_type") != "preference"]
+            else:
+                # Prioritize preference cards ahead of generic semantic facts so preferences are never crowded out.
+                prefs = [c for c in all_items if c.get("memory_type") == "preference"]
+                others = [c for c in all_items if c.get("memory_type") != "preference"]
+                selected_all = prefs + others
+
+            facts: dict = {"conflicts": len(result["conflicts"]), "total_items": len(selected_all)}
+            cap = 10
+            topic_q = (action.topic or "").strip().casefold()
+            if subject_id(action.subject) == "user" and action.kind in ("all", "preference"):
+                proj = PreferenceThemeOrganizer(self.ret.store).get_projection(self.sid, access_context=OWNER)
+                if proj["fresh"] and proj["themes"]:
+                    themes_use = proj["themes"]
+                    if len(topic_q) >= 2:
+                        # Narrow ONLY when topic explicitly names an existing high-level theme
+                        # (e.g. "饮食", "摄影", "运动"). Cross-theme keywords like "座位" or "晚上"
+                        # intentionally keep all themes so the model scans across themes without loss.
+                        matched_themes = [
+                            t for t in themes_use
+                            if topic_q == str(t["theme"]).casefold()
+                            or str(t["theme"]).casefold() in topic_q
+                            or topic_q in str(t["theme"]).casefold()
+                        ]
+                        if matched_themes:
+                            themes_use = matched_themes
+                            allowed_mids = {mid for t in matched_themes for it in t.get("items") or [] for mid in it.get("memory_ids") or []}
+                            filtered_by_topic = [c for c in selected_all if c.get("memory_id") in allowed_mids]
+                            if filtered_by_topic:
+                                selected_all = filtered_by_topic
+                    facts["preference_themes"] = [
+                        {
+                            "theme": t["theme"],
+                            "is_dynamic": t["is_dynamic"],
+                            "items": [{"summary": it["summary"], "memory_ids": it["memory_ids"]} for it in t["items"]],
+                        }
+                        for t in themes_use
+                    ]
+                    cap = 120
+                elif action.kind == "preference":
+                    if topic_q:
+                        matched = [c for c in selected_all if topic_q in (c.get("title", "") + " " + c.get("summary", "")).casefold()]
+                        if matched:
+                            selected_all = matched
+                    cap = 120
+            chosen = selected_all[:cap]
+            facts["more"] = len(selected_all) > len(chosen)
+            return Batch(self.card_sources(chosen), facts)
         if isinstance(action, Events):
             return self.events(action)
         raise InvalidAction("Unknown tool")

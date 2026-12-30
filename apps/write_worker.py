@@ -152,10 +152,28 @@ def main():
 
 
 def relay(pipeline, store, client):
+    from threading import Thread
+    from memory.preference_themes import PREFERENCE_CONSOLIDATION_INTERVAL_SECONDS, PreferenceThemeOrganizer
+
     idle = 0.002
     deadline = 0
+    pref_deadline = time.monotonic() + 15
+    pref_thread: Thread | None = None
+
+    def _run_pref_sweep():
+        try:
+            llm = LLMHelper()
+            if not llm.enabled:
+                return
+            updated = PreferenceThemeOrganizer(store, llm).consolidate_due_spaces()
+            if updated:
+                logging.info("Auto-consolidated preference themes for spaces: %s", updated)
+        except Exception as exc:
+            logging.warning("Preference theme sweep failed: %s", exc)
+
     while True:
-        if time.monotonic() >= deadline:
+        now_m = time.monotonic()
+        if now_m >= deadline:
             pipeline.recover()
             with store.read_conn() as c:
                 ids = []
@@ -167,7 +185,11 @@ def relay(pipeline, store, client):
                     ).scalars())
             if ids:
                 enqueue_due_retries(task_ids=ids, limit=100)
-            deadline = time.monotonic() + 2
+            deadline = now_m + 2
+        if now_m >= pref_deadline and (pref_thread is None or not pref_thread.is_alive()):
+            pref_thread = Thread(target=_run_pref_sweep, name="pref-theme-sweep", daemon=True)
+            pref_thread.start()
+            pref_deadline = now_m + max(30, min(PREFERENCE_CONSOLIDATION_INTERVAL_SECONDS, 60))
         report = relay_outbox_batch(client, limit=100)
         if report["published"]:
             idle = 0.002

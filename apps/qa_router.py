@@ -25,12 +25,12 @@ class AskRequest(Strict):
 
 
 def check_owner(sid, header):
-    # One fixed owner scope per isolated evaluation instance. No client-controlled ACL or provider.
+    # Owner scope for the evaluation/console instance. M9_SPACE_ID="*" allows switching spaces in the local console.
     token = os.getenv("M9_OWNER_TOKEN")
     space = os.getenv("M9_SPACE_ID")
     if not space or not token:
         raise HTTPException(404, "Agent disabled")
-    if sid != space or not hmac.compare_digest(header.encode(), ("Bearer " + token).encode()):
+    if (space != "*" and sid != space) or not hmac.compare_digest(header.encode(), ("Bearer " + token).encode()):
         raise HTTPException(403, "Agent owner scope required")
 
 
@@ -55,7 +55,7 @@ def coverage(ret, sid):
         )
 
 
-def build_agent_router(ret, barrier, *, model=decide):
+def build_agent_router(ret, barrier, *, model=decide, on_complete=None):
     router = APIRouter()
     slots = asyncio.BoundedSemaphore(int(os.getenv("M9_INFLIGHT", "4")))
     workers = int(os.getenv("M9_READ_WORKERS", "2"))
@@ -105,10 +105,10 @@ def build_agent_router(ret, barrier, *, model=decide):
         if slots.locked():
             raise HTTPException(429, "Agent busy", headers={"Retry-After": "1"})
         async with slots:
-            budget = request.headers.get("x-m9-budget-ms", "16000")
+            budget = request.headers.get("x-m9-budget-ms", "24000")
             if not budget.isdecimal() or len(budget) > 5:
                 raise HTTPException(400, "Invalid deadline")
-            deadline = time.monotonic() + min(16000, int(budget)) / 1000
+            deadline = time.monotonic() + min(24000, int(budget)) / 1000
             trace = {"stage": "watermark"}
             task = asyncio.create_task(process(req, deadline, trace))
             try:
@@ -117,7 +117,13 @@ def build_agent_router(ret, barrier, *, model=decide):
                         await asyncio.wait([task], timeout=0.15)
                         if await request.is_disconnected():
                             raise HTTPException(499, "Client disconnected")
-                    return task.result()
+                    result = task.result()
+                    if on_complete is not None and isinstance(result, dict):
+                        try:
+                            on_complete(req.space_id, req.question, result)
+                        except Exception:
+                            pass
+                    return result
             except StaleEvidence:
                 raise HTTPException(409, "stale") from None
             except InvalidAction as exc:

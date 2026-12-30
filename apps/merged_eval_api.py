@@ -9,7 +9,7 @@ import os
 import time
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -26,6 +26,12 @@ from memory.distributed_write import Conflict, Pipeline
 from memory.models import PermissionDeniedError, StaleSourceRevisionError, VersionConflictError, new_id
 from memory.pg_evidence_store import PostgresEvidenceStore, mapping_to_note, mappings_to_cards
 from memory.pg_hybrid_retrieval import PostgresHybridRetriever
+from memory.preference_themes import (
+    PreferenceThemeOrganizer,
+    list_non_user_memories,
+    mark_non_user_kept,
+)
+from memory.profile_view import subject_id
 from memory.semantic_embedder import NeuralUnavailable, PluggableEmbedder, PluggableReranker
 
 PG_URL = os.getenv("TRACETODO_EVAL_PG_URL") or os.getenv("DATABASE_URL") or DATABASE_URL
@@ -44,6 +50,7 @@ _db_engine = get_engine("memory-api")
 store = PostgresEvidenceStore(PG_URL, embedder=_embedder, reranker=_reranker, engine=_db_engine)
 retriever = PostgresHybridRetriever(store, reranker=_reranker)
 pipeline = Pipeline(store)
+preference_organizer = PreferenceThemeOrganizer(store)
 
 _TRACE_LOG: deque[dict[str, Any]] = deque(maxlen=100)
 
@@ -115,6 +122,16 @@ class ManualUpdateReq(BaseModel):
     lock_for_user: bool = True
 
 
+class ResolveNonUserReq(BaseModel):
+    space_id: str = "demo"
+    action: str = Field(default="delete")
+
+
+class ConsolidatePrefsReq(BaseModel):
+    space_id: str = "demo"
+    force: bool = True
+
+
 @app.exception_handler(OperationalError)
 async def database_unavailable(request, exc):
     return JSONResponse({"detail": "database unavailable"}, status_code=503, headers={"Retry-After": "2"})
@@ -126,10 +143,16 @@ async def unavailable(request, exc):
 
 
 @app.get("/", response_class=HTMLResponse)
-def console_page() -> HTMLResponse:
+def console_page(request: Request) -> HTMLResponse:
     if not CONSOLE_HTML_PATH.exists():
         return HTMLResponse("<h3>Console HTML not built yet.</h3>", status_code=200)
-    return HTMLResponse(CONSOLE_HTML_PATH.read_text(encoding="utf-8"))
+    html = CONSOLE_HTML_PATH.read_text(encoding="utf-8")
+    host = request.client.host if request.client else ""
+    token = os.getenv("M9_OWNER_TOKEN", "").strip()
+    if token and host in ("127.0.0.1", "::1", "localhost"):
+        boot = f"<script>window.__CONSOLE_AGENT_TOKEN__={json.dumps(token)};</script>"
+        html = html.replace("</head>", f"  {boot}\n</head>", 1)
+    return HTMLResponse(html)
 
 
 @app.get("/health")
@@ -148,6 +171,9 @@ def health() -> dict[str, Any]:
 @app.get("/api/overview")
 def overview(space_id: str = "demo") -> dict[str, Any]:
     with store.read_conn() as conn:
+        total_notes = int(
+            conn.execute(text("SELECT count(*) FROM notes WHERE space_id = :sid AND NOT is_forgotten"), {"sid": space_id}).scalar() or 0
+        )
         n_rows = conn.execute(
             text("SELECT * FROM notes WHERE space_id = :sid ORDER BY sequence_no DESC, created_at DESC LIMIT 60"),
             {"sid": space_id},
@@ -174,12 +200,16 @@ def overview(space_id: str = "demo") -> dict[str, Any]:
 
     tasks, _ = retriever.query_tasks(space_id, task_status="all", limit=80)
     traces = [t for t in _TRACE_LOG if t["space_id"] == space_id][:25]
-    watermark = pipeline.progress(space_id) or {
-        "note_watermark": 0,
-        "memory_watermark": 0,
+    raw_progress = pipeline.progress(space_id)
+    watermark = raw_progress or {
+        "note_watermark": total_notes,
+        "memory_watermark": total_notes,
         "memory_gap_sequence_no": None,
         "has_memory_gap": False,
+        "legacy_seeded": total_notes > 0,
     }
+    non_user_alerts = list_non_user_memories(store, space_id)
+    preference_themes = preference_organizer.get_projection(space_id)
     return {
         "space_id": space_id,
         "engine": health(),
@@ -188,6 +218,8 @@ def overview(space_id: str = "demo") -> dict[str, Any]:
         "memories": memories,
         "tasks": tasks,
         "traces": traces,
+        "non_user_alerts": non_user_alerts,
+        "preference_themes": preference_themes,
     }
 
 
@@ -267,7 +299,74 @@ def barrier(space_id: str, target: int):
         time.sleep(0.05)
 
 
-app.include_router(build_agent_router(retriever, barrier))
+def _record_agent_trace(space_id: str, question: str, result: dict[str, Any]) -> None:
+    tr = result.get("trace") or {}
+    retrievals = tr.get("retrievals") or []
+    turns = tr.get("turns") or []
+    stages: list[dict[str, Any]] = []
+    if retrievals:
+        r0 = retrievals[0]
+        stages.append({
+            "stage": "1. 首轮混合检索（BM25 + 向量 + 精排）",
+            "kind": "recall",
+            "duration_ms": r0.get("ms", 0),
+            "summary": f"初排 {len(r0.get('pre') or [])} 条，精排前 {len(r0.get('top') or [])} 条",
+        })
+    if turns:
+        t0 = turns[0]
+        stages.append({
+            "stage": f"2. 首轮模型决策（{t0.get('action', '')}）",
+            "kind": "tool" if t0.get("action") == "lookup" else "gate",
+            "duration_ms": t0.get("ms", 0),
+        })
+    if tr.get("tool"):
+        stages.append({
+            "stage": f"3. 只读工具执行：{tr['tool']}",
+            "kind": "tool",
+            "duration_ms": tr.get("tool_ms", 0),
+        })
+    if len(turns) > 1:
+        t1 = turns[1]
+        stages.append({
+            "stage": f"4. 终轮带证输出（{t1.get('action', '')}）",
+            "kind": "gate",
+            "duration_ms": t1.get("ms", 0),
+        })
+    total_ms = sum(float(st.get("duration_ms") or 0) for st in stages)
+    status = result.get("status") or "done"
+    tool_tag = f" · {tr['tool']}" if tr.get("tool") else ""
+    summary = f"{status}{tool_tag} · {len(result.get('citations') or [])} 引用"
+    _record_trace(space_id, "ask_agent", question[:80], stages, total_ms, summary)
+    debug_path = os.getenv("QA_DEBUG_LOG_PATH", "").strip()
+    if debug_path:
+        try:
+            entry = {
+                "timestamp": beijing_now_iso(),
+                "space_id": space_id,
+                "question": question,
+                "status": status,
+                "stop_reason": result.get("stop_reason"),
+                "answer": result.get("answer", ""),
+                "tool": tr.get("tool"),
+                "tool_args": tr.get("tool_args"),
+                "r0_ms": retrievals[0].get("ms") if retrievals else None,
+                "tool_ms": tr.get("tool_ms"),
+                "total_ms": round(total_ms, 1),
+                "turns": [{"action": t.get("action"), "ms": t.get("ms"), "tokens": t.get("tokens")} for t in turns],
+                "citations": [
+                    {"handle": c.get("handle"), "note_id": c.get("note_id"), "quote": c.get("quote")}
+                    for c in (result.get("citations") or [])
+                ],
+            }
+            p = Path(debug_path)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            with p.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
+
+
+app.include_router(build_agent_router(retriever, barrier, on_complete=_record_agent_trace))
 
 
 @app.post("/api/notes")
@@ -361,10 +460,113 @@ def profile(subject: str = "我", space_id: str = "demo", after_sequence: int = 
     progress = barrier(space_id, after_sequence)
     if isinstance(progress, JSONResponse):
         return progress
-    result = retriever.profile(space_id, subject.strip() or "我")
+    target = subject.strip() or "我"
+    result = retriever.profile(space_id, target)
+    if subject_id(target) == "user":
+        result["preference_themes"] = preference_organizer.get_projection(space_id)
     if progress:
         result["progress"] = progress
     return result
+
+
+@app.post("/api/profile/preferences/consolidate")
+def consolidate_preferences(req: ConsolidatePrefsReq) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    try:
+        proj = preference_organizer.consolidate(req.space_id, force=req.force, trigger="manual")
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    total_ms = (time.perf_counter() - t0) * 1000
+    themes = proj.get("themes") or []
+    dyn = proj.get("dynamic_themes") or []
+    summary = f"整理 {proj.get('active_count', 0)} 条偏好 → {len(themes)} 个主题（动态新增 {len(dyn)} 个）"
+    trace = _record_trace(
+        req.space_id,
+        "consolidate_preferences",
+        f"force={req.force}",
+        [{
+            "stage": "1. 动态主题偏好整理 + 条件保真校验",
+            "kind": "mutate",
+            "duration_ms": round(total_ms, 2),
+            "summary": summary,
+            "detail": {"themes": [t["theme"] for t in themes], "dynamic_themes": dyn},
+        }],
+        total_ms,
+        summary,
+    )
+    return {**proj, "trace": trace}
+
+
+@app.get("/api/non-user-memories")
+def get_non_user_memories(space_id: str = "demo", include_kept: bool = False) -> dict[str, Any]:
+    return list_non_user_memories(store, space_id, include_kept=include_kept)
+
+
+@app.post("/api/non-user-memories/{memory_id}/resolve")
+def resolve_non_user_memory(memory_id: str, req: ResolveNonUserReq) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    action = req.action.strip().lower()
+    if action not in ("delete", "keep"):
+        raise HTTPException(status_code=400, detail="action must be 'delete' or 'keep'")
+    scan = list_non_user_memories(store, req.space_id, include_kept=True)
+    target = next((item for item in scan["items"] if item["memory_id"] == memory_id), None)
+    if not target:
+        raise HTTPException(status_code=404, detail="Non-user memory not found")
+
+    if action == "keep":
+        ok = mark_non_user_kept(store, req.space_id, memory_id)
+        if not ok:
+            raise HTTPException(status_code=404, detail="Memory not found")
+        total_ms = (time.perf_counter() - t0) * 1000
+        trace = _record_trace(
+            req.space_id,
+            "non_user_keep",
+            memory_id,
+            [{
+                "stage": "1. 标记为「确认保留（归入他人信息）」",
+                "kind": "gate",
+                "duration_ms": round(total_ms, 2),
+                "summary": f"保留「{target['title']}」，继续与本人画像隔离",
+            }],
+            total_ms,
+            f"保留他人信息：{target['subject_label']}",
+        )
+        return {"status": "kept", "memory_id": memory_id, "trace": trace}
+
+    # action == "delete": forget single-purpose note cleanly; otherwise archive only this memory card.
+    single_note = target.get("single_purpose_note_id") or ""
+    if single_note:
+        out = pipeline.mutate(req.space_id, "forget", single_note)
+        detail = {"mode": "forget_note", "note_id": single_note, "forgotten_memory_ids": out.get("forgotten_memory_ids", [])}
+        summary = f"彻底清理他人信息「{target['title']}」（遗忘原话 + 清向量）"
+    else:
+        out = pipeline.mutate(
+            req.space_id,
+            "manual",
+            memory_id,
+            expected_version=int(target["version"]),
+            action="archive",
+            lock_for_user=True,
+        )
+        detail = {"mode": "archive_memory", "memory_id": memory_id, "status": out.status}
+        summary = f"归档他人信息卡「{target['title']}」（同句本人原话保留）"
+
+    total_ms = (time.perf_counter() - t0) * 1000
+    trace = _record_trace(
+        req.space_id,
+        "non_user_delete",
+        memory_id,
+        [{
+            "stage": "1. 一键清理非本人信息 + 刷新向量/画像",
+            "kind": "gate",
+            "duration_ms": round(total_ms, 2),
+            "summary": summary,
+            "detail": detail,
+        }],
+        total_ms,
+        summary,
+    )
+    return {"status": "deleted", "memory_id": memory_id, "detail": detail, "trace": trace}
 
 
 @app.get("/api/tasks")

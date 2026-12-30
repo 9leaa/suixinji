@@ -6,6 +6,7 @@
 
 import os
 
+os.environ.setdefault("SUIXINJI_ENV_FILE", "/dev/null")
 os.environ["SUIXINJI_CONSOLE_AUTH_MODE"] = "token"
 os.environ["STORAGE_BACKEND"] = "local"
 os.environ["COORDINATION_BACKEND"] = "local"

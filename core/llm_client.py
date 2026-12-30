@@ -112,10 +112,13 @@ def _structured_json_completion_options(config: ChatConfig, response_schema: dic
     """
     provider_hint = f"{config.base_url or ''} {config.model or ''}".casefold()
     deepseek = "deepseek" in provider_hint
+    dashscope_qwen3 = "dashscope" in provider_hint and "qwen3" in provider_hint
     options = {}
     if deepseek and settings.DEEPSEEK_STRUCTURED_JSON_DISABLE_THINKING:
         options['extra_body'] = {'thinking': {'type': 'disabled'}}
         options['response_format'] = {'type': 'json_object'}
+    elif dashscope_qwen3:
+        options['extra_body'] = {'enable_thinking': False}
     if response_schema is not None:
         # The current DeepSeek endpoint rejects json_schema (HTTP 400).
         # Keep the same schema in the prompt and validate locally instead.

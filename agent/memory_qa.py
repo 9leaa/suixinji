@@ -13,7 +13,7 @@ from pydantic import Field, TypeAdapter, ValidationError
 
 from core.time_tools import beijing_now_iso
 from memory.llm_helper import LLMHelper, _request_json
-from memory.qa_tools import Batch, Handle, InvalidAction, Piece, ReadTools, Search, StaleEvidence, Strict, TOOL, TOOLS, Tool
+from memory.qa_tools import Batch, Handle, InvalidAction, Piece, Profile, ReadTools, Search, StaleEvidence, Strict, TOOL, TOOLS, Tool
 
 
 class Lookup(Strict):
@@ -22,13 +22,13 @@ class Lookup(Strict):
 
 
 class Claim(Strict):
-    text: str = Field(min_length=1, max_length=650)
-    evidence: list[Handle] = Field(min_length=1, max_length=10)
+    text: str = Field(min_length=1, max_length=1600)
+    evidence: list[Handle] = Field(min_length=1, max_length=40)
 
 
 class Answer(Strict):
     action: Literal["answer", "partial"]
-    claims: list[Claim] = Field(min_length=1, max_length=10)
+    claims: list[Claim] = Field(min_length=1, max_length=20)
 
 
 class Stop(Strict):
@@ -44,6 +44,9 @@ RULES = """每轮只允许一次函数调用或一个紧凑的 JSON 对象。禁
 不要把多次提及当作多次事件。存疑时只报有记录的范围，区分记录数与真实总数。不默认问题前提成立。不输出思维过程。
 相对时间以该条记录的日期为基准，不以今天或录入时间为基准。relative_dates 是原文相对星期短语的确定性日历换算，
 原文使用该短语时引用换算后的日期。日历本身不证明事件发生。回答只保留与问题直接相关的事实。
+理解提问时要区分「句末口语/谐音语气词」与「真实实体限定」：句末表示语气的助词或常见谐音尾词（如呀、鸭、呐、哇、咩、哒、嘛、呗等）不构成实体前提，应按核心语义作答；只有明确指向具体事物或对象的限定词才是实体前提（正例：「我喜欢喝什么鸭/吃点啥咩」核心是问饮品/饮食偏好；反例：「我喜欢喝哪种老鸭汤/我的猫吃什么粮」里的「老鸭汤」「猫」是真实实体，库中无记录时必须 abstain）。
+严守主体归属：标有「主体:本人」或省略主语的个人记录只属于当前用户本人，严禁张冠李戴给其他人物；独立笔记中无明确指代的代词（如孤立的「他/她」）不可直接等同于某具体人名（例如问某人喜好时，只采纳明确归属该人物的记录，既不把本人的偏好安给对方，也不把孤立的「他」直接算作对方）。
+回答本人（user）的提问时用第二人称「你」或直接陈述，不要写「用户」，也不要照搬原文里的第一人称「我」。
 """
 LOOKUP = """
 当前为首次决策。已能充分回答则直接回答；若问题指向可查记录但现有材料缺少事实、属性、时间或完整范围，
@@ -60,6 +63,9 @@ LOOKUP = """
 FINAL = """
 补查已结束，禁止再调用工具。无法确认时输出 {"action":"abstain"}。同名歧义输出 {"action":"clarify"}。
 只能回答一部分则 action 为 partial 并按 answer 格式给出支持的主张。不要把未索引、待确认、分页和无命中解释为不存在。
+当 lookup.result 包含 preference_themes（已按主题整理的偏好集合）时：
+- 若问题是泛问全部喜好/偏好（如「我喜欢啥」「我有哪些偏好」），按主题组织 claims（每个主题一条 claim，开头标明「主题名：」并完整保留每条偏好的前提条件、时间段、例外与否定限制，同时引用该主题对应的全部 E 编号），确保所有主题不遗漏；
+- 若问题只针对某一具体方面（如只问喝什么、吃什么、运动或出行），只回答与该方面直接相关的偏好条目（例如问「喝什么」只答饮品，不把同主题下的点心食物混进来），同样保留完整前提条件与对应 E 编号。
 """
 
 
@@ -97,7 +103,12 @@ def parse_turn(message, allow_lookup):
             if not isinstance(args, dict) or "tool" in args:
                 raise InvalidAction("Invalid arguments")
             return Lookup(action="lookup", call=TOOL.validate_python({"tool": function["name"], **args}))
-        return DECISION.validate_json(message["content"])
+        raw = str(message["content"] or "").strip()
+        if raw.startswith("```") and raw.endswith("```"):
+            lines = raw.splitlines()
+            if len(lines) >= 3 and lines[0].startswith("```") and lines[-1].strip() == "```":
+                raw = "\n".join(lines[1:-1]).strip()
+        return DECISION.validate_json(raw)
     except (ValidationError, KeyError, TypeError, json.JSONDecodeError) as exc:
         raise InvalidAction("Malformed model decision") from exc
 
@@ -107,12 +118,18 @@ async def decide(payload, allow_lookup, timeout, *, audit=None):
     if not llm.enabled:
         raise RuntimeError("agent model unavailable")
     rules = RULES + (LOOKUP if allow_lookup else FINAL)
+    final_tokens = 2048 if (not allow_lookup and ((payload.get("lookup") or {}).get("result") or {}).get("preference_themes")) else (384 if allow_lookup else 1024)
     body = dict(
         model=llm.model,
         temperature=0,
-        max_tokens=384,
+        max_tokens=final_tokens,
         messages=[{"role": "system", "content": rules}, {"role": "user", "content": encode(payload)}],
     )
+    provider_hint = f"{llm.api_base} {llm.model}".casefold()
+    if "dashscope" in provider_hint and "qwen3" in provider_hint:
+        body["enable_thinking"] = False
+    elif "deepseek" in provider_hint:
+        body["thinking"] = {"type": "disabled"}
     if allow_lookup:
         body.update(tools=CONTRACT, parallel_tool_calls=False)
     else:
@@ -131,7 +148,7 @@ async def decide(payload, allow_lookup, timeout, *, audit=None):
     return parse_turn(message, allow_lookup), data.get("usage", {}).get("total_tokens")
 
 
-def pack(pieces: list[Piece], *, expanded=None):
+def pack(pieces: list[Piece], *, expanded=None, limit: int = 10, byte_budget: int = 6000, compact: bool = False):
     """Local IDs only. UTF-8 byte ceiling conservatively bounds byte-level tokenizer input."""
     handles, rows, seen = {}, [], set()
     for piece in pieces:
@@ -140,28 +157,33 @@ def pack(pieces: list[Piece], *, expanded=None):
         if key in seen or not note.visible_content().strip():
             continue
         tag = ("H" if piece.clue else "E") + str(len(rows) + 1)
-        start, excerpt = piece.fragment(3200 if piece is expanded else 860)
-        row = dict(handle=tag, date=note.event_time, recorded=note.created_at, offset=start, text=excerpt)
-        if note.event_time:
-            relative = relative_dates(note.event_time, excerpt)
-            if relative:
-                row["relative_dates"] = relative
-        if piece.label and piece.card:
-            row["card"] = piece.label[:240]
-        elif piece.label:
-            row["source_kind"] = piece.label
+        start, excerpt = piece.fragment(3200 if piece is expanded else (320 if compact else 860))
+        if compact:
+            row = dict(handle=tag, date=(note.event_time or "")[:10], offset=start, text=excerpt)
+            if piece.label and piece.card and not piece.label.startswith("主体:本人 preference"):
+                row["card"] = piece.label[:160]
+        else:
+            row = dict(handle=tag, date=note.event_time, recorded=note.created_at, offset=start, text=excerpt)
+            if note.event_time:
+                relative = relative_dates(note.event_time, excerpt)
+                if relative:
+                    row["relative_dates"] = relative
+            if piece.label and piece.card:
+                row["card"] = piece.label[:240]
+            elif piece.label:
+                row["source_kind"] = piece.label
         used = len(encode(rows + [row]).encode())
-        if used > 6000:
-            size = len(excerpt.encode()) - (used - 6000)
+        if used > byte_budget:
+            size = len(excerpt.encode()) - (used - byte_budget)
             if size < 96:
                 continue
             row["text"] = excerpt.encode()[:size].decode(errors="ignore")
-            if len(encode(rows + [row]).encode()) > 6000:
+            if len(encode(rows + [row]).encode()) > byte_budget:
                 continue
         handles[tag] = piece
         seen.add(key)
         rows.append(row)
-        if len(rows) == 10:
+        if len(rows) == limit:
             break
     return handles, rows
 
@@ -227,16 +249,28 @@ def render(decision, handles, rows, trace, coverage):
 async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline, coverage, now=None, trace=None):
     if trace is None:
         trace = {}
-    trace.update(retrievals=[], turns=[], tool=None, stage="initial_retrieval")
+    trace.update(retrievals=[], turns=[], tool=None, tool_ms=0, stage="initial_retrieval")
     reference = now or beijing_now_iso()
+    t_first = time.monotonic()
     first = await read(lambda: tools.search(question, initial=True))
+    if isinstance(first.trace, dict):
+        first.trace["ms"] = round(1000 * (time.monotonic() - t_first))
     trace["retrievals"].append(first.trace)
     pieces = list(first.items)
     action = expanded = None
     exposed = []
     extra = Batch()
     for turn in range(2):
-        handles, rows = pack(pieces, expanded=expanded)
+        wide_profile = bool(
+            isinstance(action, Profile) and (extra.facts.get("preference_themes") or len(extra.items) > 10)
+        )
+        handles, rows = pack(
+            pieces,
+            expanded=expanded,
+            limit=120 if wide_profile else 10,
+            byte_budget=36000 if wide_profile else 6000,
+            compact=wide_profile and len(pieces) > 25,
+        )
         exposed.extend(handles.values())
         trace["stage"] = "check_sources"
         await read(lambda: tools.validate(exposed))
@@ -246,9 +280,22 @@ async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline,
         allow = turn == 0 and remaining >= 8
         payload = dict(question=question, now=reference, evidence=rows, coverage=coverage)
         if action:
-            payload["lookup"] = {"tool": action.tool, "result": extra.facts, "new_evidence": trace["added"]}
+            lookup_result = dict(extra.facts)
+            if lookup_result.get("preference_themes"):
+                card_to_handle = {p.card: h for h, p in handles.items() if p.card and not p.clue}
+                packed_themes = []
+                for t in lookup_result["preference_themes"]:
+                    t_items = []
+                    for it in t.get("items") or []:
+                        ih = [card_to_handle[mid] for mid in it.get("memory_ids") or [] if mid in card_to_handle]
+                        if ih:
+                            t_items.append({"summary": it["summary"], "handles": ih})
+                    if t_items:
+                        packed_themes.append({"theme": t["theme"], "is_dynamic": t["is_dynamic"], "items": t_items})
+                lookup_result["preference_themes"] = packed_themes
+            payload["lookup"] = {"tool": action.tool, "result": lookup_result, "new_evidence": trace["added"]}
         started = time.monotonic()
-        budget = min(remaining - 0.25, remaining - 5 if allow else 10)
+        budget = min(remaining - 0.25, remaining - 5) if allow else (remaining - 0.25)
         trace["stage"] = "initial_model" if not turn else "final_model"
         decision, tokens = await asyncio.wait_for(model(payload, allow, budget), timeout=budget)
         trace["turns"].append(
@@ -286,18 +333,26 @@ async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline,
             raise TimeoutError
         original_handles = handles
         trace["tool"] = action.tool
+        trace["tool_args"] = action.model_dump(mode="json")
         trace["stage"] = "tool"
+        t_tool = time.monotonic()
         extra = await read(lambda: tools.execute(action, handles))
+        trace["tool_ms"] = round(1000 * (time.monotonic() - t_tool))
         if extra.trace:
+            extra.trace["ms"] = trace["tool_ms"]
             trace["retrievals"].append(extra.trace)
-        coverage.update(extra.facts)
+        coverage.update({k: v for k, v in extra.facts.items() if k != "preference_themes"})
         if action.tool == "read_source":
             expanded = extra.items[0]
         # Preserve strong first-hop evidence while making room for the new result.
         kept = [p for p in handles.values() if not p.clue][:2]
         strong = {p.note.note_id for p in extra.items if not p.clue}
         remaining_items = [p for p in handles.values() if not p.clue or p.note.note_id not in strong]
-        pieces = ([expanded] if expanded else []) + kept + extra.items + remaining_items
-        new_handles, _ = pack(pieces, expanded=expanded)
+        if isinstance(action, Profile) and (extra.facts.get("preference_themes") or len(extra.items) > 10):
+            pieces = kept + list(extra.items) + remaining_items
+            new_handles, _ = pack(pieces, expanded=expanded, limit=120, byte_budget=36000, compact=len(pieces) > 25)
+        else:
+            pieces = ([expanded] if expanded else []) + kept + extra.items + remaining_items
+            new_handles, _ = pack(pieces, expanded=expanded)
         trace["added"] = [k for k, p in new_handles.items() if p not in handles.values()]
     raise InvalidAction("Tool budget exhausted")

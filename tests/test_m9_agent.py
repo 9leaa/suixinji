@@ -119,6 +119,9 @@ def test_barrier_before_reads_and_model(monkeypatch):
         assert client.post(endpoint, json=body).status_code == 403
         client.headers["Authorization"] = "Bearer test-key"
         assert client.post(endpoint, json={**body, "space_id": "other"}).status_code == 403
+        monkeypatch.setenv("M9_SPACE_ID", "*")
+        assert client.post(endpoint, json={**body, "space_id": "other"}).status_code == 202
+        monkeypatch.setenv("M9_SPACE_ID", "s")
         assert client.post(endpoint, json={**body, "actor": "admin"}).status_code == 422
         assert client.post(endpoint, json=body).status_code == 202
         monkeypatch.delenv("M9_OWNER_TOKEN")

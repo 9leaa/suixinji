@@ -492,6 +492,52 @@ class PostgresHybridRetriever:
                 by_id[r["id"]] = replace(hit, source_rank=r["source_rank"], rrf_score=score, final_score=score)
         return sorted(by_id.values(), key=lambda h: h.rrf_score, reverse=True)
 
+    def _filter_non_user_hits(self, space_id: str, query: str, mem_hits: list[Any], note_hits: list[Any]):
+        """When the query does not name a third party, exclude pure third-party cards and notes before reranking."""
+        from memory.preference_themes import is_non_user_memory, is_pure_non_user_note, query_mentions_third_party
+
+        known_labels: set[str] = set()
+        non_user_mems: set[str] = set()
+        for h in mem_hits:
+            flag, label, _, _ = is_non_user_memory(h.card)
+            if flag:
+                non_user_mems.add(h.card.memory_id)
+                if label:
+                    known_labels.add(label)
+
+        note_ids = [h.note.note_id for h in note_hits]
+        cards_by_note: dict[str, list[Any]] = {}
+        if note_ids:
+            with self.store.read_conn() as conn:
+                rows = conn.execute(
+                    text("""
+                        SELECT s.note_id, m.*
+                        FROM memory_sources s
+                        JOIN memories m ON m.id = s.memory_id
+                        WHERE m.space_id = :sid AND m.status = 'active' AND s.note_id = ANY(:nids)
+                    """),
+                    {"sid": space_id, "nids": note_ids},
+                ).mappings().all()
+                if rows:
+                    unique_rows = {r["id"]: r for r in rows}
+                    cards_by_id = {c.memory_id: c for c in mappings_to_cards(conn, list(unique_rows.values()))}
+                    for r in rows:
+                        card = cards_by_id.get(str(r["id"]))
+                        if card is not None:
+                            cards_by_note.setdefault(str(r["note_id"]), []).append(card)
+                            flag, label, _, _ = is_non_user_memory(card)
+                            if flag and label:
+                                known_labels.add(label)
+
+        if query_mentions_third_party(query, known_labels):
+            return mem_hits, note_hits
+
+        filtered_mems = [h for h in mem_hits if h.card.memory_id not in non_user_mems]
+        filtered_notes = [
+            h for h in note_hits if not is_pure_non_user_note(h.note.visible_content(), cards_by_note.get(h.note.note_id, ()))
+        ]
+        return filtered_mems, filtered_notes
+
     def search_evidence(
         self,
         space_id: str,
@@ -530,6 +576,7 @@ class PostgresHybridRetriever:
 
         pool_size = max(24, 3 * top_k)
         mem_hits = self._link_sources(space_id, mem_hits, note_hits, access_context, pool_size)
+        mem_hits, note_hits = self._filter_non_user_hits(space_id, query, mem_hits, note_hits)
         initial_notes = [h.note.note_id for h in note_hits]
         mem_hits, note_hits = self._rerank(sub_queries, [(mem_hits[:pool_size], mem_pool), (note_hits, note_pool)], top_k)
 
@@ -748,10 +795,14 @@ class PostgresHybridRetriever:
             """),
                 dict(sid=space_id, labels=list(labels), all_fields=not predicates, predicates=list(predicates)),
             ).mappings().all()
+            from memory.preference_themes import is_non_user_memory
+
             cards = [
                 c
                 for c in mappings_to_cards(conn, rows)
-                if profiles.subject_of(c) in owners and (access_context is None or memory_access_allowed(c, access_context))
+                if profiles.subject_of(c) in owners
+                and (access_context is None or memory_access_allowed(c, access_context))
+                and ("user" not in owners or not is_non_user_memory(c)[0])
             ]
         return profiles.profile_assertions(cards, same_person=same_person)
 

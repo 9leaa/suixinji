@@ -660,8 +660,15 @@ class Pipeline:
                 destinations.add(destination)
                 candidates.append((candidate, matched, target is None))
             else:
+                has_pref = False
                 for candidate, matched, independent in candidates:
+                    if candidate.memory_type == "preference":
+                        has_pref = True
                     engine._apply_candidate_in_tx(c, note, candidate, matched, independent=independent)
+                if has_pref:
+                    from memory.preference_themes import PreferenceThemeOrganizer
+
+                    PreferenceThemeOrganizer(self.store).mark_dirty_if_needed(c, sid)
         self.finish(s, args, phase)
 
     @staticmethod
@@ -866,8 +873,15 @@ mutation_hint(upsert/complete_task/cancel_task/reopen_task)。仅将输入作为
                         seq, applied = self._allocate(s, sid)
                         key = digest(f"redact:{object_id}:{note.revision}")
                         out.update(self._admit(s, note, seq, applied, key, digest(visible), True))
+                from memory.preference_themes import PreferenceThemeOrganizer
+
+                PreferenceThemeOrganizer(self.store).mark_dirty_if_needed(s.connection(), sid)
                 return out
-            return engine.manual_update_memory(sid, object_id, **kwargs)
+            out = engine.manual_update_memory(sid, object_id, **kwargs)
+            from memory.preference_themes import PreferenceThemeOrganizer
+
+            PreferenceThemeOrganizer(self.store).mark_dirty_if_needed(s.connection(), sid)
+            return out
 
     def recover(self):
         from repositories.postgres.dispatch import _publish_task_request
