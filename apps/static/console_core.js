@@ -53,9 +53,9 @@ function switchTab(tab) {
 }
 
 async function initApp() {
-  const [spData, health] = await Promise.all([api("/api/spaces"), api("/health")]);
+  const spData = await api("/api/spaces");
   state.spaces = spData.spaces || [];
-  if (health.distributed && !state.spaces.some(s => s.space_id === "distributed_demo")) {
+  if (!state.spaces.some(s => s.space_id === "distributed_demo")) {
     state.spaces.unshift({space_id:"distributed_demo", label:"分布式写入", notes_count:0, memories_count:0});
   }
   const sel = $("spaceSelect");
@@ -63,8 +63,7 @@ async function initApp() {
     const cleanLbl = s.label.includes("原话") ? s.label : `${s.label} (${s.notes_count}原话/${s.memories_count}卡)`;
     return `<option value="${esc(s.space_id)}">${esc(cleanLbl)}</option>`;
   }).join("");
-  // Default to the richest multi-domain test space if present
-  const preferred = state.spaces.find((s) => s.space_id === (health.distributed ? "distributed_demo" : "test_mega_all_domains")) || state.spaces[0];
+  const preferred = state.spaces.find((s) => s.space_id === "distributed_demo") || state.spaces[0];
   if (preferred) {
     state.spaceId = preferred.space_id;
     sel.value = state.spaceId;
@@ -217,49 +216,44 @@ async function submitAsk(preset) {
   const q = (preset || $("askInput").value).trim();
   if (!q) return toast("请先输入或点击一个测试问题");
   $("askInput").value = q;
-  const enableRerank = $("askRerankToggle").checked;
-  const absTh = $("askAbstainSlider").value;
-  const url = `/api/ask?space_id=${encodeURIComponent(state.spaceId)}&q=${encodeURIComponent(q)}&enable_rerank=${enableRerank}&abstain_threshold=${absTh}`;
+  const token = ($("agentTokenInput")?.value || "").trim();
+  const headers = token ? { "Content-Type": "application/json", Authorization: `Bearer ${token}` } : { "Content-Type": "application/json" };
   const epoch = ++questionEpoch;
-  const data = await api(url);
+  const data = await api("/api/ask/agent", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ space_id: state.spaceId, question: q }),
+  });
   if (epoch !== questionEpoch) return;
-  state.lastAskResult = data;
-  state.activeTrace = data.trace;
-  state.selectedSpanIdx = Math.min(1, (data.trace.stages || []).length - 1);
+  state.lastAskResult = { question: q, ...data };
   renderAskResult(data);
-  if (window.renderWaterfallStudio) window.renderWaterfallStudio(data.trace);
   await refreshAll();
 }
 
 function renderAskResult(res) {
-  const ok = res.has_sufficient_evidence;
-  const cites = res.answer_citations || res.citations;
-  const mems = [...(res.context.memories || []), ...(res.context.tasks || [])]
-    .filter((m, i, all) => cites.memory_ids.includes(m.memory_id) && all.findIndex(t => t.memory_id === m.memory_id) === i);
-  const notes = cites.sources || (res.context.notes || []).filter(n => cites.note_ids.includes(n.note_id))
-    .map(n => ({note_id:n.note_id, note_revision:n.revision, quote:n.content}));
-  const vers = (res.context.memory_versions || []).filter(v => cites.memory_ids.includes(v.memory_id)
-    && cites.note_ids.includes(v.source_note_id));
+  const ok = res.status === "complete" || res.status === "partial";
+  const cites = res.citations || [];
+  const tool = res.trace?.tool;
+  const totalMs = (res.trace?.turns || []).reduce((acc, t) => acc + (t.ms || 0), 0);
+  const statusLabel = res.status === "complete" ? "有依据" : res.status === "partial" ? "部分有依据" : res.status === "clarify" ? "需澄清" : "证据不足";
   $("askAnswerBox").innerHTML = `
     <div class="item-box" style="border-color:${ok ? "#a7f3d0" : "#fecdd3"};background:${ok ? "#f0fdf4" : "#fff1f2"}">
       <div class="row" style="justify-content:space-between;margin-bottom:6px">
         <div class="row">
-          <span class="pill ${ok ? "pill-green" : "pill-rose"}">${res.answer_status === "partial" ? "部分有依据" : ok ? "有依据" : "证据不足"}</span>
-          <span class="pill pill-violet">${res.query_mode === "history" ? "历史变迁模式" : "当前状态模式"}</span>
-          <span class="pill">${res.trace.total_duration_ms} ms</span>
+          <span class="pill ${ok ? "pill-green" : "pill-rose"}">${statusLabel}</span>
+          ${tool ? `<span class="pill pill-violet">工具：${esc(tool)}</span>` : ""}
+          <span class="pill">${totalMs} ms</span>
         </div>
         <div class="row">
           <button class="btn btn-sm" onclick="submitQuickFeedback('up')">👍 准确</button>
           <button class="btn btn-sm btn-danger" onclick="openFeedbackModal()">👎 标错并入飞轮</button>
         </div>
       </div>
-      <p><strong>${esc(res.answer)}</strong></p>
-      ${!ok ? `<div style="font-size:12.5px;color:var(--rose)">${esc(res.abstain_reason || "未找到可靠依据")}</div>` : `
-        <div style="font-size:12.5px;margin-bottom:5px"><strong>命中记忆卡（${mems.length}）：</strong>${mems.slice(0, 4).map((m) => `「${esc(m.title)}」${esc(m.summary)}`).join("；") || "无"}</div>
-        <div style="font-size:12px;color:#334155"><strong>引用原话（${notes.length}）</strong>
-          ${notes.map(n => `<div>${esc(n.quote)} <small>${esc(n.note_id)} · v${esc(n.note_revision)}</small></div>`).join("") || "无"}
+      <p><strong>${esc(res.answer || "现有记录不足，无法确认。")}</strong></p>
+      ${!ok ? `<div style="font-size:12.5px;color:var(--rose)">${esc(res.stop_reason || "未找到可靠依据")}</div>` : `
+        <div style="font-size:12px;color:#334155"><strong>引用原话（${cites.length}）</strong>
+          ${cites.map(n => `<div>${esc(n.quote)} <small>${esc(n.note_id)} · v${esc(n.revision)}</small></div>`).join("") || "无"}
         </div>
-        ${vers.length ? `<div style="font-size:11.5px;color:var(--violet);margin-top:4px"><strong>历史版本（${vers.length}）：</strong>${vers.map((v) => `v${v.version}:${esc(v.summary.slice(0, 45))}`).join(" → ")}</div>` : ""}
       `}
     </div>
   `;
@@ -363,13 +357,7 @@ async function submitNote() {
   });
   if (!data) return;
   if ($("noteInput").value.trim() === content) $("noteInput").value = "";
-  if (data.inbox_id) return followWrite(data);
-  clearReadResults();
-  state.activeTrace = data.trace;
-  state.selectedSpanIdx = 0;
-  if (window.renderWaterfallStudio) window.renderWaterfallStudio(data.trace);
-  toast(`写入成功 (${data.extraction_status})`);
-  await refreshAll();
+  return followWrite(data);
 }
 
 async function promptEditNote(noteId) {
@@ -381,12 +369,7 @@ async function promptEditNote(noteId) {
     space_id: state.spaceId, new_content: next, re_extract: true, review_inbox_id: review,
   });
   if (!data) return;
-  if (data.inbox_id) return followWrite(data);
-  clearReadResults();
-  state.activeTrace = data.trace;
-  if (window.renderWaterfallStudio) window.renderWaterfallStudio(data.trace);
-  toast(`修订完成，级联失效 ${data.invalidated_memory_ids.length} 张旧卡`);
-  await refreshAll();
+  return followWrite(data);
 }
 
 async function promptPartialForget(noteId) {

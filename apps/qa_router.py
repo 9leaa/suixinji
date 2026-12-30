@@ -94,15 +94,10 @@ def build_agent_router(ret, barrier, *, model=decide):
             model=limited_model,
             coverage=flags,
             deadline=deadline,
-            mode=mode,
             trace=trace,
         )
         result.update(request_id=uuid.uuid4().hex, watermark=progress)
         return result
-
-    mode = os.getenv("M9_MODE", "agent")
-    if mode not in ("agent", "single", "clues"):
-        raise ValueError("invalid M9_MODE")
 
     @router.post("/api/ask/agent")
     async def ask(req: AskRequest, request: Request):

@@ -131,8 +131,8 @@ class ReadTools:
         self.sid = space_id
 
     def search(self, query, *, initial=False):
-        data = self.ret.retrieve_grounded_context(
-            self.sid, query, top_k=10, access_context=OWNER, evidence_only=True, enable_compound_split=initial
+        data = self.ret.search_evidence(
+            self.sid, query, top_k=10, access_context=OWNER, enable_compound_split=initial
         )
         notes = {note.note_id: note for note in data["notes"]}
         cards = self.card_sources(data["cards"], notes)

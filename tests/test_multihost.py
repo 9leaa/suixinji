@@ -37,7 +37,8 @@ def test_single_owner(monkeypatch):
             monkeypatch.setattr(owner, "request", request)
         assert client.post("/api/notes", json={}).status_code == 422
         assert client.post("/api/notes?space_id=b", json={"space_id": "a"}).status_code == 422
-        assert client.get("/api/ask?space_id=a&space_id=b").status_code == 422
+        assert client.get("/api/profile?space_id=a&space_id=b").status_code == 422
+        assert client.get("/api/ask?space_id=a").status_code == 404
         assert client.post("/api/demo/seed", json={"space_id": "a"}).status_code == 404
         for sid in ["a", "d"]:
             data = {"space_id": sid}
@@ -181,10 +182,9 @@ def test_invalid_replica_limit_fails_startup(monkeypatch, value):
         pass
 
 
-def test_model_queue_prefers_local_spills_and_bounds_wait(monkeypatch):
+def test_model_queue_spills_and_bounds_wait(monkeypatch):
     monkeypatch.setenv("EMBED_REPLICAS", "http://local")
     monkeypatch.setenv("CE_REPLICAS", "http://local,http://peer")
-    monkeypatch.setenv("MODEL_ROUTE", "prefer_local")
     monkeypatch.setenv("MODEL_MAX_INFLIGHT", "1")
     monkeypatch.setenv("MODEL_MAX_WAITERS", "1")
     calls = []
@@ -213,7 +213,7 @@ def test_model_queue_prefers_local_spills_and_bounds_wait(monkeypatch):
             assert busy.value.status_code == 503
             release.set()
             assert len(await asyncio.gather(*group)) == 3
-            assert calls == ["http://local/rerank", "http://peer/rerank", "http://local/rerank"]
+            assert sorted(calls[:2]) == ["http://local/rerank", "http://peer/rerank"] and len(calls) == 3
             assert not state.waiters and state.rejected == 1
             state.wait_s = 0.01
             async with state.capacity["http://local"], state.capacity["http://peer"]:
@@ -265,8 +265,7 @@ def test_model_capacity_handoff_respects_order_roles_and_cancellation(monkeypatc
     asyncio.run(exercise())
 
 
-def test_distributed_no_hash_substitution(monkeypatch):
-    monkeypatch.setenv("TRACETODO_DISTRIBUTED", "1")
+def test_no_hash_substitution(monkeypatch):
     calls = []
 
     def unavailable(*args, **kwargs):
@@ -312,7 +311,6 @@ def test_lazy_pool_validates_first_real_response(monkeypatch, role):
     import io
     import json
 
-    monkeypatch.setenv("TRACETODO_DISTRIBUTED", "1")
     models = iter(["other-model", neural_pool.MODELS[role]])
 
     def response(*args, **kwargs):

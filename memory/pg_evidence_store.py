@@ -1,9 +1,8 @@
-"""PostgreSQL + pgvector single-store persistence for merged Suixinji + TraceTodo memory.
+"""PostgreSQL + pgvector single-store persistence for distributed memory.
 
-Operates directly on Suixinji's host tables (`spaces`, `notes`, `note_embeddings`,
+Operates directly on PostgreSQL tables (`spaces`, `notes`, `note_embeddings`,
 `memories`, `memory_sources`, `memory_versions`, `memory_version_sources`,
-`memory_vectors`, `memory_relations`, `memory_ingest_jobs`, `memory_idempotency_records`)
-with zero dual-write and zero dependency on `local-reference/`.
+`memory_vectors`, `memory_relations`, `write_counters`, `write_heads`, `write_events`).
 """
 
 from __future__ import annotations
@@ -18,12 +17,12 @@ from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.engine import Connection
 
 from core.time_tools import beijing_now_iso, parse_iso_datetime, to_beijing
-from memory.fts_tokenizer import SemanticHashEmbedder, tokenize_for_fts
+from memory.fts_tokenizer import tokenize_for_fts
 from memory.models import PermissionDeniedError, StaleSourceRevisionError
+from memory.semantic_embedder import POOL_MODELS, PluggableEmbedder
 from memory.task_quadrants import normalize_task_payload
 
-OFFLINE_EMBED_MODEL = "offline-semantic-hash-1024"
-OFFLINE_EMBED_DIM = 1024
+DEFAULT_EMBED_MODEL = POOL_MODELS["embed"]
 
 
 def normalize_pg_url(url: str) -> str:
@@ -294,14 +293,14 @@ class PostgresEvidenceStore:
     ) -> None:
         self.database_url = normalize_pg_url(database_url)
         self.tenant_id = tenant_id
-        self.embedder = embedder or SemanticHashEmbedder(dimension=OFFLINE_EMBED_DIM)
+        self.embedder = embedder if embedder is not None else PluggableEmbedder()
         self.reranker = reranker
         self._owns_engine = engine is None
         self.engine = engine or create_engine(self.database_url, pool_pre_ping=True, future=True)
 
     @property
     def embed_model_name(self) -> str:
-        return str(getattr(self.embedder, "model_tag", None) or getattr(self.embedder, "active_model", None) or OFFLINE_EMBED_MODEL)
+        return str(getattr(self.embedder, "model_tag", None) or getattr(self.embedder, "active_model", None) or DEFAULT_EMBED_MODEL)
 
     def embed_text(self, text_value: str, *, is_query: bool = False) -> list[float]:
         try:
@@ -361,19 +360,14 @@ class PostgresEvidenceStore:
     def clear_space(self, space_id: str) -> None:
         """Delete all records for an isolated test/eval space."""
         with self.transaction(space_id) as conn:
-            conn.execute(text("DELETE FROM memory_ingest_jobs WHERE space_id = :sid"), {"sid": space_id})
-            conn.execute(text("DELETE FROM memory_idempotency_records WHERE space_id = :sid"), {"sid": space_id})
+            conn.execute(text("DELETE FROM write_events WHERE space_id = :sid"), {"sid": space_id})
+            conn.execute(text("DELETE FROM write_heads WHERE space_id = :sid"), {"sid": space_id})
+            conn.execute(text("DELETE FROM write_counters WHERE space_id = :sid"), {"sid": space_id})
             conn.execute(text("DELETE FROM memory_relations WHERE space_id = :sid"), {"sid": space_id})
             conn.execute(text("DELETE FROM memories WHERE space_id = :sid"), {"sid": space_id})
             conn.execute(text("DELETE FROM notes WHERE space_id = :sid"), {"sid": space_id})
-            conn.execute(
-                text(
-                    "UPDATE spaces SET processed_sequence_no = 0, note_watermark = 0, "
-                    "memory_watermark = 0, memory_gap_sequence_no = NULL, metadata_json = '{}'::jsonb "
-                    "WHERE id = :sid"
-                ),
-                {"sid": space_id},
-            )
+            conn.execute(text("DELETE FROM inbox_messages WHERE space_id = :sid"), {"sid": space_id})
+            conn.execute(text("DELETE FROM tasks WHERE space_id = :sid"), {"sid": space_id})
 
     def sync_note_indexes(self, conn: Connection, note: RawNoteRecord, *, vector=None) -> None:
         visible = note.visible_content()

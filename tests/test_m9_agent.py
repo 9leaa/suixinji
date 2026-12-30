@@ -15,6 +15,7 @@ from sqlalchemy import text
 
 from agent.memory_qa import Answer, Claim, CONTRACT, Lookup, pack, parse_turn, run_agent
 from apps.qa_router import build_agent_router
+from memory.fts_tokenizer import SemanticHashEmbedder
 from memory.pg_evidence_engine import PostgresMergedMemoryEngine
 from memory.pg_evidence_store import PostgresEvidenceStore, RawNoteRecord
 from memory.pg_hybrid_retrieval import PostgresHybridRetriever
@@ -129,7 +130,7 @@ def pg():
     url = os.environ.get("TRACETODO_EVAL_PG_URL")
     if not url:
         pytest.skip("requires PG")
-    store = PostgresEvidenceStore(url)
+    store = PostgresEvidenceStore(url, embedder=SemanticHashEmbedder())
     sid = "m9_" + uuid4().hex
     texts = ["我现在住在杭州", "我的住处是杭州", "明天交报告", "小王参加比赛", "小王参加比赛", "小王在学校参加比赛"]
     now = "2025-03-01T12:00:00+08:00"
@@ -241,7 +242,6 @@ def test_close_without_tool_call():
 def test_pg_agent_http_full_cycle(pg, monkeypatch):
     monkeypatch.setenv("M9_SPACE_ID", pg.sid)
     monkeypatch.setenv("M9_OWNER_TOKEN", "test-key")
-    monkeypatch.setenv("M9_MODE", "agent")
     app = FastAPI()
 
     async def model(payload, allow, timeout):

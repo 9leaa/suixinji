@@ -39,9 +39,6 @@ async def lifespan(app):
     limits = json.loads(os.getenv("MODEL_REPLICA_LIMITS", "{}"))
     if not isinstance(limits, dict) or any(type(v) is not int or v < 1 for v in limits.values()):
         raise ValueError("MODEL_REPLICA_LIMITS")
-    app.state.routing = os.getenv("MODEL_ROUTE", "round_robin")
-    if app.state.routing not in ("round_robin", "prefer_local"):
-        raise ValueError("MODEL_ROUTE")
     app.state.wait_s = int(os.getenv("MODEL_QUEUE_MS", "1500")) / 1000
     app.state.max_waiters = int(os.getenv("MODEL_MAX_WAITERS", "64"))
     if app.state.wait_s < 0 or app.state.max_waiters < 0:
@@ -75,7 +72,7 @@ app = FastAPI(lifespan=lifespan)
 @app.get("/health")
 async def health():
     return dict(status="ok", embed_model=MODELS["embed"], rerank_model=MODELS["rerank"],
-                dimension=1024, stats=app.state.stats, routing=app.state.routing,
+                dimension=1024, stats=app.state.stats,
                 limits=app.state.limits, waiting=len(app.state.waiters), rejected=app.state.rejected)
 
 
@@ -148,7 +145,7 @@ async def infer(role: str, payload: dict):
     if not isinstance(items, list):
         raise HTTPException(422)
     nodes = app.state.nodes[role]
-    start = 0 if app.state.routing == "prefer_local" else next(app.state.turn[role])
+    start = next(app.state.turn[role])
     remaining = [(start + i) % len(nodes) for i in range(len(nodes))]
     loop = asyncio.get_running_loop()
     budget = app.state.wait_s

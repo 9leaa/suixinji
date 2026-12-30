@@ -80,44 +80,6 @@ function populateExperimentSelectors(exps) {
   selB.innerHTML = opts;
   selA.value = all.some((e) => e.exp_id === prevA) ? prevA : (all.some((e) => e.exp_id === "iter1") ? "iter1" : all[0]?.exp_id || "");
   selB.value = all.some((e) => e.exp_id === prevB) ? prevB : (all.some((e) => e.exp_id === "iter4") ? "iter4" : all[0]?.exp_id || "");
-
-  // Populate live experiment target space dropdown (preserving current selection)
-  const spSel = $("liveExpSpace");
-  if (spSel && state.spaces.length) {
-    const prevSp = spSel.value;
-    spSel.innerHTML = `<option value="all">全部 10 个测试空间（100 题全量回归）</option>` +
-      state.spaces.filter((s) => s.space_id.startsWith("test_") && s.space_id !== "test_mega_all_domains")
-        .map((s) => `<option value="${esc(s.space_id)}">${esc(s.label)}（10 题快测）</option>`).join("");
-    if (prevSp && Array.from(spSel.options).some((o) => o.value === prevSp)) spSel.value = prevSp;
-  }
-}
-
-async function runLiveExperimentNow() {
-  const btn = $("btnRunLiveExp");
-  btn.disabled = true;
-  btn.textContent = "⏳ 正在 PostgreSQL + RTX 4090 上实测…";
-  try {
-    const exp = await api("/api/flywheel/run-live-experiment", {
-      method: "POST",
-      body: JSON.stringify({
-        name: $("liveExpName").value.trim() || "在线调参实验",
-        space_id: $("liveExpSpace").value,
-        enable_rerank: $("liveExpRerank").checked,
-        rerank_min_prob: parseFloat($("liveExpMinProb").value),
-        abstain_threshold: parseFloat($("liveExpAbstain").value),
-        top_k: parseInt($("liveExpTopK").value, 10),
-      }),
-    });
-    toast(`实验完成！召回 ${(exp.metrics.hard100_recall * 100).toFixed(1)}% · 拒答 ${(exp.metrics.hard100_unans * 100).toFixed(1)}% (${exp.duration_sec}s)`);
-    await window.loadFlywheelStudio();
-    $("diffExpB").value = exp.exp_id;
-    await loadExperimentDiff();
-  } catch (err) {
-    toast(`实验运行失败：${err.message}`);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "⚡ 立即在线跑一轮飞轮实验";
-  }
 }
 
 async function loadExperimentDiff() {

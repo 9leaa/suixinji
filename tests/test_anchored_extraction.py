@@ -371,7 +371,7 @@ def test_cancellation_and_a_date_alone_remain_ambiguous():
 
 def test_future_fact_is_separate_from_current_until_its_effective_date(monkeypatch):
     from datetime import datetime
-    from memory import grounded_answers
+    from memory import profile_view
     from memory.pg_evidence_store import EvidenceRef, MemoryCardView
 
     x = AnchoredExtractor
@@ -387,8 +387,8 @@ def test_future_fact_is_separate_from_current_until_its_effective_date(monkeypat
                   event_time="2026-12-18", evidences=(EvidenceRef("n-old", quote="陈平在铜陵办公"),))
     for day, expected in [("2027-01-03", "old"), ("2027-01-04", "new")]:
         now = datetime.fromisoformat(day + "T08:00:00+08:00")
-        monkeypatch.setattr(grounded_answers, "beijing_now", lambda: now)
-        active, conflicts = grounded_answers.profile_assertions([future, old])
+        monkeypatch.setattr(profile_view, "beijing_now", lambda: now)
+        active, conflicts = profile_view.profile_assertions([future, old])
         assert not conflicts and [c.memory_id for c in active] == [expected]
 
 

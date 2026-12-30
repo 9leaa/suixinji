@@ -31,19 +31,17 @@ test("profile results expire on a space change", async () => {
 test("show only cited spans, with revisions and escaped user text", () => {
   const {dom, view} = readPage();
   view.renderAskResult({
-    answer: "<answer>", has_sufficient_evidence: true,
-    trace: {total_duration_ms: 5},
-    answer_citations: {memory_ids: ["m"], note_ids: ["n"], sources: [
-      {note_id: "n", note_revision: 3, quote: "<first>"}, {note_id: "n", note_revision: 3, quote: "second"}
-    ]},
-    context: {notes: [{note_id: "n", content: "unrelated"}],
-      memories: [{memory_id: "other", title: "unrelated"}],
-      memory_versions: [{memory_id: "m", source_note_id: "obsolete", summary: "unrelated"}]},
+    status: "complete",
+    answer: "<answer>",
+    trace: {turns: [{ms: 5}], tool: "search"},
+    citations: [
+      {handle: "E1", note_id: "n", revision: 3, quote: "<first>"},
+      {handle: "E2", note_id: "n", revision: 3, quote: "second"},
+    ],
   });
   const markup = dom.askAnswerBox.innerHTML;
   assert.match(markup, /&lt;answer&gt;/);
   assert.match(markup, /&lt;first&gt;.*v3.*second/);
-  assert.doesNotMatch(markup, /unrelated/);
 });
 
 for (const method of ["POST", "PUT"]) {

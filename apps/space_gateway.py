@@ -11,7 +11,7 @@ from fastapi import FastAPI, HTTPException, Request, Response
 import httpx
 
 ROUTES = {
-    "GET": r"overview|ask|profile|tasks|traces|writes/[\w-]+|notes/by-date|memories/[\w-]+/history",
+    "GET": r"overview|profile|tasks|traces|writes/[\w-]+|notes/by-date|memories/[\w-]+/history",
     "POST": r"ask/agent|notes|notes/[\w-]+/forget|memories/[\w-]+/manual",
     "PUT": r"notes/[\w-]+",
 }

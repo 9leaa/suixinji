@@ -1,22 +1,248 @@
-"""V3 dual extraction. Models point to text. Only the ordered committer may select an existing card."""
+"""Anchored dual extraction (v3). Models point to text. Only the ordered committer may select an existing card."""
 
-from dataclasses import asdict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
 from hashlib import sha256
+import json
 import re
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from core.lifecycle import submit_with_context
 from core.subject_identity import SUBJECT_RULES
-from core.time_tools import local_time
-from memory.dual_extraction import (
-    DualExtractor, Fact, FactsAndEvents, Preference, Task, TasksAndPreferences, UnverifiedEvidence,
-    _clock_number, _convert, _pending, _source_period, preference_key, task_due,
-)
+from core.time_tools import local_time, resolve_due, resolve_range, timezone_name
 from memory.extraction_contract import strict_schema
-from memory.offline_extractor import ExtractedMemoryCandidate
+from memory.extraction_types import ExtractedMemoryCandidate, extract_round_marker, slugify_permalink
+from memory.profile_view import explicit_alias, person_labels, person_name, preference_clause
+
+
+class UnverifiedEvidence(ValueError):
+    """The model returned an assertion that cannot be tied to the current note."""
+
+
+def _clock_number(match):
+    digits = "零一二三四五六七八九"
+    raw = match[0].replace("两", "二")
+    if "十" in raw:
+        tens, ones = raw.split("十")
+        return str(digits.index(tens or "一") * 10 + digits.index(ones or "零"))
+    return str(digits.index(raw))
+
+
+def task_due(expression, reference):
+    normalized = re.sub(r"(?:[一二两三四五六七八九]?十[一二三四五六七八九]?|[零一二两三四五六七八九])(?=点|分)", _clock_number, expression)
+    try:
+        return resolve_due(normalized, reference)
+    except (ValueError, OverflowError) as exc:
+        raise UnverifiedEvidence("invalid deadline") from exc
+
+
+def _source_period(expression, reference):
+    try:
+        return resolve_range(expression, reference) if expression else None
+    except (ValueError, OverflowError) as exc:
+        raise UnverifiedEvidence("invalid time range") from exc
+
+
+def preference_key(subject, target, condition):
+    owner = "" if subject in {"用户", "我", "self"} else subject + ":"
+    key = "pref:" + owner + slugify_permalink("preference", target)
+    if condition.strip():
+        condition = " ".join(condition.casefold().split())
+        key += ":when:" + sha256(condition.encode()).hexdigest()[:24]
+    return key
+
+
+def _pending(raw, name, span, reason, hint="", operation="reference"):
+    if not span.strip() or span not in raw or "[REDACTED]" in span:
+        raise UnverifiedEvidence("invalid fragment evidence")
+    start = raw.index(span)
+    if raw.find(span, start + 1) >= 0:
+        return dict(
+            fragment=span, reason="ambiguous_position", branch=name, operation=operation, start=-1, end=-1, hint=hint
+        )
+    return dict(fragment=span, start=start, end=start + len(span), reason=reason, branch=name, hint=hint, operation=operation)
+
+
+@dataclass
+class _TaskRow:
+    subject: str
+    task: str
+    description: str
+    evidence_span: str
+    instance: str | None = None
+    period_expression: str | None = None
+    due_expression: str | None = None
+    intent: str = "auto"
+    task_status: str = "todo"
+    memory_type: str = "task"
+
+
+@dataclass
+class _PreferenceRow:
+    subject: str
+    preference_object: str
+    attitude: str
+    condition: str
+    exceptions: list[str]
+    description: str
+    evidence_span: str
+    is_general: bool
+    memory_type: str = "preference"
+
+
+@dataclass
+class _FactRow:
+    subject: str
+    content: str
+    evidence_span: str
+    memory_type: str = "semantic"
+    predicate: str = "statement"
+    value: str | None = None
+    valid_from: str | None = None
+    valid_until: str | None = None
+    entities: list[str] = field(default_factory=list)
+
+
+def _to_task_candidate(row: _TaskRow, time: str) -> ExtractedMemoryCandidate:
+    owner = "self" if row.subject in {"用户", "我", "self"} else row.subject
+    title = " ".join(filter(None, (row.period_expression, row.instance, row.task)))
+    payload = dict(
+        assignee=owner,
+        task_status=row.task_status,
+        intent=row.intent,
+        instance=row.instance,
+        period_expression=row.period_expression,
+        description=row.description,
+    )
+    if row.due_expression:
+        payload["due_expression"] = row.due_expression
+        due = task_due(row.due_expression, time)
+        if due:
+            payload["due_at"] = due
+    period = _source_period(row.period_expression, time)
+    payload["period"] = period
+    identity = " ".join(filter(None, (row.instance, row.task)))
+    round_number = extract_round_marker(identity) or "0"
+    key = f"task:{owner}:r{round_number}:{slugify_permalink('task', identity)}"
+    if period:
+        key += f":{period['start']}:{period['end']}"
+    elif row.period_expression:
+        key += ":" + row.period_expression
+    return ExtractedMemoryCandidate(
+        "task", title, row.description or row.evidence_span, key, payload, quote=row.evidence_span, event_time=time
+    )
+
+
+def _to_preference_candidate(row: _PreferenceRow, time: str) -> ExtractedMemoryCandidate:
+    target = row.preference_object.strip()
+    if not target or any(not x.strip() or x not in row.evidence_span for x in row.exceptions):
+        raise UnverifiedEvidence("invalid preference evidence")
+    polarity = {"喜欢": "positive", "不喜欢": "negative", "无所谓": "neutral", "不确定": "uncertain"}[row.attitude]
+    payload = dict(
+        subject=row.subject,
+        target=target,
+        polarity=polarity,
+        attitude=row.attitude,
+        conditions=[row.condition] if row.condition else [],
+        exceptions=row.exceptions,
+        is_general=row.is_general,
+        details=row.description,
+    )
+    key = preference_key(row.subject, target, row.condition)
+    return ExtractedMemoryCandidate(
+        "preference", f"关于{target}的偏好", row.description or row.evidence_span, key, payload, quote=row.evidence_span, event_time=time
+    )
+
+
+def _to_fact_candidate(row: _FactRow, time: str) -> ExtractedMemoryCandidate:
+    content = row.content.strip()
+    if not content:
+        raise UnverifiedEvidence("missing fact content")
+    subject = "user" if row.subject in {"用户", "我", "self"} else row.subject
+    valid_from = row.valid_from if row.valid_from and row.valid_from in row.evidence_span else None
+    period = _source_period(valid_from, time)
+    event_time = period["start"] if period else time
+    payload = dict(
+        subject=subject,
+        predicate=row.predicate,
+        value=row.value or content,
+        entities=row.entities,
+        valid_from=valid_from,
+        valid_until=row.valid_until if row.valid_until and row.valid_until in row.evidence_span else None,
+        reference_status="not_applicable",
+        event_time=event_time,
+    )
+    if row.memory_type == "episodic":
+        key = f"episode:{subject}:{event_time}:{slugify_permalink('episodic', content)}"
+    elif row.predicate in {"residence", "workplace", "work_location"}:
+        key = f"fact:{subject}:{row.predicate}"
+    else:
+        key = f"fact:{subject}:{slugify_permalink('semantic', content)}"
+    return ExtractedMemoryCandidate(row.memory_type, content[:80], content, key, payload, quote=row.evidence_span, event_time=event_time)
+
+
+def _convert_rows(rows, raw: str, time: str) -> dict:
+    independent = []
+    for row in rows:
+        span = row.evidence_span
+        if not span.strip() or span not in raw or "[REDACTED]" in span:
+            raise UnverifiedEvidence("invalid evidence")
+        if isinstance(row, _TaskRow):
+            if any(s and s not in span for s in (row.due_expression, row.period_expression)):
+                raise UnverifiedEvidence("invalid task evidence")
+            independent.append(asdict(_to_task_candidate(row, time)))
+        elif isinstance(row, _PreferenceRow):
+            independent.append(asdict(_to_preference_candidate(row, time)))
+        else:
+            independent.append(asdict(_to_fact_candidate(row, time)))
+    return dict(independent=independent, pending_fragments=[])
+
+
+def _preference_claims(items):
+    """Match only a literal restatement of a preference, never evidence overlap alone."""
+    claims = set()
+    for item in items:
+        if item["memory_type"] != "preference":
+            continue
+        payload = item["payload"]
+        who = payload["subject"]
+        owner = "user" if who in {"用户", "我", "self"} else who
+        prefix = "用户" if owner == "user" else who
+        quote = item["quote"].strip("。.!！ ")
+        descriptions = (payload["attitude"] + payload["target"], payload["details"])
+        for value in descriptions:
+            statement = value.strip("。.!！ ").removeprefix(prefix)
+            if statement:
+                claims.add((owner, quote, prefix + statement))
+    return claims
+
+
+def _assemble_parts(parts):
+    independent, pending = [], []
+    items = [item for part in parts for item in part["independent"]]
+    preference_claims = _preference_claims(items)
+    for part in parts:
+        for item in part["independent"]:
+            if item["memory_type"] == "semantic" and item["payload"]["predicate"] == "statement":
+                claim = (item["payload"]["subject"], item["quote"].strip("。.!！ "), item["summary"].strip("。.!！ "))
+                if claim in preference_claims:
+                    continue
+            if item not in independent:
+                independent.append(item)
+        for fragment in part["pending_fragments"]:
+            if not any((x["start"], x["end"], x["operation"]) == (fragment["start"], fragment["end"], fragment["operation"]) for x in pending):
+                pending.append(fragment)
+    status = ("mixed" if independent else "needs_context") if pending else ("ready" if independent else "empty")
+    result = dict(schema_version=3, status=status, independent=independent, pending_fragments=pending)
+    for part in parts:
+        if part.get("review_reason"):
+            result.update(status="pending_review", review_reason=part["review_reason"])
+            break
+    return result
 
 
 class Wire(BaseModel):
@@ -61,10 +287,6 @@ class Like(Wire):
 
 
 Relation = Literal["statement", "residence", "workplace", "work_location"]
-
-
-class AnchoredFact(Fact):
-    predicate: Relation = "statement"
 
 
 class Observation(Wire):
@@ -973,7 +1195,7 @@ def _conditional_action(like, raw):
     if (not choice or not like.preference_object or like.preference_object not in choice[2]
             or re.search(r"讨厌|厌恶|喜欢|偏[好爱]|戒掉|放弃|撤回|不再|不爱|停用|[他她]|别人|据说|听说", text)):
         return None
-    return Fact(memory_type="semantic", subject="用户", predicate="statement", content=text, evidence_span=text)
+    return _FactRow(memory_type="semantic", subject="用户", predicate="statement", content=text, evidence_span=text)
 
 
 def _independent_preference(lane, like, raw):
@@ -993,8 +1215,6 @@ def _independent_preference(lane, like, raw):
 
 def _local_references(raw, items):
     """A full, single-person description can repeat its own pronoun clauses as references."""
-    from memory.grounded_answers import person_labels
-
     owners = {c["payload"]["subject"] for c in items}
     if len(owners) != 1 or "user" in owners or "[REDACTED]" in raw:
         return set()
@@ -1103,8 +1323,7 @@ def convert(name, lane, raw, time):
                 continue
             if any(not b or b not in task.evidence_span for b in task.blockers):
                 raise UnverifiedEvidence("missing blocker")
-            row = Task(**task.model_dump(exclude={"blockers", "evidence_span", "location"}), evidence_span=_task_span(task, units),
-                       memory_type="task", task_status="todo")
+            row = _TaskRow(**task.model_dump(exclude={"blockers", "evidence_span", "location"}), evidence_span=_task_span(task, units))
             if not row.due_expression and not row.instance and not row.period_expression:
                 if schedule := explicit_task_schedule(row.description, row.evidence_span, time):
                     row.due_expression = schedule["due_expression"]
@@ -1163,39 +1382,35 @@ def convert(name, lane, raw, time):
             own_clause = next((u["text"] for u in source_units(span) if obj in u["text"]), "")
             ended = bool(re.search(r"不再|不复|戒掉|戒了|再也不|取消偏好", own_clause)
                          or r.withdrawn and re.search(r"(?:不|停用|停止|放弃).+了[。！；，,;! ]*$", own_clause))
-            row = Preference(subject=r.subject, preference_object=obj, attitude=r.attitude,
-                             condition="、".join(conditions), exceptions=r.exceptions, description=r.description,
-                             evidence_span=span, memory_type="preference", is_general=not conditions)
+            row = _PreferenceRow(subject=r.subject, preference_object=obj, attitude=r.attitude,
+                                 condition="、".join(conditions), exceptions=r.exceptions, description=r.description,
+                                 evidence_span=span, is_general=not conditions)
             rows.append(row)
             metadata.append({"withdrawn": ended and (r.withdrawn or r.attitude == "不喜欢"), "conditions": conditions})
-        typed = TasksAndPreferences(candidates=rows)
     else:
         # Never synthesize a state from a missing or paraphrased field. A
         # separate grounded event remains independently verifiable.
         observed = list(_supported_observations(lane.observations, source_units(raw), lane.experiences))
-        rows = [AnchoredFact(**r.model_dump(exclude={"attribute", "state", "cardinality"})) for r in observed]
-        rows += [Fact(**r.model_dump(exclude={"content"}), memory_type="episodic",
-                      content=r.content if r.content in r.evidence_span else r.evidence_span.strip(" ，。！？；,;!?"))
+        rows = [_FactRow(**r.model_dump(exclude={"attribute", "state", "cardinality"})) for r in observed]
+        rows += [_FactRow(**r.model_dump(exclude={"content"}), memory_type="episodic",
+                          content=r.content if r.content in r.evidence_span else r.evidence_span.strip(" ，。！？；,;!?"))
                  for r in lane.experiences if r.evidence_span
                  and not re.search(r"传闻|小道消息|未经证实|尚未证实|据说|可能|听说|如果", r.evidence_span)
                  and not (_BELIEF.search(r.evidence_span) and not _CONFIRMATION.search(r.evidence_span))
                  and not re.search(r"(?:说法|判断|想法)(?:是)?(?:错了|作废|有误)", r.evidence_span)]
-        typed = FactsAndEvents(candidates=rows)
     for row in rows:
         if row.subject not in {"我", "用户", "本人", "self"} and row.subject not in raw:
             reason = "unverified_subject"
         elif "（" in row.subject or "(" in row.subject:
-            from memory.grounded_answers import person_name
-
             row.subject = person_name(row.subject)
-    result = _convert(name, typed, raw, time)
+    result = _convert_rows(rows, raw, time)
     if name == "A":
         for item, fields in zip(result["independent"], metadata, strict=True):
             item["payload"].update(fields)
             if item["memory_type"] == "task" and (due := item["payload"].get("due_expression")):
                 item["payload"].update(due_patch(due, time) or {})
         if conditional:
-            facts = _convert("B", FactsAndEvents(candidates=conditional), raw, time)
+            facts = _convert_rows(conditional, raw, time)
             result["independent"].extend(facts["independent"])
         for plan in ([] if visit else lane.plans):
             span = plan.evidence_span
@@ -1234,16 +1449,14 @@ def convert(name, lane, raw, time):
     local = _local_references(raw, result["independent"]) if name == "B" and lane.references else set()
     for span in lane.references:
         if name == "B" and span in raw and "[REDACTED]" not in span:
-            from memory.grounded_answers import explicit_alias
-
             if span.strip(" ，,。！？；,;!?\n") in local:
                 continue
             owners = {r.subject for r in observed if r.subject in span and explicit_alias(r.subject, span)}
             if len(owners) == 1:
                 owner = owners.pop()
-                result["independent"].extend(_convert("B", FactsAndEvents(candidates=[Fact(
+                result["independent"].extend(_convert_rows([_FactRow(
                     memory_type="semantic", subject=owner, predicate="statement", content=span, evidence_span=span,
-                )]), raw, time)["independent"])
+                )], raw, time)["independent"])
                 continue
             # A fully attributed recommendation records an utterance.
             # It never asserts adoption by the user or mutates another card.
@@ -1253,8 +1466,8 @@ def convert(name, lane, raw, time):
                     and not re.search(r"不|没|未|无|料想|可能|据|听", speech[1])
                     and not re.search(r"这|那|他|她|它|上面|之前|刚才|前者|后者|同样|如前|照旧|有人|据说|取消|撤销|改期", span)
                     and any(u["text"].strip(" ，。！？；,;!?") == statement for u in source_units(raw))):
-                event = Fact(memory_type="episodic", subject=speech[1], content=statement, evidence_span=statement)
-                result["independent"].extend(_convert("B", FactsAndEvents(candidates=[event]), raw, time)["independent"])
+                event = _FactRow(memory_type="episodic", subject=speech[1], content=statement, evidence_span=statement)
+                result["independent"].extend(_convert_rows([event], raw, time)["independent"])
                 continue
         pending.append(_pending(raw, name, span, "reference"))
     result["pending_fragments"].extend(pending)
@@ -1370,8 +1583,6 @@ def _covered_reference(fragment, observations):
 
 def _align_preference_subjects(intent, observations, raw):
     """Keep an explicit relationship label only on a shared, unambiguous span."""
-    from memory.grounded_answers import person_labels
-
     def align(item):
         if item["memory_type"] != "preference":
             return item
@@ -1392,22 +1603,83 @@ def _align_preference_subjects(intent, observations, raw):
     return dict(intent, independent=[align(c) for c in intent["independent"]])
 
 
-class AnchoredExtractor(DualExtractor):
+class AnchoredExtractor:
+    """One shared dual-lane inference pool per worker process. No database access in model threads."""
+
     version = 3
     schemas = {"A": IntentLane, "B": ObservationLane}
     prompts = _PROMPTS
     contracts = {name: strict_schema(model.model_json_schema()) for name, model in schemas.items()}
     atoms = staticmethod(source_units)
 
+    def __init__(self, llm, *, max_workers=4):
+        if max_workers < 2:
+            raise ValueError("dual extraction requires two model slots")
+        self.llm = llm
+        self.pool = ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="write-llm")
+
+    def close(self):
+        self.pool.shutdown()
+
+    def _call(self, name, payload):
+        prompt = self.prompts[name]
+        if "deepseek" in (getattr(self.llm, "api_base", "") + self.llm.model).lower():
+            prompt += "\nJSON Schema:\n" + json.dumps(self.contracts[name], ensure_ascii=False)
+        response = self.llm.chat(
+            [{"role": "system", "content": prompt}, {"role": "user", "content": payload}],
+            max_tokens=4096,
+            retries=0,
+            response_schema=self.contracts[name],
+        )
+        data = json.loads(response.strip().removeprefix("```json").removesuffix("```"))
+        parsed = self.schemas[name].model_validate(data, strict=True)
+        return self._convert_source(name, parsed, json.loads(payload))
+
     def _convert_source(self, name, parsed, source):
-        part = super()._convert_source(name, parsed, source)
+        part = self.convert(name, parsed, source["text"], source["message_time"])
         raw = source["text"]
         if source.get("replacement") and (title := _reported_event(name, parsed, raw)):
             part["event_subject"] = title
             if name == "B":
-                fact = Fact(memory_type="semantic", subject=title, content=raw, evidence_span=raw)
-                part["reported_event"] = _convert(name, FactsAndEvents(candidates=[fact]), raw, source["message_time"])
+                fact = _FactRow(memory_type="semantic", subject=title, content=raw, evidence_span=raw)
+                part["reported_event"] = _convert_rows([fact], raw, source["message_time"])
         return part
+
+    def extract(self, note, *, checkpoint=None, save_partial=None):
+        raw = note.visible_content()
+        # Random storage identifiers change the prompt for identical text.
+        # Bind retries to the complete identity locally, never ask the model
+        # to reason about an inbox key or a private user identifier.
+        identity = dict(
+            note_id=note.note_id,
+            space_id=note.space_id,
+            revision=note.revision,
+            sequence_no=note.sequence_no,
+            current_user={"id": note.user_id},
+        )
+        data = dict(text=raw, message_time=note.event_time, timezone=timezone_name(), atoms=self.atoms(raw))
+        if note.revision > 1 and "[REDACTED]" not in raw:
+            data["replacement"] = True
+        payload = json.dumps(data, ensure_ascii=False)
+        fingerprint = sha256(
+            json.dumps([identity, payload, self.llm.model, self.prompts, self.contracts], ensure_ascii=False).encode()
+        ).hexdigest()
+        parts = {}
+        if isinstance(checkpoint, dict) and checkpoint.get("fingerprint") == fingerprint:
+            parts.update(checkpoint["branches"])
+        futures = {name: submit_with_context(self.pool, self._call, name, payload) for name in self.schemas if name not in parts}
+        failed = []
+        for name, future in futures.items():
+            try:
+                parts[name] = future.result()
+            except Exception as exc:
+                # Validation exceptions can include the private model response.
+                failed.append(f"{name}:{type(exc).__name__}")
+        if failed:
+            if parts and save_partial:
+                save_partial(dict(fingerprint=fingerprint, branches=parts))
+            raise RuntimeError("LLM extraction failed: " + ", ".join(failed))
+        return self.assemble([parts["A"], parts["B"]], raw=raw)
 
     @staticmethod
     def convert(name, lane, raw, time):
@@ -1420,13 +1692,11 @@ class AnchoredExtractor(DualExtractor):
 
     @staticmethod
     def assemble(parts, *, raw=None):
-        from memory.dual_extraction import _assemble
-
         # The lanes must independently identify the exact same named event.
         # Keep the full replacement literally, without turning its date into
         # a validity bound or editing a task based on the model's label.
         if len(parts) == 2 and (owner := parts[0].get("event_subject")) and owner == parts[1].get("event_subject"):
-            return dict(_assemble([parts[1]["reported_event"]]), fresh_only=True, event_subject=owner)
+            return dict(_assemble_parts([parts[1]["reported_event"]]), fresh_only=True, event_subject=owner)
         if len(parts) == 2 and (required := parts[0].get("require_facts")):
             observed = {x["quote"].strip(" ，。！？；,;!?") for x in parts[1]["independent"]
                         if x["memory_type"] == "semantic" and x["payload"].get("predicate") == "statement"
@@ -1435,7 +1705,7 @@ class AnchoredExtractor(DualExtractor):
                 parts = [dict(parts[0], review_reason=None), parts[1]]
         if raw and len(parts) == 2:
             parts = [_align_preference_subjects(*parts, raw), parts[1]]
-        result = _assemble(parts)
+        result = _assemble_parts(parts)
         # Both lanes must agree on the same literal report. Never let a
         # generic date field resolve an unrelated live task by similarity.
         if result["status"] == "mixed" and len(parts) == 2:
@@ -1453,8 +1723,6 @@ class AnchoredExtractor(DualExtractor):
 
         def repeats_preference(item):
             """B sometimes copies one of the clauses in A's longer, qualified preference."""
-            from memory.grounded_answers import preference_clause
-
             p = item["payload"]
             if item["memory_type"] != "semantic" or p["predicate"] != "statement" or p.get("attribute"):
                 return False

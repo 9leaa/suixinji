@@ -7,12 +7,13 @@ import os
 import time
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
-from core.settings import LLM_CONCURRENCY_LIMIT
 from core.inference_batch import CallBatch, InferenceBatch
+from core.settings import LLM_CONCURRENCY_LIMIT
 from infrastructure.database import get_engine
+from memory.anchored_extraction import AnchoredExtractor
 from memory.distributed_write import Pipeline, RECOVERY_QUOTAS
-from memory.pg_evidence_store import PostgresEvidenceStore
 from memory.llm_helper import LLMHelper
+from memory.pg_evidence_store import PostgresEvidenceStore
 from memory.semantic_embedder import PluggableEmbedder
 from repositories.postgres.outbox import relay_outbox_batch
 from repositories.postgres.tasks import claim_tasks, commit_prepared_tasks, enqueue_due_retries
@@ -28,10 +29,7 @@ class BatchVectors:
         self.batch = InferenceBatch(self.encode, window_ms=int(os.getenv("WRITE_EMBED_BATCH_MS", "10")))
 
     def encode(self, texts):
-        vectors = self.embedder.embed_batch(texts, is_query=False)
-        if self.embedder.active_backend == "offline_hash":
-            raise RuntimeError("embedding backend unavailable")
-        return vectors
+        return self.embedder.embed_batch(texts, is_query=False)
 
     def __call__(self, content):
         return self.batch([content])[0]
@@ -107,25 +105,13 @@ class ParallelWorker(StreamWorker):
 
 
 def build_pipeline(store, role):
-    mode = os.getenv("WRITE_EXTRACT_MODE", "single")
-    if mode not in ("single", "dual", "dual_v3"):
-        raise ValueError("WRITE_EXTRACT_MODE must be single, dual or dual_v3")
     if role not in ("extract", "commit"):
         return Pipeline(store)
-    llm = LLMHelper() if os.getenv("WRITE_LLM") == "1" else None
-    if llm and not llm.enabled:
+    llm = LLMHelper()
+    if not llm.enabled:
         raise RuntimeError("Missing model credentials")
-    extractor = None
-    if mode in ("dual", "dual_v3"):
-        if not llm:
-            raise RuntimeError("Dual extraction requires WRITE_LLM=1")
-        if role == "extract":
-            if mode == "dual_v3":
-                from memory.anchored_extraction import AnchoredExtractor as Extractor
-            else:
-                from memory.dual_extraction import DualExtractor as Extractor
-            extractor = Extractor(llm, max_workers=LLM_CONCURRENCY_LIMIT)
-    return Pipeline(store, llm, extractor=extractor, inline_commit=role == "extract" and os.getenv("WRITE_INLINE_COMMIT") == "1")
+    extractor = AnchoredExtractor(llm, max_workers=LLM_CONCURRENCY_LIMIT) if role == "extract" else None
+    return Pipeline(store, llm, extractor=extractor)
 
 
 def main():
@@ -133,25 +119,21 @@ def main():
     parser.add_argument("role", choices=["relay", "extract", "commit", "embed"])
     role = parser.parse_args().role
     url = os.environ["DATABASE_URL"]
-    if os.getenv("TRACETODO_DISTRIBUTED") != "1" or os.getenv("TRACETODO_EVAL_PG_URL", url) != url:
-        raise RuntimeError("Explicit distributed mode and one isolated DATABASE_URL required")
-    endpoint = os.getenv("TRACETODO_EMBED_URL")
-    embedder = PluggableEmbedder(embed_url=endpoint) if endpoint else None
+    if os.getenv("TRACETODO_EVAL_PG_URL", url) != url:
+        raise RuntimeError("DATABASE_URL and TRACETODO_EVAL_PG_URL must match")
+    embedder = PluggableEmbedder(embed_url=os.environ["TRACETODO_EMBED_URL"])
     store = PostgresEvidenceStore(url, engine=get_engine(), embedder=embedder)
     pipeline = build_pipeline(store, role)
     client = StreamClient()
     if role != "relay":
         args = ("write_" + role, pipeline.handle)
-        if pipeline.extractor:
+        if role == "extract":
             worker = ParallelWorker(*args, client=client, concurrency=max(1, LLM_CONCURRENCY_LIMIT // 2))
-        elif role in ("extract", "commit") and pipeline.llm:
+        elif role == "commit":
             worker = ParallelWorker(*args, client=client, concurrency=LLM_CONCURRENCY_LIMIT)
         else:
-            # Keep local work bounded separately from remote model slots.
-            if role == "embed" and embedder:
-                pipeline.encode = BatchVectors(embedder)
-            default = "16" if role == "embed" and embedder else "4"
-            slots = int(os.getenv("WRITE_" + role.upper() + "_CONCURRENCY", default))
+            pipeline.encode = BatchVectors(embedder)
+            slots = int(os.getenv("WRITE_EMBED_CONCURRENCY", "16"))
             if slots < 1:
                 raise ValueError("worker concurrency must be positive")
             worker = ParallelWorker(*args, client=client, concurrency=slots)

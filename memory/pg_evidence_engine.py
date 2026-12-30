@@ -1,32 +1,19 @@
-"""PostgreSQL-backed merged memory engine: ingestion, per-space FIFO queue, revisions, and CAS."""
+"""PostgreSQL-backed memory persistence helpers: note writes, candidate application, edits, forgetting, and CAS."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import json
-import re
 from typing import Any
 
 from sqlalchemy import text
 
-from core.sensitive import contains_sensitive_data
 from core.time_tools import beijing_now_iso
-from memory.models import (
-    PermissionDeniedError,
-    StaleSourceRevisionError,
-    new_id,
-    normalize_content,
-)
-from memory.offline_extractor import (
-    CandidateExtractorProtocol,
-    ExtractedMemoryCandidate,
-    OfflineMemoryExtractor,
-)
+from memory.extraction_types import ExtractedMemoryCandidate
+from memory.models import PermissionDeniedError, new_id, normalize_content
 from memory.pg_evidence_mutations import (
     MutationOutcome,
     cascade_invalidate_note_in_tx,
     create_memory_in_tx,
-    recompute_space_watermark_in_tx,
     update_memory_in_tx,
 )
 from memory.pg_evidence_store import (
@@ -40,46 +27,27 @@ from memory.pg_evidence_store import (
 )
 
 
-@dataclass(frozen=True)
-class IngestOutcome:
-    note: RawNoteRecord
-    extraction_status: str  # "completed" | "queued" | "failed" | "cancelled_stale_revision" | "idempotent_replay" | "blocked_sensitive"
-    mutations: tuple[MutationOutcome, ...] = ()
-    job_id: str = ""
-    error_message: str = ""
-
-
-def _extract_round_marker(val: str) -> str:
-    m = re.search(r"第([一二三四五六七八九十\d]+)(?:轮|期|版|次)", val)
-    if not m:
-        return ""
-    return {"一": "1", "二": "2", "三": "3", "四": "4", "五": "5"}.get(m.group(1), m.group(1))
-
-
-def _title_dice(a: str, b: str) -> float:
-    ca = re.sub(r"[^\w\u4e00-\u9fff]", "", a.lower())
-    cb = re.sub(r"[^\w\u4e00-\u9fff]", "", b.lower())
-    if not ca or not cb:
-        return 0.0
-    if ca in cb or cb in ca:
-        return 0.9
-    ga = {ca[i : i + 2] for i in range(len(ca) - 1)} if len(ca) >= 2 else {ca}
-    gb = {cb[i : i + 2] for i in range(len(cb) - 1)} if len(cb) >= 2 else {cb}
-    return (2.0 * len(ga & gb)) / (len(ga) + len(gb))
-
-
 class PostgresMergedMemoryEngine:
-    """Authoritative merged memory engine over Suixinji's PostgreSQL + pgvector tables."""
+    """Transactional persistence operations invoked by the distributed write pipeline and test fixtures."""
 
-    def __init__(
-        self,
-        store: PostgresEvidenceStore,
-        extractor: CandidateExtractorProtocol | None = None,
-    ) -> None:
+    def __init__(self, store: PostgresEvidenceStore) -> None:
         self.store = store
-        self.extractor = extractor or OfflineMemoryExtractor()
 
-    def insert_note_in_tx(self, conn, space_id, cleaned, nid, seq, user_id, source_type, idempotency_key, now_iso, ev_iso, *, tokens=""):
+    def insert_note_in_tx(
+        self,
+        conn: Any,
+        space_id: str,
+        cleaned: str,
+        nid: str,
+        seq: int,
+        user_id: str,
+        source_type: str,
+        idempotency_key: str,
+        now_iso: str,
+        ev_iso: str,
+        *,
+        tokens: str = "",
+    ) -> RawNoteRecord:
         inserted = conn.execute(
             text(
                 """
@@ -112,263 +80,32 @@ class PostgresMergedMemoryEngine:
         )
         return mapping_to_note(inserted.mappings().one())
 
-    def enqueue_note(
-        self,
-        space_id: str,
-        content: str,
-        *,
-        user_id: str = "owner",
-        source_type: str = "cli",
-        event_time: str = "",
-        created_at: str = "",
-        idempotency_key: str = "",
-        note_id: str = "",
-    ) -> IngestOutcome:
-        """Persist RawNote + monotonic sequence_no + durable FIFO job inside one transaction."""
-        cleaned = str(content or "").strip()
-        if not cleaned:
-            raise ValueError("Note content must not be empty")
-        if contains_sensitive_data(cleaned):
-            dummy = RawNoteRecord(note_id="blocked_sensitive", space_id=space_id, user_id=user_id, content="")
-            return IngestOutcome(note=dummy, extraction_status="blocked_sensitive", error_message="Sensitive data blocked")
-
-        with self.store.transaction(space_id) as conn:
-            self.store.ensure_space(conn, space_id)
-            if idempotency_key:
-                cached = conn.execute(
-                    text("SELECT record_id FROM memory_idempotency_records WHERE space_id = :sid AND idempotency_key = :ik"),
-                    {"sid": space_id, "ik": f"ingest:{idempotency_key}"},
-                ).scalar_one_or_none()
-                if cached:
-                    row = conn.execute(text("SELECT * FROM notes WHERE id = :nid AND space_id = :sid"), {"nid": cached, "sid": space_id}).mappings().one_or_none()
-                    if row:
-                        return IngestOutcome(note=mapping_to_note(row), extraction_status="idempotent_replay")
-
-            now_iso = created_at or beijing_now_iso()
-            ev_iso = event_time or now_iso
-            nid = note_id or new_id("note")
-            seq = int(
-                conn.execute(text("SELECT COALESCE(MAX(sequence_no), 0) + 1 FROM notes WHERE space_id = :sid"), {"sid": space_id}).scalar_one()
-            )
-            note = self.insert_note_in_tx(conn, space_id, cleaned, nid, seq, user_id, source_type, idempotency_key, now_iso, ev_iso)
-            self.store.sync_note_indexes(conn, note)
-
-            job_id = new_id("job")
-            conn.execute(
-                text(
-                    """
-                    INSERT INTO memory_ingest_jobs(
-                        job_id, tenant_id, space_id, note_id, sequence_no, actor_id, idempotency_key,
-                        status, attempts, error_message, result_json, created_at, updated_at
-                    ) VALUES (
-                        :jid, :tid, :sid, :nid, :seq, :uid, :ik,
-                        'queued', 0, '', '{}'::jsonb, :cdt, :cdt
-                    )
-                    """
-                ),
-                {
-                    "jid": job_id,
-                    "tid": self.store.tenant_id,
-                    "sid": space_id,
-                    "nid": nid,
-                    "seq": seq,
-                    "uid": user_id,
-                    "ik": idempotency_key,
-                    "cdt": _as_dt(now_iso),
-                },
-            )
-            if idempotency_key:
-                conn.execute(
-                    text(
-                        "INSERT INTO memory_idempotency_records(space_id, idempotency_key, record_id, result_json) "
-                        "VALUES (:sid, :ik, :nid, CAST(:rj AS jsonb)) ON CONFLICT DO NOTHING"
-                    ),
-                    {"sid": space_id, "ik": f"ingest:{idempotency_key}", "nid": nid, "rj": json.dumps({"note_id": nid, "job_id": job_id})},
-                )
-            recompute_space_watermark_in_tx(conn, space_id)
-            return IngestOutcome(note=note, extraction_status="queued", job_id=job_id)
-
-    def drain_space_queue(self, space_id: str, *, max_jobs: int = 50) -> list[IngestOutcome]:
-        """Conflict 02: Process queued jobs in strict per-space FIFO order by `sequence_no ASC`."""
-        outcomes: list[IngestOutcome] = []
-        for _ in range(max_jobs):
-            claimed = self._claim_next_job(space_id)
-            if claimed is None:
-                break
-            outcomes.append(self._execute_job(claimed))
-        return outcomes
-
-    def _claim_next_job(self, space_id: str) -> dict[str, Any] | None:
-        with self.store.transaction(space_id) as conn:
-            in_flight = conn.execute(
-                text("SELECT 1 FROM memory_ingest_jobs WHERE space_id = :sid AND status = 'processing' LIMIT 1"),
-                {"sid": space_id},
-            ).scalar_one_or_none()
-            if in_flight is not None:
-                return None
-            row = conn.execute(
-                text(
-                    "SELECT * FROM memory_ingest_jobs WHERE space_id = :sid AND status = 'queued' "
-                    "ORDER BY sequence_no ASC, created_at ASC LIMIT 1 FOR UPDATE SKIP LOCKED"
-                ),
-                {"sid": space_id},
-            ).mappings().one_or_none()
-            if row is None:
-                return None
-            conn.execute(
-                text("UPDATE memory_ingest_jobs SET status = 'processing', attempts = attempts + 1, updated_at = NOW() WHERE job_id = :jid"),
-                {"jid": row["job_id"]},
-            )
-            return dict(row)
-
-    def _execute_job(self, job: dict[str, Any]) -> IngestOutcome:
-        space_id = str(job["space_id"])
-        note_id = str(job["note_id"])
-        job_id = str(job["job_id"])
-        with self.store.read_conn() as conn:
-            note_row = conn.execute(
-                text("SELECT * FROM notes WHERE id = :nid AND space_id = :sid"),
-                {"nid": note_id, "sid": space_id},
-            ).mappings().one_or_none()
-        if note_row is None or bool(note_row["is_forgotten"]):
-            with self.store.transaction(space_id) as conn:
-                conn.execute(
-                    text("UPDATE memory_ingest_jobs SET status = 'cancelled', error_message = 'note_forgotten', updated_at = NOW() WHERE job_id = :jid"),
-                    {"jid": job_id},
-                )
-                recompute_space_watermark_in_tx(conn, space_id)
-            fallback = RawNoteRecord(note_id=note_id, space_id=space_id, content="", is_forgotten=True)
-            return IngestOutcome(note=fallback, extraction_status="cancelled_stale_revision", job_id=job_id)
-
-        note = mapping_to_note(note_row)
-        start_revision = note.revision
-
-        try:
-            extracted = self.extractor.extract_candidates(note.visible_content(), note.event_time)
-            return self.commit_extracted_candidates(
-                space_id=space_id,
-                note_id=note.note_id,
-                expected_note_revision=start_revision,
-                candidates=extracted.candidates,
-                actor_id=note.user_id,
-                job_id=job_id,
-            )
-        except Exception as exc:
-            # Conflict 01: Terminal failure MUST be marked `failed` (never `completed`),
-            # while still advancing memory_watermark and recording memory_gap_sequence_no.
-            with self.store.transaction(space_id) as conn:
-                conn.execute(
-                    text(
-                        "UPDATE memory_ingest_jobs SET status = 'failed', error_message = :err, "
-                        "result_json = CAST(:rj AS jsonb), updated_at = NOW() WHERE job_id = :jid"
-                    ),
-                    {"err": str(exc)[:500], "rj": json.dumps({"extraction_status": "failed", "error": str(exc)[:300]}), "jid": job_id},
-                )
-                recompute_space_watermark_in_tx(conn, space_id)
-            return IngestOutcome(note=note, extraction_status="failed", job_id=job_id, error_message=str(exc))
-
-    def commit_extracted_candidates(
-        self,
-        *,
-        space_id: str,
-        note_id: str,
-        expected_note_revision: int,
-        candidates: tuple[ExtractedMemoryCandidate, ...],
-        actor_id: str = "owner",
-        job_id: str = "",
-    ) -> IngestOutcome:
-        """Conflict 05: Commit extracted candidates with transactional revision check (`FOR SHARE`)."""
-        try:
-            with self.store.transaction(space_id) as conn:
-                note_row = conn.execute(
-                    text("SELECT * FROM notes WHERE id = :nid AND space_id = :sid FOR SHARE"),
-                    {"nid": note_id, "sid": space_id},
-                ).mappings().one_or_none()
-                if note_row is None or bool(note_row["is_forgotten"]):
-                    raise StaleSourceRevisionError(note_id, expected_note_revision, -1, forgotten=True)
-                actual_rev = int(note_row["revision"] or 1)
-                if actual_rev != int(expected_note_revision):
-                    raise StaleSourceRevisionError(note_id, expected_note_revision, actual_rev, forgotten=False)
-                note = mapping_to_note(note_row)
-
-                outcomes: list[MutationOutcome] = []
-                for cand in candidates:
-                    existing = self._find_matching_memory_in_tx(conn, space_id, cand)
-                    outcomes.append(self._apply_candidate_in_tx(conn, note, cand, existing))
-
-                if job_id:
-                    conn.execute(
-                        text(
-                            "UPDATE memory_ingest_jobs SET status = 'completed', error_message = '', "
-                            "result_json = CAST(:rj AS jsonb), updated_at = NOW() WHERE job_id = :jid"
-                        ),
-                        {"rj": json.dumps({"extraction_status": "completed", "mutation_count": len(outcomes)}), "jid": job_id},
-                    )
-                    recompute_space_watermark_in_tx(conn, space_id)
-                return IngestOutcome(note=note, extraction_status="completed", mutations=tuple(outcomes), job_id=job_id)
-        except StaleSourceRevisionError as stale:
-            if job_id:
-                with self.store.transaction(space_id) as conn:
-                    conn.execute(
-                        text("UPDATE memory_ingest_jobs SET status = 'cancelled', error_message = :err, updated_at = NOW() WHERE job_id = :jid"),
-                        {"err": str(stale)[:400], "jid": job_id},
-                    )
-                    recompute_space_watermark_in_tx(conn, space_id)
-            fallback = RawNoteRecord(note_id=note_id, space_id=space_id, content="", revision=stale.actual_revision)
-            return IngestOutcome(note=fallback, extraction_status="cancelled_stale_revision", job_id=job_id, error_message=str(stale))
-
     def _find_matching_memory_in_tx(
-        self, conn: Any, space_id: str, cand: ExtractedMemoryCandidate, *, allow_title_match: bool = True,
+        self,
+        conn: Any,
+        space_id: str,
+        cand: ExtractedMemoryCandidate,
     ) -> MemoryCardView | None:
-        if cand.canonical_key:
-            row = conn.execute(
-                text(
-                    "SELECT * FROM memories WHERE space_id = :sid AND memory_key = :mk AND memory_type = :kind AND status = 'active' "
-                    "ORDER BY updated_at DESC LIMIT 1"
-                ),
-                {"sid": space_id, "mk": cand.canonical_key, "kind": cand.memory_type},
-            ).mappings().one_or_none()
-            if row is not None:
-                if cand.memory_type == "preference" and "attitude" in cand.payload:
-                    current = (row["scope_json"] or {}).get("payload", {})
-                    if current.get("conditions") and not cand.payload.get("conditions"):
-                        # Pre-upgrade scoped cards can still have the old unqualified key.
-                        return None
-                return mapping_to_card(conn, row)
-        if not allow_title_match or cand.memory_type != "task" or cand.payload.get("intent") == "new":
+        """Match strictly by canonical_key and memory_type; never fuzzy-merge by title similarity."""
+        if not cand.canonical_key:
             return None
-        cand_assignee = str(cand.payload.get("assignee") or "self")
-        cand_round = _extract_round_marker(cand.title + " " + cand.canonical_key)
-        rows = conn.execute(
-            text("SELECT * FROM memories WHERE space_id = :sid AND memory_type = 'task' AND status = 'active' ORDER BY updated_at DESC LIMIT 100"),
-            {"sid": space_id},
-        ).mappings().all()
-        best = None
-        best_sim = 0.0
-        for row in rows:
-            payload = (row["scope_json"] or {}).get("payload", {})
-            if str(payload.get("assignee") or "self") != cand_assignee:
-                continue
-            title = row["title"] or row["object_value"] or ""
-            if _extract_round_marker(title + " " + (row["memory_key"] or "")) != cand_round:
-                continue
-            # An instance or calendar interval is part of identity. A title is
-            # useful for ranking only inside the same scope.
-            if payload.get("instance") != cand.payload.get("instance"):
-                continue
-            card_period = payload.get("period") or payload.get("period_expression")
-            cand_period = cand.payload.get("period") or cand.payload.get("period_expression")
-            if card_period != cand_period:
-                continue
-            sim = _title_dice(cand.title, title)
-            if sim > best_sim:
-                best_sim = sim
-                best = row
-        return mapping_to_card(conn, best) if best_sim >= 0.55 else None
+        row = conn.execute(
+            text(
+                "SELECT * FROM memories WHERE space_id = :sid AND memory_key = :mk AND memory_type = :kind AND status = 'active' "
+                "ORDER BY updated_at DESC LIMIT 1"
+            ),
+            {"sid": space_id, "mk": cand.canonical_key, "kind": cand.memory_type},
+        ).mappings().one_or_none()
+        return mapping_to_card(conn, row) if row is not None else None
 
     def _apply_candidate_in_tx(
-        self, conn: Any, note: RawNoteRecord, cand: ExtractedMemoryCandidate, existing: MemoryCardView | None,
-        *, independent: bool = False,
+        self,
+        conn: Any,
+        note: RawNoteRecord,
+        cand: ExtractedMemoryCandidate,
+        existing: MemoryCardView | None,
+        *,
+        independent: bool = False,
     ) -> MutationOutcome:
         ev = EvidenceRef(note_id=note.note_id, note_revision=note.revision, quote=cand.quote or note.visible_content()[:160])
         payload = dict(cand.payload)
@@ -418,37 +155,6 @@ class PostgresMergedMemoryEngine:
             reason=f"Adjudicated from {note.note_id} rev {note.revision}",
         )
 
-    def record_note(
-        self,
-        space_id: str,
-        content: str,
-        *,
-        user_id: str = "owner",
-        source_type: str = "cli",
-        event_time: str = "",
-        created_at: str = "",
-        idempotency_key: str = "",
-        note_id: str = "",
-    ) -> IngestOutcome:
-        """Enqueue and immediately drain the space queue in strict FIFO order."""
-        queued = self.enqueue_note(
-            space_id,
-            content,
-            user_id=user_id,
-            source_type=source_type,
-            event_time=event_time,
-            created_at=created_at,
-            idempotency_key=idempotency_key,
-            note_id=note_id,
-        )
-        if queued.extraction_status != "queued":
-            return queued
-        drained = self.drain_space_queue(space_id)
-        for out in drained:
-            if out.note.note_id == queued.note.note_id:
-                return out
-        return queued
-
     def edit_raw_note(
         self,
         space_id: str,
@@ -456,8 +162,7 @@ class PostgresMergedMemoryEngine:
         new_content: str,
         *,
         actor_id: str = "owner",
-        re_extract: bool = True,
-    ) -> tuple[RawNoteRecord, list[str], IngestOutcome | None]:
+    ) -> tuple[RawNoteRecord, list[str]]:
         """Revise the source and invalidate dependent snapshots atomically."""
         with self.store.transaction(space_id) as conn:
             any_row = conn.execute(text("SELECT * FROM notes WHERE id = :nid FOR UPDATE"), {"nid": note_id}).mappings().one_or_none()
@@ -483,18 +188,7 @@ class PostgresMergedMemoryEngine:
             invalidated = cascade_invalidate_note_in_tx(
                 self.store, conn, space_id=space_id, note_id=note_id, new_revision=new_rev, actor_id=actor_id
             )
-
-        re_outcome: IngestOutcome | None = None
-        if re_extract and updated_note.visible_content():
-            extracted = self.extractor.extract_candidates(updated_note.visible_content(), updated_note.event_time)
-            re_outcome = self.commit_extracted_candidates(
-                space_id=space_id,
-                note_id=updated_note.note_id,
-                expected_note_revision=updated_note.revision,
-                candidates=extracted.candidates,
-                actor_id=actor_id,
-            )
-        return updated_note, invalidated, re_outcome
+        return updated_note, invalidated
 
     def forget_note(
         self,
@@ -548,7 +242,7 @@ class PostgresMergedMemoryEngine:
         lock_for_user: bool = True,
         reason: str = "user_manual_edit",
     ) -> MutationOutcome:
-        """Conflict 07: User-direct edit enforcing strict CAS `expected_version` and `user_locked=True`."""
+        """User-direct edit enforcing strict CAS `expected_version` and `user_locked=True`."""
         with self.store.transaction(space_id) as conn:
             return update_memory_in_tx(
                 self.store,
@@ -567,34 +261,9 @@ class PostgresMergedMemoryEngine:
                 enforce_source_revision=False,
             )
 
-    def get_space_watermark(self, space_id: str) -> dict[str, Any]:
-        with self.store.read_conn() as conn:
-            row = conn.execute(
-                text(
-                    "SELECT processed_sequence_no, note_watermark, memory_watermark, memory_gap_sequence_no, metadata_json "
-                    "FROM spaces WHERE id = :sid"
-                ),
-                {"sid": space_id},
-            ).mappings().one_or_none()
-            if row is None:
-                return {"space_id": space_id, "note_watermark": 0, "memory_watermark": 0, "memory_gap_sequence_no": None, "has_memory_gap": False, "succeeded_count": 0, "failed_count": 0, "failed_note_ids": []}
-            meta = dict(row["metadata_json"] or {})
-            return {
-                "space_id": space_id,
-                "processed_sequence_no": int(row["processed_sequence_no"] or 0),
-                "note_watermark": int(row["note_watermark"] or 0),
-                "memory_watermark": int(row["memory_watermark"] or 0),
-                "memory_gap_sequence_no": int(row["memory_gap_sequence_no"]) if row["memory_gap_sequence_no"] is not None else None,
-                "has_memory_gap": row["memory_gap_sequence_no"] is not None,
-                "succeeded_count": int(meta.get("succeeded_job_count") or 0),
-                "failed_count": int(meta.get("failed_job_count") or 0),
-                "failed_note_ids": list(meta.get("failed_note_ids") or []),
-            }
-
     def load_space_fixture(self, space_fixture: dict[str, Any]) -> None:
-        """Load a frozen retrieval eval fixture space into PostgreSQL preserving stable IDs and versions."""
+        """Load a frozen eval/test fixture space into PostgreSQL preserving stable IDs and versions."""
         space_id = str(space_fixture["space_id"])
-        # Batch-prewarm neural embeddings in 1-2 GPU calls before entering DB transaction
         prewarm_texts: list[str] = []
         for n in space_fixture.get("raw_notes") or []:
             if not bool(n.get("is_forgotten", False)):
@@ -625,7 +294,6 @@ class PostgresMergedMemoryEngine:
 
         with self.store.transaction(space_id) as conn:
             self.store.ensure_space(conn, space_id, source="eval_fixture")
-            # 1. Insert RawNotes
             for idx, n in enumerate(space_fixture.get("raw_notes") or [], start=1):
                 created = str(n.get("created_at") or beijing_now_iso())
                 updated = str(n.get("updated_at") or created)
@@ -666,7 +334,6 @@ class PostgresMergedMemoryEngine:
                 note_obj = mapping_to_note(conn.execute(text("SELECT * FROM notes WHERE id = :nid"), {"nid": n["note_id"]}).mappings().one())
                 self.store.sync_note_indexes(conn, note_obj)
 
-            # 2. Insert Memories
             for m in space_fixture.get("memories") or []:
                 mid = str(m["memory_id"])
                 mtype = str(m["memory_type"])
@@ -739,7 +406,6 @@ class PostgresMergedMemoryEngine:
                 card = mapping_to_card(conn, conn.execute(text("SELECT * FROM memories WHERE id = :mid"), {"mid": mid}).mappings().one())
                 self.store.sync_memory_indexes(conn, card)
 
-            # 3. Insert MemoryVersions
             for v in space_fixture.get("memory_versions") or []:
                 vid = new_id("ver")
                 evs = list(v.get("evidences") or [])

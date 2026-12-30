@@ -157,11 +157,16 @@ def test_batch_keeps_items_with_their_request_and_compatible_settings():
 
 
 def test_batch_failure_releases_all_requests_and_the_next_batch_can_succeed():
+    from memory.semantic_embedder import NeuralUnavailable
+
     class Embedder:
-        active_backend = "gpu_neural"
+        def __init__(self):
+            self.fail = False
 
         def embed_batch(self, texts, *, is_query):
             assert not is_query
+            if self.fail:
+                raise NeuralUnavailable("embedding unavailable")
             return [] if "bad" in texts else [[t] for t in texts]
 
     batch = BatchVectors(Embedder())
@@ -178,6 +183,6 @@ def test_batch_failure_releases_all_requests_and_the_next_batch_can_succeed():
             with pytest.raises(RuntimeError, match="count mismatch"):
                 result.result(timeout=2)
     assert batch("ok") == ["ok"]
-    batch.embedder.active_backend = "offline_hash"
-    with pytest.raises(RuntimeError, match="unavailable"):
+    batch.embedder.fail = True
+    with pytest.raises(NeuralUnavailable, match="unavailable"):
         batch("fallback")

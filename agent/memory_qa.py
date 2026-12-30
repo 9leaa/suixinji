@@ -224,14 +224,14 @@ def render(decision, handles, rows, trace, coverage):
     return result
 
 
-async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline, coverage, mode="agent", now=None, trace=None):
+async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline, coverage, now=None, trace=None):
     if trace is None:
         trace = {}
-    trace.update(retrievals=[], turns=[], tool=None, mode=mode, stage="initial_retrieval")
+    trace.update(retrievals=[], turns=[], tool=None, stage="initial_retrieval")
     reference = now or beijing_now_iso()
     first = await read(lambda: tools.search(question, initial=True))
     trace["retrievals"].append(first.trace)
-    pieces = [p for p in first.items if not p.clue or mode != "single"]
+    pieces = list(first.items)
     action = expanded = None
     exposed = []
     extra = Batch()
@@ -243,7 +243,7 @@ async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline,
         remaining = deadline - time.monotonic()
         if remaining <= 0.25:
             raise TimeoutError
-        allow = turn == 0 and mode == "agent" and remaining >= 8
+        allow = turn == 0 and remaining >= 8
         payload = dict(question=question, now=reference, evidence=rows, coverage=coverage)
         if action:
             payload["lookup"] = {"tool": action.tool, "result": extra.facts, "new_evidence": trace["added"]}

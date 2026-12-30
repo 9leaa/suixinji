@@ -127,7 +127,7 @@ def audit(engine, results):
             "sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
 
 
-def run(stack, index, score, replay_indices=None, mode="agent"):
+def run(stack, index, score, replay_indices=None):
     auth = provider()
     env = {k: os.environ[k] for k in ("HOME", "PATH", "LANG", "TMPDIR", "SSH_AUTH_SOCK") if k in os.environ}
     docker_host = subprocess.check_output(["docker", "context", "inspect", "-f", "{{.Endpoints.docker.Host}}"],
@@ -175,10 +175,10 @@ def run(stack, index, score, replay_indices=None, mode="agent"):
     wait_ready(storage_ready, jobs)
     tag = "locomo_" + secrets.token_hex(5)
     env.update(DATABASE_URL=db, REDIS_URL=f"redis://127.0.0.1:{cache}/0", TRACETODO_EVAL_PG_URL=db,
-               TRACETODO_DISTRIBUTED="1", STORAGE_BACKEND="postgres", COORDINATION_BACKEND="redis",
+               STORAGE_BACKEND="postgres", COORDINATION_BACKEND="redis",
                TASK_QUEUE_BACKEND="redis_streams", SUIXINJI_ENV=tag, SUIXINJI_ENV_FILE=os.devnull,
                TRACETODO_EMBED_URL=neural, TRACETODO_RERANK_URL=neural,
-               WRITE_EXTRACT_MODE="dual_v3", SUIXINJI_LLM_TIMEOUT_SECONDS="45",
+               SUIXINJI_LLM_TIMEOUT_SECONDS="45",
                SUIXINJI_MEMORY_EXTRACTION_LLM_TIMEOUT_SECONDS="45", SUIXINJI_LLM_CONCURRENCY_LIMIT="4",
                PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(ROOT))
     py = [sys.executable, "-m"]
@@ -192,7 +192,7 @@ def run(stack, index, score, replay_indices=None, mode="agent"):
             if conn.scalar(text("SELECT count(*) FROM notes WHERE space_id=:s"),{"s":sid}) != 75:
                 raise RuntimeError("Unexpected snapshot")
         token = secrets.token_urlsafe(32)
-        cfg = dict(M9_OWNER_TOKEN=token, M9_SPACE_ID=sid, M9_MODE=mode)
+        cfg = dict(M9_OWNER_TOKEN=token, M9_SPACE_ID=sid)
         api_port = loopback_port()
         owner = f"http://127.0.0.1:{api_port}"
         launch("agent", [*py,"uvicorn","apps.merged_eval_api:app","--host","127.0.0.1","--port",str(api_port),
@@ -203,7 +203,7 @@ def run(stack, index, score, replay_indices=None, mode="agent"):
         launch("gateway", [*py,"uvicorn","apps.space_gateway:app","--host","127.0.0.1","--port",str(gate_port),
                            "--no-access-log"], **cfg, WRITE_SHARDS="0-255="+owner)
         wait_ready(lambda: serving(client,gateway),jobs)
-        path = ROOT / "docs/reports/m9-agent" / f"{tag}_{mode}.json"
+        path = ROOT / "docs/reports/m9-agent" / f"{tag}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         print("Service results:",path,flush=True)
         rows = replay(gateway,token,sid,replay_indices,path)
@@ -216,7 +216,7 @@ def run(stack, index, score, replay_indices=None, mode="agent"):
     launch("api", [*py, "uvicorn", "apps.merged_eval_api:app", "--host", "127.0.0.1",
                    "--port", str(api_port), "--no-access-log"])
     for role in ("relay", "embed", "extract", "commit"):
-        cfg = dict(WRITE_LLM="1", **auth) if role in ("extract", "commit") else {}
+        cfg = auth if role in ("extract", "commit") else {}
         launch(role, [*py, "apps.write_worker", role], **cfg)
     wait_ready(lambda: serving(client, url), jobs)
     health = client.get(url + "/health").raise_for_status().json()
@@ -263,9 +263,8 @@ if __name__ == "__main__":
     modes.add_argument("--run", action="store_true", help="Send one public conversation to Qwen Plus and score 50 questions")
     modes.add_argument("--replay-m9", nargs="+", type=int, choices=range(199), metavar="INDEX",
                        help="Paid service replay of specified zero-based conv-26 questions from local snapshot")
-    parser.add_argument("--mode", choices=["agent","single","clues"],default="agent")
     parser.add_argument("--conv-index", type=int, choices=range(10), default=0)
     args = parser.parse_args()
     signal.signal(signal.SIGTERM, terminate)
     with ExitStack() as stack:
-        run(stack, args.conv_index, args.run, args.replay_m9, args.mode)
+        run(stack, args.conv_index, args.run, args.replay_m9)

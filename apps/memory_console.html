@@ -40,15 +40,13 @@
     <section id="view-workbench" class="grid-workbench">
       <div>
         <div class="card">
-          <div class="card-head"><div><h2 class="card-title">向海量测试库提问（实时体验神经精排）</h2><p class="card-desc">点下方推荐难例或自由提问，可实时开关精排/调阈值并做 👍/👎 飞轮标注</p></div></div>
+          <div class="card-head"><div><h2 class="card-title">向记忆库提问（M9 八工具问答 Agent）</h2><p class="card-desc">点下方推荐问题或自由提问，按需调用只读工具补查并附原文引用</p></div></div>
           <div class="row">
-            <input id="askInput" class="input" style="flex:1" placeholder="自由提问，如：我最新履历放哪了？做模块去除对照时用的是哪个骨干？" onkeydown="if(event.key==='Enter')submitAsk()" />
+            <input id="askInput" class="input" style="flex:1" placeholder="自由提问，如：我最近的工作安排和居住地是什么？" onkeydown="if(event.key==='Enter')submitAsk()" />
             <button class="btn btn-primary" onclick="submitAsk()">提问</button>
           </div>
           <div class="row" style="margin-top:8px;font-size:12px;color:var(--muted)">
-            <label class="row" style="gap:4px;cursor:pointer"><input type="checkbox" id="askRerankToggle" checked /> 开启 Cross-Encoder 精排</label>
-            <span style="margin-left:auto">拒答门控阈值：<strong id="askAbstainVal">0.28</strong></span>
-            <input type="range" id="askAbstainSlider" min="0.05" max="0.70" step="0.02" value="0.28" style="width:92px" oninput="$('askAbstainVal').textContent=this.value" />
+            <input id="agentTokenInput" type="password" class="input" style="flex:1;padding:4px 8px;font-size:12px" placeholder="Owner Bearer Token（用于 /api/ask/agent 鉴权）" />
           </div>
           <div id="promptChipsBox" class="row" style="margin-top:8px;gap:5px"></div>
           <div id="askAnswerBox" style="margin-top:10px"></div>
@@ -132,28 +130,9 @@
     <!-- Tab 3: Braintrust / NeMo 风格数据飞轮与实验对比台 -->
     <section id="view-flywheel" class="hidden">
       <div id="flywheelSummary" class="kpi-grid"></div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><div><h2 class="card-title">多轮迭代跃升曲线（Iter 0 → Iter 5）</h2><p class="card-desc">中文盲测常/难集 + 国际公开榜单 LoCoMo-10 & LongMemEval-S</p></div></div>
-          <div id="flywheelChart"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div><h2 class="card-title">⚡ 在线可运行飞轮调参实验室（Live Playground）</h2><p class="card-desc">实时调整检索/精排/拒答参数，在 PG 测试库跑一轮真实实验并直接对比 Diff</p></div></div>
-          <div class="list">
-            <div class="row"><input id="liveExpName" class="input" style="flex:1" value="在线实验 · 高敏精排测试" /><select id="liveExpSpace" class="input" style="flex:1"></select></div>
-            <div class="row" style="font-size:12.5px">
-              <label class="row" style="gap:5px"><input type="checkbox" id="liveExpRerank" checked /> 启用 Cross-Encoder 精排</label>
-              <span>Top-K：<input id="liveExpTopK" type="number" min="3" max="15" value="8" style="width:54px;padding:3px 6px;border:1px solid var(--border);border-radius:6px" /></span>
-            </div>
-            <div class="row" style="font-size:12px;color:var(--muted)">
-              <span>精排过滤阈值 <strong id="liveMinPVal">0.01</strong></span>
-              <input type="range" id="liveExpMinProb" min="0.00" max="0.30" step="0.01" value="0.01" style="flex:1" oninput="$('liveMinPVal').textContent=this.value" />
-              <span>拒答门控 <strong id="liveAbsVal">0.35</strong></span>
-              <input type="range" id="liveExpAbstain" min="0.05" max="0.70" step="0.02" value="0.35" style="flex:1" oninput="$('liveAbsVal').textContent=this.value" />
-            </div>
-            <button id="btnRunLiveExp" class="btn btn-emerald" onclick="runLiveExperimentNow()">⚡ 立即在线跑一轮飞轮实验</button>
-          </div>
-        </div>
+      <div class="card">
+        <div class="card-head"><div><h2 class="card-title">多轮迭代跃升曲线（Iter 0 → Iter 5）</h2><p class="card-desc">中文盲测常/难集 + 国际公开榜单 LoCoMo-10 & LongMemEval-S</p></div></div>
+        <div id="flywheelChart"></div>
       </div>
 
       <div class="card">

@@ -11,7 +11,7 @@ from sqlalchemy.engine import Connection
 
 from core.time_tools import beijing_now_iso, parse_iso_datetime
 from memory.models import MEMORY_TYPES, PermissionDeniedError, VersionConflictError, new_id, normalize_content
-from memory.offline_extractor import slugify_permalink
+from memory.extraction_types import slugify_permalink
 from memory.pg_evidence_store import (
     EvidenceRef,
     MemoryCardView,
@@ -326,11 +326,6 @@ def update_memory_in_tx(
             new_payload.update(patch)
             new_payload["previous_values"] = prev_vals
     elif existing.memory_type == "preference":
-        # A structured observation replaces the assertion for one scope.
-        # Legacy rule candidates carry incremental conditions, not a snapshot.
-        if "attitude" not in patch:
-            for field in ("conditions", "exceptions"):
-                patch[field] = list(dict.fromkeys([*(existing.payload.get(field) or []), *(patch.get(field) or [])]))
         new_payload.update(patch)
     else:
         new_payload.update(patch)
@@ -546,76 +541,3 @@ def cascade_invalidate_note_in_tx(
                     memory_key=id, permalink='' WHERE id=ANY(:ids)"""), ids,
         )
     return list(invalidated)
-
-
-def recompute_space_watermark_in_tx(conn: Connection, space_id: str) -> dict[str, Any]:
-    """Conflict 01: Advance memory_watermark past terminal failures while recording gap on `spaces`."""
-    note_wm = int(
-        conn.execute(text("SELECT COALESCE(MAX(sequence_no), 0) FROM notes WHERE space_id = :sid"), {"sid": space_id}).scalar_one()
-    )
-    first_open = conn.execute(
-        text("SELECT MIN(sequence_no) FROM memory_ingest_jobs WHERE space_id = :sid AND status IN ('queued', 'processing')"),
-        {"sid": space_id},
-    ).scalar_one()
-    if first_open is not None:
-        mem_wm = max(0, int(first_open) - 1)
-    else:
-        max_job_seq = int(
-            conn.execute(text("SELECT COALESCE(MAX(sequence_no), 0) FROM memory_ingest_jobs WHERE space_id = :sid"), {"sid": space_id}).scalar_one()
-        )
-        mem_wm = max(note_wm, max_job_seq)
-
-    failed_rows = conn.execute(
-        text(
-            "SELECT note_id, sequence_no FROM memory_ingest_jobs "
-            "WHERE space_id = :sid AND status = 'failed' ORDER BY sequence_no ASC"
-        ),
-        {"sid": space_id},
-    ).mappings().all()
-    failed_note_ids = [str(r["note_id"]) for r in failed_rows]
-    gap_seq = int(failed_rows[-1]["sequence_no"]) if failed_rows else None
-
-    succeeded_count = int(
-        conn.execute(
-            text("SELECT COUNT(*) FROM memory_ingest_jobs WHERE space_id = :sid AND status = 'completed'"),
-            {"sid": space_id},
-        ).scalar_one()
-    )
-    failed_count = len(failed_note_ids)
-
-    space_meta = conn.execute(text("SELECT metadata_json FROM spaces WHERE id = :sid"), {"sid": space_id}).scalar_one_or_none() or {}
-    meta = dict(space_meta) if isinstance(space_meta, dict) else {}
-    meta["failed_note_ids"] = failed_note_ids
-    meta["succeeded_job_count"] = succeeded_count
-    meta["failed_job_count"] = failed_count
-
-    conn.execute(
-        text(
-            """
-            UPDATE spaces
-            SET note_watermark = :nwm,
-                memory_watermark = :mwm,
-                processed_sequence_no = GREATEST(processed_sequence_no, :mwm),
-                memory_gap_sequence_no = :gseq,
-                metadata_json = CAST(:meta AS jsonb)
-            WHERE id = :sid
-            """
-        ),
-        {
-            "nwm": note_wm,
-            "mwm": mem_wm,
-            "gseq": gap_seq,
-            "meta": json.dumps(meta, ensure_ascii=False),
-            "sid": space_id,
-        },
-    )
-    return {
-        "space_id": space_id,
-        "note_watermark": note_wm,
-        "memory_watermark": mem_wm,
-        "memory_gap_sequence_no": gap_seq,
-        "has_memory_gap": gap_seq is not None,
-        "succeeded_count": succeeded_count,
-        "failed_count": failed_count,
-        "failed_note_ids": failed_note_ids,
-    }

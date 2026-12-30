@@ -15,10 +15,8 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 
 from core.time_tools import beijing_now_iso
-from eval.eval_tracetodo_merged import _evaluate_merged_question, score_run
 from memory.models import new_id
 from memory.pg_evidence_store import PostgresEvidenceStore, mapping_to_card, mapping_to_note
-from memory.pg_hybrid_retrieval import PostgresHybridRetriever
 
 FLYWHEEL_DIR = Path(__file__).resolve().parents[1] / "docs" / "reports" / "flywheel"
 CATALOG_PATH = FLYWHEEL_DIR / "sandbox_catalog.json"
@@ -35,16 +33,6 @@ class FeedbackReq(BaseModel):
     notes: str = ""
     trace_id: str = ""
     observed_summary: str = ""
-
-
-class LiveExperimentReq(BaseModel):
-    name: str = "自定义实验"
-    space_id: str = "all"  # "all" or specific space_id like "test_thesis"
-    enable_rerank: bool = True
-    enable_compound_split: bool = True
-    rerank_min_prob: float = 0.01
-    abstain_threshold: float = 0.35
-    top_k: int = 8
 
 
 def _read_catalog() -> dict[str, Any]:
@@ -78,7 +66,7 @@ def _read_live_experiments() -> list[dict[str, Any]]:
         return []
 
 
-def build_studio_router(store: PostgresEvidenceStore, reranker: Any) -> APIRouter:
+def build_studio_router(store: PostgresEvidenceStore) -> APIRouter:
     router = APIRouter(prefix="/api", tags=["studio"])
 
     @router.get("/spaces")
@@ -270,78 +258,6 @@ def build_studio_router(store: PostgresEvidenceStore, reranker: Any) -> APIRoute
                 })
         custom = _read_live_experiments()
         return {"built_in": built_in, "custom": custom}
-
-    @router.post("/flywheel/run-live-experiment")
-    def run_live_experiment(req: LiveExperimentReq) -> dict[str, Any]:
-        """Run a real live parameter experiment against the persistent rich PG test spaces."""
-        cat = _read_catalog()
-        spaces = [s for s in (cat.get("spaces") or []) if s["space_id"] != "test_mega_all_domains"]
-        if req.space_id != "all":
-            spaces = [s for s in spaces if s["space_id"] == req.space_id]
-        if not spaces:
-            raise HTTPException(status_code=400, detail="未找到可评测的测试空间，请先载入海量测试库")
-
-        active_rr = reranker if (req.enable_rerank and reranker is not None) else None
-        ret = PostgresHybridRetriever(
-            store,
-            reranker=active_rr,
-            rerank_min_prob=req.rerank_min_prob,
-            abstain_rerank_threshold=req.abstain_threshold,
-        )
-        # Build synthetic dataset view pointing to persistent test_* space IDs
-        questions: list[dict[str, Any]] = []
-        for s in spaces:
-            for q in s.get("sample_questions") or []:
-                qc = dict(q)
-                qc["space_id"] = s["space_id"]
-                questions.append(qc)
-        if not questions:
-            raise HTTPException(status_code=400, detail="当前空间没有关联的评测题集")
-
-        t0 = time.perf_counter()
-        outs: dict[str, dict[str, Any]] = {}
-        latencies: list[float] = []
-        for q in questions:
-            qt0 = time.perf_counter()
-            outs[q["question_id"]] = _evaluate_merged_question(ret, q, top_k=req.top_k)
-            latencies.append((time.perf_counter() - qt0) * 1000)
-
-        scored = score_run({"questions": questions}, outs, split="all")
-        total_sec = round(time.perf_counter() - t0, 2)
-        exp = {
-            "exp_id": new_id("exp"),
-            "name": req.name or "在线调参实验",
-            "kind": "live_custom",
-            "timestamp": beijing_now_iso(),
-            "duration_sec": total_sec,
-            "avg_latency_ms": round(sum(latencies) / max(1, len(latencies)), 1),
-            "config": {
-                "space_id": req.space_id,
-                "enable_rerank": req.enable_rerank and bool(active_rr),
-                "rerank_min_prob": req.rerank_min_prob,
-                "abstain_threshold": req.abstain_threshold,
-                "top_k": req.top_k,
-                "embed_model": store.embed_model_name,
-            },
-            "metrics": {
-                "questions": scored["total_questions"],
-                "hard100_recall": scored["search"]["context_group_recall"],
-                "hard100_full_hit": scored["search"]["context_all_groups_hit_rate"],
-                "hard100_unans": scored["unanswerable"]["abstain_rate"],
-                "notes_by_date_em": scored["notes_by_date"]["exact_match"],
-                "tasks_em": scored["tasks"]["exact_match"],
-                "hard100_failures": scored["failure_count"],
-            },
-            "by_category": scored["by_category"],
-            "failures": scored["failures"],
-        }
-
-        existing = _read_live_experiments()
-        existing.insert(0, exp)
-        existing = existing[:20]
-        FLYWHEEL_DIR.mkdir(parents=True, exist_ok=True)
-        LIVE_EXPERIMENTS_PATH.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        return exp
 
     @router.get("/flywheel/diff")
     def diff_experiments(exp_a: str = Query(default="iter1"), exp_b: str = Query(default="iter4")) -> dict[str, Any]:
