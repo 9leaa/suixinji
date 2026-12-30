@@ -1,0 +1,93 @@
+{
+  "frozen_at_utc": "2026-12-29T12:44:10+00:00",
+  "transfer_version": "m8_transfer_v1",
+  "protocol_version": "m8_system_protocol_v1",
+  "reuses_scorer_suite": "eval/m8_system (unchanged)",
+  "dataset": "m8_transfer_crossdomain_zh_v1",
+  "counts": {
+    "spaces": 3,
+    "raw_notes": 59,
+    "forgotten_notes": 1,
+    "memories": 52,
+    "memory_versions": 15,
+    "questions_total": 52,
+    "questions_answerable": 39,
+    "questions_negative": 13,
+    "profile_checks": 8,
+    "questions_by_category": {
+      "compositional": 7,
+      "conditioned_preference": 4,
+      "current_fact": 2,
+      "episodic_recall": 3,
+      "negative_abstain": 13,
+      "task_state": 5,
+      "third_party_person": 7,
+      "time_change_current": 4,
+      "time_change_history": 7
+    },
+    "questions_by_space": {
+      "m8_sp_31": 18,
+      "m8_sp_32": 17,
+      "m8_sp_33": 17
+    },
+    "profiles_by_space": {
+      "m8_sp_31": 4,
+      "m8_sp_32": 3,
+      "m8_sp_33": 1
+    }
+  },
+  "files": {
+    "eval/m8_transfer/__init__.py": {
+      "sha256": "7a50c415f1e13b86e0d673c5171894ca0eaf09235eebd5ed42579cc0dbaed72f",
+      "bytes": 172
+    },
+    "eval/m8_transfer/helpers.py": {
+      "sha256": "61f90ec9084914bb6c2ab7016f317c4b62811574bdec5adb05b96533fd5926bc",
+      "bytes": 996
+    },
+    "eval/m8_transfer/fixtures_s31.py": {
+      "sha256": "bc5d429242f8544df78127c75f9370d3440e4c478b3c1a0bb7c08eb1f73bb367",
+      "bytes": 14782
+    },
+    "eval/m8_transfer/fixtures_s32.py": {
+      "sha256": "eeda663230acf1feb3b9a1d67544ccdffef0657a64e4faf8f8817a4b186762ff",
+      "bytes": 14804
+    },
+    "eval/m8_transfer/fixtures_s33.py": {
+      "sha256": "d1500f755999a2fc728fe1ad3081885995054d8c634559214d7ba614fa4361fe",
+      "bytes": 13725
+    },
+    "eval/m8_transfer/questions_t1.py": {
+      "sha256": "a3ecc5f5a15462ac7779522b4c6ec73522413d84be2c738f41003f519630f0df",
+      "bytes": 6167
+    },
+    "eval/m8_transfer/questions_t2.py": {
+      "sha256": "5bf0b56c40820030af22a45b5fa8fd9de40423339a737a8642c06decaf0a983a",
+      "bytes": 6012
+    },
+    "eval/m8_transfer/questions_t3.py": {
+      "sha256": "50f06bae8ca7f6d6a480752f3e5b4737ccc84738c6feb52503cfe2e605195d70",
+      "bytes": 5740
+    },
+    "eval/m8_transfer/profiles_t1.py": {
+      "sha256": "878fd5c9cb7d000da674c6d79dec6515b2934e91cef34fc996024202608c7c13",
+      "bytes": 3616
+    },
+    "eval/m8_transfer/dataset_builder.py": {
+      "sha256": "baf9e44388ce4879bcba0a401482a5324e036d25175426be4a3307e129681836",
+      "bytes": 1906
+    },
+    "eval/m8_transfer/dataset_m8_transfer_zh.json": {
+      "sha256": "e815526a14c34d64c4d7a132d7947bfa0950b1538b034e0542b6b2ccad4eb17a",
+      "bytes": 156339
+    },
+    "eval/m8_transfer/test_transfer_offline.py": {
+      "sha256": "90799c9b4d155ee79b9e7f13660abcf5212876aaf3ad359a9b28ac3de362ea98",
+      "bytes": 9722
+    },
+    "eval/m8_transfer/freeze.py": {
+      "sha256": "5d2508f50272951b69a04e10de48cdf2023eab8381b2c30ede84fb09ecdfbe42",
+      "bytes": 3285
+    }
+  }
+}

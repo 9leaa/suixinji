@@ -1,0 +1,67 @@
+{
+  "frozen_at": "2026-12-29T08:35:00+00:00",
+  "experiment": "m7_paired_old_vs_new_dual",
+  "protocol_version": "m6_v1",
+  "status": "FROZEN_AND_GO7_AUTHORIZED",
+  "dataset_file": "eval/m5_extraction/dataset_m7_holdout_zh.json",
+  "dataset_name": "m7_holdout_extraction_zh_v1",
+  "case_count": 16,
+  "strict_mixed_count": 4,
+  "expected_independent_total": 13,
+  "expected_deferred_total": 8,
+  "sensitive_hits": 0,
+  "disjoint_from": [
+    "eval/m5_extraction/dataset_m5_zh.json",
+    "eval/m5_extraction/dataset_m6_holdout_zh.json"
+  ],
+  "suite_distribution": {
+    "mixed_dependency": 6,
+    "event_vs_closing": 2,
+    "time": 2,
+    "conditional_preferences": 2,
+    "coexisting_state_event": 2,
+    "unrelated_empty": 2
+  },
+  "expected_status_distribution": {
+    "ready": 7,
+    "mixed": 4,
+    "needs_context": 3,
+    "empty": 2
+  },
+  "preregistered_primary_metrics": [
+    "full_case_pass (overall.case_pass_count / 16, overall.case_pass_rate)",
+    "strict_hits_fp_fn (overall.strict_independent.tp, fp, fn, f1)",
+    "span_hits_fp_fn (bucket1_independent.tp, fp, fn, f1)",
+    "strict_mixed_pass (bucket2_deferred_and_mixed.mixed_pass / 4, mixed_integrity_rate)",
+    "tokens (performance.total_tokens, avg_llm_calls_per_msg, paired % delta)",
+    "errors (overall.error_cases, overall.error_rate)",
+    "latency (performance.latency_p50_ms, performance.latency_p95_ms, avg_branch_overlap_ratio)"
+  ],
+  "paired_arms": {
+    "old_dual": {
+      "module_path": "eval/m5_extraction/frozen/m6_dual.py",
+      "module_sha256": "4e3860cdb37642546f095c83c9c7afa98ef2ccc149dcb5acd058b5e0f9b46c99",
+      "isolation": "separate subprocess + importlib sys.modules override (no source swap)"
+    },
+    "new_dual": {
+      "module_path": "memory/dual_extraction.py",
+      "module_sha256": "c7196d55f4f2858be0e064395c224e9d6b5e58022620f96d6b687b34f873c2cc",
+      "isolation": "separate fresh subprocess"
+    }
+  },
+  "sha256": {
+    "eval/m5_extraction/dataset_m7_holdout_zh.json": "a4d36d4bcb2644be3db2fa72fbcd1726210a0f8e8193d5c02a15909373812d74",
+    "eval/m5_extraction/run_m7_paired.py": "3fc30af82bfddf016c91f8a779f8818b895d4ad84e7fed9d6c9839e8174bfaee",
+    "eval/m5_extraction/test_m7_paired_isolation.py": "f8729dac66d644737b8d6737259e1b7da842f173f2dd4d19b33d43298b99fb35",
+    "eval/m5_extraction/frozen/m6_dual.py": "4e3860cdb37642546f095c83c9c7afa98ef2ccc149dcb5acd058b5e0f9b46c99",
+    "eval/m5_extraction/scorer.py": "4c217ad37ff2c2cf1bfc394f477c709e026d440356c1ce9b6dae970d252bbe7a",
+    "eval/m5_extraction/run_eval.py": "fe005bfb8a6af86dae3846f15774d54388da22ab873ffdfbeb89d2b9bb8cb83f",
+    "eval/m5_extraction/schema.py": "1aa7b371878c776cf61b1cb4894e7730481eb279c1077a43e92f0427eb25ee43",
+    "memory/dual_extraction.py": "c7196d55f4f2858be0e064395c224e9d6b5e58022620f96d6b687b34f873c2cc"
+  },
+  "offline_tests": {
+    "command": "PYTHONPATH=. ../server/.venv/bin/pytest -q eval/m5_extraction/test_scorer_counterexamples.py eval/m5_extraction/test_m7_paired_isolation.py",
+    "passed": 18,
+    "failed": 0
+  }
+}

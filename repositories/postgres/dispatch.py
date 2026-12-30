@@ -13,8 +13,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import and_, func, or_, select, text
-from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy import and_, bindparam, func, or_, select, text
+from sqlalchemy.dialects.postgresql import JSONB, insert
 
 from infrastructure.database import session_scope
 from infrastructure.schema import InboxMessage, OutboxEvent, Space, Task
@@ -34,6 +34,11 @@ class DispatchResult:
     created: bool
     duplicate: bool
     in_progress: bool = False
+
+
+def _request_payload(task_id, task_type, attempt, trace_context):
+    return {"task_id": task_id, "task_type": task_type, "attempt": max(1, int(attempt)),
+            "_trace": trace_context, "requested_at": datetime.now().astimezone().isoformat()}
 
 
 def _publish_task_request(session: Any, task: Task | str, task_type: str | None = None, *, attempt: int = 1) -> str:
@@ -58,10 +63,24 @@ def _publish_task_request(session: Any, task: Task | str, task_type: str | None 
             event_type="task.requested",
             aggregate_type="task",
             aggregate_id=task_id,
-            payload_json={"task_id": task_id, "task_type": resolved_type, "attempt": max(1, int(attempt)), "_trace": trace_context, "requested_at": datetime.now().astimezone().isoformat()},
+            payload_json=_request_payload(task_id, resolved_type, attempt, trace_context),
         )
     )
     return event_id
+
+
+_ENQUEUE_AND_PUBLISH = text("""
+    WITH created AS (
+        INSERT INTO tasks(id, task_type, tenant_id, space_id, source_message_id, idempotency_key,
+                          status, priority, attempt_count, max_attempts, payload_json)
+        VALUES(:id, :task_type, :tenant_id, :space_id, :source_message_id, :key,
+               'queued', :priority, 0, :max_attempts, :payload)
+        ON CONFLICT (idempotency_key) DO NOTHING RETURNING id
+    )
+    INSERT INTO outbox_events(id, event_type, aggregate_type, aggregate_id, payload_json, publish_attempt_count)
+    SELECT :event_id, 'task.requested', 'task', id, :request, 0 FROM created
+    RETURNING aggregate_id
+""").bindparams(bindparam("payload", type_=JSONB), bindparam("request", type_=JSONB))
 
 
 def _enqueue_task_in_session(
@@ -101,31 +120,22 @@ def _enqueue_task_in_session(
     if publish and initial_status != "queued":
         raise ValueError("only queued tasks may be published")
     task_id = new_id("task")
-    created_id = session.execute(
-        insert(Task)
-        .values(
-            id=task_id,
-            task_type=task_type,
-            tenant_id=tenant_id,
-            space_id=space_id,
-            source_message_id=source_message_id,
-            idempotency_key=idempotency_key,
-            status=initial_status,
-            priority=priority,
-            attempt_count=0,
-            failure_count=0,
-            defer_count=0,
-            max_attempts=max_attempts,
-            payload_json=payload,
-        )
-        .on_conflict_do_nothing(index_elements=[Task.idempotency_key])
-        .returning(Task.id)
-    ).scalar_one_or_none()
+    values = dict(id=task_id, task_type=task_type, tenant_id=tenant_id, space_id=space_id,
+                  source_message_id=source_message_id, priority=priority, max_attempts=max_attempts)
+    if publish:
+        # Only a newly inserted task can generate an event. No re-read or separate ORM flush.
+        request = _request_payload(task_id, task_type, 1, payload.get("_trace") or {})
+        created_id = session.execute(_ENQUEUE_AND_PUBLISH, dict(
+            **values, key=idempotency_key, payload=payload, request=request, event_id=new_id("event")
+        )).scalar_one_or_none()
+    else:
+        created_id = session.execute(
+            insert(Task).values(**values, idempotency_key=idempotency_key, status=initial_status, payload_json=payload)
+            .on_conflict_do_nothing(index_elements=[Task.idempotency_key]).returning(Task.id)
+        ).scalar_one_or_none()
     if created_id is None:
         existing = session.execute(select(Task.id).where(Task.idempotency_key == idempotency_key)).scalar_one()
         return str(existing), False
-    if publish:
-        _publish_task_request(session, task_id, task_type, attempt=1)
     return task_id, True
 
 

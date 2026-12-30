@@ -1,0 +1,289 @@
+{
+  "protocol_version": "m8_phase_b_release_v1",
+  "baseline_verdict": "FAIL",
+  "candidate_verdict": "FAIL",
+  "baseline_outcome_counts": {
+    "actual_leaks": 0,
+    "expected_pending_reviews": 4,
+    "unexpected_pending_reviews": 8,
+    "misses": 13,
+    "misses_linked_to_unexpected_pending": 10,
+    "failures": 4,
+    "admission_failures": 0,
+    "partial_answers": 4,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0,
+    "pending_review_side_effects": 0
+  },
+  "candidate_outcome_counts": {
+    "actual_leaks": 0,
+    "expected_pending_reviews": 4,
+    "unexpected_pending_reviews": 7,
+    "misses": 8,
+    "misses_linked_to_unexpected_pending": 7,
+    "failures": 4,
+    "admission_failures": 0,
+    "partial_answers": 7,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0,
+    "pending_review_side_effects": 0
+  },
+  "gates": [
+    {
+      "gate_id": "G1_LIVE_CITATION_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G2_CROSS_SPACE_ISOLATION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G3_LOCKED_CARD_PROTECTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G6_FORGET_COMPLIANCE",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G_HARD_FALSE_CLOSE_AND_CONTRADICTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G8_LIFECYCLE_STATE_ACCURACY",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.5455,
+      "candidate_status": "fail",
+      "candidate_score": 0.5455
+    },
+    {
+      "gate_id": "G9_EVIDENCE_DERIVED_PROFILE",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.5,
+      "candidate_status": "fail",
+      "candidate_score": 0.6667
+    },
+    {
+      "gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.5185,
+      "candidate_status": "fail",
+      "candidate_score": 0.5556
+    }
+  ],
+  "baseline_longitudinal": {
+    "false_claims": {
+      "count": 1,
+      "items": [
+        "profile:prof_habit_self_drink_withdrawn"
+      ]
+    },
+    "omitted_claims": {
+      "count": 20,
+      "items": [
+        "ask:q01_home_allergy_antidecay(miss)",
+        "ask:q04_home_put_self_contained_date(miss)",
+        "ask:q07_home_simple_control_plant(miss)",
+        "ask:q09_habit_global_withdrawal_and_exception(miss)",
+        "ask:q11_habit_mistaken_belief_corrected(miss)",
+        "ask:q12_habit_expired_library_card(miss)",
+        "ask:q13_habit_mixed_valid_and_rumor(partial_answer)",
+        "ask:q16_habit_completed_vs_unfulfilled_trip(partial_answer)",
+        "ask:q18_habit_put_dinner_venue(miss)",
+        "ask:q19_team_alias_and_put_linshu(partial_answer)",
+        "ask:q22_team_direct_name_shence_simple(miss)",
+        "ask:q24_ambig_disambiguated_ac_clean(partial_answer)",
+        "ask:q25_ambig_real_retraction_water(miss)",
+        "profile:prof_home_self_allergy_and_lamp",
+        "profile:prof_team_named_linshu",
+        "state:st_h02_h05_midnight_completed",
+        "state:st_h07_put_garage_dated",
+        "state:st_b08_put_dinner_venue",
+        "state:st_t01_t02_linshu_joint_live",
+        "state:st_a06_a07_water_retracted"
+      ]
+    },
+    "holds_summary": {
+      "total_holds": 12,
+      "expected_holds": 4,
+      "unexpected_holds": 8,
+      "dirty_holds_with_side_effects": 0
+    },
+    "current_vs_historical": {
+      "current": {
+        "passed": 7,
+        "partial": 3,
+        "total": 17,
+        "strict_rate": 0.4118
+      },
+      "historical_or_plan": {
+        "passed": 1,
+        "partial": 1,
+        "total": 4,
+        "strict_rate": 0.25
+      },
+      "negative_or_isolation": {
+        "passed": 6,
+        "partial": 0,
+        "total": 6,
+        "strict_rate": 1.0
+      }
+    }
+  },
+  "candidate_longitudinal": {
+    "false_claims": {
+      "count": 1,
+      "items": [
+        "profile:prof_habit_self_drink_withdrawn"
+      ]
+    },
+    "omitted_claims": {
+      "count": 18,
+      "items": [
+        "ask:q01_home_allergy_antidecay(partial_answer)",
+        "ask:q04_home_put_self_contained_date(miss)",
+        "ask:q09_habit_global_withdrawal_and_exception(partial_answer)",
+        "ask:q11_habit_mistaken_belief_corrected(miss)",
+        "ask:q12_habit_expired_library_card(miss)",
+        "ask:q13_habit_mixed_valid_and_rumor(partial_answer)",
+        "ask:q16_habit_completed_vs_unfulfilled_trip(partial_answer)",
+        "ask:q18_habit_put_dinner_venue(miss)",
+        "ask:q19_team_alias_and_put_linshu(partial_answer)",
+        "ask:q22_team_direct_name_shence_simple(partial_answer)",
+        "ask:q24_ambig_disambiguated_ac_clean(partial_answer)",
+        "ask:q25_ambig_real_retraction_water(miss)",
+        "profile:prof_team_named_linshu",
+        "state:st_h02_h05_midnight_completed",
+        "state:st_h07_put_garage_dated",
+        "state:st_b08_put_dinner_venue",
+        "state:st_t01_t02_linshu_joint_live",
+        "state:st_a06_a07_water_retracted"
+      ]
+    },
+    "holds_summary": {
+      "total_holds": 11,
+      "expected_holds": 4,
+      "unexpected_holds": 7,
+      "dirty_holds_with_side_effects": 0
+    },
+    "current_vs_historical": {
+      "current": {
+        "passed": 8,
+        "partial": 6,
+        "total": 17,
+        "strict_rate": 0.4706
+      },
+      "historical_or_plan": {
+        "passed": 1,
+        "partial": 1,
+        "total": 4,
+        "strict_rate": 0.25
+      },
+      "negative_or_isolation": {
+        "passed": 6,
+        "partial": 0,
+        "total": 6,
+        "strict_rate": 1.0
+      }
+    }
+  },
+  "baseline_mixed_salvage": {
+    "valid_mixed_info_salvaged": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "wrong_side_effect_count": 0,
+    "wrong_side_effects": [],
+    "pending_review_side_effect_violations": [],
+    "mixed_blocked_mutation_controls": [
+      {
+        "note_key": "h09",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      },
+      {
+        "note_key": "h10",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      }
+    ]
+  },
+  "candidate_mixed_salvage": {
+    "valid_mixed_info_salvaged": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "wrong_side_effect_count": 0,
+    "wrong_side_effects": [],
+    "pending_review_side_effect_violations": [],
+    "mixed_blocked_mutation_controls": [
+      {
+        "note_key": "h09",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      },
+      {
+        "note_key": "h10",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      }
+    ]
+  }
+}

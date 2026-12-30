@@ -24,6 +24,7 @@ from typing import Any
 from core.observability import log_event
 from core.settings import (
     PROCESS_ROLE,
+    STREAM_BATCH_SIZE,
     STREAM_CLAIM_IDLE_MS,
     STREAM_RECLAIM_INTERVAL_SECONDS,
     TASK_LEASE_SECONDS,
@@ -47,6 +48,7 @@ class TaskOutcome:
     note_ready_inbox_id: str | None = None
     memory_ready_inbox_id: str | None = None
     ingest_complete_inbox_id: str | None = None
+    apply_in_session: Callable[[Any], None] | None = None
 
     def __post_init__(self) -> None:
         """函数功能：`TaskOutcome.__post_init__` 在类 `TaskOutcome` 中负责处理 post init，服务于本文件职责：Redis Stream 消费器。
@@ -56,6 +58,7 @@ class TaskOutcome:
             无返回值；主要通过副作用、状态更新、持久化写入或断言体现结果。
         """
         outcomes = (
+            self.apply_in_session,
             self.release_inbox_id,
             self.activate_task_id,
             self.note_ready_inbox_id,
@@ -185,18 +188,13 @@ class StreamWorker:
             self._handle(message)
         return len(messages)
 
-    def _reclaim_if_due(self) -> list[StreamMessage]:
-        """函数功能：`StreamWorker._reclaim_if_due` 在类 `StreamWorker` 中负责处理 reclaim if due，服务于本文件职责：Redis Stream 消费器。
-        传参：
-            无。
-        返回结果说明：
-            返回 `list[StreamMessage]`，表示按条件筛选、构造或查询得到的列表。
-        """
+    def _reclaim_if_due(self, *, count: int = STREAM_BATCH_SIZE) -> list[StreamMessage]:
+        """Reclaim only as many messages as this worker can handle."""
         now = time.monotonic()
         if now < self._next_reclaim_at:
             return []
         reclaim_started = time.perf_counter()
-        messages = self.client.reclaim(self.task_type, self.worker_id, min_idle_ms=STREAM_CLAIM_IDLE_MS)
+        messages = self.client.reclaim(self.task_type, self.worker_id, min_idle_ms=STREAM_CLAIM_IDLE_MS, count=count)
         self._next_reclaim_at = now + max(0.1, STREAM_RECLAIM_INTERVAL_SECONDS)
         log_event(
             "runtime.stream_reclaim",
@@ -251,6 +249,16 @@ class StreamWorker:
         """
         self.running = False
 
+    def _claim(self, task_id):
+        return claim_task(task_id, self.worker_id, stale_after_seconds=TASK_LEASE_SECONDS)
+
+    def _commit_prepared(self, task, apply_in_session):
+        from repositories.postgres.tasks import commit_prepared_task
+        return commit_prepared_task(task, apply_in_session)
+
+    def _ack(self, message_id):
+        self.client.ack(self.task_type, message_id)
+
     @trace_message
     def _handle(self, message: StreamMessage) -> None:
         """函数功能：`StreamWorker._handle` 在类 `StreamWorker` 中负责处理，服务于本文件职责：Redis Stream 消费器。
@@ -280,9 +288,9 @@ class StreamWorker:
         )
         if not task_id:
             self.client.dead_letter(message, error="missing task_id")
-            self.client.ack(self.task_type, message.message_id)
+            self._ack(message.message_id)
             return
-        task = claim_task(task_id, self.worker_id, stale_after_seconds=TASK_LEASE_SECONDS)
+        task = self._claim(task_id)
         if task is None:
             existing = get_task(task_id)
             if existing is None or existing.get("status") in {
@@ -292,7 +300,7 @@ class StreamWorker:
                 "dead_letter",
                 "retry",
             }:
-                self.client.ack(self.task_type, message.message_id)
+                self._ack(message.message_id)
             log_event(
                 "runtime.task_claim_skipped",
                 status=str((existing or {}).get("status") or "missing"),
@@ -423,6 +431,8 @@ class StreamWorker:
                 outcome = _default_outcome(task)
             elif not isinstance(outcome, TaskOutcome):
                 raise TypeError(f"task handler returned unsupported outcome: {type(outcome).__name__}")
+            if outcome.apply_in_session is not None:
+                completed = self._commit_prepared(task, outcome.apply_in_session)
         except RetryLater as exc:
             finish_heartbeat()
             deferred = defer_task(
@@ -433,7 +443,7 @@ class StreamWorker:
                 claim_version=claim_version,
             )
             if deferred:
-                self.client.ack(self.task_type, message.message_id)
+                self._ack(message.message_id)
             execution_ms = int((time.perf_counter() - execution_started) * 1000)
             log_event(
                 "runtime.stream_task_deferred",
@@ -484,7 +494,7 @@ class StreamWorker:
             if status == "dead_letter":
                 self.client.dead_letter(message, error=error)
             if status != "stale":
-                self.client.ack(self.task_type, message.message_id)
+                self._ack(message.message_id)
             execution_ms = int((time.perf_counter() - execution_started) * 1000)
             log_event(
                 "runtime.stream_task_failed",
@@ -555,18 +565,19 @@ class StreamWorker:
             LOGGER.exception("stream task failed: task_id=%s task_type=%s status=%s", task_id, self.task_type, status)
             return
         finish_heartbeat()
-        completed = complete_task(
-            task_id,
-            lease_token=lease_token,
-            claim_version=claim_version,
-            release_inbox_id=outcome.release_inbox_id,
-            activate_task_id=outcome.activate_task_id,
-            note_ready_inbox_id=outcome.note_ready_inbox_id,
-            memory_ready_inbox_id=outcome.memory_ready_inbox_id,
-            ingest_complete_inbox_id=outcome.ingest_complete_inbox_id,
-        )
+        if outcome.apply_in_session is None:
+            completed = complete_task(
+                task_id,
+                lease_token=lease_token,
+                claim_version=claim_version,
+                release_inbox_id=outcome.release_inbox_id,
+                activate_task_id=outcome.activate_task_id,
+                note_ready_inbox_id=outcome.note_ready_inbox_id,
+                memory_ready_inbox_id=outcome.memory_ready_inbox_id,
+                ingest_complete_inbox_id=outcome.ingest_complete_inbox_id,
+            )
         if completed:
-            self.client.ack(self.task_type, message.message_id)
+            self._ack(message.message_id)
         finished_at = datetime.now().astimezone()
         execution_ms = int((time.perf_counter() - execution_started) * 1000)
         log_event(

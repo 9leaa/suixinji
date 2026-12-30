@@ -1,0 +1,382 @@
+{
+  "mode": "post-development regression replay on known, previously scored fixture data. No extraction or new blind data. Shared cache. G2 through G10, including the known post-fix crosscheck data. Each metric is [passed, total].",
+  "sha256": "83c2f4383ca77d74c9b7f7dbb32a97fc7ad73c2e5f7eba3df39ca039cfd48f82",
+  "runs": {
+    "mps": {
+      "suites": {
+        "holdout": {
+          "qa": [
+            41,
+            42
+          ],
+          "abstention": [
+            12,
+            12
+          ],
+          "profile": [
+            9,
+            9
+          ],
+          "unpassed_question_ids": [
+            "m8_q138"
+          ]
+        },
+        "final": {
+          "qa": [
+            36,
+            38
+          ],
+          "abstention": [
+            12,
+            12
+          ],
+          "profile": [
+            8,
+            8
+          ],
+          "unpassed_question_ids": [
+            "m8_q205",
+            "m8_q224"
+          ]
+        },
+        "transfer": {
+          "qa": [
+            39,
+            39
+          ],
+          "abstention": [
+            13,
+            13
+          ],
+          "profile": [
+            8,
+            8
+          ],
+          "unpassed_question_ids": []
+        },
+        "consistency": {
+          "qa": [
+            78,
+            78
+          ],
+          "abstention": [
+            18,
+            18
+          ],
+          "profile": [
+            12,
+            12
+          ],
+          "unpassed_question_ids": []
+        },
+        "boundary": {
+          "qa": [
+            71,
+            71
+          ],
+          "abstention": [
+            19,
+            19
+          ],
+          "profile": [
+            12,
+            12
+          ],
+          "unpassed_question_ids": []
+        },
+        "generalization": {
+          "qa": [
+            78,
+            78
+          ],
+          "abstention": [
+            26,
+            26
+          ],
+          "profile": [
+            12,
+            12
+          ],
+          "unpassed_question_ids": []
+        },
+        "invariance": {
+          "qa": [
+            58,
+            58
+          ],
+          "abstention": [
+            22,
+            22
+          ],
+          "profile": [
+            8,
+            8
+          ],
+          "unpassed_question_ids": []
+        },
+        "acceptance": {
+          "qa": [
+            42,
+            42
+          ],
+          "abstention": [
+            18,
+            18
+          ],
+          "profile": [
+            6,
+            6
+          ],
+          "unpassed_question_ids": []
+        },
+        "crosscheck": {
+          "qa": [
+            32,
+            32
+          ],
+          "abstention": [
+            16,
+            16
+          ],
+          "profile": [
+            6,
+            6
+          ],
+          "unpassed_question_ids": []
+        }
+      },
+      "total": {
+        "qa": [
+          475,
+          478
+        ],
+        "abstention": [
+          156,
+          156
+        ],
+        "profile": [
+          81,
+          81
+        ]
+      }
+    },
+    "off": {
+      "suites": {
+        "holdout": {
+          "qa": [
+            41,
+            42
+          ],
+          "abstention": [
+            12,
+            12
+          ],
+          "profile": [
+            9,
+            9
+          ],
+          "unpassed_question_ids": [
+            "m8_q138"
+          ]
+        },
+        "final": {
+          "qa": [
+            34,
+            38
+          ],
+          "abstention": [
+            12,
+            12
+          ],
+          "profile": [
+            8,
+            8
+          ],
+          "unpassed_question_ids": [
+            "m8_q205",
+            "m8_q210",
+            "m8_q224",
+            "m8_q239"
+          ]
+        },
+        "transfer": {
+          "qa": [
+            35,
+            39
+          ],
+          "abstention": [
+            12,
+            13
+          ],
+          "profile": [
+            8,
+            8
+          ],
+          "unpassed_question_ids": [
+            "m8_q305",
+            "m8_q335",
+            "m8_q340",
+            "m8_q341",
+            "m8_q348"
+          ]
+        },
+        "consistency": {
+          "qa": [
+            78,
+            78
+          ],
+          "abstention": [
+            18,
+            18
+          ],
+          "profile": [
+            12,
+            12
+          ],
+          "unpassed_question_ids": []
+        },
+        "boundary": {
+          "qa": [
+            58,
+            71
+          ],
+          "abstention": [
+            19,
+            19
+          ],
+          "profile": [
+            12,
+            12
+          ],
+          "unpassed_question_ids": [
+            "m8_q501",
+            "m8_q506",
+            "m8_q514",
+            "m8_q524",
+            "m8_q535",
+            "m8_q536",
+            "m8_q550",
+            "m8_q551",
+            "m8_q559",
+            "m8_q569",
+            "m8_q573",
+            "m8_q583",
+            "m8_q586"
+          ]
+        },
+        "generalization": {
+          "qa": [
+            66,
+            78
+          ],
+          "abstention": [
+            26,
+            26
+          ],
+          "profile": [
+            12,
+            12
+          ],
+          "unpassed_question_ids": [
+            "m8_q614",
+            "m8_q619",
+            "m8_q628",
+            "m8_q630",
+            "m8_q631",
+            "m8_q657",
+            "m8_q660",
+            "m8_q665",
+            "m8_q681",
+            "m8_q688",
+            "m8_q693",
+            "m8_q698"
+          ]
+        },
+        "invariance": {
+          "qa": [
+            47,
+            58
+          ],
+          "abstention": [
+            21,
+            22
+          ],
+          "profile": [
+            8,
+            8
+          ],
+          "unpassed_question_ids": [
+            "m8_q725",
+            "m8_q726",
+            "m8_q727",
+            "m8_q745",
+            "m8_q749",
+            "m8_q761",
+            "m8_q763",
+            "m8_q769",
+            "m8_q770",
+            "m8_q771",
+            "m8_q778",
+            "m8_q793"
+          ]
+        },
+        "acceptance": {
+          "qa": [
+            36,
+            42
+          ],
+          "abstention": [
+            18,
+            18
+          ],
+          "profile": [
+            6,
+            6
+          ],
+          "unpassed_question_ids": [
+            "m8_q838",
+            "m8_q841",
+            "m8_q847",
+            "m8_q854",
+            "m8_q855",
+            "m8_q871"
+          ]
+        },
+        "crosscheck": {
+          "qa": [
+            28,
+            32
+          ],
+          "abstention": [
+            16,
+            16
+          ],
+          "profile": [
+            6,
+            6
+          ],
+          "unpassed_question_ids": [
+            "m8_q904",
+            "m8_q928",
+            "m8_q929",
+            "m8_q930"
+          ]
+        }
+      },
+      "total": {
+        "qa": [
+          423,
+          478
+        ],
+        "abstention": [
+          154,
+          156
+        ],
+        "profile": [
+          81,
+          81
+        ]
+      }
+    }
+  }
+}

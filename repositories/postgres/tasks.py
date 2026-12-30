@@ -11,9 +11,8 @@ from core.lifecycle import traced
 
 from datetime import datetime, timedelta
 from typing import Any
-import uuid
 
-from sqlalchemy import or_, select, text, update
+from sqlalchemy import func, or_, select, text, tuple_, update
 from sqlalchemy.dialects.postgresql import insert
 
 from infrastructure.database import session_scope
@@ -112,18 +111,23 @@ def claim_task(task_id: str, worker_id: str, *, stale_after_seconds: int = TASK_
     返回结果说明：
         返回 `dict[str, Any] | None`，表示结构化结果、载荷或状态映射。
     """
-    now = datetime.now().astimezone()
-    stale_before = now - timedelta(seconds=max(1, stale_after_seconds))
-    lease_token = uuid.uuid4().hex
-    lease_expires_at = now + timedelta(seconds=max(1, int(stale_after_seconds)))
+    return claim_tasks([task_id], worker_id, stale_after_seconds=stale_after_seconds)[0]
+
+
+def claim_tasks(task_ids, worker_id, *, task_type=None, stale_after_seconds=TASK_LEASE_SECONDS):
+    """One lock order and one fresh lease per task. Duplicate deliveries have one owner."""
     with session_scope() as session:
-        row = session.execute(
+        now = session.execute(text("SELECT clock_timestamp()")).scalar_one()
+        stale_before = now - timedelta(seconds=max(1, stale_after_seconds))
+        lease_expires_at = now + timedelta(seconds=max(1, int(stale_after_seconds)))
+        rows = session.execute(
             text(
                 """
                 WITH candidate AS (
                     SELECT task.*
                     FROM tasks AS task
-                    WHERE task.id = :task_id
+                    WHERE task.id = ANY(:task_ids)
+                      AND (CAST(:task_type AS TEXT) IS NULL OR task.task_type = :task_type)
                       AND task.status NOT IN ('blocked', 'cancelled', 'completed', 'dead_letter')
                       AND (task.next_retry_at IS NULL OR task.next_retry_at <= :now)
                       AND (
@@ -134,7 +138,7 @@ def claim_task(task_id: str, worker_id: str, *, stale_after_seconds: int = TASK_
                               AND (task.started_at IS NULL OR task.started_at <= :stale_before)
                           )
                       )
-                    FOR UPDATE
+                    ORDER BY task.id FOR UPDATE
                 ), expired_attempt AS (
                     UPDATE task_attempts AS attempt
                     SET status = 'lease_expired', finished_at = :now
@@ -150,7 +154,7 @@ def claim_task(task_id: str, worker_id: str, *, stale_after_seconds: int = TASK_
                         started_at = :now,
                         attempt_count = candidate.attempt_count + 1,
                         claimed_by = :worker_id,
-                        lease_token = :lease_token,
+                        lease_token = replace(gen_random_uuid()::text, '-', ''),
                         lease_expires_at = :lease_expires_at,
                         claim_version = candidate.claim_version + 1
                     FROM candidate
@@ -171,15 +175,16 @@ def claim_task(task_id: str, worker_id: str, *, stale_after_seconds: int = TASK_
                 """
             ),
             {
-                "task_id": task_id,
+                "task_ids": task_ids,
+                "task_type": task_type,
                 "worker_id": worker_id,
-                "lease_token": lease_token,
                 "lease_expires_at": lease_expires_at,
                 "now": now,
                 "stale_before": stale_before,
             },
-        ).mappings().one_or_none()
-        return dict(row) if row is not None else None
+        ).mappings().all()
+        claimed = {row["id"]: dict(row) for row in rows}
+        return [claimed.pop(tid, None) for tid in task_ids]
 
 
 def renew_task_lease(
@@ -200,8 +205,8 @@ def renew_task_lease(
     返回结果说明：
         返回 `bool`，表示判断、写入或处理是否成功。
     """
-    now = datetime.now().astimezone()
     with session_scope(role=session_role) as session:
+        now = func.clock_timestamp()
         renewed = session.execute(
             update(Task)
             .where(
@@ -210,6 +215,7 @@ def renew_task_lease(
                 Task.lease_token == lease_token,
                 Task.claim_version == int(claim_version),
             )
+            .where(Task.lease_expires_at > now)
             .values(lease_expires_at=now + timedelta(seconds=max(1, int(lease_seconds))))
             .returning(Task.id)
         ).scalar_one_or_none()
@@ -779,3 +785,51 @@ def enqueue_due_retries(*, limit: int = 50, task_ids: list[str] | None = None) -
             row.lease_expires_at = None
             count += 1
     return count
+
+def commit_prepared_task(task, apply_in_session):
+    """Atomically apply a prepared mutation and close its attempt before ACK."""
+    return commit_prepared_tasks([(task, apply_in_session)])[0]
+
+
+def commit_prepared_tasks(prepared):
+    """Fence each item independently. A cohort contains only deferred vector writes."""
+    if len(prepared) > 1 and any(t["task_type"] != "write_embed" for t, _ in prepared):
+        raise ValueError("only vector writes can share a commit")
+    with session_scope() as session:
+        ids = [t["id"] for t, _ in prepared]
+        rows = {row.id: row for row in session.scalars(
+            select(Task).where(Task.id.in_(ids)).order_by(Task.id).with_for_update()
+        )}
+        now = session.execute(text("SELECT clock_timestamp()")).scalar_one()
+        accepted = [False] * len(prepared)
+        owned = []
+        for i, (task, apply) in enumerate(prepared):
+            row = rows.get(task["id"])
+            if (row is None or row.status != "running" or row.lease_token != task["lease_token"]
+                    or row.claim_version != task["claim_version"] or row.lease_expires_at <= now):
+                continue
+            del rows[row.id]
+            accepted[i] = True
+            owned.append((row, apply))
+        if not owned:
+            return accepted
+        # Lock source rows in a deterministic order, after task rows. The
+        # callbacks re-read the exact revision and checksum under this lock.
+        if len(owned) > 1:
+            owned.sort(key=lambda pair: (pair[0].payload_json["kind"] != "note",
+                                         pair[0].space_id, pair[0].payload_json["oid"]))
+        for _, apply in owned:
+            apply(session)
+        finished = session.execute(text("SELECT clock_timestamp()")).scalar_one()
+        if any(row.lease_expires_at <= finished for row, _ in owned):
+            raise RuntimeError("lease expired during commit")
+        for row, _ in owned:
+            row.status = "completed"
+            row.completed_at = finished
+            row.claimed_by = row.lease_token = row.lease_expires_at = None
+            row.last_error = row.next_retry_at = None
+        attempts = [(row.id, row.attempt_count) for row, _ in owned]
+        session.execute(update(TaskAttempt).where(
+            tuple_(TaskAttempt.task_id, TaskAttempt.attempt_no).in_(attempts)
+        ).values(status="completed", finished_at=finished))
+        return accepted

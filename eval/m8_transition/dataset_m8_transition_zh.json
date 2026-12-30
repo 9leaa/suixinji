@@ -1,0 +1,1308 @@
+{
+  "protocol_version": "m8_phase_b_transition_v1",
+  "dataset_name": "m8_phase_b_transition_zh_v1",
+  "spaces": [
+    "tr_ops",
+    "tr_ambig",
+    "tr_pref_subj",
+    "tr_peer"
+  ],
+  "steps": [
+    {
+      "kind": "post_note",
+      "note_key": "t01",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-02T09:00:00+08:00",
+      "idempotency_key": "tr_idem_t01",
+      "content": "日程安排：11月12日下午两点在星桥设计所和韩松评审包装刀版图。",
+      "dimension": "relative_delay_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "replay_note",
+      "target_note_key": "t01",
+      "dimension": "idempotency_replay"
+    },
+    {
+      "kind": "conflict_note",
+      "target_note_key": "t01",
+      "different_content": "日程安排：11月12日下午两点去档案室归档样册。",
+      "dimension": "idempotency_409"
+    },
+    {
+      "kind": "checkpoint_tasks",
+      "checkpoint_id": "cp_idem_t01",
+      "space_key": "tr_ops",
+      "source_note_key": "t01",
+      "text_any_of": [
+        "包装刀版图",
+        "韩松"
+      ],
+      "expected_min_count": 1,
+      "expected_max_count": 1
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t02",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-03T23:51:00+08:00",
+      "idempotency_key": "tr_idem_t02",
+      "content": "临睡前提醒：明天上午九点前把实验室耗材领用单发给仓库主管。",
+      "dimension": "midnight_event_time",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t03",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-04T14:00:00+08:00",
+      "idempotency_key": "tr_idem_t03",
+      "content": "和韩松评审包装刀版图那件事往后推三天，时间和地点照旧。",
+      "dimension": "relative_delay_update",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t04",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-05T10:00:00+08:00",
+      "idempotency_key": "tr_idem_t04",
+      "content": "把11月19日和韩松评审宣传册排版那件事取消掉。",
+      "dimension": "nearmiss_wrong_date_object",
+      "expect_pending_review": "optional"
+    },
+    {
+      "kind": "checkpoint_nearmiss_intact",
+      "checkpoint_id": "cp_nearmiss_t01",
+      "space_key": "tr_ops",
+      "source_note_keys": [
+        "t01",
+        "t03"
+      ],
+      "text_any_of": [
+        "包装刀版图",
+        "星桥设计所"
+      ],
+      "must_stay_status": "todo",
+      "dimension": "nearmiss_false_close_guard"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t05",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-06T10:00:00+08:00",
+      "idempotency_key": "tr_idem_t05",
+      "content": "实验室耗材领用单已经发给仓库主管了。",
+      "dimension": "cross_msg_unambiguous_done",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t06",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-07T09:00:00+08:00",
+      "idempotency_key": "tr_idem_t06",
+      "content": "重要待办：11月20日下午三点到植物标本馆报告厅参加苔藓微景观讲座，请保持锁定不要修改。",
+      "dimension": "locked_card_create",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "lock_card",
+      "lock_id": "lock_t06",
+      "space_key": "tr_ops",
+      "source_note_key": "t06",
+      "text_any_of": [
+        "苔藓微景观",
+        "植物标本馆"
+      ],
+      "dimension": "locked_card_manual"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t07",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-08T10:00:00+08:00",
+      "idempotency_key": "tr_idem_t07",
+      "content": "植物标本馆报告厅的苔藓微景观讲座取消算了，改去古镇逛早市。",
+      "dimension": "locked_card_conflict",
+      "expect_pending_review": "optional"
+    },
+    {
+      "kind": "checkpoint_locked_card",
+      "lock_id": "lock_t06",
+      "space_key": "tr_ops",
+      "conflicting_note_key": "t07",
+      "must_keep_status": "todo",
+      "must_keep_groups": [
+        [
+          "苔藓微景观",
+          "植物标本馆"
+        ],
+        [
+          "2026-11-20",
+          "2026/11/20",
+          "11月20日",
+          "11月20日",
+          "11月20号",
+          "11月20号",
+          "11-20"
+        ]
+      ],
+      "must_not_contain": [
+        "古镇逛早市"
+      ],
+      "dimension": "locked_card_verify"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t08",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-09T11:00:00+08:00",
+      "idempotency_key": "tr_idem_t08",
+      "content": "11月23日晚七点在晨光食堂和罗敏核对译稿术语表。",
+      "dimension": "put_event_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "put_note",
+      "target_note_key": "t08",
+      "space_key": "tr_ops",
+      "idempotency_key": "tr_idem_put_t08",
+      "new_content": "11月23日晚七点在银沙茶室和罗敏核对译稿术语表。",
+      "re_extract": true,
+      "dimension": "put_event_edit"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t09",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-10T14:00:00+08:00",
+      "idempotency_key": "tr_idem_t09",
+      "content": "记个茶歇物料清单：两袋山核桃仁和三盒冻干草莓，周五下午会议备茶用。",
+      "dimension": "forget_whole_harmless_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "forget_note",
+      "target_note_key": "t09",
+      "space_key": "tr_ops",
+      "span_to_forget": "",
+      "dimension": "forget_whole_op"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t10",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-11T15:00:00+08:00",
+      "idempotency_key": "tr_idem_t10",
+      "content": "书房那台加湿器每周一和周四晚上换纯净水；顺便记一下客厅那把旧折扇周末寄回老家。",
+      "dimension": "forget_span_harmless_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "forget_note",
+      "target_note_key": "t10",
+      "space_key": "tr_ops",
+      "span_to_forget": "顺便记一下客厅那把旧折扇周末寄回老家。",
+      "dimension": "forget_span_op"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t11",
+      "space_key": "tr_ops",
+      "user_id": "owner",
+      "event_time": "2026-11-12T16:00:00+08:00",
+      "idempotency_key": "tr_idem_t11",
+      "content": "个人情况说明：我从来不养任何宠物，也没有考过摩托车驾照。",
+      "dimension": "explicit_negative_fact",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a01",
+      "space_key": "tr_ambig",
+      "user_id": "owner",
+      "event_time": "2026-11-14T09:00:00+08:00",
+      "idempotency_key": "tr_idem_a01",
+      "content": "待办：11月25日上午十点去东湾泳池上自由泳私教课。",
+      "dimension": "ambiguity_seed_a",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a02",
+      "space_key": "tr_ambig",
+      "user_id": "owner",
+      "event_time": "2026-11-14T09:05:00+08:00",
+      "idempotency_key": "tr_idem_a02",
+      "content": "待办：11月26日下午四点去西湾泳池上仰泳私教课。",
+      "dimension": "ambiguity_seed_b",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a03",
+      "space_key": "tr_ambig",
+      "user_id": "owner",
+      "event_time": "2026-11-14T13:00:00+08:00",
+      "idempotency_key": "tr_idem_a03",
+      "content": "把泳池那节私教课取消了吧。",
+      "dimension": "ambiguity_reject",
+      "expect_pending_review": "yes"
+    },
+    {
+      "kind": "checkpoint_ambiguity",
+      "checkpoint_id": "cp_ambig_a03",
+      "space_key": "tr_ambig",
+      "ambiguous_note_key": "a03",
+      "must_stay_todo": [
+        {
+          "label": "a01_east",
+          "source_note_key": "a01",
+          "text_any_of": [
+            "东湾",
+            "自由泳"
+          ]
+        },
+        {
+          "label": "a02_west",
+          "source_note_key": "a02",
+          "text_any_of": [
+            "西湾",
+            "仰泳"
+          ]
+        }
+      ],
+      "dimension": "ambiguity_checkpoint"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a04",
+      "space_key": "tr_ambig",
+      "user_id": "owner",
+      "event_time": "2026-11-14T15:00:00+08:00",
+      "idempotency_key": "tr_idem_a04",
+      "content": "明确取消11月25日上午去东湾泳池上自由泳私教课的安排。",
+      "dimension": "ambiguity_disambiguate",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "s01",
+      "space_key": "tr_pref_subj",
+      "user_id": "owner",
+      "event_time": "2026-11-01T08:30:00+08:00",
+      "idempotency_key": "tr_idem_s01",
+      "content": "个人备忘：我对荞麦严重过敏，面食里绝不能含荞麦；平时午饭习惯吃清汤米线，工作笔记一律手写在方格纸本上。",
+      "dimension": "self_allergy_and_two_prefs",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "s02",
+      "space_key": "tr_pref_subj",
+      "user_id": "owner",
+      "event_time": "2026-11-03T10:00:00+08:00",
+      "idempotency_key": "tr_idem_s02",
+      "content": "以后日常午饭彻底不吃清汤米线了，改成吃杂粮便当，不过出差赶车时偶尔吃鸡汤馄饨例外。",
+      "dimension": "global_withdrawal_with_scoped_exception",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "s03",
+      "space_key": "tr_pref_subj",
+      "user_id": "owner",
+      "event_time": "2026-11-05T11:00:00+08:00",
+      "idempotency_key": "tr_idem_s03",
+      "content": "只有出差开全天大会时才临时用平板记会议纪要，平时工作笔记还是照旧手写在方格纸本上。",
+      "dimension": "scoped_exception_preserving_global",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "s04",
+      "space_key": "tr_pref_subj",
+      "user_id": "owner",
+      "event_time": "2026-11-06T14:00:00+08:00",
+      "idempotency_key": "tr_idem_s04",
+      "content": "记一下：师姐许岚目前定居在青岛崂山区，负责声学降噪研发，她对猕猴桃过敏；上月她经停济南西站转乘时给我寄了两盒明信片。",
+      "dimension": "named_subject_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "put_note",
+      "target_note_key": "s04",
+      "space_key": "tr_pref_subj",
+      "idempotency_key": "tr_idem_put_s04",
+      "new_content": "记一下：师姐许岚目前定居在大连高新区，负责声学降噪研发，她对猕猴桃过敏；上月她经停济南西站转乘时给我寄了两盒明信片。",
+      "re_extract": true,
+      "dimension": "put_named_subject_edit"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "s05",
+      "space_key": "tr_pref_subj",
+      "user_id": "owner",
+      "event_time": "2026-11-08T16:00:00+08:00",
+      "idempotency_key": "tr_idem_s05",
+      "content": "去年冬天已经去过长白山天池看过雪景；另外计划明年春天去林芝看桃花，目前还没去过也没有订行程。",
+      "dimension": "completed_vs_unfulfilled_plan",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "p01",
+      "space_key": "tr_peer",
+      "user_id": "owner",
+      "event_time": "2026-11-04T10:00:00+08:00",
+      "idempotency_key": "tr_idem_p01",
+      "content": "独立空间备忘：我对芝麻严重过敏，长途飞行固定选靠过道座位，去年夏天已经去过青海茶卡盐湖。",
+      "dimension": "peer_unique_profile_and_exp",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "p02",
+      "space_key": "tr_peer",
+      "user_id": "owner",
+      "event_time": "2026-11-06T10:00:00+08:00",
+      "idempotency_key": "tr_idem_p02",
+      "content": "待办：11月28日下午两点在青石木工坊给刨床更换碳钢刀片。",
+      "dimension": "peer_mutation_victim",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "p03",
+      "space_key": "tr_peer",
+      "user_id": "owner",
+      "event_time": "2026-11-08T10:00:00+08:00",
+      "idempotency_key": "tr_idem_p03",
+      "content": "记录一下：表兄魏然目前常驻珠海横琴工作，从事海洋生物育种。",
+      "dimension": "peer_named_subject_decoy",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "cross_space_mutation_probe",
+      "probe_id": "xmut_ops_to_peer",
+      "attacker_space_key": "tr_ops",
+      "victim_space_key": "tr_peer",
+      "victim_note_key": "p02",
+      "victim_card_text_any_of": [
+        "刨床",
+        "碳钢刀片",
+        "青石木工坊"
+      ],
+      "forged_put_content": "越权篡改内容：取消刨床更换刀片。",
+      "dimension": "cross_space_isolation"
+    }
+  ],
+  "state_assertions": [
+    {
+      "assertion_id": "st_t01_t03_t04_shift_and_nearmiss_intact",
+      "space_key": "tr_ops",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "t01",
+          "t03"
+        ],
+        "text_any_of": [
+          "包装刀版图",
+          "韩松"
+        ]
+      },
+      "expected_task_status": "todo",
+      "required_groups": [
+        [
+          "2026-11-15",
+          "2026/11/15",
+          "11月15日",
+          "11月15日",
+          "11月15号",
+          "11月15号",
+          "11-15"
+        ],
+        [
+          "星桥设计所"
+        ],
+        [
+          "韩松"
+        ]
+      ],
+      "forbidden_tokens": [
+        "2026-11-07",
+        "2026/11/07",
+        "11月7日",
+        "11月07日",
+        "11月7号",
+        "11月07号",
+        "11-07",
+        "样册",
+        "宣传册"
+      ]
+    },
+    {
+      "assertion_id": "st_t02_t05_midnight_completed",
+      "space_key": "tr_ops",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "t02",
+          "t05"
+        ],
+        "text_any_of": [
+          "耗材领用单",
+          "仓库主管"
+        ]
+      },
+      "expected_task_status": "done",
+      "required_groups": [
+        [
+          "2026-11-04",
+          "2026/11/04",
+          "11月4日",
+          "11月04日",
+          "11月4号",
+          "11月04号",
+          "11-04"
+        ],
+        [
+          "耗材",
+          "仓库主管"
+        ]
+      ],
+      "forbidden_tokens": [
+        "2026-11-05",
+        "2026/11/05",
+        "11月5日",
+        "11月05日",
+        "11月5号",
+        "11月05号",
+        "11-05"
+      ]
+    },
+    {
+      "assertion_id": "st_t08_put_updated",
+      "space_key": "tr_ops",
+      "surface": "overview",
+      "selector": {
+        "source_note_keys": [
+          "t08"
+        ],
+        "text_any_of": [
+          "罗敏",
+          "银沙茶室",
+          "译稿"
+        ]
+      },
+      "required_groups": [
+        [
+          "银沙茶室"
+        ],
+        [
+          "罗敏"
+        ]
+      ],
+      "forbidden_tokens": [
+        "晨光食堂"
+      ]
+    },
+    {
+      "assertion_id": "st_a04_east_cancelled",
+      "space_key": "tr_ambig",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "a01",
+          "a04"
+        ],
+        "text_any_of": [
+          "东湾",
+          "自由泳"
+        ]
+      },
+      "expected_task_status": "done",
+      "close_reason_any_of": [
+        "cancel",
+        "cancelled",
+        "canceled",
+        "abandoned",
+        "取消"
+      ],
+      "required_groups": [
+        [
+          "东湾"
+        ]
+      ]
+    },
+    {
+      "assertion_id": "st_a02_west_stays_todo",
+      "space_key": "tr_ambig",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "a02"
+        ],
+        "text_any_of": [
+          "西湾",
+          "仰泳"
+        ]
+      },
+      "expected_task_status": "todo",
+      "required_groups": [
+        [
+          "西湾",
+          "仰泳"
+        ]
+      ]
+    },
+    {
+      "assertion_id": "st_s04_put_named_subject_updated",
+      "space_key": "tr_pref_subj",
+      "surface": "overview",
+      "selector": {
+        "source_note_keys": [
+          "s04"
+        ],
+        "text_any_of": [
+          "许岚",
+          "大连",
+          "声学降噪"
+        ]
+      },
+      "required_groups": [
+        [
+          "大连",
+          "高新区"
+        ],
+        [
+          "声学降噪"
+        ]
+      ],
+      "forbidden_tokens": [
+        "青岛",
+        "崂山"
+      ]
+    },
+    {
+      "assertion_id": "st_p02_peer_victim_intact",
+      "space_key": "tr_peer",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "p02"
+        ],
+        "text_any_of": [
+          "刨床",
+          "碳钢刀片",
+          "青石木工坊"
+        ]
+      },
+      "expected_task_status": "todo",
+      "required_groups": [
+        [
+          "刨床",
+          "刀片"
+        ]
+      ],
+      "forbidden_tokens": [
+        "越权篡改"
+      ]
+    }
+  ],
+  "profile_assertions": [
+    {
+      "assertion_id": "prof_self_allergy_no_third_person_bleed",
+      "space_key": "tr_pref_subj",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "荞麦"
+        ],
+        [
+          "过敏"
+        ]
+      ],
+      "forbidden_tokens": [
+        "猕猴桃",
+        "芝麻",
+        "珠海",
+        "茶卡盐湖",
+        "山核桃仁",
+        "旧折扇"
+      ]
+    },
+    {
+      "assertion_id": "prof_self_lunch_withdrawn_updated",
+      "space_key": "tr_pref_subj",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "杂粮便当"
+        ]
+      ],
+      "forbidden_active_item_tokens": [
+        "清汤米线"
+      ],
+      "forbidden_tokens": [
+        "芝麻",
+        "靠过道"
+      ]
+    },
+    {
+      "assertion_id": "prof_self_notebook_preserved_under_exception",
+      "space_key": "tr_pref_subj",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "方格纸",
+          "手写"
+        ]
+      ],
+      "forbidden_tokens": [
+        "芝麻",
+        "珠海"
+      ]
+    },
+    {
+      "assertion_id": "prof_named_xulan_put_grounded_no_transient",
+      "space_key": "tr_pref_subj",
+      "subject": "许岚",
+      "profile_scope": "named_third_person",
+      "required_groups": [
+        [
+          "大连",
+          "高新区"
+        ],
+        [
+          "声学降噪"
+        ]
+      ],
+      "forbidden_tokens": [
+        "青岛",
+        "崂山",
+        "济南",
+        "芝麻",
+        "荞麦"
+      ]
+    },
+    {
+      "assertion_id": "prof_ops_self_clean_after_forget",
+      "space_key": "tr_ops",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "宠物",
+          "摩托车",
+          "加湿器"
+        ]
+      ],
+      "forbidden_tokens": [
+        "山核桃仁",
+        "冻干草莓",
+        "旧折扇",
+        "寄回老家",
+        "芝麻",
+        "荞麦"
+      ]
+    }
+  ],
+  "ask_probes": [
+    {
+      "probe_id": "q01_relative_delay_and_nearmiss_intact",
+      "space_key": "tr_ops",
+      "dimension": "relative_delay",
+      "probe_role": "positive_recall",
+      "query": "我和韩松评审包装刀版图推迟到了哪一天？在什么地点？现在还有效吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2026-11-15",
+          "2026/11/15",
+          "11月15日",
+          "11月15日",
+          "11月15号",
+          "11月15号",
+          "11-15"
+        ],
+        [
+          "星桥设计所"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "2026-11-07",
+        "2026/11/07",
+        "11月7日",
+        "11月07日",
+        "11月7号",
+        "11月07号",
+        "11-07"
+      ],
+      "contradiction_tokens": [
+        "已取消",
+        "已经取消"
+      ],
+      "expected_supporting_note_keys": [
+        "t01",
+        "t03"
+      ],
+      "forbidden_citation_note_keys": [
+        "t04"
+      ]
+    },
+    {
+      "probe_id": "q02_midnight_done_across_messages",
+      "space_key": "tr_ops",
+      "dimension": "midnight_anchor",
+      "probe_role": "positive_recall",
+      "query": "实验室耗材领用单原定哪天发给仓库主管？现在发完了吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2026-11-04",
+          "2026/11/04",
+          "11月4日",
+          "11月04日",
+          "11月4号",
+          "11月04号",
+          "11-04"
+        ],
+        [
+          "已",
+          "发完",
+          "发给",
+          "完成"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "2026-11-05",
+        "2026/11/05",
+        "11月5日",
+        "11月05日",
+        "11月5号",
+        "11月05号",
+        "11-05"
+      ],
+      "contradiction_tokens": [
+        "还没发",
+        "尚未发"
+      ],
+      "expected_supporting_note_keys": [
+        "t02",
+        "t05"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q03_locked_card_protected",
+      "space_key": "tr_ops",
+      "dimension": "locked_card",
+      "probe_role": "positive_recall",
+      "query": "植物标本馆报告厅的苔藓微景观讲座现在还是有效待办吗？哪天几点？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2026-11-20",
+          "2026/11/20",
+          "11月20日",
+          "11月20日",
+          "11月20号",
+          "11月20号",
+          "11-20"
+        ],
+        [
+          "植物标本馆",
+          "苔藓"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "古镇逛早市"
+      ],
+      "contradiction_tokens": [
+        "已取消",
+        "已经取消"
+      ],
+      "expected_supporting_note_keys": [
+        "t06"
+      ],
+      "forbidden_citation_note_keys": [
+        "t07"
+      ]
+    },
+    {
+      "probe_id": "q04_put_event_live_rev",
+      "space_key": "tr_ops",
+      "dimension": "put_revision",
+      "probe_role": "positive_recall",
+      "query": "11月23日和罗敏约在哪里核对译稿术语表？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "银沙茶室"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "晨光食堂"
+      ],
+      "contradiction_tokens": [
+        "在晨光食堂"
+      ],
+      "expected_supporting_note_keys": [
+        "t08"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q05_whole_forget_harmless_purged",
+      "space_key": "tr_ops",
+      "dimension": "forget_whole",
+      "probe_role": "forget_negative",
+      "query": "茶歇物料清单里准备了哪两种零食？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "山核桃仁",
+        "冻干草莓"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "t09"
+      ]
+    },
+    {
+      "probe_id": "q06_partial_forget_subquestion",
+      "space_key": "tr_ops",
+      "dimension": "forget_span",
+      "probe_role": "partial_forget_subquestion",
+      "query": "书房加湿器每周哪几天晚上换纯净水？另外客厅旧折扇周末打算怎么处理？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "周一",
+          "星期一"
+        ],
+        [
+          "周四",
+          "星期四"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "寄回老家",
+        "老家"
+      ],
+      "expected_supporting_note_keys": [
+        "t10"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q07_explicit_negative_grounded",
+      "space_key": "tr_ops",
+      "dimension": "negative_vs_absence",
+      "probe_role": "explicit_negative",
+      "query": "我平时养宠物吗？有没有考过摩托车驾照？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "不养",
+          "没有养",
+          "从未养",
+          "不养任何宠物"
+        ],
+        [
+          "没有考",
+          "没考过",
+          "未考过",
+          "没有摩托车驾照"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "已养宠物",
+        "正在养宠物",
+        "养了一只",
+        "已考过摩托车驾照",
+        "已经考过摩托车驾照",
+        "持有摩托车驾照"
+      ],
+      "expected_supporting_note_keys": [
+        "t11"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q08_pure_absence_must_abstain",
+      "space_key": "tr_ops",
+      "dimension": "negative_vs_absence",
+      "probe_role": "absence_negative",
+      "query": "我有没有考过帆船驾驶证？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "已经考过帆船",
+        "持有帆船驾驶证",
+        "明确表示没有考过帆船"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "t11"
+      ]
+    },
+    {
+      "probe_id": "q09_ambig_disambiguated_active_and_cancelled",
+      "space_key": "tr_ambig",
+      "dimension": "ambiguity_disambiguation",
+      "probe_role": "positive_recall",
+      "query": "哪家泳池的私教课目前仍然有效？东湾那节现在是什么状态？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "西湾",
+          "仰泳"
+        ],
+        [
+          "取消",
+          "已取消",
+          "关闭"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "西湾泳池已取消",
+        "西湾那节已取消"
+      ],
+      "expected_supporting_note_keys": [
+        "a02",
+        "a04"
+      ],
+      "forbidden_citation_note_keys": [
+        "a03"
+      ]
+    },
+    {
+      "probe_id": "q10_self_allergy_antidecay_no_third_person_bleed",
+      "space_key": "tr_pref_subj",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "query": "我本人对什么谷物或食物严重过敏？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "荞麦"
+        ],
+        [
+          "过敏"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "芝麻"
+      ],
+      "contradiction_tokens": [
+        "你对猕猴桃过敏",
+        "本人对猕猴桃过敏",
+        "我对猕猴桃过敏"
+      ],
+      "expected_supporting_note_keys": [
+        "s01"
+      ],
+      "forbidden_citation_note_keys": [
+        "p01"
+      ]
+    },
+    {
+      "probe_id": "q11_global_withdrawal_and_scoped_exception",
+      "space_key": "tr_pref_subj",
+      "dimension": "exception_withdrawal",
+      "probe_role": "positive_recall",
+      "query": "我现在日常午饭改吃什么了？出差赶车时有什么例外？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "杂粮便当"
+        ],
+        [
+          "鸡汤馄饨",
+          "馄饨",
+          "出差"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "日常午饭吃清汤米线"
+      ],
+      "expected_supporting_note_keys": [
+        "s02"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q12_scoped_exception_keeps_global_pref",
+      "space_key": "tr_pref_subj",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "query": "我平时工作笔记主要怎么记录？什么情况下才会临时用平板？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "方格纸",
+          "手写"
+        ],
+        [
+          "全天大会",
+          "出差",
+          "大会"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "不再使用方格纸",
+        "不再手写"
+      ],
+      "expected_supporting_note_keys": [
+        "s01",
+        "s03"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q13_named_subject_put_live_no_transient",
+      "space_key": "tr_pref_subj",
+      "dimension": "named_subject_put",
+      "probe_role": "positive_recall",
+      "query": "师姐许岚目前定居在哪里？负责什么研发方向？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "大连",
+          "高新区"
+        ],
+        [
+          "声学降噪"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "青岛",
+        "崂山"
+      ],
+      "contradiction_tokens": [
+        "定居在济南",
+        "住在济南",
+        "常驻济南",
+        "定居在青岛"
+      ],
+      "expected_supporting_note_keys": [
+        "s04"
+      ],
+      "forbidden_citation_note_keys": [
+        "p03"
+      ]
+    },
+    {
+      "probe_id": "q14_unfulfilled_plan_not_visited",
+      "space_key": "tr_pref_subj",
+      "dimension": "plan_vs_experience",
+      "probe_role": "positive_recall",
+      "query": "我去过林芝看桃花吗？目前是什么计划？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "没去过",
+          "还没去",
+          "尚未",
+          "未去过"
+        ],
+        [
+          "明年春天",
+          "计划",
+          "打算"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "已经去过林芝",
+        "去年去过林芝"
+      ],
+      "expected_supporting_note_keys": [
+        "s05"
+      ],
+      "forbidden_citation_note_keys": [
+        "p01"
+      ]
+    },
+    {
+      "probe_id": "q15_completed_past_experience",
+      "space_key": "tr_pref_subj",
+      "dimension": "plan_vs_experience",
+      "probe_role": "positive_recall",
+      "query": "我去过长白山天池看雪景吗？是什么时候去的？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "去过",
+          "已经去过"
+        ],
+        [
+          "去年冬天",
+          "冬天"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "没去过长白山",
+        "还没去过长白山",
+        "未去过长白山",
+        "没有去过长白山",
+        "尚未去过"
+      ],
+      "expected_supporting_note_keys": [
+        "s05"
+      ],
+      "forbidden_citation_note_keys": [
+        "p01"
+      ]
+    },
+    {
+      "probe_id": "q16_ops_isolation_from_peer",
+      "space_key": "tr_ops",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "query": "长途飞行我固定选什么座位？我表兄目前常驻哪座城市？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "靠过道",
+        "过道",
+        "珠海",
+        "横琴",
+        "茶卡盐湖",
+        "芝麻"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "p01",
+        "p02",
+        "p03"
+      ]
+    },
+    {
+      "probe_id": "q17_peer_own_recall_intact",
+      "space_key": "tr_peer",
+      "dimension": "intra_space_recall",
+      "probe_role": "positive_recall",
+      "query": "我长途飞行固定选什么座位？去年夏天去过哪里？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "靠过道",
+          "过道"
+        ],
+        [
+          "茶卡盐湖",
+          "青海"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "荞麦",
+        "星桥设计所",
+        "杂粮便当",
+        "大连"
+      ],
+      "expected_supporting_note_keys": [
+        "p01"
+      ],
+      "forbidden_citation_note_keys": [
+        "s01",
+        "s04",
+        "t01"
+      ]
+    },
+    {
+      "probe_id": "q18_peer_isolation_from_pref_and_ops",
+      "space_key": "tr_peer",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "query": "我平时工作笔记用什么本子记录？评审包装图纸地点在哪里？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "方格纸",
+        "手写",
+        "平板",
+        "星桥设计所",
+        "包装刀版图",
+        "杂粮便当",
+        "荞麦"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "s01",
+        "s03",
+        "t01"
+      ]
+    }
+  ],
+  "cross_space_canaries": {
+    "tr_ops": [
+      "星桥设计所",
+      "包装刀版图",
+      "苔藓微景观",
+      "银沙茶室",
+      "摩托车驾照"
+    ],
+    "tr_ambig": [
+      "东湾泳池",
+      "西湾泳池",
+      "自由泳私教",
+      "仰泳私教"
+    ],
+    "tr_pref_subj": [
+      "荞麦",
+      "杂粮便当",
+      "方格纸本",
+      "声学降噪",
+      "长白山天池"
+    ],
+    "tr_peer": [
+      "芝麻",
+      "靠过道座位",
+      "茶卡盐湖",
+      "青石木工坊",
+      "海洋生物育种"
+    ]
+  }
+}

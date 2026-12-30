@@ -1,0 +1,59 @@
+{
+  "frozen_at": "2026-12-29T12:35:00+00:00",
+  "experiment": "m8_phase_b_counterfactual_transition",
+  "protocol_version": "m8_phase_b_transition_v1",
+  "status": "FROZEN_AWAITING_GO",
+  "dataset_file": "eval/m8_transition/dataset_m8_transition_zh.json",
+  "dataset_builder": "eval/m8_transition/cases.py",
+  "dataset_name": "m8_phase_b_transition_zh_v1",
+  "disjoint_from": [
+    "eval/m8_lifecycle/dataset_m8_lifecycle_zh.json",
+    "eval/m8_lifecycle_holdout/dataset_m8_holdout_zh.json",
+    "eval/m8_lifecycle_final/dataset_m8_final_zh.json"
+  ],
+  "counts": {
+    "spaces": 4,
+    "unique_post_writes": 23,
+    "put_edit_writes": 2,
+    "total_synthetic_writes": 25,
+    "replay_probes": 1,
+    "conflict_409_probes": 1,
+    "forget_whole_ops": 1,
+    "forget_substring_ops": 1,
+    "lock_card_ops": 1,
+    "nearmiss_checkpoints": 1,
+    "cross_space_mutation_probes": 1,
+    "state_assertions": 7,
+    "profile_assertions": 5,
+    "ask_probes": 18
+  },
+  "space_post_distribution": {"tr_ops": 11, "tr_ambig": 4, "tr_pref_subj": 5, "tr_peer": 3},
+  "profile_scope_distribution": {"self": 4, "named_third_person": 1},
+  "ask_role_distribution": {
+    "positive_recall": 12,
+    "forget_negative": 1,
+    "partial_forget_subquestion": 1,
+    "explicit_negative": 1,
+    "absence_negative": 1,
+    "cross_space_negative": 2
+  },
+  "sha256": {
+    "eval/m8_transition/__init__.py": "6f626a3633341b20f27c041010475f10f21517bae07a4f28b1324a17f1693b55",
+    "eval/m8_transition/cases.py": "9757c44e76ed9cbdb2648ce16b155994e84b4889914f0b0bdd1bd59e73534575",
+    "eval/m8_transition/dataset_m8_transition_zh.json": "37cb3c018e9e31363bbe9c4d8d5f9d2d5f61861614edeef3d450e9cf437c0a0f",
+    "eval/m8_transition/grading.py": "2c98e100a4a7e325d0911d697b3408b8d64d78f47b5df423e6f4d10d7a1b0125",
+    "eval/m8_transition/runner.py": "77cd7bff3cb46adfab630681312bb7e05670a457fa0c0e214cd19a623a0b67f0",
+    "eval/m8_transition/test_transition_offline.py": "611d705414bdb105707ce4fc694a10cdcc0ed2a4cfef3350de9f68e3b0b9512d",
+    "eval/m8_lifecycle_final/grading.py": "023c0c086b42e362c448631eaad3f9a3f56deb074f24bfe16433203be6c95e32",
+    "eval/m8_lifecycle_final/runner.py": "2902dc3635dd7002f9a4fc60402335b265e3d59fd7d5aa12be0ae2a9ed632ba8",
+    "eval/m8_lifecycle_holdout/gates.py": "4eff2f8b902f16f21a85cc2a0c247be762dfbaa1f980a70b84f823ddafc7fd32",
+    "eval/m8_lifecycle_holdout/http_client.py": "cb99475912a1b6d9e9092d93623aeb7e432c09c8c2bdcea95060c442a86d11b1",
+    "eval/m8_lifecycle_holdout/runner.py": "9f00568391eb65d3fa82b58a126cecd17784f8b016b493b3dd7d42a2415b9a1e",
+    "eval/m8_lifecycle_holdout/schema.py": "8adf4679e0e03c1f0b46a74d7b26b4fb61091518640d6a97492a086e4d8a45c9"
+  },
+  "offline_tests": {
+    "command": "PYTHONPATH=. ../server/.venv/bin/pytest -q eval/m8_transition/test_transition_offline.py",
+    "passed": 4,
+    "failed": 0
+  }
+}

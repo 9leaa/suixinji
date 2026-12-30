@@ -14,7 +14,6 @@ from core.time_tools import beijing_now_iso
 from memory.models import (
     PermissionDeniedError,
     StaleSourceRevisionError,
-    VersionConflictError,
     new_id,
     normalize_content,
 )
@@ -80,6 +79,39 @@ class PostgresMergedMemoryEngine:
         self.store = store
         self.extractor = extractor or OfflineMemoryExtractor()
 
+    def insert_note_in_tx(self, conn, space_id, cleaned, nid, seq, user_id, source_type, idempotency_key, now_iso, ev_iso, *, tokens=""):
+        inserted = conn.execute(
+            text(
+                """
+                INSERT INTO notes(
+                    id, message_id, tenant_id, space_id, created_at, title, note_type, summary, text,
+                    metadata_json, enrichment_status, enrichment_attempts, sensitivity, revision, sequence_no, user_id,
+                    source_type, is_forgotten, forgotten_spans_json, event_time, updated_at, fts_tokens
+                ) VALUES (
+                    :nid, :mid, :tid, :sid, :cdt, :title, 'note', :summary, :txt,
+                    '{}'::jsonb, 'ready', 0, 'normal', 1, :seq, :uid,
+                    :stype, false, '[]'::jsonb, :edt, :cdt, :tokens
+                ) RETURNING *
+                """
+            ),
+            {
+                "nid": nid,
+                "mid": idempotency_key or nid,
+                "tid": self.store.tenant_id,
+                "sid": space_id,
+                "cdt": _as_dt(now_iso),
+                "title": cleaned[:40],
+                "summary": cleaned[:160],
+                "txt": cleaned,
+                "seq": seq,
+                "uid": user_id,
+                "stype": source_type,
+                "edt": _as_dt(ev_iso),
+                "tokens": tokens,
+            },
+        )
+        return mapping_to_note(inserted.mappings().one())
+
     def enqueue_note(
         self,
         space_id: str,
@@ -118,36 +150,7 @@ class PostgresMergedMemoryEngine:
             seq = int(
                 conn.execute(text("SELECT COALESCE(MAX(sequence_no), 0) + 1 FROM notes WHERE space_id = :sid"), {"sid": space_id}).scalar_one()
             )
-            conn.execute(
-                text(
-                    """
-                    INSERT INTO notes(
-                        id, message_id, tenant_id, space_id, created_at, title, note_type, summary, text,
-                        metadata_json, enrichment_status, enrichment_attempts, sensitivity, revision, sequence_no, user_id,
-                        source_type, is_forgotten, forgotten_spans_json, event_time, updated_at, fts_tokens
-                    ) VALUES (
-                        :nid, :mid, :tid, :sid, :cdt, :title, 'note', :summary, :txt,
-                        '{}'::jsonb, 'ready', 0, 'normal', 1, :seq, :uid,
-                        :stype, false, '[]'::jsonb, :edt, :cdt, ''
-                    )
-                    """
-                ),
-                {
-                    "nid": nid,
-                    "mid": idempotency_key or nid,
-                    "tid": self.store.tenant_id,
-                    "sid": space_id,
-                    "cdt": _as_dt(now_iso),
-                    "title": cleaned[:40],
-                    "summary": cleaned[:160],
-                    "txt": cleaned,
-                    "seq": seq,
-                    "uid": user_id,
-                    "stype": source_type,
-                    "edt": _as_dt(ev_iso),
-                },
-            )
-            note = mapping_to_note(conn.execute(text("SELECT * FROM notes WHERE id = :nid"), {"nid": nid}).mappings().one())
+            note = self.insert_note_in_tx(conn, space_id, cleaned, nid, seq, user_id, source_type, idempotency_key, now_iso, ev_iso)
             self.store.sync_note_indexes(conn, note)
 
             job_id = new_id("job")
@@ -290,7 +293,8 @@ class PostgresMergedMemoryEngine:
 
                 outcomes: list[MutationOutcome] = []
                 for cand in candidates:
-                    outcomes.append(self._apply_candidate_in_tx(conn, note, cand))
+                    existing = self._find_matching_memory_in_tx(conn, space_id, cand)
+                    outcomes.append(self._apply_candidate_in_tx(conn, note, cand, existing))
 
                 if job_id:
                     conn.execute(
@@ -313,18 +317,25 @@ class PostgresMergedMemoryEngine:
             fallback = RawNoteRecord(note_id=note_id, space_id=space_id, content="", revision=stale.actual_revision)
             return IngestOutcome(note=fallback, extraction_status="cancelled_stale_revision", job_id=job_id, error_message=str(stale))
 
-    def _find_matching_memory_in_tx(self, conn: Any, space_id: str, cand: ExtractedMemoryCandidate) -> MemoryCardView | None:
+    def _find_matching_memory_in_tx(
+        self, conn: Any, space_id: str, cand: ExtractedMemoryCandidate, *, allow_title_match: bool = True,
+    ) -> MemoryCardView | None:
         if cand.canonical_key:
             row = conn.execute(
                 text(
-                    "SELECT * FROM memories WHERE space_id = :sid AND memory_key = :mk AND status = 'active' "
+                    "SELECT * FROM memories WHERE space_id = :sid AND memory_key = :mk AND memory_type = :kind AND status = 'active' "
                     "ORDER BY updated_at DESC LIMIT 1"
                 ),
-                {"sid": space_id, "mk": cand.canonical_key},
+                {"sid": space_id, "mk": cand.canonical_key, "kind": cand.memory_type},
             ).mappings().one_or_none()
             if row is not None:
+                if cand.memory_type == "preference" and "attitude" in cand.payload:
+                    current = (row["scope_json"] or {}).get("payload", {})
+                    if current.get("conditions") and not cand.payload.get("conditions"):
+                        # Pre-upgrade scoped cards can still have the old unqualified key.
+                        return None
                 return mapping_to_card(conn, row)
-        if cand.memory_type != "task":
+        if not allow_title_match or cand.memory_type != "task" or cand.payload.get("intent") == "new":
             return None
         cand_assignee = str(cand.payload.get("assignee") or "self")
         cand_round = _extract_round_marker(cand.title + " " + cand.canonical_key)
@@ -332,28 +343,39 @@ class PostgresMergedMemoryEngine:
             text("SELECT * FROM memories WHERE space_id = :sid AND memory_type = 'task' AND status = 'active' ORDER BY updated_at DESC LIMIT 100"),
             {"sid": space_id},
         ).mappings().all()
-        best: MemoryCardView | None = None
+        best = None
         best_sim = 0.0
         for row in rows:
-            card = mapping_to_card(conn, row)
-            if str(card.payload.get("assignee") or "self") != cand_assignee:
+            payload = (row["scope_json"] or {}).get("payload", {})
+            if str(payload.get("assignee") or "self") != cand_assignee:
                 continue
-            if _extract_round_marker(card.title + " " + card.canonical_key) != cand_round:
+            title = row["title"] or row["object_value"] or ""
+            if _extract_round_marker(title + " " + (row["memory_key"] or "")) != cand_round:
                 continue
-            sim = _title_dice(cand.title, card.title)
+            # An instance or calendar interval is part of identity. A title is
+            # useful for ranking only inside the same scope.
+            if payload.get("instance") != cand.payload.get("instance"):
+                continue
+            card_period = payload.get("period") or payload.get("period_expression")
+            cand_period = cand.payload.get("period") or cand.payload.get("period_expression")
+            if card_period != cand_period:
+                continue
+            sim = _title_dice(cand.title, title)
             if sim > best_sim:
                 best_sim = sim
-                best = card
-        return best if best_sim >= 0.55 else None
+                best = row
+        return mapping_to_card(conn, best) if best_sim >= 0.55 else None
 
-    def _apply_candidate_in_tx(self, conn: Any, note: RawNoteRecord, cand: ExtractedMemoryCandidate) -> MutationOutcome:
+    def _apply_candidate_in_tx(
+        self, conn: Any, note: RawNoteRecord, cand: ExtractedMemoryCandidate, existing: MemoryCardView | None,
+        *, independent: bool = False,
+    ) -> MutationOutcome:
         ev = EvidenceRef(note_id=note.note_id, note_revision=note.revision, quote=cand.quote or note.visible_content()[:160])
         payload = dict(cand.payload)
         hint = cand.mutation_hint
-        if cand.memory_type == "task" and hint == "upsert" and payload.get("task_status") == "done":
-            hint = "cancel_task" if payload.get("close_reason") in ("cancelled", "dropped") else "complete_task"
-
-        existing = self._find_matching_memory_in_tx(conn, note.space_id, cand)
+        if existing and cand.memory_type == "task" and hint == "upsert":
+            payload.pop("task_status", None)
+            payload.pop("close_reason", None)
         if existing is None:
             if hint in ("complete_task", "cancel_task"):
                 payload["task_status"] = "done"
@@ -387,6 +409,7 @@ class PostgresMergedMemoryEngine:
             title="" if action != "update" else cand.title,
             summary=cand.summary,
             payload_patch=payload,
+            independent=independent,
             tags=cand.tags,
             evidences=(ev,),
             event_time=cand.event_time or note.event_time,
@@ -435,7 +458,7 @@ class PostgresMergedMemoryEngine:
         actor_id: str = "owner",
         re_extract: bool = True,
     ) -> tuple[RawNoteRecord, list[str], IngestOutcome | None]:
-        """Conflict 04: Revise note atomically, cascade-invalidate sole-source cards, optionally re-extract."""
+        """Revise the source and invalidate dependent snapshots atomically."""
         with self.store.transaction(space_id) as conn:
             any_row = conn.execute(text("SELECT * FROM notes WHERE id = :nid FOR UPDATE"), {"nid": note_id}).mappings().one_or_none()
             if any_row is None:
@@ -443,6 +466,8 @@ class PostgresMergedMemoryEngine:
             if str(any_row["space_id"]) != space_id:
                 raise PermissionDeniedError("Cross-space note edit denied")
             old = mapping_to_note(any_row)
+            if old.is_forgotten:
+                raise ValueError("Cannot edit a forgotten note")
             new_rev = old.revision + 1
             now_iso = beijing_now_iso()
             cleaned = str(new_content or "").strip()
@@ -481,6 +506,8 @@ class PostgresMergedMemoryEngine:
     ) -> dict[str, Any]:
         """Full or partial span forgetting with cascading memory & pgvector/FTS revocation."""
         span = str(span_to_forget or "").strip()
+        if span_to_forget and not span:
+            raise ValueError("Empty redaction span")
         with self.store.transaction(space_id) as conn:
             row = conn.execute(text("SELECT * FROM notes WHERE id = :nid FOR UPDATE"), {"nid": note_id}).mappings().one_or_none()
             if row is None:
@@ -488,65 +515,21 @@ class PostgresMergedMemoryEngine:
             if str(row["space_id"]) != space_id:
                 raise PermissionDeniedError("Cross-space forget denied")
             old = mapping_to_note(row)
-            now_iso = beijing_now_iso()
-            now_dt = _as_dt(now_iso)
-            dep_rows = conn.execute(
-                text(
-                    "SELECT DISTINCT m.* FROM memory_sources s JOIN memories m ON m.id = s.memory_id "
-                    "WHERE m.space_id = :sid AND s.note_id = :nid AND m.status = 'active'"
-                ),
-                {"sid": space_id, "nid": note_id},
-            ).mappings().all()
-
-            forgotten_mids: list[str] = []
-            if not span:
-                conn.execute(
-                    text(
-                        "UPDATE notes SET text = '[FORGOTTEN]', title = '[FORGOTTEN]', summary = '[FORGOTTEN]', "
-                        "is_forgotten = true, forgotten_spans_json = '[]'::jsonb, revision = revision + 1, updated_at = :udt "
-                        "WHERE id = :nid"
-                    ),
-                    {"udt": now_dt, "nid": note_id},
-                )
-                for dr in dep_rows:
-                    card = mapping_to_card(conn, dr)
-                    conn.execute(
-                        text(
-                            "UPDATE memories SET status = 'forgotten', title = '[FORGOTTEN]', content = '[FORGOTTEN]', "
-                            "normalized_content = '', scope_json = '{}'::jsonb, updated_at = :udt, current_version = current_version + 1 "
-                            "WHERE id = :mid"
-                        ),
-                        {"udt": now_dt, "mid": card.memory_id},
-                    )
-                    conn.execute(text("DELETE FROM memory_sources WHERE memory_id = :mid"), {"mid": card.memory_id})
-                    self.store.sync_memory_indexes(conn, MemoryCardView(**{**card.__dict__, "status": "forgotten"}))
-                    forgotten_mids.append(card.memory_id)
-            else:
-                new_spans = list(dict.fromkeys([*old.forgotten_spans, span]))
-                new_text = old.content.replace(span, "[REDACTED]")
-                conn.execute(
-                    text(
-                        "UPDATE notes SET text = :txt, summary = :sum, forgotten_spans_json = CAST(:sp AS jsonb), "
-                        "revision = revision + 1, updated_at = :udt WHERE id = :nid"
-                    ),
-                    {"txt": new_text, "sum": new_text[:160], "sp": json.dumps(new_spans, ensure_ascii=False), "udt": now_dt, "nid": note_id},
-                )
-                for dr in dep_rows:
-                    card = mapping_to_card(conn, dr)
-                    blob = card.title + " " + card.summary + " " + json.dumps(card.payload, ensure_ascii=False)
-                    if span in blob:
-                        conn.execute(
-                            text(
-                                "UPDATE memories SET status = 'forgotten', title = '[FORGOTTEN]', content = '[FORGOTTEN]', "
-                                "normalized_content = '', scope_json = '{}'::jsonb, updated_at = :udt, current_version = current_version + 1 "
-                                "WHERE id = :mid"
-                            ),
-                            {"udt": now_dt, "mid": card.memory_id},
-                        )
-                        conn.execute(text("DELETE FROM memory_sources WHERE memory_id = :mid"), {"mid": card.memory_id})
-                        self.store.sync_memory_indexes(conn, MemoryCardView(**{**card.__dict__, "status": "forgotten"}))
-                        forgotten_mids.append(card.memory_id)
-
+            visible = old.visible_content()
+            if span and (span not in visible or "[REDACTED]" in span):
+                raise ValueError("Span not present in visible note")
+            if old.is_forgotten:
+                return {"note_id": note_id, "revision": old.revision, "forgotten_memory_ids": []}
+            masked = visible.replace(span, "[REDACTED]") if span else "[FORGOTTEN]"
+            conn.execute(
+                text("""UPDATE notes SET text=:txt, title=:title, summary=:summary, is_forgotten=:whole,
+                      forgotten_spans_json='[]', revision=revision+1, updated_at=now() WHERE id=:nid"""),
+                dict(txt=masked, title=masked[:40], summary=masked[:160], whole=not span, nid=note_id),
+            )
+            forgotten_mids = cascade_invalidate_note_in_tx(
+                self.store, conn, space_id=space_id, note_id=note_id, new_revision=old.revision + 1,
+                actor_id=actor_id, forget=True, original=visible, remaining=masked if span else "",
+            )
             updated_note = mapping_to_note(conn.execute(text("SELECT * FROM notes WHERE id = :nid"), {"nid": note_id}).mappings().one())
             self.store.sync_note_indexes(conn, updated_note)
             return {"note_id": note_id, "revision": updated_note.revision, "forgotten_memory_ids": forgotten_mids}

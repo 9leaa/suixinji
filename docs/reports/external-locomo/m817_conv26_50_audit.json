@@ -1,0 +1,168 @@
+{
+  "space_id": "locomo_e2e_m817__conv-26",
+  "write_events": [
+    {
+      "phase": "completed",
+      "review_reason": null,
+      "n": 51
+    },
+    {
+      "phase": "pending_review",
+      "review_reason": "conflicting_operations",
+      "n": 3
+    },
+    {
+      "phase": "pending_review",
+      "review_reason": "unverified_evidence",
+      "n": 17
+    },
+    {
+      "phase": "pending_review",
+      "review_reason": "unverified_subject",
+      "n": 4
+    }
+  ],
+  "notes": 75,
+  "indexed_notes": 75,
+  "notes_linked_to_active_cards": 47,
+  "active_cards": 224,
+  "active_by_type": {
+    "episodic": 78,
+    "semantic": 137,
+    "preference": 6,
+    "task": 3
+  },
+  "indexed_cards": 224,
+  "overview_cards": 80,
+  "annotated_recall": {
+    "answerable": 40,
+    "annotated": 38,
+    "excluded_orig_idx": [
+      30,
+      46
+    ],
+    "turn_recall@5": 0.7850894736842106,
+    "turn_recall@10": 0.850878947368421,
+    "session_recall@5": 0.8596499999999999,
+    "session_recall@10": 0.9254394736842105
+  },
+  "sha256": {
+    "locomo10.json": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "run_locomo_m8_e2e.py": "be0f02463b2d6496cccef5f2b3e182907ed6d0b56950f37c31361e111804f613",
+    "m817_conv26_50_results.json": "e851fb21786c3d377c82830d0392156c67ab2a8e87ae272d7b45f546a380d046"
+  },
+  "reference_product_sha256": "83c2f4383ca77d74c9b7f7dbb32a97fc7ad73c2e5f7eba3df39ca039cfd48f82",
+  "annotated_by_gold_note_phase": {
+    "completed": {
+      "count": 18,
+      "correct": 12,
+      "mean_turn_recall@10": 0.8611111111111112,
+      "orig_idx": [
+        0,
+        2,
+        10,
+        11,
+        14,
+        22,
+        24,
+        35,
+        42,
+        53,
+        58,
+        70,
+        89,
+        96,
+        103,
+        117,
+        124,
+        138
+      ]
+    },
+    "pending_review": {
+      "count": 13,
+      "correct": 9,
+      "mean_turn_recall@10": 0.9615384615384616,
+      "orig_idx": [
+        3,
+        6,
+        17,
+        25,
+        27,
+        29,
+        44,
+        50,
+        64,
+        82,
+        110,
+        131,
+        145
+      ]
+    },
+    "mixed": {
+      "count": 7,
+      "correct": 3,
+      "mean_turn_recall@10": 0.6190571428571429,
+      "orig_idx": [
+        18,
+        37,
+        40,
+        48,
+        55,
+        59,
+        61
+      ]
+    }
+  },
+  "sample": {
+    "id": "conv-26",
+    "chunks": 75,
+    "turns": 419,
+    "sessions": 19
+  },
+  "progress": {
+    "stage": "done",
+    "total_chunks": 75,
+    "total_questions": 50,
+    "write_receipts": 75,
+    "terminal": {
+      "completed": 51,
+      "pending_review": 24
+    },
+    "ask": 50,
+    "qa_calls": 48,
+    "judge_calls": 50,
+    "empty_model_responses": 0,
+    "notes": 75,
+    "indexed_notes": 75,
+    "active_cards": 224,
+    "indexed_cards": 224,
+    "elapsed_s": 1429.88
+  },
+  "health_after_qa": {
+    "status": "ok",
+    "backend": "postgresql+pgvector",
+    "distributed": true,
+    "embed_backend": "gpu_neural",
+    "embed_model": "BAAI/bge-m3",
+    "rerank_active": true,
+    "rerank_model": "BAAI/bge-reranker-v2-m3"
+  },
+  "ask_http_status": {
+    "200": 50
+  },
+  "judged": 50,
+  "correct": 31,
+  "correct_answerable": 26,
+  "correct_adversarial": 5,
+  "judge_failures_by_bucket": {
+    "reasoning_or_synthesis_error": 8,
+    "false_abstention": 5,
+    "retrieval_miss": 1,
+    "adversarial_hallucination": 5
+  },
+  "notes_on_method": [
+    "The API overview caps active cards at 80. Full counts are from the isolated PostgreSQL space after QA.",
+    "Annotated recall averages per-item recall rounded by the original runner to four decimals. It omits category 5 and unlabelled items.",
+    "Progress counters measure helper calls, not billing. The pilot waited for BGE indexing at the ingestion/QA boundary (180s maximum)."
+  ]
+}

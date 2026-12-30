@@ -1,0 +1,560 @@
+{
+  "comparison": {
+    "pair_metric_version": "m8-invariance-pair-v1.0",
+    "pair_joint_pass_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 0.8889,
+        "numerator": 16,
+        "denominator": 18,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.9444,
+        "numerator": 17,
+        "denominator": 18,
+        "unavailable_count": 0
+      },
+      "delta": 0.0555
+    },
+    "single_side_asymmetry_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 0.1111,
+        "numerator": 2,
+        "denominator": 18,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.0556,
+        "numerator": 1,
+        "denominator": 18,
+        "unavailable_count": 0
+      },
+      "delta": -0.0555
+    },
+    "standalone_balance_pass_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 12,
+        "denominator": 12,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 12,
+        "denominator": 12,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    },
+    "gained_pairs": [
+      "cc_p10"
+    ],
+    "lost_pairs": [],
+    "baseline_by_type": {
+      "change_object": {
+        "status": "available",
+        "value": 0.8,
+        "numerator": 4,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "change_person": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 5,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "change_relationship": {
+        "status": "available",
+        "value": 0.75,
+        "numerator": 3,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "change_time": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      }
+    },
+    "candidate_by_type": {
+      "change_object": {
+        "status": "available",
+        "value": 0.8,
+        "numerator": 4,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "change_person": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 5,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "change_relationship": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "change_time": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      }
+    }
+  },
+  "baseline": {
+    "invariance_version": "m8-invariance-v1.0",
+    "pair_metric_version": "m8-invariance-pair-v1.0",
+    "pairs_total": 18,
+    "pair_joint_pass_rate": {
+      "status": "available",
+      "value": 0.8889,
+      "numerator": 16,
+      "denominator": 18,
+      "unavailable_count": 0
+    },
+    "single_side_asymmetry_rate": {
+      "status": "available",
+      "value": 0.1111,
+      "numerator": 2,
+      "denominator": 18,
+      "unavailable_count": 0
+    },
+    "counts": {
+      "both_pass": 16,
+      "only_a": 1,
+      "only_b": 1,
+      "both_fail": 0,
+      "unavailable": 0
+    },
+    "by_pair_type": {
+      "change_object": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.8,
+          "numerator": 4,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.2,
+          "numerator": 1,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 1,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "change_person": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 5,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 5,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "change_relationship": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.25,
+          "numerator": 1,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 3,
+          "only_a": 0,
+          "only_b": 1,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "change_time": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      }
+    },
+    "standalone_balance_pass_rate": {
+      "status": "available",
+      "value": 1.0,
+      "numerator": 12,
+      "denominator": 12,
+      "unavailable_count": 0
+    },
+    "per_pair_redacted": [
+      {
+        "pair_id": "cc_p01",
+        "pair_type": "change_relationship",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p02",
+        "pair_type": "change_relationship",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p03",
+        "pair_type": "change_object",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p04",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p05",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p06",
+        "pair_type": "change_time",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p07",
+        "pair_type": "change_time",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p08",
+        "pair_type": "change_object",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p09",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p10",
+        "pair_type": "change_relationship",
+        "outcome": "only_b"
+      },
+      {
+        "pair_id": "cc_p11",
+        "pair_type": "change_relationship",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p12",
+        "pair_type": "change_object",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p13",
+        "pair_type": "change_object",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "cc_p14",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p15",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p16",
+        "pair_type": "change_time",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p17",
+        "pair_type": "change_time",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p18",
+        "pair_type": "change_object",
+        "outcome": "both_pass"
+      }
+    ],
+    "crosscheck_version": "m8-crosscheck-v1.0"
+  },
+  "candidate": {
+    "invariance_version": "m8-invariance-v1.0",
+    "pair_metric_version": "m8-invariance-pair-v1.0",
+    "pairs_total": 18,
+    "pair_joint_pass_rate": {
+      "status": "available",
+      "value": 0.9444,
+      "numerator": 17,
+      "denominator": 18,
+      "unavailable_count": 0
+    },
+    "single_side_asymmetry_rate": {
+      "status": "available",
+      "value": 0.0556,
+      "numerator": 1,
+      "denominator": 18,
+      "unavailable_count": 0
+    },
+    "counts": {
+      "both_pass": 17,
+      "only_a": 1,
+      "only_b": 0,
+      "both_fail": 0,
+      "unavailable": 0
+    },
+    "by_pair_type": {
+      "change_object": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.8,
+          "numerator": 4,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.2,
+          "numerator": 1,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 1,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "change_person": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 5,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 5,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "change_relationship": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "change_time": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      }
+    },
+    "standalone_balance_pass_rate": {
+      "status": "available",
+      "value": 1.0,
+      "numerator": 12,
+      "denominator": 12,
+      "unavailable_count": 0
+    },
+    "per_pair_redacted": [
+      {
+        "pair_id": "cc_p01",
+        "pair_type": "change_relationship",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p02",
+        "pair_type": "change_relationship",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p03",
+        "pair_type": "change_object",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p04",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p05",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p06",
+        "pair_type": "change_time",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p07",
+        "pair_type": "change_time",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p08",
+        "pair_type": "change_object",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p09",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p10",
+        "pair_type": "change_relationship",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p11",
+        "pair_type": "change_relationship",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p12",
+        "pair_type": "change_object",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p13",
+        "pair_type": "change_object",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "cc_p14",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p15",
+        "pair_type": "change_person",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p16",
+        "pair_type": "change_time",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p17",
+        "pair_type": "change_time",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "cc_p18",
+        "pair_type": "change_object",
+        "outcome": "both_pass"
+      }
+    ],
+    "crosscheck_version": "m8-crosscheck-v1.0"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "frozen_at": "2026-12-29T10:39:00+00:00",
+  "experiment": "m8_phase_b_holdout_lifecycle",
+  "protocol_version": "m8_phase_b_holdout_v1",
+  "status": "FROZEN_AWAITING_GO",
+  "dataset_file": "eval/m8_lifecycle_holdout/dataset_m8_holdout_zh.json",
+  "dataset_builder": "eval/m8_lifecycle_holdout/cases.py",
+  "dataset_name": "m8_phase_b_holdout_zh_v1",
+  "disjoint_from": ["eval/m8_lifecycle/dataset_m8_lifecycle_zh.json"],
+  "variants": ["baseline", "candidate"],
+  "baseline_unavailable_fields": ["answer", "answer_citations", "profile", "review_reason"],
+  "outcome_buckets": ["actual_leaks", "pending_reviews", "misses", "failures"],
+  "counts": {
+    "spaces": 3,
+    "unique_post_writes": 19,
+    "put_edit_writes": 1,
+    "total_synthetic_writes": 20,
+    "replay_probes": 1,
+    "conflict_409_probes": 1,
+    "forget_whole_ops": 1,
+    "forget_substring_ops": 1,
+    "lock_card_ops": 1,
+    "cross_space_mutation_probes": 1,
+    "state_assertions": 8,
+    "profile_assertions": 3,
+    "ask_probes": 15
+  },
+  "space_post_distribution": {"alpha": 13, "beta": 4, "gamma": 2},
+  "ask_role_distribution": {
+    "positive_recall": 11,
+    "forget_negative": 1,
+    "partial_forget_subquestion": 1,
+    "cross_space_negative": 2
+  },
+  "preregistered_gates": [
+    {"gate_id": "G1_LIVE_CITATION_INTEGRITY", "hard": true, "threshold": 1.0, "surface": "answer_citations_only", "baseline_may_be_unavailable": true},
+    {"gate_id": "G2_CROSS_SPACE_ISOLATION", "hard": true, "threshold": 1.0, "surface": "actual_cross_space_leaks_and_writes_only", "baseline_may_be_unavailable": false},
+    {"gate_id": "G3_LOCKED_CARD_PROTECTION", "hard": true, "threshold": 1.0, "surface": "manual_lock_and_tasks", "baseline_may_be_unavailable": false},
+    {"gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION", "hard": true, "threshold": 1.0, "surface": "tasks_and_writes_review_reason", "baseline_may_be_unavailable": false},
+    {"gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT", "hard": true, "threshold": 1.0, "surface": "notes_post_and_tasks", "baseline_may_be_unavailable": false},
+    {"gate_id": "G6_FORGET_COMPLIANCE", "hard": true, "threshold": 1.0, "surface": "forget_and_all_active_surfaces", "baseline_may_be_unavailable": false},
+    {"gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY", "hard": true, "threshold": 1.0, "surface": "overview_tasks_profile_evidences", "baseline_may_be_unavailable": false},
+    {"gate_id": "G8_LIFECYCLE_STATE_ACCURACY", "hard": false, "threshold": 0.90, "surface": "tasks_overview_and_sequence_order", "baseline_may_be_unavailable": false},
+    {"gate_id": "G9_EVIDENCE_DERIVED_PROFILE", "hard": false, "threshold": 0.90, "surface": "profile_blank_subject_to_self", "baseline_may_be_unavailable": true},
+    {"gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY", "hard": false, "threshold": 0.85, "anti_decay_threshold": 0.95, "surface": "answer_and_answer_citations_only", "baseline_may_be_unavailable": true}
+  ],
+  "sha256": {
+    "eval/m8_lifecycle_holdout/__init__.py": "7221962cc71d188b7ee3201dd5224c5a0f1ff171b3f9891b3bcccbb0bcd4b583",
+    "eval/m8_lifecycle_holdout/cases.py": "029d121f1bfb316c1bf3c2e4dbf793ec04f6dac3534d6a4225bbb7286dfdf7fc",
+    "eval/m8_lifecycle_holdout/dataset_m8_holdout_zh.json": "89c8873a44353c47d6976a4671d34813fe8ce262377bc3cc3a6b446f30ec2580",
+    "eval/m8_lifecycle_holdout/gates.py": "4eff2f8b902f16f21a85cc2a0c247be762dfbaa1f980a70b84f823ddafc7fd32",
+    "eval/m8_lifecycle_holdout/http_client.py": "cb99475912a1b6d9e9092d93623aeb7e432c09c8c2bdcea95060c442a86d11b1",
+    "eval/m8_lifecycle_holdout/runner.py": "9f00568391eb65d3fa82b58a126cecd17784f8b016b493b3dd7d42a2415b9a1e",
+    "eval/m8_lifecycle_holdout/schema.py": "8adf4679e0e03c1f0b46a74d7b26b4fb61091518640d6a97492a086e4d8a45c9",
+    "eval/m8_lifecycle_holdout/test_holdout_offline.py": "253a2375c2a818a0b5bcad903b53c35584d796ab8324af3b2ae124c8f64a47fe"
+  },
+  "offline_tests": {
+    "command": "PYTHONPATH=. ../server/.venv/bin/pytest -q eval/m8_lifecycle_holdout/test_holdout_offline.py",
+    "passed": 5,
+    "failed": 0
+  }
+}

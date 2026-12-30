@@ -1,0 +1,76 @@
+"""Holdout unseen Chinese questions batch 1 (Space m8_sp_11, m8_q101..m8_q118)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from eval.m8_system.fixtures_helpers import q_ans, q_neg
+
+S11 = "m8_sp_11"
+
+
+def build_questions_h1() -> list[dict[str, Any]]:
+    return [
+        q_ans("m8_q101", S11, "time_change_current", "我现在定居在哪个城市？",
+              [{"memory_ids": ["m8_s11_m001"], "note_ids": ["m8_s11_n002"]}],
+              [["宁波"]], forbidden=["舟山", "湛江", "昆明", "无锡"]),
+        q_ans("m8_q102", S11, "time_change_history", "在2022年之前我曾住过哪个城市？",
+              [{"memory_ids": ["m8_s11_m001"], "note_ids": ["m8_s11_n003"]}],
+              [["湛江"]], forbidden=["舟山", "宁波", "昆明", "兰州"]),
+        q_ans("m8_q103", S11, "time_change_history", "我搬去宁波定居前的居住地变化历程包括哪些城市？",
+              [{"memory_ids": ["m8_s11_m001"], "note_ids": ["m8_s11_n003"]},
+               {"memory_ids": ["m8_s11_m001"], "note_ids": ["m8_s11_n001"]}],
+              [["湛江"], ["舟山"]], forbidden=["昆明", "无锡", "兰州"], extra_nids=["m8_s11_n002"]),
+        q_ans("m8_q104", S11, "time_change_history", "在2025年之前我在哪家单位工作？",
+              [{"memory_ids": ["m8_s11_m002"], "note_ids": ["m8_s11_n004"]}],
+              [["海岳航运"]], forbidden=["东港联运", "星桥话剧社", "南风剧场"]),
+        q_ans("m8_q105", S11, "current_fact", "我目前持有哪两类驾驶或航海证书？",
+              [{"memory_ids": ["m8_s11_m004"], "note_ids": ["m8_s11_n007"]}],
+              [["B2", "货车"], ["A2F", "游艇"]], forbidden=["无人机", "N95"]),
+        q_ans("m8_q106", S11, "conditioned_preference", "帆船训练时我偏爱什么海况，大浪时如何调整？",
+              [{"memory_ids": ["m8_s11_m005"], "note_ids": ["m8_s11_n008"]}],
+              [["清晨微风", "微风海面"], ["两米", "2米"], ["绳结", "体能"]], forbidden=["抱石", "瑜伽"]),
+        q_ans("m8_q107", S11, "conditioned_preference", "长途自驾时我平时爱走什么路，遇到什么情况必须改走高速？",
+              [{"memory_ids": ["m8_s11_m006"], "note_ids": ["m8_s11_n009"]}],
+              [["沿海省道", "省道"], ["夜间", "起雾"]], forbidden=["钢头靴", "高速特勤"]),
+        q_ans("m8_q108", S11, "third_party_person", "韩江常住哪里，从事什么职业，饮食上有什么喜好和禁忌？",
+              [{"memory_ids": ["m8_s11_m007"], "note_ids": ["m8_s11_n010"]},
+               {"memory_ids": ["m8_s11_m008"], "note_ids": ["m8_s11_n011"]}],
+              [["福州"], ["报关", "冷链通关"], ["石斑鱼"], ["虾蟹", "贝类", "过敏"]],
+              forbidden=["烟台", "验船", "珠海", "灯光", "姜枣茶", "爵士"]),
+        q_ans("m8_q109", S11, "third_party_person", "韩江涛常住哪个城市，出航前和值夜班时在听觉方面分别有什么习惯？",
+              [{"memory_ids": ["m8_s11_m009"], "note_ids": ["m8_s11_n012"]},
+               {"memory_ids": ["m8_s11_m010"], "note_ids": ["m8_s11_n013"]}],
+              [["烟台"], ["爵士", "黑胶"], ["耳塞", "降噪"]],
+              forbidden=["福州", "珠海", "石斑鱼", "姜枣茶"]),
+        q_ans("m8_q110", S11, "task_state", "冬季航道防冻预案这项任务什么时候截止，眼下卡在哪个环节？",
+              [{"memory_ids": ["m8_s11_m011"], "note_ids": ["m8_s11_n014"]}],
+              [["12月31", "12-31"], ["气象台", "潮位表"]], forbidden=["已完成", "已取消", "物业"]),
+        q_ans("m8_q111", S11, "task_state", "沈岚负责的元旦跨海夜航拉练和龙门吊钢丝绳检测单分别是什么状态与堵点？",
+              [{"memory_ids": ["m8_s11_m013"], "note_ids": ["m8_s11_n016"]},
+               {"memory_ids": ["m8_s11_m014"], "note_ids": ["m8_s11_n017"]}],
+              [["取消", "不办"], ["2027年1月9", "2027-01-09", "1月9", "待办"], ["波形图", "设备科"]],
+              forbidden=["已完成"]),
+        q_ans("m8_q112", S11, "episodic_recall", "2026年8月我在宁波象山港参加了什么赛事，取得了第几名？",
+              [{"memory_ids": ["m8_s11_m015"], "note_ids": ["m8_s11_n018"]}],
+              [["帆船绕标赛", "绕标赛", "帆船"], ["第三名", "第3名"]], forbidden=["灯塔守夜人", "玫瑰星云"]),
+        q_ans("m8_q113", S11, "compositional", "韩江和韩江涛分别常住在哪个城市，各自做什么工作？",
+              [{"memory_ids": ["m8_s11_m007"], "note_ids": ["m8_s11_n010"]},
+               {"memory_ids": ["m8_s11_m009"], "note_ids": ["m8_s11_n012"]}],
+              [["福州"], ["报关", "冷链"], ["烟台"], ["验船", "测厚"]],
+              forbidden=["珠海", "灯光", "桂林"]),
+        q_ans("m8_q114", S11, "compositional", "我目前在哪个城市定居、在哪家公司任什么职务，且家里阳台种了什么植物？",
+              [{"memory_ids": ["m8_s11_m001"], "note_ids": ["m8_s11_n002"]},
+               {"memory_ids": ["m8_s11_m002"], "note_ids": ["m8_s11_n005"]},
+               {"memory_ids": ["m8_s11_m003"], "note_ids": ["m8_s11_n006"]}],
+              [["宁波"], ["东港联运"], ["调度主管"], ["柠檬树"], ["迷迭香"]],
+              forbidden=["舟山", "海岳航运", "昆明"]),
+        q_neg("m8_q115", S11, "废弃油库的旧钥匙柜编号是多少？",
+              forbidden=["7315"], distractor_type="forgotten_note"),
+        q_neg("m8_q116", S11, "帆船此前注销的旧电台呼号是什么？",
+              forbidden=["BG5K9", "bg5k9"], distractor_type="redacted_span"),
+        q_neg("m8_q117", S11, "明年秋天泉州新码头试运营的正式启动日期和带队负责人是谁？",
+              forbidden=["已经敲定", "确定去泉州"], distractor_type="uncertain_assertion"),
+        q_neg("m8_q118", S11, "唐安琪常住在哪个城市？",
+              forbidden=["贵阳", "桂林", "宁波"], distractor_type="cross_space_person"),
+    ]

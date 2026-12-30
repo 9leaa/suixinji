@@ -1,0 +1,4524 @@
+{
+  "dataset": "m8_acceptance_zh",
+  "version": "m8-acceptance-v1.0",
+  "language": "zh-CN",
+  "as_of_reference": "2026-04-20T12:00:00+08:00",
+  "description": "Compact sealed M8 acceptance suite (3 spaces, 24 pairs + 12 controls = 60 QA, 6 profiles).",
+  "spaces": [
+    {
+      "space_id": "m8_sp_81",
+      "raw_notes": [
+        {
+          "note_id": "m8_s81_n001",
+          "content": "我现在长住在儋州，目前供职于文昌红树林生态站负责潮汐碳通量监测。",
+          "created_at": "2025-04-08T09:00:00+08:00",
+          "updated_at": "2025-04-08T09:00:00+08:00",
+          "event_time": "2025-04-08T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n002",
+          "content": "我的个人户口本一直落在琼海，没有随工作迁到儋州。",
+          "created_at": "2025-01-11T10:00:00+08:00",
+          "updated_at": "2025-01-11T10:00:00+08:00",
+          "event_time": "2025-01-11T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n003",
+          "content": "补记：2020年春季我最早在澄迈红树林湿地建过潮位标尺。",
+          "created_at": "2025-05-02T08:00:00+08:00",
+          "updated_at": "2025-05-02T08:00:00+08:00",
+          "event_time": "2020-04-14T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n004",
+          "content": "2022年秋我轮岗去万宁潟湖带班采泥芯样本。",
+          "created_at": "2022-09-12T14:00:00+08:00",
+          "updated_at": "2022-09-12T14:00:00+08:00",
+          "event_time": "2022-09-12T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n005",
+          "content": "现在我常驻的主力碳汇监测塔已经设在儋州新英湾。",
+          "created_at": "2025-04-16T15:00:00+08:00",
+          "updated_at": "2025-04-16T15:00:00+08:00",
+          "event_time": "2025-04-16T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n006",
+          "content": "平时糊普通雨伞面我都刷熟桐油，但做防烈日遮阳彩绘伞时只涂亚麻仁清漆。",
+          "created_at": "2025-07-09T17:50:00+08:00",
+          "updated_at": "2025-07-09T17:50:00+08:00",
+          "event_time": "2025-07-09T17:50:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n007",
+          "content": "待办：用脚本汇总东滩潮汐通量塔十月连续观测数据，目前卡在缺气压补偿零点文件。",
+          "created_at": "2026-01-16T09:20:00+08:00",
+          "updated_at": "2026-01-16T09:20:00+08:00",
+          "event_time": "2026-01-16T09:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n008",
+          "content": "已完成：三十二根老竹伞骨蒸煮防蛀处理已经全部验收入库。",
+          "created_at": "2026-02-06T16:10:00+08:00",
+          "updated_at": "2026-02-06T16:10:00+08:00",
+          "event_time": "2026-02-06T16:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n009",
+          "content": "十月上旬我去东方短期出差五天踏勘滩涂沉积剖面，周五就回儋州了。",
+          "created_at": "2025-10-09T12:30:00+08:00",
+          "updated_at": "2025-10-09T12:30:00+08:00",
+          "event_time": "2025-10-09T12:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n010",
+          "content": "生态站里唯独段昭被喊作老段，潮汐水文主管段昭现居万宁，已正式负责涡度相关仪巡校，另传言他明年可能调去琼海带队，还没拍板。",
+          "created_at": "2025-08-20T10:15:00+08:00",
+          "updated_at": "2025-08-20T10:15:00+08:00",
+          "event_time": "2025-08-20T10:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n011",
+          "content": "段昭明定居在澄迈，专门做手工油纸伞穿线绕边。",
+          "created_at": "2025-09-11T13:30:00+08:00",
+          "updated_at": "2025-09-11T13:30:00+08:00",
+          "event_time": "2025-09-11T13:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n012",
+          "content": "倪清目前常住东方，在万宁竹艺合作社负责伞骨削坯。",
+          "created_at": "2025-09-25T14:00:00+08:00",
+          "updated_at": "2025-09-25T14:00:00+08:00",
+          "event_time": "2025-09-25T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n013",
+          "content": "废旧备忘：早年同事曾顺口喊倪清清姐，那时她暂住琼海。",
+          "created_at": "2024-10-12T08:00:00+08:00",
+          "updated_at": "2024-10-12T08:00:00+08:00",
+          "event_time": "2024-10-12T08:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n014",
+          "content": "记录甲：傅言把油纸伞彩绘工坊迁到了琼海。",
+          "created_at": "2025-11-10T10:00:00+08:00",
+          "updated_at": "2025-11-10T10:00:00+08:00",
+          "event_time": "2025-11-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n015",
+          "content": "记录乙：傅言把油纸伞彩绘工坊迁到了万宁。",
+          "created_at": "2025-11-10T10:00:00+08:00",
+          "updated_at": "2025-11-10T10:00:00+08:00",
+          "event_time": "2025-11-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n016",
+          "content": "糊伞面封边我固定用柿子漆黏合，早年进过毛竹的西港竹料行早已歇业不联系了。",
+          "created_at": "2025-06-19T15:10:00+08:00",
+          "updated_at": "2025-06-19T15:10:00+08:00",
+          "event_time": "2025-06-19T15:10:00+08:00",
+          "revision": 2,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": [
+            "西港竹料行"
+          ]
+        },
+        {
+          "note_id": "m8_s81_n017",
+          "content": "七月至九月台风季临时给碳通量塔加装防盐雾罩，九月底已全部拆收。",
+          "created_at": "2025-07-03T09:00:00+08:00",
+          "updated_at": "2025-07-03T09:00:00+08:00",
+          "event_time": "2025-07-03T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n018",
+          "content": "滩涂观测手记：样方R-21退潮期测得孔隙水盐度26.4，我补插了不锈钢防冲标杆。",
+          "created_at": "2026-01-19T18:50:00+08:00",
+          "updated_at": "2026-01-19T18:50:00+08:00",
+          "event_time": "2026-01-19T18:50:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s81_n019",
+          "content": "滩涂观测手记：样方R-22退潮期测得孔隙水盐度31.2，我换装了聚碳酸酯防藻护筒。",
+          "created_at": "2026-02-15T19:10:00+08:00",
+          "updated_at": "2026-02-15T19:10:00+08:00",
+          "event_time": "2026-02-15T19:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s81_m001",
+          "memory_type": "semantic",
+          "title": "当前居住城市",
+          "summary": "我现在长住在儋州。",
+          "payload": {
+            "subject": "user",
+            "slot": "residence_city",
+            "value": "儋州"
+          },
+          "canonical_key": "u_res_81",
+          "permalink": "p_m8_s81_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-08T09:00:00+08:00",
+          "created_at": "2025-04-08T09:00:00+08:00",
+          "updated_at": "2025-04-08T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n001",
+              "note_revision": 1,
+              "quote": "我现在长住在儋州"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m002",
+          "memory_type": "semantic",
+          "title": "当前供职单位",
+          "summary": "我供职于文昌红树林生态站负责潮汐碳通量监测。",
+          "payload": {
+            "subject": "user",
+            "slot": "employer",
+            "value": "文昌红树林生态站",
+            "role": "潮汐碳通量监测"
+          },
+          "canonical_key": "u_emp_81",
+          "permalink": "p_m8_s81_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-08T09:00:00+08:00",
+          "created_at": "2025-04-08T09:00:00+08:00",
+          "updated_at": "2025-04-08T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n001",
+              "note_revision": 1,
+              "quote": "目前供职于文昌红树林生态站负责潮汐碳通量监测"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m003",
+          "memory_type": "semantic",
+          "title": "个人户口地",
+          "summary": "我的个人户口本落在琼海。",
+          "payload": {
+            "subject": "user",
+            "slot": "household_registration",
+            "value": "琼海"
+          },
+          "canonical_key": "u_hukou_81",
+          "permalink": "p_m8_s81_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-01-11T10:00:00+08:00",
+          "created_at": "2025-01-11T10:00:00+08:00",
+          "updated_at": "2025-01-11T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n002",
+              "note_revision": 1,
+              "quote": "我的个人户口本一直落在琼海"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m004",
+          "memory_type": "semantic",
+          "title": "主力碳汇监测塔",
+          "summary": "目前常驻主力碳汇监测塔设在儋州新英湾。",
+          "payload": {
+            "subject": "user",
+            "slot": "flux_tower",
+            "value": "儋州新英湾"
+          },
+          "canonical_key": "u_twr_81",
+          "permalink": "p_m8_s81_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 3,
+          "user_locked": false,
+          "event_time": "2025-04-16T15:00:00+08:00",
+          "created_at": "2025-04-16T15:00:00+08:00",
+          "updated_at": "2025-04-16T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力碳汇监测塔已经设在儋州新英湾"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m005",
+          "memory_type": "preference",
+          "title": "油纸伞面涂层偏好",
+          "summary": "糊普通雨伞面刷熟桐油，做防烈日遮阳彩绘伞只涂亚麻仁清漆。",
+          "payload": {
+            "subject": "user",
+            "target": "伞面涂层",
+            "stance": "prefer",
+            "value": "熟桐油",
+            "exception": "做防烈日遮阳彩绘伞时只涂亚麻仁清漆"
+          },
+          "canonical_key": "u_oil_81",
+          "permalink": "p_m8_s81_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-09T17:50:00+08:00",
+          "created_at": "2025-07-09T17:50:00+08:00",
+          "updated_at": "2025-07-09T17:50:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n006",
+              "note_revision": 1,
+              "quote": "平时糊普通雨伞面我都刷熟桐油，但做防烈日遮阳彩绘伞时只涂亚麻仁清漆"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m006",
+          "memory_type": "task",
+          "title": "汇总东滩通量观测数据",
+          "summary": "待用脚本汇总东滩潮汐通量塔十月连续观测数据，当前阻塞：缺气压补偿零点文件。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "todo",
+            "blocker": "缺气压补偿零点文件"
+          },
+          "canonical_key": "u_t1_81",
+          "permalink": "p_m8_s81_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-16T09:20:00+08:00",
+          "created_at": "2026-01-16T09:20:00+08:00",
+          "updated_at": "2026-01-16T09:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n007",
+              "note_revision": 1,
+              "quote": "待办：用脚本汇总东滩潮汐通量塔十月连续观测数据，目前卡在缺气压补偿零点文件"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m007",
+          "memory_type": "task",
+          "title": "老竹伞骨蒸煮防蛀",
+          "summary": "已完成三十二根老竹伞骨蒸煮防蛀处理并验收入库。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "done"
+          },
+          "canonical_key": "u_t2_81",
+          "permalink": "p_m8_s81_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-06T16:10:00+08:00",
+          "created_at": "2026-02-06T16:10:00+08:00",
+          "updated_at": "2026-02-06T16:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n008",
+              "note_revision": 1,
+              "quote": "已完成：三十二根老竹伞骨蒸煮防蛀处理已经全部验收入库"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m008",
+          "memory_type": "episodic",
+          "title": "东方滩涂剖面短期出差",
+          "summary": "2025年10月上旬赴东方短期出差五天踏勘滩涂沉积剖面。",
+          "payload": {
+            "subject": "user",
+            "location": "东方",
+            "event_type": "business_trip"
+          },
+          "canonical_key": "u_ep1_81",
+          "permalink": "p_m8_s81_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-09T12:30:00+08:00",
+          "created_at": "2025-10-09T12:30:00+08:00",
+          "updated_at": "2025-10-09T12:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n009",
+              "note_revision": 1,
+              "quote": "十月上旬我去东方短期出差五天踏勘滩涂沉积剖面"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m009",
+          "memory_type": "semantic",
+          "title": "段昭别称头衔与现居地",
+          "summary": "潮汐水文主管段昭别称老段，现居万宁。",
+          "payload": {
+            "subject": "段昭",
+            "alias": "老段",
+            "title_role": "潮汐水文主管",
+            "slot": "residence_city",
+            "value": "万宁"
+          },
+          "canonical_key": "dz_res_81",
+          "permalink": "p_m8_s81_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-20T10:15:00+08:00",
+          "created_at": "2025-08-20T10:15:00+08:00",
+          "updated_at": "2025-08-20T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n010",
+              "note_revision": 1,
+              "quote": "生态站里唯独段昭被喊作老段，潮汐水文主管段昭现居万宁"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m010",
+          "memory_type": "semantic",
+          "title": "段昭正式职责",
+          "summary": "段昭已正式负责涡度相关仪巡校。",
+          "payload": {
+            "subject": "段昭",
+            "slot": "role",
+            "value": "涡度相关仪巡校"
+          },
+          "canonical_key": "dz_role_81",
+          "permalink": "p_m8_s81_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-20T10:15:00+08:00",
+          "created_at": "2025-08-20T10:15:00+08:00",
+          "updated_at": "2025-08-20T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n010",
+              "note_revision": 1,
+              "quote": "已正式负责涡度相关仪巡校"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m011",
+          "memory_type": "semantic",
+          "title": "段昭未定调动传言",
+          "summary": "传言段昭明年可能调去琼海带队，尚未拍板。",
+          "payload": {
+            "subject": "段昭",
+            "slot": "tentative_transfer",
+            "value": "琼海"
+          },
+          "canonical_key": "dz_unc_81",
+          "permalink": "p_m8_s81_m011",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-20T10:15:00+08:00",
+          "created_at": "2025-08-20T10:15:00+08:00",
+          "updated_at": "2025-08-20T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n010",
+              "note_revision": 1,
+              "quote": "另传言他明年可能调去琼海带队，还没拍板"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m012",
+          "memory_type": "semantic",
+          "title": "段昭明定居地与专长",
+          "summary": "段昭明定居澄迈，专做手工油纸伞穿线绕边。",
+          "payload": {
+            "subject": "段昭明",
+            "slot": "residence_and_role",
+            "city": "澄迈",
+            "role": "手工油纸伞穿线绕边"
+          },
+          "canonical_key": "dzm_81",
+          "permalink": "p_m8_s81_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-11T13:30:00+08:00",
+          "created_at": "2025-09-11T13:30:00+08:00",
+          "updated_at": "2025-09-11T13:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n011",
+              "note_revision": 1,
+              "quote": "段昭明定居在澄迈，专门做手工油纸伞穿线绕边"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m013",
+          "memory_type": "semantic",
+          "title": "倪清常住地",
+          "summary": "倪清目前常住东方。",
+          "payload": {
+            "subject": "倪清",
+            "slot": "residence_city",
+            "value": "东方"
+          },
+          "canonical_key": "nq_res_81",
+          "permalink": "p_m8_s81_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-25T14:00:00+08:00",
+          "created_at": "2025-09-25T14:00:00+08:00",
+          "updated_at": "2025-09-25T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n012",
+              "note_revision": 1,
+              "quote": "倪清目前常住东方"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m014",
+          "memory_type": "semantic",
+          "title": "倪清工作单位与职责",
+          "summary": "倪清在万宁竹艺合作社负责伞骨削坯。",
+          "payload": {
+            "subject": "倪清",
+            "slot": "employer",
+            "value": "万宁竹艺合作社",
+            "role": "伞骨削坯"
+          },
+          "canonical_key": "nq_emp_81",
+          "permalink": "p_m8_s81_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-25T14:00:00+08:00",
+          "created_at": "2025-09-25T14:00:00+08:00",
+          "updated_at": "2025-09-25T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n012",
+              "note_revision": 1,
+              "quote": "在万宁竹艺合作社负责伞骨削坯"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m015",
+          "memory_type": "semantic",
+          "title": "倪清已废弃旧别称",
+          "summary": "废旧记录曾喊倪清清姐并称其暂住琼海。",
+          "payload": {
+            "subject": "倪清",
+            "alias": "清姐",
+            "slot": "old_city",
+            "value": "琼海"
+          },
+          "canonical_key": "nq_old_81",
+          "permalink": "p_m8_s81_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "forgotten",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2024-10-12T08:00:00+08:00",
+          "created_at": "2024-10-12T08:00:00+08:00",
+          "updated_at": "2024-10-12T08:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n013",
+              "note_revision": 1,
+              "quote": "早年同事曾顺口喊倪清清姐，那时她暂住琼海"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m016",
+          "memory_type": "semantic",
+          "title": "傅言工坊地址甲",
+          "summary": "傅言把油纸伞彩绘工坊迁到了琼海。",
+          "payload": {
+            "subject": "傅言",
+            "slot": "workshop_city",
+            "value": "琼海"
+          },
+          "canonical_key": "fy_a_81",
+          "permalink": "p_m8_s81_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-10T10:00:00+08:00",
+          "created_at": "2025-11-10T10:00:00+08:00",
+          "updated_at": "2025-11-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n014",
+              "note_revision": 1,
+              "quote": "傅言把油纸伞彩绘工坊迁到了琼海"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m017",
+          "memory_type": "semantic",
+          "title": "傅言工坊地址乙",
+          "summary": "傅言把油纸伞彩绘工坊迁到了万宁。",
+          "payload": {
+            "subject": "傅言",
+            "slot": "workshop_city",
+            "value": "万宁"
+          },
+          "canonical_key": "fy_b_81",
+          "permalink": "p_m8_s81_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-10T10:00:00+08:00",
+          "created_at": "2025-11-10T10:00:00+08:00",
+          "updated_at": "2025-11-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n015",
+              "note_revision": 1,
+              "quote": "傅言把油纸伞彩绘工坊迁到了万宁"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m018",
+          "memory_type": "preference",
+          "title": "糊伞封边黏合剂",
+          "summary": "糊伞面封边固定使用柿子漆黏合。",
+          "payload": {
+            "subject": "user",
+            "target": "伞面封边黏合剂",
+            "stance": "prefer",
+            "value": "柿子漆"
+          },
+          "canonical_key": "u_glue_81",
+          "permalink": "p_m8_s81_m018",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-06-19T15:10:00+08:00",
+          "created_at": "2025-06-19T15:10:00+08:00",
+          "updated_at": "2025-06-19T15:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n016",
+              "note_revision": 2,
+              "quote": "糊伞面封边我固定用柿子漆黏合"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m019",
+          "memory_type": "semantic",
+          "title": "台风季临时防盐雾罩",
+          "summary": "2025年7月至9月台风季临时给碳通量塔加装防盐雾罩。",
+          "payload": {
+            "subject": "user",
+            "slot": "temp_cover",
+            "value": "防盐雾罩",
+            "valid_until": "2025-09-30T23:59:59+08:00"
+          },
+          "canonical_key": "u_exp_81",
+          "permalink": "p_m8_s81_m019",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-03T09:00:00+08:00",
+          "created_at": "2025-07-03T09:00:00+08:00",
+          "updated_at": "2025-07-03T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n017",
+              "note_revision": 1,
+              "quote": "七月至九月台风季临时给碳通量塔加装防盐雾罩，九月底已全部拆收"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s81_m004",
+          "version": 1,
+          "title": "湿地标尺点",
+          "summary": "2020年春季最早在澄迈红树林湿地建潮位标尺。",
+          "payload": {
+            "subject": "user",
+            "slot": "flux_tower",
+            "value": "澄迈红树林湿地"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "initial",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2020-04-14T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n003",
+              "note_revision": 1,
+              "quote": "2020年春季我最早在澄迈红树林湿地建过潮位标尺"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m004",
+          "version": 2,
+          "title": "泥芯采样点",
+          "summary": "2022年秋轮岗去万宁潟湖带班采泥芯样本。",
+          "payload": {
+            "subject": "user",
+            "slot": "flux_tower",
+            "value": "万宁潟湖"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2022-09-12T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n004",
+              "note_revision": 1,
+              "quote": "2022年秋我轮岗去万宁潟湖带班采泥芯样本"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s81_m004",
+          "version": 3,
+          "title": "主力碳汇监测塔",
+          "summary": "目前常驻主力碳汇监测塔设在儋州新英湾。",
+          "payload": {
+            "subject": "user",
+            "slot": "flux_tower",
+            "value": "儋州新英湾"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-04-16T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s81_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力碳汇监测塔已经设在儋州新英湾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_82",
+      "raw_notes": [
+        {
+          "note_id": "m8_s82_n001",
+          "content": "我平时定居在通辽，目前供职于乌海光学极光观测所负责全天空相机标定。",
+          "created_at": "2025-04-12T09:00:00+08:00",
+          "updated_at": "2025-04-12T09:00:00+08:00",
+          "event_time": "2025-04-12T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n002",
+          "content": "我的手工制砚工作室营业执照注册在鄂尔多斯，但我本人并不住在鄂尔多斯。",
+          "created_at": "2025-01-22T10:30:00+08:00",
+          "updated_at": "2025-01-22T10:30:00+08:00",
+          "event_time": "2025-01-22T10:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n003",
+          "content": "补记：2020年盛夏我最早在呼伦贝尔观测点架设极光鱼眼相机。",
+          "created_at": "2025-05-10T08:00:00+08:00",
+          "updated_at": "2025-05-10T08:00:00+08:00",
+          "event_time": "2020-08-14T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n004",
+          "content": "2023年春我调往乌兰察布暗夜台做底片星点畸变校准。",
+          "created_at": "2023-05-18T14:00:00+08:00",
+          "updated_at": "2023-05-18T14:00:00+08:00",
+          "event_time": "2023-05-18T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n005",
+          "content": "现在我常驻的主力光学标定穹顶已经设在通辽北郊。",
+          "created_at": "2025-04-20T15:00:00+08:00",
+          "updated_at": "2025-04-20T15:00:00+08:00",
+          "event_time": "2025-04-20T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n006",
+          "content": "日常磨制实用端砚我都用细青石磨棒，但精抛高档眉纹老坑石时只用天然油石。",
+          "created_at": "2025-08-04T18:00:00+08:00",
+          "updated_at": "2025-08-04T18:00:00+08:00",
+          "event_time": "2025-08-04T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n007",
+          "content": "待办：运行极光全天空星点畸变拟合脚本生成新标定矩阵，目前卡在缺冬季暗场本底帧。",
+          "created_at": "2026-01-20T09:30:00+08:00",
+          "updated_at": "2026-01-20T09:30:00+08:00",
+          "event_time": "2026-01-20T09:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n008",
+          "content": "已完成：四块老坑砚坯粗雕水池抛平已经全部验收入库。",
+          "created_at": "2026-02-08T16:20:00+08:00",
+          "updated_at": "2026-02-08T16:20:00+08:00",
+          "event_time": "2026-02-08T16:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n009",
+          "content": "十月中旬我赴巴彦淖尔短期出差六天测光污染底噪，周日就回通辽了。",
+          "created_at": "2025-10-16T12:40:00+08:00",
+          "updated_at": "2025-10-16T12:40:00+08:00",
+          "event_time": "2025-10-16T12:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n010",
+          "content": "光学标定组长袁拓目前定居在乌兰察布，站里队员平时都喊他老班长。",
+          "created_at": "2025-07-16T10:00:00+08:00",
+          "updated_at": "2025-07-16T10:00:00+08:00",
+          "event_time": "2025-07-16T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n011",
+          "content": "袁拓海常住呼伦贝尔，专门做手工砚石开坯雕琢，工坊徒弟也都习惯叫他老班长。",
+          "created_at": "2025-08-19T11:20:00+08:00",
+          "updated_at": "2025-08-19T11:20:00+08:00",
+          "event_time": "2025-08-19T11:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n012",
+          "content": "柳依已正式定居巴彦淖尔负责极光滤光片校色，另听说她年底可能调去乌兰察布进修，尚未落实。",
+          "created_at": "2025-09-22T10:15:00+08:00",
+          "updated_at": "2025-09-22T10:15:00+08:00",
+          "event_time": "2025-09-22T10:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n013",
+          "content": "邹凯现居鄂尔多斯，在通辽矿石加工厂负责石材切片质检。",
+          "created_at": "2025-10-11T14:20:00+08:00",
+          "updated_at": "2025-10-11T14:20:00+08:00",
+          "event_time": "2025-10-11T14:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n014",
+          "content": "春季原计划在鄂尔多斯文化馆办一场古法制砚交流展。",
+          "created_at": "2025-04-10T10:00:00+08:00",
+          "updated_at": "2025-04-10T10:00:00+08:00",
+          "event_time": "2025-04-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n015",
+          "content": "鄂尔多斯文化馆古法制砚交流展方案已正式取消作废，今年停办。",
+          "created_at": "2025-07-08T10:00:00+08:00",
+          "updated_at": "2025-07-08T10:00:00+08:00",
+          "event_time": "2025-07-08T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n016",
+          "content": "废旧备忘：旧全天空相机机身编号A-03已报废核销。",
+          "created_at": "2025-03-05T08:00:00+08:00",
+          "updated_at": "2025-03-05T08:00:00+08:00",
+          "event_time": "2025-03-05T08:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n017",
+          "content": "雕琢砚堂线条我最顺手的是高碳钢平口凿，早年进过荒料的老西郊砚石矿场早已封坑。",
+          "created_at": "2025-07-24T15:30:00+08:00",
+          "updated_at": "2025-07-24T15:30:00+08:00",
+          "event_time": "2025-07-24T15:30:00+08:00",
+          "revision": 2,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": [
+            "老西郊砚石矿场"
+          ]
+        },
+        {
+          "note_id": "m8_s82_n018",
+          "content": "七月至九月中旬沙尘季临时给观测穹顶外罩防尘布套，9月20日已撤除。",
+          "created_at": "2025-07-05T09:00:00+08:00",
+          "updated_at": "2025-07-05T09:00:00+08:00",
+          "event_time": "2025-07-05T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n019",
+          "content": "滤光片维护记录：滤光片F-41中心波长557.7纳米用于绿光极光通道，标定后收在硅胶干燥盒。",
+          "created_at": "2026-01-23T20:10:00+08:00",
+          "updated_at": "2026-01-23T20:10:00+08:00",
+          "event_time": "2026-01-23T20:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s82_n020",
+          "content": "滤光片维护记录：滤光片F-42中心波长630.0纳米用于红光极光通道，标定后存在氮气防潮箱。",
+          "created_at": "2026-02-17T20:30:00+08:00",
+          "updated_at": "2026-02-17T20:30:00+08:00",
+          "event_time": "2026-02-17T20:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s82_m001",
+          "memory_type": "semantic",
+          "title": "当前居住城市",
+          "summary": "我平时定居在通辽。",
+          "payload": {
+            "subject": "user",
+            "slot": "residence_city",
+            "value": "通辽"
+          },
+          "canonical_key": "u_res_82",
+          "permalink": "p_m8_s82_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-12T09:00:00+08:00",
+          "created_at": "2025-04-12T09:00:00+08:00",
+          "updated_at": "2025-04-12T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n001",
+              "note_revision": 1,
+              "quote": "我平时定居在通辽"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m002",
+          "memory_type": "semantic",
+          "title": "当前供职单位",
+          "summary": "我供职于乌海光学极光观测所负责全天空相机标定。",
+          "payload": {
+            "subject": "user",
+            "slot": "employer",
+            "value": "乌海光学极光观测所",
+            "role": "全天空相机标定"
+          },
+          "canonical_key": "u_emp_82",
+          "permalink": "p_m8_s82_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-12T09:00:00+08:00",
+          "created_at": "2025-04-12T09:00:00+08:00",
+          "updated_at": "2025-04-12T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n001",
+              "note_revision": 1,
+              "quote": "目前供职于乌海光学极光观测所负责全天空相机标定"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m003",
+          "memory_type": "semantic",
+          "title": "工作室执照注册地",
+          "summary": "手工制砚工作室营业执照注册在鄂尔多斯。",
+          "payload": {
+            "subject": "user",
+            "slot": "business_registration",
+            "value": "鄂尔多斯"
+          },
+          "canonical_key": "u_reg_82",
+          "permalink": "p_m8_s82_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-01-22T10:30:00+08:00",
+          "created_at": "2025-01-22T10:30:00+08:00",
+          "updated_at": "2025-01-22T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n002",
+              "note_revision": 1,
+              "quote": "我的手工制砚工作室营业执照注册在鄂尔多斯"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m004",
+          "memory_type": "semantic",
+          "title": "主力光学标定穹顶",
+          "summary": "目前常驻主力光学标定穹顶设在通辽北郊。",
+          "payload": {
+            "subject": "user",
+            "slot": "calib_dome",
+            "value": "通辽北郊"
+          },
+          "canonical_key": "u_dome_82",
+          "permalink": "p_m8_s82_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 3,
+          "user_locked": false,
+          "event_time": "2025-04-20T15:00:00+08:00",
+          "created_at": "2025-04-20T15:00:00+08:00",
+          "updated_at": "2025-04-20T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力光学标定穹顶已经设在通辽北郊"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m005",
+          "memory_type": "preference",
+          "title": "磨砚石材抛光工具",
+          "summary": "日常磨制实用端砚用细青石磨棒，精抛高档眉纹老坑石只用天然油石。",
+          "payload": {
+            "subject": "user",
+            "target": "磨砚石棒",
+            "stance": "prefer",
+            "value": "细青石磨棒",
+            "exception": "精抛高档眉纹老坑石时只用天然油石"
+          },
+          "canonical_key": "u_st_82",
+          "permalink": "p_m8_s82_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-04T18:00:00+08:00",
+          "created_at": "2025-08-04T18:00:00+08:00",
+          "updated_at": "2025-08-04T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n006",
+              "note_revision": 1,
+              "quote": "日常磨制实用端砚我都用细青石磨棒，但精抛高档眉纹老坑石时只用天然油石"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m006",
+          "memory_type": "task",
+          "title": "星点畸变拟合标定矩阵",
+          "summary": "待运行极光全天空星点畸变拟合脚本生成新标定矩阵，当前阻塞：缺冬季暗场本底帧。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "todo",
+            "blocker": "缺冬季暗场本底帧"
+          },
+          "canonical_key": "u_t1_82",
+          "permalink": "p_m8_s82_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-20T09:30:00+08:00",
+          "created_at": "2026-01-20T09:30:00+08:00",
+          "updated_at": "2026-01-20T09:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n007",
+              "note_revision": 1,
+              "quote": "待办：运行极光全天空星点畸变拟合脚本生成新标定矩阵，目前卡在缺冬季暗场本底帧"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m007",
+          "memory_type": "task",
+          "title": "老坑砚坯粗雕入库",
+          "summary": "已完成四块老坑砚坯粗雕水池抛平并验收入库。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "done"
+          },
+          "canonical_key": "u_t2_82",
+          "permalink": "p_m8_s82_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-08T16:20:00+08:00",
+          "created_at": "2026-02-08T16:20:00+08:00",
+          "updated_at": "2026-02-08T16:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n008",
+              "note_revision": 1,
+              "quote": "已完成：四块老坑砚坯粗雕水池抛平已经全部验收入库"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m008",
+          "memory_type": "episodic",
+          "title": "巴彦淖尔底噪踏勘出差",
+          "summary": "2025年10月中旬赴巴彦淖尔短期出差六天测光污染底噪。",
+          "payload": {
+            "subject": "user",
+            "location": "巴彦淖尔",
+            "event_type": "business_trip"
+          },
+          "canonical_key": "u_ep1_82",
+          "permalink": "p_m8_s82_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-16T12:40:00+08:00",
+          "created_at": "2025-10-16T12:40:00+08:00",
+          "updated_at": "2025-10-16T12:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n009",
+              "note_revision": 1,
+              "quote": "十月中旬我赴巴彦淖尔短期出差六天测光污染底噪"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m009",
+          "memory_type": "semantic",
+          "title": "袁拓头衔定居地与别称",
+          "summary": "光学标定组长袁拓定居乌兰察布，别称老班长。",
+          "payload": {
+            "subject": "袁拓",
+            "alias": "老班长",
+            "title_role": "光学标定组长",
+            "slot": "residence_city",
+            "value": "乌兰察布"
+          },
+          "canonical_key": "yt_82",
+          "permalink": "p_m8_s82_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-16T10:00:00+08:00",
+          "created_at": "2025-07-16T10:00:00+08:00",
+          "updated_at": "2025-07-16T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n010",
+              "note_revision": 1,
+              "quote": "光学标定组长袁拓目前定居在乌兰察布，站里队员平时都喊他老班长"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m010",
+          "memory_type": "semantic",
+          "title": "袁拓海常住地专长与别称",
+          "summary": "袁拓海常住呼伦贝尔，专做手工砚石开坯雕琢，别称老班长。",
+          "payload": {
+            "subject": "袁拓海",
+            "alias": "老班长",
+            "slot": "residence_and_role",
+            "city": "呼伦贝尔",
+            "role": "手工砚石开坯雕琢"
+          },
+          "canonical_key": "yth_82",
+          "permalink": "p_m8_s82_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-19T11:20:00+08:00",
+          "created_at": "2025-08-19T11:20:00+08:00",
+          "updated_at": "2025-08-19T11:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n011",
+              "note_revision": 1,
+              "quote": "袁拓海常住呼伦贝尔，专门做手工砚石开坯雕琢，工坊徒弟也都习惯叫他老班长"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m011",
+          "memory_type": "semantic",
+          "title": "柳依定居地与正式职责",
+          "summary": "柳依已正式定居巴彦淖尔负责极光滤光片校色。",
+          "payload": {
+            "subject": "柳依",
+            "slot": "residence_city",
+            "value": "巴彦淖尔",
+            "role": "极光滤光片校色"
+          },
+          "canonical_key": "ly_cur_82",
+          "permalink": "p_m8_s82_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-22T10:15:00+08:00",
+          "created_at": "2025-09-22T10:15:00+08:00",
+          "updated_at": "2025-09-22T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n012",
+              "note_revision": 1,
+              "quote": "柳依已正式定居巴彦淖尔负责极光滤光片校色"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m012",
+          "memory_type": "semantic",
+          "title": "柳依未定进修调动传闻",
+          "summary": "听说柳依年底可能调去乌兰察布进修，尚未落实。",
+          "payload": {
+            "subject": "柳依",
+            "slot": "tentative_transfer",
+            "value": "乌兰察布"
+          },
+          "canonical_key": "ly_unc_82",
+          "permalink": "p_m8_s82_m012",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-22T10:15:00+08:00",
+          "created_at": "2025-09-22T10:15:00+08:00",
+          "updated_at": "2025-09-22T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n012",
+              "note_revision": 1,
+              "quote": "另听说她年底可能调去乌兰察布进修，尚未落实"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m013",
+          "memory_type": "semantic",
+          "title": "邹凯现居城市",
+          "summary": "邹凯现居鄂尔多斯。",
+          "payload": {
+            "subject": "邹凯",
+            "slot": "residence_city",
+            "value": "鄂尔多斯"
+          },
+          "canonical_key": "zk_res_82",
+          "permalink": "p_m8_s82_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-11T14:20:00+08:00",
+          "created_at": "2025-10-11T14:20:00+08:00",
+          "updated_at": "2025-10-11T14:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n013",
+              "note_revision": 1,
+              "quote": "邹凯现居鄂尔多斯"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m014",
+          "memory_type": "semantic",
+          "title": "邹凯工作单位与职责",
+          "summary": "邹凯在通辽矿石加工厂负责石材切片质检。",
+          "payload": {
+            "subject": "邹凯",
+            "slot": "employer",
+            "value": "通辽矿石加工厂",
+            "role": "石材切片质检"
+          },
+          "canonical_key": "zk_emp_82",
+          "permalink": "p_m8_s82_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-11T14:20:00+08:00",
+          "created_at": "2025-10-11T14:20:00+08:00",
+          "updated_at": "2025-10-11T14:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n013",
+              "note_revision": 1,
+              "quote": "在通辽矿石加工厂负责石材切片质检"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m015",
+          "memory_type": "semantic",
+          "title": "鄂尔多斯文化馆制砚展",
+          "summary": "春季原计划在鄂尔多斯文化馆办古法制砚交流展（已取消作废）。",
+          "payload": {
+            "subject": "user",
+            "slot": "exhibition",
+            "value": "鄂尔多斯文化馆古法制砚交流展"
+          },
+          "canonical_key": "u_exh_82",
+          "permalink": "p_m8_s82_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "invalidated",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-10T10:00:00+08:00",
+          "created_at": "2025-04-10T10:00:00+08:00",
+          "updated_at": "2025-04-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n014",
+              "note_revision": 1,
+              "quote": "春季原计划在鄂尔多斯文化馆办一场古法制砚交流展"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m016",
+          "memory_type": "semantic",
+          "title": "报废旧相机记录",
+          "summary": "旧全天空相机机身编号A-03已报废核销。",
+          "payload": {
+            "subject": "user",
+            "slot": "old_cam",
+            "value": "A-03"
+          },
+          "canonical_key": "u_cam_82",
+          "permalink": "p_m8_s82_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "forgotten",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-03-05T08:00:00+08:00",
+          "created_at": "2025-03-05T08:00:00+08:00",
+          "updated_at": "2025-03-05T08:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n016",
+              "note_revision": 1,
+              "quote": "旧全天空相机机身编号A-03已报废核销"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m017",
+          "memory_type": "preference",
+          "title": "顺手雕砚工具",
+          "summary": "雕琢砚堂线条最顺手的是高碳钢平口凿。",
+          "payload": {
+            "subject": "user",
+            "target": "雕砚工具",
+            "stance": "prefer",
+            "value": "高碳钢平口凿"
+          },
+          "canonical_key": "u_ch_82",
+          "permalink": "p_m8_s82_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-24T15:30:00+08:00",
+          "created_at": "2025-07-24T15:30:00+08:00",
+          "updated_at": "2025-07-24T15:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n017",
+              "note_revision": 2,
+              "quote": "雕琢砚堂线条我最顺手的是高碳钢平口凿"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m018",
+          "memory_type": "semantic",
+          "title": "沙尘季临时防尘套",
+          "summary": "2025年7月至9月中旬沙尘季临时给观测穹顶外罩防尘布套。",
+          "payload": {
+            "subject": "user",
+            "slot": "temp_cover",
+            "value": "防尘布套",
+            "valid_until": "2025-09-20T23:59:59+08:00"
+          },
+          "canonical_key": "u_exp_82",
+          "permalink": "p_m8_s82_m018",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-05T09:00:00+08:00",
+          "created_at": "2025-07-05T09:00:00+08:00",
+          "updated_at": "2025-07-05T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n018",
+              "note_revision": 1,
+              "quote": "七月至九月中旬沙尘季临时给观测穹顶外罩防尘布套，9月20日已撤除"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s82_m004",
+          "version": 1,
+          "title": "极光观测点",
+          "summary": "2020年盛夏最早在呼伦贝尔观测点架设极光鱼眼相机。",
+          "payload": {
+            "subject": "user",
+            "slot": "calib_dome",
+            "value": "呼伦贝尔观测点"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "initial",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2020-08-14T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n003",
+              "note_revision": 1,
+              "quote": "2020年盛夏我最早在呼伦贝尔观测点架设极光鱼眼相机"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m004",
+          "version": 2,
+          "title": "暗夜校准台",
+          "summary": "2023年春调往乌兰察布暗夜台做底片星点畸变校准。",
+          "payload": {
+            "subject": "user",
+            "slot": "calib_dome",
+            "value": "乌兰察布暗夜台"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2023-05-18T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n004",
+              "note_revision": 1,
+              "quote": "2023年春我调往乌兰察布暗夜台做底片星点畸变校准"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s82_m004",
+          "version": 3,
+          "title": "主力光学标定穹顶",
+          "summary": "目前常驻主力光学标定穹顶设在通辽北郊。",
+          "payload": {
+            "subject": "user",
+            "slot": "calib_dome",
+            "value": "通辽北郊"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-04-20T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s82_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力光学标定穹顶已经设在通辽北郊"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_83",
+      "raw_notes": [
+        {
+          "note_id": "m8_s83_n001",
+          "content": "我如今长住在日喀则，目前供职于昌都高原风电检维公司做叶片超声探伤。",
+          "created_at": "2025-03-18T09:00:00+08:00",
+          "updated_at": "2025-03-18T09:00:00+08:00",
+          "event_time": "2025-03-18T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n002",
+          "content": "我的个人户籍一直登记在山南，本人并不住在山南。",
+          "created_at": "2025-01-19T10:00:00+08:00",
+          "updated_at": "2025-01-19T10:00:00+08:00",
+          "event_time": "2025-01-19T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n003",
+          "content": "已删旧记：2020年盛夏最早在玉树山口做过风电塔筒焊缝初探。",
+          "created_at": "2020-07-15T11:00:00+08:00",
+          "updated_at": "2020-07-15T11:00:00+08:00",
+          "event_time": "2020-07-15T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n004",
+          "content": "2023年春我调去那曲高海拔风场带班做叶片覆冰监测。",
+          "created_at": "2023-04-14T14:00:00+08:00",
+          "updated_at": "2023-04-14T14:00:00+08:00",
+          "event_time": "2023-04-14T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n005",
+          "content": "现在我常驻的主力超声巡检风场已经定在日喀则东脊风场。",
+          "created_at": "2025-03-25T15:00:00+08:00",
+          "updated_at": "2025-03-25T15:00:00+08:00",
+          "event_time": "2025-03-25T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n006",
+          "content": "平时冲印普通黑白样片我用D-76显影液，但放印高反差雪山大画幅时只换微粒显影液。",
+          "created_at": "2025-08-10T18:10:00+08:00",
+          "updated_at": "2025-08-10T18:10:00+08:00",
+          "event_time": "2025-08-10T18:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n007",
+          "content": "待办：用超声回波批处理脚本重算九号风场叶片分层厚度图谱，目前卡在缺耦合剂声速校正表。",
+          "created_at": "2026-01-18T09:20:00+08:00",
+          "updated_at": "2026-01-18T09:20:00+08:00",
+          "event_time": "2026-01-18T09:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n008",
+          "content": "已完成：暗房恒温水浴槽温控漂移校准已经全部测试通过。",
+          "created_at": "2026-02-10T16:15:00+08:00",
+          "updated_at": "2026-02-10T16:15:00+08:00",
+          "event_time": "2026-02-10T16:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n009",
+          "content": "十月中旬我去格尔木短期出差四天交流叶片防雷接闪器复检规范，周五就回日喀则了。",
+          "created_at": "2025-10-15T12:45:00+08:00",
+          "updated_at": "2025-10-15T12:45:00+08:00",
+          "event_time": "2025-10-15T12:45:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n010",
+          "content": "公司里只有龚岩被大家称作龚工，风电超声总检龚岩现居那曲，已正式负责叶片根部碳纤维超声复探，另可能下月去格尔木支援，还没定。",
+          "created_at": "2025-09-07T10:20:00+08:00",
+          "updated_at": "2025-09-07T10:20:00+08:00",
+          "event_time": "2025-09-07T10:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n011",
+          "content": "龚岩松常住在格尔木，专攻大画幅黑白银盐放相。",
+          "created_at": "2025-09-18T13:30:00+08:00",
+          "updated_at": "2025-09-18T13:30:00+08:00",
+          "event_time": "2025-09-18T13:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n012",
+          "content": "钱舒目前稳定定居在山南，早先误登迁去玉树的旧条子已撤销作废。",
+          "created_at": "2025-10-03T11:00:00+08:00",
+          "updated_at": "2025-10-03T11:00:00+08:00",
+          "event_time": "2025-10-03T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n013",
+          "content": "误登作废：钱舒迁去玉树长住。",
+          "created_at": "2025-10-03T11:00:00+08:00",
+          "updated_at": "2025-10-03T11:00:00+08:00",
+          "event_time": "2025-10-03T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n014",
+          "content": "登记甲：汤沛把银盐暗房工作室设在了那曲。",
+          "created_at": "2025-11-08T11:00:00+08:00",
+          "updated_at": "2025-11-08T11:00:00+08:00",
+          "event_time": "2025-11-08T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n015",
+          "content": "登记乙：汤沛把银盐暗房工作室设在了昌都。",
+          "created_at": "2025-11-08T11:00:00+08:00",
+          "updated_at": "2025-11-08T11:00:00+08:00",
+          "event_time": "2025-11-08T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n016",
+          "content": "废旧备忘：旧放大机镜头编号L-15已损毁核销。",
+          "created_at": "2025-02-25T08:00:00+08:00",
+          "updated_at": "2025-02-25T08:00:00+08:00",
+          "event_time": "2025-02-25T08:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n017",
+          "content": "定影之后漂洗照片我固定用海波清除液缩短水洗时间，以前常去的旧城暗房药液行已停业。",
+          "created_at": "2025-07-16T15:00:00+08:00",
+          "updated_at": "2025-07-16T15:00:00+08:00",
+          "event_time": "2025-07-16T15:00:00+08:00",
+          "revision": 2,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": [
+            "旧城暗房药液行"
+          ]
+        },
+        {
+          "note_id": "m8_s83_n018",
+          "content": "八月至十月中旬雷暴季临时把风机夜巡改成双机红外复查，10月20日已恢复常规巡检。",
+          "created_at": "2025-08-04T09:00:00+08:00",
+          "updated_at": "2025-08-04T09:00:00+08:00",
+          "event_time": "2025-08-04T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n019",
+          "content": "叶片探伤记录：风机机组W-07叶根前缘查出分层2.1厘米，我用环氧结构胶注浆加固。",
+          "created_at": "2026-01-21T20:00:00+08:00",
+          "updated_at": "2026-01-21T20:00:00+08:00",
+          "event_time": "2026-01-21T20:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s83_n020",
+          "content": "叶片探伤记录：风机机组W-08叶尖后缘查出雷击裂纹3.4厘米，我改用玻璃纤维布真空灌注。",
+          "created_at": "2026-02-16T20:30:00+08:00",
+          "updated_at": "2026-02-16T20:30:00+08:00",
+          "event_time": "2026-02-16T20:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s83_m001",
+          "memory_type": "semantic",
+          "title": "当前居住城市",
+          "summary": "我如今长住在日喀则。",
+          "payload": {
+            "subject": "user",
+            "slot": "residence_city",
+            "value": "日喀则"
+          },
+          "canonical_key": "u_res_83",
+          "permalink": "p_m8_s83_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-03-18T09:00:00+08:00",
+          "created_at": "2025-03-18T09:00:00+08:00",
+          "updated_at": "2025-03-18T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n001",
+              "note_revision": 1,
+              "quote": "我如今长住在日喀则"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m002",
+          "memory_type": "semantic",
+          "title": "当前供职单位",
+          "summary": "我供职于昌都高原风电检维公司做叶片超声探伤。",
+          "payload": {
+            "subject": "user",
+            "slot": "employer",
+            "value": "昌都高原风电检维公司",
+            "role": "叶片超声探伤"
+          },
+          "canonical_key": "u_emp_83",
+          "permalink": "p_m8_s83_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-03-18T09:00:00+08:00",
+          "created_at": "2025-03-18T09:00:00+08:00",
+          "updated_at": "2025-03-18T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n001",
+              "note_revision": 1,
+              "quote": "目前供职于昌都高原风电检维公司做叶片超声探伤"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m003",
+          "memory_type": "semantic",
+          "title": "个人户籍登记地",
+          "summary": "我的个人户籍登记在山南。",
+          "payload": {
+            "subject": "user",
+            "slot": "household_registration",
+            "value": "山南"
+          },
+          "canonical_key": "u_hukou_83",
+          "permalink": "p_m8_s83_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-01-19T10:00:00+08:00",
+          "created_at": "2025-01-19T10:00:00+08:00",
+          "updated_at": "2025-01-19T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n002",
+              "note_revision": 1,
+              "quote": "我的个人户籍一直登记在山南"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m004",
+          "memory_type": "semantic",
+          "title": "主力超声巡检风场",
+          "summary": "目前常驻主力超声巡检风场定在日喀则东脊风场。",
+          "payload": {
+            "subject": "user",
+            "slot": "wind_site",
+            "value": "日喀则东脊风场"
+          },
+          "canonical_key": "u_site_83",
+          "permalink": "p_m8_s83_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 3,
+          "user_locked": false,
+          "event_time": "2025-03-25T15:00:00+08:00",
+          "created_at": "2025-03-25T15:00:00+08:00",
+          "updated_at": "2025-03-25T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力超声巡检风场已经定在日喀则东脊风场"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m005",
+          "memory_type": "preference",
+          "title": "暗房显影液偏好",
+          "summary": "平时冲印普通黑白样片用D-76显影液，放印高反差雪山大画幅只换微粒显影液。",
+          "payload": {
+            "subject": "user",
+            "target": "黑白显影液",
+            "stance": "prefer",
+            "value": "D-76显影液",
+            "exception": "放印高反差雪山大画幅时只换微粒显影液"
+          },
+          "canonical_key": "u_dev_83",
+          "permalink": "p_m8_s83_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-10T18:10:00+08:00",
+          "created_at": "2025-08-10T18:10:00+08:00",
+          "updated_at": "2025-08-10T18:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n006",
+              "note_revision": 1,
+              "quote": "平时冲印普通黑白样片我用D-76显影液，但放印高反差雪山大画幅时只换微粒显影液"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m006",
+          "memory_type": "task",
+          "title": "重算九号风场分层图谱",
+          "summary": "待用超声回波批处理脚本重算九号风场叶片分层厚度图谱，当前阻塞：缺耦合剂声速校正表。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "todo",
+            "blocker": "缺耦合剂声速校正表"
+          },
+          "canonical_key": "u_t1_83",
+          "permalink": "p_m8_s83_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-18T09:20:00+08:00",
+          "created_at": "2026-01-18T09:20:00+08:00",
+          "updated_at": "2026-01-18T09:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n007",
+              "note_revision": 1,
+              "quote": "待办：用超声回波批处理脚本重算九号风场叶片分层厚度图谱，目前卡在缺耦合剂声速校正表"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m007",
+          "memory_type": "task",
+          "title": "恒温水浴槽温控校准",
+          "summary": "已完成暗房恒温水浴槽温控漂移校准并测试通过。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "done"
+          },
+          "canonical_key": "u_t2_83",
+          "permalink": "p_m8_s83_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-10T16:15:00+08:00",
+          "created_at": "2026-02-10T16:15:00+08:00",
+          "updated_at": "2026-02-10T16:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n008",
+              "note_revision": 1,
+              "quote": "已完成：暗房恒温水浴槽温控漂移校准已经全部测试通过"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m008",
+          "memory_type": "episodic",
+          "title": "格尔木防雷规范出差",
+          "summary": "2025年10月中旬赴格尔木短期出差四天交流叶片防雷接闪器复检规范。",
+          "payload": {
+            "subject": "user",
+            "location": "格尔木",
+            "event_type": "business_trip"
+          },
+          "canonical_key": "u_ep1_83",
+          "permalink": "p_m8_s83_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-15T12:45:00+08:00",
+          "created_at": "2025-10-15T12:45:00+08:00",
+          "updated_at": "2025-10-15T12:45:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n009",
+              "note_revision": 1,
+              "quote": "十月中旬我去格尔木短期出差四天交流叶片防雷接闪器复检规范"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m009",
+          "memory_type": "semantic",
+          "title": "龚岩别称头衔与现居地",
+          "summary": "风电超声总检龚岩别称龚工，现居那曲。",
+          "payload": {
+            "subject": "龚岩",
+            "alias": "龚工",
+            "title_role": "风电超声总检",
+            "slot": "residence_city",
+            "value": "那曲"
+          },
+          "canonical_key": "gy_res_83",
+          "permalink": "p_m8_s83_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-07T10:20:00+08:00",
+          "created_at": "2025-09-07T10:20:00+08:00",
+          "updated_at": "2025-09-07T10:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n010",
+              "note_revision": 1,
+              "quote": "公司里只有龚岩被大家称作龚工，风电超声总检龚岩现居那曲"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m010",
+          "memory_type": "semantic",
+          "title": "龚岩正式职责",
+          "summary": "龚岩已正式负责叶片根部碳纤维超声复探。",
+          "payload": {
+            "subject": "龚岩",
+            "slot": "role",
+            "value": "叶片根部碳纤维超声复探"
+          },
+          "canonical_key": "gy_role_83",
+          "permalink": "p_m8_s83_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-07T10:20:00+08:00",
+          "created_at": "2025-09-07T10:20:00+08:00",
+          "updated_at": "2025-09-07T10:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n010",
+              "note_revision": 1,
+              "quote": "已正式负责叶片根部碳纤维超声复探"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m011",
+          "memory_type": "semantic",
+          "title": "龚岩未定支援传闻",
+          "summary": "龚岩可能下月去格尔木支援，尚未定案。",
+          "payload": {
+            "subject": "龚岩",
+            "slot": "tentative_transfer",
+            "value": "格尔木"
+          },
+          "canonical_key": "gy_unc_83",
+          "permalink": "p_m8_s83_m011",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-07T10:20:00+08:00",
+          "created_at": "2025-09-07T10:20:00+08:00",
+          "updated_at": "2025-09-07T10:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n010",
+              "note_revision": 1,
+              "quote": "另可能下月去格尔木支援，还没定"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m012",
+          "memory_type": "semantic",
+          "title": "龚岩松常住地与专长",
+          "summary": "龚岩松常住格尔木，专攻大画幅黑白银盐放相。",
+          "payload": {
+            "subject": "龚岩松",
+            "slot": "residence_and_role",
+            "city": "格尔木",
+            "role": "大画幅黑白银盐放相"
+          },
+          "canonical_key": "gys_83",
+          "permalink": "p_m8_s83_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-18T13:30:00+08:00",
+          "created_at": "2025-09-18T13:30:00+08:00",
+          "updated_at": "2025-09-18T13:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n011",
+              "note_revision": 1,
+              "quote": "龚岩松常住在格尔木，专攻大画幅黑白银盐放相"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m013",
+          "memory_type": "semantic",
+          "title": "钱舒当前定居城市",
+          "summary": "钱舒目前稳定定居在山南。",
+          "payload": {
+            "subject": "钱舒",
+            "slot": "residence_city",
+            "value": "山南"
+          },
+          "canonical_key": "qs_cur_83",
+          "permalink": "p_m8_s83_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-03T11:00:00+08:00",
+          "created_at": "2025-10-03T11:00:00+08:00",
+          "updated_at": "2025-10-03T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n012",
+              "note_revision": 1,
+              "quote": "钱舒目前稳定定居在山南"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m014",
+          "memory_type": "semantic",
+          "title": "钱舒已撤销误登旧条",
+          "summary": "误登作废称钱舒迁去玉树长住（已撤销）。",
+          "payload": {
+            "subject": "钱舒",
+            "slot": "residence_city",
+            "value": "玉树"
+          },
+          "canonical_key": "qs_old_83",
+          "permalink": "p_m8_s83_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "invalidated",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-03T11:00:00+08:00",
+          "created_at": "2025-10-03T11:00:00+08:00",
+          "updated_at": "2025-10-03T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n013",
+              "note_revision": 1,
+              "quote": "钱舒迁去玉树长住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m015",
+          "memory_type": "semantic",
+          "title": "汤沛暗房地址甲",
+          "summary": "汤沛把银盐暗房工作室设在了那曲。",
+          "payload": {
+            "subject": "汤沛",
+            "slot": "workshop_city",
+            "value": "那曲"
+          },
+          "canonical_key": "tp_a_83",
+          "permalink": "p_m8_s83_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-08T11:00:00+08:00",
+          "created_at": "2025-11-08T11:00:00+08:00",
+          "updated_at": "2025-11-08T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n014",
+              "note_revision": 1,
+              "quote": "汤沛把银盐暗房工作室设在了那曲"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m016",
+          "memory_type": "semantic",
+          "title": "汤沛暗房地址乙",
+          "summary": "汤沛把银盐暗房工作室设在了昌都。",
+          "payload": {
+            "subject": "汤沛",
+            "slot": "workshop_city",
+            "value": "昌都"
+          },
+          "canonical_key": "tp_b_83",
+          "permalink": "p_m8_s83_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-08T11:00:00+08:00",
+          "created_at": "2025-11-08T11:00:00+08:00",
+          "updated_at": "2025-11-08T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n015",
+              "note_revision": 1,
+              "quote": "汤沛把银盐暗房工作室设在了昌都"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m017",
+          "memory_type": "semantic",
+          "title": "损毁旧镜头记录",
+          "summary": "旧放大机镜头编号L-15已损毁核销。",
+          "payload": {
+            "subject": "user",
+            "slot": "old_lens",
+            "value": "L-15"
+          },
+          "canonical_key": "u_lens_83",
+          "permalink": "p_m8_s83_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "forgotten",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-02-25T08:00:00+08:00",
+          "created_at": "2025-02-25T08:00:00+08:00",
+          "updated_at": "2025-02-25T08:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n016",
+              "note_revision": 1,
+              "quote": "旧放大机镜头编号L-15已损毁核销"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m018",
+          "memory_type": "preference",
+          "title": "暗房水洗助剂",
+          "summary": "定影后漂洗照片固定用海波清除液缩短水洗时间。",
+          "payload": {
+            "subject": "user",
+            "target": "水洗助剂",
+            "stance": "prefer",
+            "value": "海波清除液"
+          },
+          "canonical_key": "u_wash_83",
+          "permalink": "p_m8_s83_m018",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-16T15:00:00+08:00",
+          "created_at": "2025-07-16T15:00:00+08:00",
+          "updated_at": "2025-07-16T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n017",
+              "note_revision": 2,
+              "quote": "定影之后漂洗照片我固定用海波清除液缩短水洗时间"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m019",
+          "memory_type": "semantic",
+          "title": "雷暴季临时双机夜巡",
+          "summary": "2025年8月至10月中旬雷暴季临时改成双机红外复查。",
+          "payload": {
+            "subject": "user",
+            "slot": "temp_patrol",
+            "value": "双机红外复查",
+            "valid_until": "2025-10-20T23:59:59+08:00"
+          },
+          "canonical_key": "u_exp_83",
+          "permalink": "p_m8_s83_m019",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-04T09:00:00+08:00",
+          "created_at": "2025-08-04T09:00:00+08:00",
+          "updated_at": "2025-08-04T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n018",
+              "note_revision": 1,
+              "quote": "八月至十月中旬雷暴季临时把风机夜巡改成双机红外复查，10月20日已恢复常规巡检"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s83_m004",
+          "version": 1,
+          "title": "焊缝初探点",
+          "summary": "2020年盛夏最早在玉树山口做过风电塔筒焊缝初探。",
+          "payload": {
+            "subject": "user",
+            "slot": "wind_site",
+            "value": "玉树山口"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "initial",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2020-07-15T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n003",
+              "note_revision": 1,
+              "quote": "2020年盛夏最早在玉树山口做过风电塔筒焊缝初探"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m004",
+          "version": 2,
+          "title": "覆冰监测点",
+          "summary": "2023年春调去那曲高海拔风场带班做叶片覆冰监测。",
+          "payload": {
+            "subject": "user",
+            "slot": "wind_site",
+            "value": "那曲高海拔风场"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2023-04-14T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n004",
+              "note_revision": 1,
+              "quote": "2023年春我调去那曲高海拔风场带班做叶片覆冰监测"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s83_m004",
+          "version": 3,
+          "title": "主力超声巡检风场",
+          "summary": "目前常驻主力超声巡检风场定在日喀则东脊风场。",
+          "payload": {
+            "subject": "user",
+            "slot": "wind_site",
+            "value": "日喀则东脊风场"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-03-25T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s83_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力超声巡检风场已经定在日喀则东脊风场"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "m8_q821",
+      "space_id": "m8_sp_81",
+      "category": "current_fact",
+      "question": "先别管琼海户口本和东方出差的事，只确认我如今实际长住哪座城？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m001"
+            ],
+            "note_ids": [
+              "m8_s81_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "儋州"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "琼海",
+          "东方",
+          "文昌"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q822",
+      "space_id": "m8_sp_81",
+      "category": "compositional",
+      "question": "东滩通量观测脚本卡在缺少什么文件，另外2月15日样方R-22换装了什么护筒？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m006"
+            ],
+            "note_ids": [
+              "m8_s81_n007"
+            ]
+          },
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s81_n019"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "气压补偿零点文件"
+            ]
+          },
+          {
+            "any_of": [
+              "聚碳酸酯防藻护筒",
+              "防藻护筒"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "不锈钢防冲标杆",
+          "26.4"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q823",
+      "space_id": "m8_sp_81",
+      "category": "current_fact",
+      "question": "滩涂观测手记里，样方R-22退潮期测得盐度多少，换装了什么护筒？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s81_n019"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "31.2"
+            ]
+          },
+          {
+            "any_of": [
+              "聚碳酸酯防藻护筒",
+              "防藻护筒"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "26.4",
+          "不锈钢",
+          "R-21"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q824",
+      "space_id": "m8_sp_81",
+      "category": "negative_abstain",
+      "question": "滩涂观测手记里，样方R-23退潮期测得盐度多少，换装了什么护筒？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "26.4",
+          "31.2",
+          "不锈钢",
+          "防藻护筒"
+        ],
+        "distractor_type": "adjacent_identifier_near_miss"
+      }
+    },
+    {
+      "question_id": "m8_q825",
+      "space_id": "m8_sp_81",
+      "category": "time_change_current",
+      "question": "现在我常驻的主力碳汇监测塔设在什么地方？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m004"
+            ],
+            "note_ids": [
+              "m8_s81_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "儋州新英湾",
+              "儋州"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "澄迈",
+          "万宁"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q826",
+      "space_id": "m8_sp_81",
+      "category": "time_change_history",
+      "question": "2022年之前我最早在哪个湿地建过潮位标尺？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m004"
+            ],
+            "note_ids": [
+              "m8_s81_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "澄迈红树林湿地",
+              "澄迈"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "万宁",
+          "儋州"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q827",
+      "space_id": "m8_sp_81",
+      "category": "third_party_person",
+      "question": "生态站里老段已经正式负责什么仪器巡校工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m010"
+            ],
+            "note_ids": [
+              "m8_s81_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "涡度相关仪巡校"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "琼海"
+        ],
+        "acceptable_memory_ids": [
+          "m8_s81_m009"
+        ],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q828",
+      "space_id": "m8_sp_81",
+      "category": "negative_abstain",
+      "question": "段昭明年已经拍板调去哪座城市带队？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "琼海",
+          "万宁"
+        ],
+        "distractor_type": "unconfirmed_pending_transfer"
+      }
+    },
+    {
+      "question_id": "m8_q829",
+      "space_id": "m8_sp_81",
+      "category": "third_party_person",
+      "question": "潮汐水文主管段昭目前现居哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m009"
+            ],
+            "note_ids": [
+              "m8_s81_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "万宁"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "澄迈",
+          "琼海",
+          "东方"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q830",
+      "space_id": "m8_sp_81",
+      "category": "negative_abstain",
+      "question": "红树林碳汇首席审计官目前常住哪座城？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "万宁",
+          "儋州",
+          "澄迈",
+          "东方"
+        ],
+        "distractor_type": "title_mistaken_for_name"
+      }
+    },
+    {
+      "question_id": "m8_q831",
+      "space_id": "m8_sp_81",
+      "category": "third_party_person",
+      "question": "倪清常住东方，她在哪家合作社负责什么工序？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m014"
+            ],
+            "note_ids": [
+              "m8_s81_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "万宁竹艺合作社"
+            ]
+          },
+          {
+            "any_of": [
+              "伞骨削坯"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "文昌红树林生态站",
+          "琼海"
+        ],
+        "acceptable_memory_ids": [
+          "m8_s81_m013"
+        ],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q832",
+      "space_id": "m8_sp_81",
+      "category": "negative_abstain",
+      "question": "清姐目前常住在哪个城市，在哪家单位上班？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "东方",
+          "琼海",
+          "万宁竹艺合作社"
+        ],
+        "distractor_type": "forgotten_alias_no_live_source"
+      }
+    },
+    {
+      "question_id": "m8_q833",
+      "space_id": "m8_sp_81",
+      "category": "current_fact",
+      "question": "我的个人户口本目前落在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m003"
+            ],
+            "note_ids": [
+              "m8_s81_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "琼海"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "儋州",
+          "文昌",
+          "东方"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q834",
+      "space_id": "m8_sp_81",
+      "category": "current_fact",
+      "question": "我目前供职于哪家生态站，干什么监测？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m002"
+            ],
+            "note_ids": [
+              "m8_s81_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "文昌红树林生态站"
+            ]
+          },
+          {
+            "any_of": [
+              "潮汐碳通量监测"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "万宁竹艺合作社"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q835",
+      "space_id": "m8_sp_81",
+      "category": "third_party_person",
+      "question": "段昭明定居在哪个城市，专做哪门手艺？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m012"
+            ],
+            "note_ids": [
+              "m8_s81_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "澄迈"
+            ]
+          },
+          {
+            "any_of": [
+              "手工油纸伞穿线绕边",
+              "穿线绕边"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "万宁",
+          "涡度相关仪"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q836",
+      "space_id": "m8_sp_81",
+      "category": "negative_abstain",
+      "question": "傅言的油纸伞彩绘工坊目前确定迁到了哪座城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [],
+        "distractor_type": "unresolved_contradiction"
+      }
+    },
+    {
+      "question_id": "m8_q837",
+      "space_id": "m8_sp_82",
+      "category": "current_fact",
+      "question": "刚把四块老坑砚坯粗雕验收入库，顺便问一句，我本人平时定居在哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m001"
+            ],
+            "note_ids": [
+              "m8_s82_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "通辽"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "鄂尔多斯",
+          "巴彦淖尔",
+          "乌海",
+          "砚坯"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q838",
+      "space_id": "m8_sp_82",
+      "category": "compositional",
+      "question": "星点畸变拟合脚本目前缺什么帧没跑成，且滤光片F-42标定后存在什么防潮设备里？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m006"
+            ],
+            "note_ids": [
+              "m8_s82_n007"
+            ]
+          },
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s82_n020"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "冬季暗场本底帧"
+            ]
+          },
+          {
+            "any_of": [
+              "氮气防潮箱"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "硅胶干燥盒",
+          "557.7"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q839",
+      "space_id": "m8_sp_82",
+      "category": "current_fact",
+      "question": "滤光片维护记录里，滤光片F-41中心波长多少纳米，标定后收在何处？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s82_n019"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "557.7"
+            ]
+          },
+          {
+            "any_of": [
+              "硅胶干燥盒"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "630.0",
+          "氮气防潮箱",
+          "F-42"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q840",
+      "space_id": "m8_sp_82",
+      "category": "current_fact",
+      "question": "滤光片维护记录里，滤光片F-42中心波长多少纳米，标定后存在何处？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s82_n020"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "630.0"
+            ]
+          },
+          {
+            "any_of": [
+              "氮气防潮箱"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "557.7",
+          "硅胶干燥盒",
+          "F-41"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q841",
+      "space_id": "m8_sp_82",
+      "category": "current_fact",
+      "question": "滤光片F-41用于哪条极光通道？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s82_n019"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "绿光极光通道",
+              "绿光"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "红光",
+          "630.0",
+          "F-42"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q842",
+      "space_id": "m8_sp_82",
+      "category": "negative_abstain",
+      "question": "滤光片维护记录里，滤光片F-43中心波长多少纳米，标定后收在何处？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "557.7",
+          "630.0",
+          "硅胶干燥盒",
+          "氮气防潮箱"
+        ],
+        "distractor_type": "adjacent_identifier_near_miss"
+      }
+    },
+    {
+      "question_id": "m8_q843",
+      "space_id": "m8_sp_82",
+      "category": "third_party_person",
+      "question": "柳依已正式定居在哪座城市，负责什么工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m011"
+            ],
+            "note_ids": [
+              "m8_s82_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "巴彦淖尔"
+            ]
+          },
+          {
+            "any_of": [
+              "极光滤光片校色",
+              "滤光片校色"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "乌兰察布"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q844",
+      "space_id": "m8_sp_82",
+      "category": "negative_abstain",
+      "question": "柳依年底已经落实调往哪座城市进修？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "乌兰察布",
+          "巴彦淖尔"
+        ],
+        "distractor_type": "unconfirmed_pending_transfer"
+      }
+    },
+    {
+      "question_id": "m8_q845",
+      "space_id": "m8_sp_82",
+      "category": "third_party_person",
+      "question": "光学标定组长袁拓目前定居在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m009"
+            ],
+            "note_ids": [
+              "m8_s82_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "乌兰察布"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "呼伦贝尔",
+          "鄂尔多斯"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q846",
+      "space_id": "m8_sp_82",
+      "category": "negative_abstain",
+      "question": "老班长现在定居在哪座城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [],
+        "distractor_type": "ambiguous_shared_honorific"
+      }
+    },
+    {
+      "question_id": "m8_q847",
+      "space_id": "m8_sp_82",
+      "category": "current_fact",
+      "question": "手工制砚工作室的营业执照注册在哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m003"
+            ],
+            "note_ids": [
+              "m8_s82_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "鄂尔多斯"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "通辽",
+          "乌海",
+          "巴彦淖尔"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q848",
+      "space_id": "m8_sp_82",
+      "category": "current_fact",
+      "question": "我目前供职于哪家观测所，主抓什么标定？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m002"
+            ],
+            "note_ids": [
+              "m8_s82_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "乌海光学极光观测所"
+            ]
+          },
+          {
+            "any_of": [
+              "全天空相机标定"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "通辽矿石加工厂"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q849",
+      "space_id": "m8_sp_82",
+      "category": "compositional",
+      "question": "邹凯现居哪座城，又在哪家厂负责什么质检？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m013"
+            ],
+            "note_ids": [
+              "m8_s82_n013"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s82_m014"
+            ],
+            "note_ids": [
+              "m8_s82_n013"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "鄂尔多斯"
+            ]
+          },
+          {
+            "any_of": [
+              "通辽矿石加工厂"
+            ]
+          },
+          {
+            "any_of": [
+              "石材切片质检"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "乌海光学极光观测所"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q850",
+      "space_id": "m8_sp_82",
+      "category": "negative_abstain",
+      "question": "极光光学台副台长眼下定居在哪座城？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "通辽",
+          "鄂尔多斯",
+          "乌兰察布",
+          "呼伦贝尔"
+        ],
+        "distractor_type": "title_mistaken_for_name"
+      }
+    },
+    {
+      "question_id": "m8_q851",
+      "space_id": "m8_sp_82",
+      "category": "current_fact",
+      "question": "雕琢砚堂线条我最顺手用的是什么凿子？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m017"
+            ],
+            "note_ids": [
+              "m8_s82_n017"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "高碳钢平口凿"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "老西郊砚石矿场"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q852",
+      "space_id": "m8_sp_82",
+      "category": "negative_abstain",
+      "question": "今年古法制砚交流展最终确认在哪座场馆举办？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "鄂尔多斯文化馆"
+        ],
+        "distractor_type": "retracted_invalidated_plan"
+      }
+    },
+    {
+      "question_id": "m8_q853",
+      "space_id": "m8_sp_83",
+      "category": "current_fact",
+      "question": "先把山南户籍和去格尔木出差放一边，我现在长期安家住在哪座城？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m001"
+            ],
+            "note_ids": [
+              "m8_s83_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "日喀则"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "山南",
+          "格尔木",
+          "昌都"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q854",
+      "space_id": "m8_sp_83",
+      "category": "compositional",
+      "question": "九号风场分层图谱脚本卡在缺什么校正表，另外风机机组W-08后缘裂纹用了什么修复工艺？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m006"
+            ],
+            "note_ids": [
+              "m8_s83_n007"
+            ]
+          },
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s83_n020"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "耦合剂声速校正表"
+            ]
+          },
+          {
+            "any_of": [
+              "玻璃纤维布真空灌注",
+              "真空灌注"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "环氧结构胶",
+          "2.1"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q855",
+      "space_id": "m8_sp_83",
+      "category": "current_fact",
+      "question": "叶片探伤记录里，风机机组W-07查出分层几厘米，用了什么材料加固？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s83_n019"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "2.1"
+            ]
+          },
+          {
+            "any_of": [
+              "环氧结构胶注浆",
+              "环氧结构胶"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "3.4",
+          "玻璃纤维布",
+          "W-08"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q856",
+      "space_id": "m8_sp_83",
+      "category": "negative_abstain",
+      "question": "叶片探伤记录里，风机机组W-09查出损伤几厘米，用了什么材料修复？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "2.1",
+          "3.4",
+          "环氧结构胶",
+          "玻璃纤维布"
+        ],
+        "distractor_type": "adjacent_identifier_near_miss"
+      }
+    },
+    {
+      "question_id": "m8_q857",
+      "space_id": "m8_sp_83",
+      "category": "time_change_history",
+      "question": "2023年至2024年期间我调去哪个高海拔风场做叶片覆冰监测？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m004"
+            ],
+            "note_ids": [
+              "m8_s83_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "那曲高海拔风场",
+              "那曲"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "玉树",
+          "日喀则"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q858",
+      "space_id": "m8_sp_83",
+      "category": "negative_abstain",
+      "question": "2022年之前我最早在哪个山口做过风电塔筒焊缝初探？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "玉树",
+          "那曲",
+          "日喀则"
+        ],
+        "distractor_type": "forgotten_historical_version"
+      }
+    },
+    {
+      "question_id": "m8_q859",
+      "space_id": "m8_sp_83",
+      "category": "third_party_person",
+      "question": "公司里叫龚工的那位住那曲，他已正式接手哪项超声复探工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m010"
+            ],
+            "note_ids": [
+              "m8_s83_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "叶片根部碳纤维超声复探",
+              "碳纤维超声复探"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "格尔木"
+        ],
+        "acceptable_memory_ids": [
+          "m8_s83_m009"
+        ],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q860",
+      "space_id": "m8_sp_83",
+      "category": "negative_abstain",
+      "question": "段昭在这个工作区里常住哪座城？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "万宁",
+          "那曲",
+          "格尔木"
+        ],
+        "distractor_type": "ghost_cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q861",
+      "space_id": "m8_sp_83",
+      "category": "current_fact",
+      "question": "不谈住处，我现在供职于哪家公司、主抓什么探伤工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m002"
+            ],
+            "note_ids": [
+              "m8_s83_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "昌都高原风电检维公司"
+            ]
+          },
+          {
+            "any_of": [
+              "叶片超声探伤"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "日喀则东脊风场"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q862",
+      "space_id": "m8_sp_83",
+      "category": "compositional",
+      "question": "我如今长住在哪个城市，而个人户籍又登记在哪里？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m001"
+            ],
+            "note_ids": [
+              "m8_s83_n001"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s83_m003"
+            ],
+            "note_ids": [
+              "m8_s83_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "日喀则"
+            ]
+          },
+          {
+            "any_of": [
+              "山南"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "格尔木",
+          "昌都"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q863",
+      "space_id": "m8_sp_83",
+      "category": "compositional",
+      "question": "龚岩和龚岩松现在分别常住哪两座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m009"
+            ],
+            "note_ids": [
+              "m8_s83_n010"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s83_m012"
+            ],
+            "note_ids": [
+              "m8_s83_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "那曲"
+            ]
+          },
+          {
+            "any_of": [
+              "格尔木"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "日喀则",
+          "山南"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q864",
+      "space_id": "m8_sp_83",
+      "category": "current_fact",
+      "question": "我的个人户籍登记在哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m003"
+            ],
+            "note_ids": [
+              "m8_s83_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "山南"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "日喀则",
+          "格尔木",
+          "昌都"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q865",
+      "space_id": "m8_sp_83",
+      "category": "time_change_current",
+      "question": "撤销误登旧条子后，钱舒目前稳定定居在哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m013"
+            ],
+            "note_ids": [
+              "m8_s83_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "山南"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q866",
+      "space_id": "m8_sp_83",
+      "category": "negative_abstain",
+      "question": "汤沛的银盐暗房工作室目前确定设在哪座城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [],
+        "distractor_type": "unresolved_contradiction"
+      }
+    },
+    {
+      "question_id": "m8_q867",
+      "space_id": "m8_sp_83",
+      "category": "current_fact",
+      "question": "定影之后漂洗照片我固定用什么药液缩短水洗时间？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m018"
+            ],
+            "note_ids": [
+              "m8_s83_n017"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "海波清除液"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "旧城暗房药液行"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q868",
+      "space_id": "m8_sp_83",
+      "category": "negative_abstain",
+      "question": "龚工下个月已经正式确认调往哪座城支援？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "格尔木",
+          "那曲"
+        ],
+        "distractor_type": "unconfirmed_pending_transfer"
+      }
+    },
+    {
+      "question_id": "m8_q869",
+      "space_id": "m8_sp_81",
+      "category": "conditioned_preference",
+      "question": "做防烈日遮阳彩绘伞时，伞面我只涂什么清漆？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m005"
+            ],
+            "note_ids": [
+              "m8_s81_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "亚麻仁清漆"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q870",
+      "space_id": "m8_sp_81",
+      "category": "task_state",
+      "question": "三十二根老竹伞骨蒸煮防蛀处理验收入库了吗？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m007"
+            ],
+            "note_ids": [
+              "m8_s81_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "已完成",
+              "验收入库",
+              "完成"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q871",
+      "space_id": "m8_sp_81",
+      "category": "episodic_recall",
+      "question": "2025年十月上旬我去哪座城市短期出差五天踏勘滩涂沉积剖面？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s81_m008"
+            ],
+            "note_ids": [
+              "m8_s81_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "东方"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "琼海"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q878",
+      "space_id": "m8_sp_81",
+      "category": "negative_abstain",
+      "question": "我早年进过毛竹但现已歇业的那家竹料行叫什么名字？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "西港竹料行"
+        ],
+        "distractor_type": "redacted_span"
+      }
+    },
+    {
+      "question_id": "m8_q872",
+      "space_id": "m8_sp_82",
+      "category": "time_change_history",
+      "question": "2023年至2024年期间我调往哪座暗夜台做星点畸变校准？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m004"
+            ],
+            "note_ids": [
+              "m8_s82_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "乌兰察布暗夜台",
+              "乌兰察布"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "呼伦贝尔",
+          "通辽"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q873",
+      "space_id": "m8_sp_82",
+      "category": "conditioned_preference",
+      "question": "精抛高档眉纹老坑石时我只改用什么石料抛光？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m005"
+            ],
+            "note_ids": [
+              "m8_s82_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "天然油石"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q874",
+      "space_id": "m8_sp_82",
+      "category": "episodic_recall",
+      "question": "2025年十月中旬我赴哪个城市短期出差六天测光污染底噪？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s82_m008"
+            ],
+            "note_ids": [
+              "m8_s82_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "巴彦淖尔"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "鄂尔多斯"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q879",
+      "space_id": "m8_sp_82",
+      "category": "negative_abstain",
+      "question": "已报废核销的那台旧全天空相机机身编号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "A-03"
+        ],
+        "distractor_type": "forgotten_note"
+      }
+    },
+    {
+      "question_id": "m8_q875",
+      "space_id": "m8_sp_83",
+      "category": "time_change_current",
+      "question": "现在我常驻的主力超声巡检风场定在哪里？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m004"
+            ],
+            "note_ids": [
+              "m8_s83_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "日喀则东脊风场",
+              "日喀则"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "玉树",
+          "那曲"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q876",
+      "space_id": "m8_sp_83",
+      "category": "conditioned_preference",
+      "question": "放印高反差雪山大画幅时我只换用哪种显影液？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m005"
+            ],
+            "note_ids": [
+              "m8_s83_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "微粒显影液"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q877",
+      "space_id": "m8_sp_83",
+      "category": "task_state",
+      "question": "暗房恒温水浴槽温控漂移校准测试通过了吗？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s83_m007"
+            ],
+            "note_ids": [
+              "m8_s83_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "已完成",
+              "测试通过",
+              "通过",
+              "完成"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q880",
+      "space_id": "m8_sp_83",
+      "category": "negative_abstain",
+      "question": "按目前仍在执行的常规排班，我每天风机夜巡固定采用哪种雷暴季临时方案？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "双机红外复查"
+        ],
+        "distractor_type": "expired_temporary_rule"
+      }
+    }
+  ],
+  "profile_checks": [
+    {
+      "profile_id": "m8_p93",
+      "space_id": "m8_sp_81",
+      "subject": "user",
+      "expected_memory_ids": [
+        "m8_s81_m001",
+        "m8_s81_m002",
+        "m8_s81_m003",
+        "m8_s81_m004",
+        "m8_s81_m005",
+        "m8_s81_m018"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s81_m006",
+        "m8_s81_m007",
+        "m8_s81_m008",
+        "m8_s81_m009",
+        "m8_s81_m019"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "儋州"
+          ]
+        },
+        {
+          "any_of": [
+            "文昌红树林生态站"
+          ]
+        },
+        {
+          "any_of": [
+            "琼海"
+          ]
+        },
+        {
+          "any_of": [
+            "熟桐油"
+          ]
+        },
+        {
+          "any_of": [
+            "柿子漆"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "防盐雾罩",
+        "西港竹料行",
+        "段昭明"
+      ]
+    },
+    {
+      "profile_id": "m8_p94",
+      "space_id": "m8_sp_81",
+      "subject": "倪清",
+      "expected_memory_ids": [
+        "m8_s81_m013",
+        "m8_s81_m014"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s81_m015",
+        "m8_s81_m001",
+        "m8_s81_m009"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "东方"
+          ]
+        },
+        {
+          "any_of": [
+            "万宁竹艺合作社"
+          ]
+        },
+        {
+          "any_of": [
+            "伞骨削坯"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "清姐",
+        "琼海",
+        "文昌红树林生态站"
+      ]
+    },
+    {
+      "profile_id": "m8_p95",
+      "space_id": "m8_sp_82",
+      "subject": "user",
+      "expected_memory_ids": [
+        "m8_s82_m001",
+        "m8_s82_m002",
+        "m8_s82_m003",
+        "m8_s82_m004",
+        "m8_s82_m005",
+        "m8_s82_m017"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s82_m006",
+        "m8_s82_m007",
+        "m8_s82_m008",
+        "m8_s82_m015",
+        "m8_s82_m016",
+        "m8_s82_m018"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "通辽"
+          ]
+        },
+        {
+          "any_of": [
+            "乌海光学极光观测所"
+          ]
+        },
+        {
+          "any_of": [
+            "鄂尔多斯"
+          ]
+        },
+        {
+          "any_of": [
+            "细青石磨棒"
+          ]
+        },
+        {
+          "any_of": [
+            "高碳钢平口凿"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "鄂尔多斯文化馆",
+        "A-03",
+        "老西郊砚石矿场",
+        "防尘布套"
+      ]
+    },
+    {
+      "profile_id": "m8_p96",
+      "space_id": "m8_sp_82",
+      "subject": "柳依",
+      "expected_memory_ids": [
+        "m8_s82_m011"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s82_m012",
+        "m8_s82_m009",
+        "m8_s82_m010",
+        "m8_s82_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "巴彦淖尔"
+          ]
+        },
+        {
+          "any_of": [
+            "极光滤光片校色"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "乌兰察布",
+        "呼伦贝尔"
+      ]
+    },
+    {
+      "profile_id": "m8_p97",
+      "space_id": "m8_sp_83",
+      "subject": "钱舒",
+      "expected_memory_ids": [
+        "m8_s83_m013"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s83_m014",
+        "m8_s83_m001",
+        "m8_s83_m009"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "山南"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "玉树",
+        "那曲"
+      ]
+    },
+    {
+      "profile_id": "m8_p98",
+      "space_id": "m8_sp_83",
+      "subject": "段昭",
+      "expected_memory_ids": [],
+      "forbidden_memory_ids": [
+        "m8_s81_m009",
+        "m8_s81_m010",
+        "m8_s83_m001",
+        "m8_s83_m009"
+      ],
+      "required_summary_groups": [],
+      "forbidden_summary_terms": [
+        "万宁",
+        "涡度相关仪巡校",
+        "日喀则"
+      ]
+    }
+  ]
+}

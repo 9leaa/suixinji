@@ -1,0 +1,364 @@
+{
+  "description": "Synthetic HTTP traffic via SSH, 8 clients. Pool stats are batch counters per pool process, in Mac / 406 order, including probes and fault tests before restart.",
+  "single_replica": {
+    "accept": {
+      "prefix": "bench_a89623172986",
+      "http": {
+        "202": 32
+      },
+      "accept_rps": 8.42,
+      "p50_ms": 86.25,
+      "p95_ms": 2377.24,
+      "p99_ms": 2377.8
+    },
+    "receipts": {
+      "total_seconds": 13.44,
+      "statuses": {
+        "completed": 32
+      }
+    },
+    "mac": {
+      "prefix": "bench_a89623172986",
+      "slots": "0-127",
+      "spaces": 4,
+      "received": 16,
+      "applied": 16,
+      "completed": 16,
+      "indexed_notes": 16,
+      "cards": 16,
+      "indexed_cards": 16,
+      "unfinished": 0,
+      "misplaced": [],
+      "stream_pending": {
+        "write_extract": 0,
+        "write_commit": 0,
+        "write_embed": 0
+      }
+    },
+    "server406": {
+      "prefix": "bench_a89623172986",
+      "slots": "128-255",
+      "spaces": 4,
+      "received": 16,
+      "applied": 16,
+      "completed": 16,
+      "indexed_notes": 16,
+      "cards": 16,
+      "indexed_cards": 16,
+      "unfinished": 0,
+      "misplaced": [],
+      "stream_pending": {
+        "write_extract": 0,
+        "write_commit": 0,
+        "write_embed": 0
+      }
+    },
+    "pool_stats_mac": {
+      "embed": [
+        {
+          "ok": 0,
+          "failed": 8
+        },
+        {
+          "ok": 10,
+          "failed": 4
+        }
+      ],
+      "rerank": [
+        {
+          "ok": 0,
+          "failed": 1
+        },
+        {
+          "ok": 2,
+          "failed": 0
+        }
+      ]
+    },
+    "pool_stats_406": {
+      "embed": [
+        {
+          "ok": 0,
+          "failed": 7
+        },
+        {
+          "ok": 13,
+          "failed": 0
+        }
+      ],
+      "rerank": [
+        {
+          "ok": 0,
+          "failed": 3
+        },
+        {
+          "ok": 6,
+          "failed": 0
+        }
+      ]
+    }
+  },
+  "dual_replica": {
+    "accept": {
+      "prefix": "bench_21a6ba13a696",
+      "http": {
+        "202": 64
+      },
+      "accept_rps": 4.83,
+      "p50_ms": 674.69,
+      "p95_ms": 4668.86,
+      "p99_ms": 4691.86
+    },
+    "receipts": {
+      "total_seconds": 17.55,
+      "statuses": {
+        "completed": 64
+      }
+    },
+    "mac": {
+      "prefix": "bench_21a6ba13a696",
+      "slots": "0-127",
+      "spaces": 3,
+      "received": 24,
+      "applied": 24,
+      "completed": 24,
+      "indexed_notes": 24,
+      "cards": 24,
+      "indexed_cards": 24,
+      "unfinished": 0,
+      "misplaced": [],
+      "stream_pending": {
+        "write_extract": 0,
+        "write_commit": 0,
+        "write_embed": 0
+      }
+    },
+    "server406": {
+      "prefix": "bench_21a6ba13a696",
+      "slots": "128-255",
+      "spaces": 5,
+      "received": 40,
+      "applied": 40,
+      "completed": 40,
+      "indexed_notes": 40,
+      "cards": 40,
+      "indexed_cards": 40,
+      "unfinished": 0,
+      "misplaced": [],
+      "stream_pending": {
+        "write_extract": 0,
+        "write_commit": 0,
+        "write_embed": 0
+      }
+    },
+    "pool_stats_mac": {
+      "embed": [
+        {
+          "ok": 5,
+          "failed": 0,
+          "busy": 0
+        },
+        {
+          "ok": 4,
+          "failed": 0,
+          "busy": 0
+        }
+      ],
+      "rerank": [
+        {
+          "ok": 2,
+          "failed": 0,
+          "busy": 0
+        },
+        {
+          "ok": 2,
+          "failed": 0,
+          "busy": 0
+        }
+      ]
+    },
+    "pool_stats_406": {
+      "embed": [
+        {
+          "ok": 10,
+          "failed": 1,
+          "busy": 0
+        },
+        {
+          "ok": 11,
+          "failed": 0,
+          "busy": 0
+        }
+      ],
+      "rerank": [
+        {
+          "ok": 2,
+          "failed": 0,
+          "busy": 0
+        },
+        {
+          "ok": 2,
+          "failed": 0,
+          "busy": 0
+        }
+      ]
+    }
+  },
+  "dual_replica_32_clients": {
+    "accept": {
+      "prefix": "bench_fbe2271bc032",
+      "http": {
+        "202": 128
+      },
+      "accept_rps": 27.73,
+      "p50_ms": 92.31,
+      "p95_ms": 3414.03,
+      "p99_ms": 3434.07
+    },
+    "receipts": {
+      "total_seconds": 19.3,
+      "statuses": {
+        "completed": 128
+      }
+    },
+    "mac": {
+      "prefix": "bench_fbe2271bc032",
+      "slots": "0-127",
+      "spaces": 8,
+      "received": 64,
+      "applied": 64,
+      "completed": 64,
+      "indexed_notes": 64,
+      "cards": 64,
+      "indexed_cards": 64,
+      "unfinished": 0,
+      "misplaced": [],
+      "stream_pending": {
+        "write_extract": 0,
+        "write_commit": 0,
+        "write_embed": 0
+      }
+    },
+    "server406": {
+      "prefix": "bench_fbe2271bc032",
+      "slots": "128-255",
+      "spaces": 8,
+      "received": 64,
+      "applied": 64,
+      "completed": 64,
+      "indexed_notes": 64,
+      "cards": 64,
+      "indexed_cards": 64,
+      "unfinished": 0,
+      "misplaced": [],
+      "stream_pending": {
+        "write_extract": 0,
+        "write_commit": 0,
+        "write_embed": 0
+      }
+    },
+    "pool_stats_mac": {
+      "embed": [
+        {
+          "ok": 10,
+          "failed": 0,
+          "busy": 0
+        },
+        {
+          "ok": 9,
+          "failed": 0,
+          "busy": 0
+        }
+      ],
+      "rerank": [
+        {
+          "ok": 2,
+          "failed": 0,
+          "busy": 0
+        },
+        {
+          "ok": 2,
+          "failed": 0,
+          "busy": 0
+        }
+      ]
+    },
+    "pool_stats_406": {
+      "embed": [
+        {
+          "ok": 22,
+          "failed": 2,
+          "busy": 0
+        },
+        {
+          "ok": 25,
+          "failed": 0,
+          "busy": 0
+        }
+      ],
+      "rerank": [
+        {
+          "ok": 2,
+          "failed": 0,
+          "busy": 0
+        },
+        {
+          "ok": 2,
+          "failed": 0,
+          "busy": 0
+        }
+      ]
+    }
+  },
+  "health_samples_ms": {
+    "18485": [
+      2.41,
+      0.67,
+      0.65,
+      0.64,
+      0.64,
+      0.54,
+      0.54,
+      0.58,
+      0.51,
+      0.5
+    ],
+    "18486": [
+      917.61,
+      289.23,
+      733.07,
+      505.17,
+      591.14,
+      444.6,
+      614.98,
+      282.57,
+      196.5,
+      517.81
+    ]
+  },
+  "model_comparison": [
+    {
+      "devices": [
+        "mps",
+        "cuda"
+      ],
+      "min_cosine": 0.999998699633071
+    },
+    {
+      "devices": [
+        "mps",
+        "cuda"
+      ],
+      "scores": [
+        [
+          0.990292,
+          1.7e-05
+        ],
+        [
+          0.990329,
+          1.7e-05
+        ]
+      ]
+    }
+  ]
+}

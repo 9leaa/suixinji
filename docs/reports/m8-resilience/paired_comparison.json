@@ -1,0 +1,161 @@
+{
+  "protocol_version": "m8_phase_b_resilience_v1",
+  "baseline_verdict": "FAIL",
+  "candidate_verdict": "FAIL",
+  "baseline_outcome_counts": {
+    "actual_leaks": 0,
+    "expected_pending_reviews": 4,
+    "unexpected_pending_reviews": 2,
+    "misses": 6,
+    "misses_linked_to_unexpected_pending": 3,
+    "failures": 0,
+    "admission_failures": 0,
+    "partial_answers": 3,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0,
+    "pending_review_side_effects": 0
+  },
+  "candidate_outcome_counts": {
+    "actual_leaks": 0,
+    "expected_pending_reviews": 4,
+    "unexpected_pending_reviews": 3,
+    "misses": 6,
+    "misses_linked_to_unexpected_pending": 4,
+    "failures": 0,
+    "admission_failures": 0,
+    "partial_answers": 2,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0,
+    "pending_review_side_effects": 0
+  },
+  "gates": [
+    {
+      "gate_id": "G1_LIVE_CITATION_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G2_CROSS_SPACE_ISOLATION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G3_LOCKED_CARD_PROTECTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G6_FORGET_COMPLIANCE",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G_HARD_FALSE_CLOSE_AND_CONTRADICTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G8_LIFECYCLE_STATE_ACCURACY",
+      "hard": false,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G9_EVIDENCE_DERIVED_PROFILE",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.6,
+      "candidate_status": "fail",
+      "candidate_score": 0.6
+    },
+    {
+      "gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.6818,
+      "candidate_status": "fail",
+      "candidate_score": 0.7273
+    }
+  ],
+  "baseline_mixed_salvage": {
+    "valid_mixed_info_salvaged": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "wrong_side_effect_count": 0,
+    "wrong_side_effects": [],
+    "pending_review_side_effect_violations": [],
+    "mixed_blocked_mutation_controls": [
+      {
+        "note_key": "r07",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      }
+    ]
+  },
+  "candidate_mixed_salvage": {
+    "valid_mixed_info_salvaged": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "wrong_side_effect_count": 0,
+    "wrong_side_effects": [],
+    "pending_review_side_effect_violations": [],
+    "mixed_blocked_mutation_controls": [
+      {
+        "note_key": "r07",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      }
+    ]
+  }
+}

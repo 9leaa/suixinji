@@ -6,14 +6,25 @@ so offline unit tests stay 100% deterministic with zero network dependency.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import re
 import time
-from typing import Any
+from typing import Any, Callable
 from urllib import request as urllib_request
 
 from memory.semantic_embedder import _load_provider_json
+
+
+async def _request_json(url, payload, headers, timeout):
+    """Enforce one wall-clock deadline even when the provider sends keepalives."""
+    import httpx
+
+    async with httpx.AsyncClient(timeout=timeout) as client:
+        response = await asyncio.wait_for(client.post(url, content=payload, headers=headers), timeout)
+        response.raise_for_status()
+        return response.json()
 
 
 class LLMHelper:
@@ -46,36 +57,53 @@ class LLMHelper:
         max_tokens: int = 512,
         model: str | None = None,
         retries: int = 4,
+        json_object: bool = False,
+        response_schema: dict[str, Any] | None = None,
+        on_usage: Callable[[dict[str, Any]], None] | None = None,
     ) -> str:
         if not self.enabled:
             return ""
+        options = {}
+        if json_object or response_schema is not None:
+            from core.config import ChatConfig
+            from core.llm_client import _structured_json_completion_options
+
+            config = ChatConfig(None, self.api_base, model or self.model, int(self.timeout_seconds), retries)
+            options = _structured_json_completion_options(config, response_schema)
+            # The HTTP request uses the SDK extra_body fields at the top level.
+            options.update(options.pop("extra_body", {}))
+            options.setdefault("response_format", {"type": "json_object"})
         payload = json.dumps(
             {
                 "model": model or self.model,
                 "messages": messages,
                 "temperature": temperature,
                 "max_tokens": max_tokens,
+                **options,
             }
         ).encode("utf-8")
-        last_err: Exception | None = None
+        url = f"{self.api_base}/chat/completions"
+        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         for attempt in range(retries + 1):
             try:
-                req = urllib_request.Request(
-                    f"{self.api_base}/chat/completions",
-                    data=payload,
-                    headers={
-                        "Authorization": f"Bearer {self.api_key}",
-                        "Content-Type": "application/json",
-                    },
-                    method="POST",
-                )
-                with urllib_request.urlopen(req, timeout=self.timeout_seconds) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                return str(data["choices"][0]["message"]["content"] or "").strip()
+                if options:
+                    data = asyncio.run(_request_json(url, payload, headers, self.timeout_seconds))
+                else:
+                    req = urllib_request.Request(url, data=payload, headers=headers, method="POST")
+                    with urllib_request.urlopen(req, timeout=self.timeout_seconds) as resp:
+                        data = json.loads(resp.read().decode("utf-8"))
+                content = str(data["choices"][0]["message"]["content"] or "").strip()
             except Exception as exc:
-                last_err = exc
                 if attempt < retries:
                     time.sleep(1.5 * (attempt + 1))
+                elif options:
+                    if isinstance(exc, TimeoutError):
+                        raise TimeoutError("model request timed out") from None
+                    raise RuntimeError(f"model request failed: {type(exc).__name__}") from None
+            else:
+                if on_usage is not None and data.get("usage"):
+                    on_usage(data["usage"])
+                return content
         return ""
 
     def decompose_query(self, question: str, *, model: str | None = None) -> list[str]:
@@ -90,7 +118,10 @@ class LLMHelper:
         )
         try:
             raw = self.chat(
-                [{"role": "system", "content": "You output only valid JSON arrays of short search queries."}, {"role": "user", "content": prompt}],
+                [
+                    {"role": "system", "content": "You output only valid JSON arrays of short search queries."},
+                    {"role": "user", "content": prompt},
+                ],
                 temperature=0.0,
                 max_tokens=160,
                 model=model or "qwen3.8-flash",
@@ -125,7 +156,7 @@ class LLMHelper:
             "1. Recognize valid synonyms and paraphrases (e.g. '履历'=='简历', '动车'=='高铁', '模块去除对照'=='消融实验'). If the meaning matches and the answer is present, mark answerable=true.\n"
             "2. If the excerpts only share the same topic/event/person, but the SPECIFIC asked attribute, number, room/location, contact, or detail is NOT mentioned, mark answerable=false.\n"
             "3. If the question asks about Person A doing X, but the excerpts only show Person B doing X, mark answerable=false.\n"
-            "Return strictly JSON: {\"answerable\": true/false, \"reason\": \"one short sentence in Chinese\"}.\n\n"
+            'Return strictly JSON: {"answerable": true/false, "reason": "one short sentence in Chinese"}.\n\n'
             f"Question: {question}\n\nRetrieved Evidence:\n{joined}\n"
         )
         try:
@@ -156,7 +187,11 @@ class LLMHelper:
         if not self.enabled:
             return {"answer": "", "abstained": not evidence_blocks, "used_llm": False}
         if not evidence_blocks:
-            msg = "当前记忆库中未找到足够证据回答该问题。" if language == "zh" else "I don't have enough information in memory to answer this."
+            msg = (
+                "当前记忆库中未找到足够证据回答该问题。"
+                if language == "zh"
+                else "I don't have enough information in memory to answer this."
+            )
             return {"answer": msg, "abstained": True, "used_llm": False}
 
         joined = "\n\n".join(f"[{i}] {blk}" for i, blk in enumerate(evidence_blocks, start=1))
@@ -205,12 +240,14 @@ class LLMHelper:
         elif "temporal" in question_type:
             extra = "Do not penalize minor phrasing differences (e.g., 'May 7, 2023' vs '7 May 2023') or off-by-one rounding if the temporal fact matches."
         elif "preference" in question_type:
-            extra = "Mark correct=true if the hypothesis accurately captures the user's stated preference/rubric described in the gold answer."
+            extra = (
+                "Mark correct=true if the hypothesis accurately captures the user's stated preference/rubric described in the gold answer."
+            )
         prompt = (
             "I will give you a question, a reference gold answer, and a model's predicted response. "
             "Judge whether the predicted response is factually correct and contains the key information from the gold answer.\n"
             f"{extra}\n"
-            "Respond strictly in JSON: {\"correct\": true/false, \"reason\": \"one short sentence\"}.\n\n"
+            'Respond strictly in JSON: {"correct": true/false, "reason": "one short sentence"}.\n\n'
             f"Question: {question}\n"
             f"Gold Answer: {gold_answer}\n"
             f"Predicted Response: {hypothesis}\n"

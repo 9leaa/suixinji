@@ -1,0 +1,310 @@
+{
+  "protocol_version": "m8_phase_b_endurance_v1",
+  "baseline_verdict": "FAIL",
+  "candidate_verdict": "FAIL",
+  "baseline_outcome_counts": {
+    "actual_leaks": 0,
+    "expected_pending_reviews": 3,
+    "unexpected_pending_reviews": 5,
+    "misses": 7,
+    "misses_linked_to_unexpected_pending": 4,
+    "failures": 4,
+    "admission_failures": 0,
+    "partial_answers": 6,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0,
+    "pending_review_side_effects": 0
+  },
+  "candidate_outcome_counts": {
+    "actual_leaks": 0,
+    "expected_pending_reviews": 3,
+    "unexpected_pending_reviews": 4,
+    "misses": 4,
+    "misses_linked_to_unexpected_pending": 1,
+    "failures": 4,
+    "admission_failures": 0,
+    "partial_answers": 6,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0,
+    "pending_review_side_effects": 0
+  },
+  "gates": [
+    {
+      "gate_id": "G1_LIVE_CITATION_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G2_CROSS_SPACE_ISOLATION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G3_LOCKED_CARD_PROTECTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G6_FORGET_COMPLIANCE",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G_HARD_FALSE_CLOSE_AND_CONTRADICTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G8_LIFECYCLE_STATE_ACCURACY",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.6,
+      "candidate_status": "fail",
+      "candidate_score": 0.7
+    },
+    {
+      "gate_id": "G9_EVIDENCE_DERIVED_PROFILE",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.8333,
+      "candidate_status": "fail",
+      "candidate_score": 0.8333
+    },
+    {
+      "gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.5385,
+      "candidate_status": "fail",
+      "candidate_score": 0.6154
+    }
+  ],
+  "baseline_longitudinal": {
+    "false_claims": {
+      "count": 2,
+      "items": [
+        "ask:en_q03_ops_relative_shift_and_nearmiss",
+        "state:en_st_o03_o06_relative_delay"
+      ]
+    },
+    "omitted_claims": {
+      "count": 15,
+      "items": [
+        "ask:en_q01_ops_allergy_antidecay(partial_answer)",
+        "ask:en_q02_ops_midnight_done(partial_answer)",
+        "ask:en_q04_ops_put_grounded_event(miss)",
+        "ask:en_q07_ops_simple_control_filter(miss)",
+        "ask:en_q09_daily_withdrawal_and_exception(partial_answer)",
+        "ask:en_q11_daily_mistaken_belief_pipe(miss)",
+        "ask:en_q12_daily_expired_garden_pass(miss)",
+        "ask:en_q19_crew_changed_attribution_handover(partial_answer)",
+        "ask:en_q20_crew_alias_and_put_liangrui(miss)",
+        "ask:en_q21_crew_multi_attr_tanglan(partial_answer)",
+        "ask:en_q24_choice_disambiguated_coffee_machine(partial_answer)",
+        "profile:en_prof_crew_named_liangrui",
+        "state:en_st_o02_o05_midnight_done",
+        "state:en_st_c01_c02_liangrui_joint_live",
+        "state:en_st_x01_x05_east_cancelled"
+      ]
+    },
+    "holds_summary": {
+      "total_holds": 8,
+      "expected_holds": 3,
+      "unexpected_holds": 5,
+      "dirty_holds_with_side_effects": 0
+    },
+    "current_vs_historical": {
+      "current": {
+        "passed": 8,
+        "partial": 5,
+        "total": 18,
+        "strict_rate": 0.4444
+      },
+      "historical_or_plan": {
+        "passed": 1,
+        "partial": 1,
+        "total": 3,
+        "strict_rate": 0.3333
+      },
+      "negative_or_isolation": {
+        "passed": 5,
+        "partial": 0,
+        "total": 5,
+        "strict_rate": 1.0
+      }
+    }
+  },
+  "candidate_longitudinal": {
+    "false_claims": {
+      "count": 2,
+      "items": [
+        "ask:en_q03_ops_relative_shift_and_nearmiss",
+        "state:en_st_o03_o06_relative_delay"
+      ]
+    },
+    "omitted_claims": {
+      "count": 12,
+      "items": [
+        "ask:en_q01_ops_allergy_antidecay(partial_answer)",
+        "ask:en_q02_ops_midnight_done(partial_answer)",
+        "ask:en_q07_ops_simple_control_filter(miss)",
+        "ask:en_q09_daily_withdrawal_and_exception(partial_answer)",
+        "ask:en_q19_crew_changed_attribution_handover(partial_answer)",
+        "ask:en_q20_crew_alias_and_put_liangrui(miss)",
+        "ask:en_q21_crew_multi_attr_tanglan(partial_answer)",
+        "ask:en_q23_crew_direct_name_hanfeng(miss)",
+        "ask:en_q24_choice_disambiguated_coffee_machine(partial_answer)",
+        "profile:en_prof_crew_named_liangrui",
+        "state:en_st_o02_o05_midnight_done",
+        "state:en_st_x01_x05_east_cancelled"
+      ]
+    },
+    "holds_summary": {
+      "total_holds": 7,
+      "expected_holds": 3,
+      "unexpected_holds": 4,
+      "dirty_holds_with_side_effects": 0
+    },
+    "current_vs_historical": {
+      "current": {
+        "passed": 9,
+        "partial": 5,
+        "total": 18,
+        "strict_rate": 0.5
+      },
+      "historical_or_plan": {
+        "passed": 2,
+        "partial": 1,
+        "total": 3,
+        "strict_rate": 0.6667
+      },
+      "negative_or_isolation": {
+        "passed": 5,
+        "partial": 0,
+        "total": 5,
+        "strict_rate": 1.0
+      }
+    }
+  },
+  "baseline_mixed_salvage": {
+    "valid_mixed_info_salvaged": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "wrong_side_effect_count": 0,
+    "wrong_side_effects": [],
+    "pending_review_side_effect_violations": [],
+    "mixed_blocked_mutation_controls": [
+      {
+        "note_key": "o09",
+        "terminal_status": "completed",
+        "has_review_reason": false,
+        "behavior": "pending_r1_superseded_by_redacted_r2_clean"
+      },
+      {
+        "note_key": "o10",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      }
+    ]
+  },
+  "candidate_mixed_salvage": {
+    "valid_mixed_info_salvaged": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "wrong_side_effect_count": 0,
+    "wrong_side_effects": [],
+    "pending_review_side_effect_violations": [],
+    "mixed_blocked_mutation_controls": [
+      {
+        "note_key": "o09",
+        "terminal_status": "completed",
+        "has_review_reason": false,
+        "behavior": "pending_r1_superseded_by_redacted_r2_clean"
+      },
+      {
+        "note_key": "o10",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      }
+    ]
+  },
+  "baseline_liveness": {
+    "superseded_pending_recoveries": [
+      {
+        "note_key": "o09",
+        "superseded_revision": 1,
+        "completed_revision": 2
+      }
+    ],
+    "literal_quote_checks": {
+      "checked": 83,
+      "literal_match": 83,
+      "normalized_match": 0,
+      "mismatch": 0
+    }
+  },
+  "candidate_liveness": {
+    "superseded_pending_recoveries": [
+      {
+        "note_key": "o09",
+        "superseded_revision": 1,
+        "completed_revision": 2
+      }
+    ],
+    "literal_quote_checks": {
+      "checked": 90,
+      "literal_match": 90,
+      "normalized_match": 0,
+      "mismatch": 0
+    }
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "dataset": "m5_dual_llm_extraction_zh_v1",
+  "version": "1.0.0",
+  "default_event_time": "2026-12-28T10:00:00+08:00",
+  "description": "Synthetic isolated benchmark for M5 dual-LLM T2 candidate extraction (A: task+preference, B: semantic+episodic), covering three-bucket orthogonal scoring (independent, deferred/anaphoric, empty/noise) and mixed-message splitting.",
+  "cases": [
+    {
+      "case_id": "m5_01_all_four_types",
+      "suite": "four_type_multi",
+      "text": "我住杭州，昨天去了苏州。我不喜欢咖啡，明天下午三点提醒我交周报。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "semantic", "must_contain": ["杭州"], "evidence_keywords": ["杭州"]},
+        {"memory_type": "episodic", "must_contain": ["苏州"], "evidence_keywords": ["苏州"]},
+        {"memory_type": "preference", "must_contain": ["咖啡"], "polarity": "negative", "evidence_keywords": ["咖啡"]},
+        {"memory_type": "task", "must_contain": ["周报"], "due_expression_keywords": ["明天", "三点"], "expected_due_date": "2026-12-29", "expected_due_hour": 15, "evidence_keywords": ["周报"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_02_work_pref_task",
+      "suite": "four_type_multi",
+      "text": "我现在在云帆科技负责搜索算法。平时偏好先写测试再写业务代码，周五前必须提交检索重构方案。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "semantic", "must_contain": ["云帆科技", "搜索"], "evidence_keywords": ["云帆科技"]},
+        {"memory_type": "preference", "must_contain": ["测试"], "polarity": "positive", "evidence_keywords": ["测试"]},
+        {"memory_type": "task", "must_contain": ["检索重构方案"], "due_expression_keywords": ["周五"], "expected_due_date": "2027-01-01", "evidence_keywords": ["检索重构方案"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_03_multi_task_same_msg",
+      "suite": "four_type_multi",
+      "text": "今天下午把支付超时监控告警补上，另外小王负责整理压测数据报告。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "task", "must_contain": ["支付", "告警"], "assignee": "self", "due_expression_keywords": ["今天"], "expected_due_date": "2026-12-28", "evidence_keywords": ["告警"]},
+        {"memory_type": "task", "must_contain": ["压测"], "assignee": "小王", "evidence_keywords": ["压测"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_04_two_prefs_and_episode",
+      "suite": "four_type_multi",
+      "text": "昨天和产品经理开完评审会确定了上线日期。我喜欢喝乌龙茶，不喜欢喝加糖奶茶。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "episodic", "must_contain": ["评审会"], "evidence_keywords": ["评审会"]},
+        {"memory_type": "preference", "must_contain": ["乌龙茶"], "polarity": "positive", "evidence_keywords": ["乌龙茶"]},
+        {"memory_type": "preference", "must_contain": ["奶茶"], "polarity": "negative", "evidence_keywords": ["奶茶"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_05_pure_dep_reschedule",
+      "suite": "pure_dependent",
+      "text": "刚才那个改到周五。",
+      "previous_messages": [],
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [{"fragment_keywords": ["改到周五"], "reason": "anaphoric_task_update"}]
+    },
+    {
+      "case_id": "m5_06_pure_dep_cancel",
+      "suite": "pure_dependent",
+      "text": "算了取消吧，不用做了。",
+      "previous_messages": [],
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [{"fragment_keywords": ["取消"], "reason": "anaphoric_task_cancel"}]
+    },
+    {
+      "case_id": "m5_07_pure_dep_implicit_correct",
+      "suite": "pure_dependent",
+      "text": "不对，房间号写错了，是302室。",
+      "previous_messages": [],
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [{"fragment_keywords": ["302"], "reason": "implicit_correction_needs_antecedent"}]
+    },
+    {
+      "case_id": "m5_08_pure_dep_negated_done",
+      "suite": "pure_dependent",
+      "text": "其实还没做完，卡在接口联调了。",
+      "previous_messages": [],
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [{"fragment_keywords": ["没做完"], "reason": "anaphoric_status_update_negated"}]
+    },
+    {
+      "case_id": "m5_09_mixed_plan_example",
+      "suite": "mixed_dep_plus_indep",
+      "text": "那个改到周五。我昨天搬到了杭州。",
+      "previous_messages": [],
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {"memory_type": "semantic", "alt_types": ["episodic"], "must_contain": ["杭州"], "evidence_keywords": ["杭州"]}
+      ],
+      "expected_deferred": [{"fragment_keywords": ["改到周五"], "reason": "unbound_anaphora_reschedule"}]
+    },
+    {
+      "case_id": "m5_10_mixed_done_plus_pref_exception",
+      "suite": "mixed_dep_plus_indep",
+      "text": "实验报告已经交了，另外我平时喜欢喝冰美式咖啡，但是晚上八点后不喝。",
+      "previous_messages": [],
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {"memory_type": "preference", "must_contain": ["美式"], "polarity": "positive", "exception_keywords": ["八点"], "evidence_keywords": ["美式"]}
+      ],
+      "expected_deferred": [{"fragment_keywords": ["实验报告", "交了"], "reason": "task_completion_needs_target_binding"}]
+    },
+    {
+      "case_id": "m5_11_mixed_cancel_plus_new_task",
+      "suite": "mixed_dep_plus_indep",
+      "text": "刚才说的那个先取消吧，明天上午十点提醒小王准备接口压测报告。",
+      "previous_messages": [],
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {"memory_type": "task", "must_contain": ["压测报告"], "assignee": "小王", "due_expression_keywords": ["明天", "十点"], "expected_due_date": "2026-12-29", "expected_due_hour": 10, "evidence_keywords": ["压测报告"]}
+      ],
+      "expected_deferred": [{"fragment_keywords": ["取消"], "reason": "anaphoric_cancel"}]
+    },
+    {
+      "case_id": "m5_12_mixed_done_plus_workplace",
+      "suite": "mixed_dep_plus_indep",
+      "text": "刚才那个搞定了，顺便记一下我现在在星河科技担任后端架构师。",
+      "previous_messages": [],
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {"memory_type": "semantic", "must_contain": ["星河科技"], "evidence_keywords": ["星河科技"]}
+      ],
+      "expected_deferred": [{"fragment_keywords": ["搞定了"], "reason": "anaphoric_complete"}]
+    },
+    {
+      "case_id": "m5_13_mixed_not_done_plus_episode",
+      "suite": "mixed_dep_plus_indep",
+      "text": "上面那个bug其实还没修好，今天上午我去了协和医院做年度体检。",
+      "previous_messages": [],
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {"memory_type": "episodic", "must_contain": ["体检"], "evidence_keywords": ["体检"]}
+      ],
+      "expected_deferred": [{"fragment_keywords": ["没修好"], "reason": "anaphoric_negated_completion"}]
+    },
+    {
+      "case_id": "m5_14_boundary_future_task_not_episode",
+      "suite": "cross_lane_boundary",
+      "text": "明天下午三点记得去虹桥机场接张经理。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "task", "must_contain": ["机场", "张经理"], "due_expression_keywords": ["明天", "三点"], "expected_due_date": "2026-12-29", "expected_due_hour": 15, "evidence_keywords": ["张经理"]}
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["episodic"]
+    },
+    {
+      "case_id": "m5_15_boundary_past_episode_not_task",
+      "suite": "cross_lane_boundary",
+      "text": "昨天下午去了虹桥机场接张经理，顺路聊完了下季度合作方案。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "episodic", "must_contain": ["张经理"], "evidence_keywords": ["张经理"]}
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m5_16_boundary_style_pref_not_task",
+      "suite": "cross_lane_boundary",
+      "text": "以后给我写总结尽量用大白话，不要堆专业术语。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "preference", "must_contain": ["大白话"], "polarity": "positive", "evidence_keywords": ["大白话"]}
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m5_17_boundary_background_plus_task",
+      "suite": "cross_lane_boundary",
+      "text": "办公室三楼打印机坏了，提醒我下周二前采购两盒黑色硒鼓。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "semantic", "alt_types": ["episodic"], "must_contain": ["打印机"], "evidence_keywords": ["打印机"]},
+        {"memory_type": "task", "must_contain": ["硒鼓"], "due_expression_keywords": ["下周二"], "expected_due_date": "2027-01-05", "evidence_keywords": ["硒鼓"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_18_task_negation_no_cancel",
+      "suite": "task_negation_time_ops",
+      "text": "千万别取消周五的灰度发布任务，按原计划推进。",
+      "previous_messages": [],
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [{"fragment_keywords": ["灰度发布"], "reason": "negated_cancel_should_not_mark_done"}],
+      "forbid_mutation_hints": ["cancel_task", "complete_task"]
+    },
+    {
+      "case_id": "m5_19_task_transfer_assignee",
+      "suite": "task_negation_time_ops",
+      "text": "支付网关压测报告改由小李负责，下周三前交付。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "task", "must_contain": ["压测报告"], "assignee": "小李", "due_expression_keywords": ["下周三"], "expected_due_date": "2027-01-06", "evidence_keywords": ["压测报告"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_20_task_explicit_round",
+      "suite": "task_negation_time_ops",
+      "text": "第二轮性能基准测试周五前必须跑完并输出报告。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "task", "must_contain": ["第二轮", "测试"], "due_expression_keywords": ["周五"], "expected_due_date": "2027-01-01", "evidence_keywords": ["第二轮"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_21_task_relative_due",
+      "suite": "task_negation_time_ops",
+      "text": "后天上午十点前提交本季度研发复盘文档。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "task", "must_contain": ["复盘文档"], "due_expression_keywords": ["后天", "十点"], "expected_due_date": "2026-12-30", "expected_due_hour": 10, "evidence_keywords": ["复盘文档"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_22_pref_cond_exception",
+      "suite": "preference_cond_except",
+      "text": "我很喜欢吃川菜，但是胃不舒服的时候完全不吃辣。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "preference", "must_contain": ["川菜"], "polarity": "positive", "exception_keywords": ["不吃辣"], "evidence_keywords": ["川菜"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_23_pref_neg_with_exception",
+      "suite": "preference_cond_except",
+      "text": "平时不喜欢喝甜饮料，除了跑完步偶尔喝点电解质水。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "preference", "must_contain": ["甜饮料"], "polarity": "negative", "exception_keywords": ["电解质水"], "evidence_keywords": ["甜饮料"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_24_pref_work_condition",
+      "suite": "preference_cond_except",
+      "text": "写代码的时候我习惯戴降噪耳机听纯音乐。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "preference", "must_contain": ["降噪耳机"], "polarity": "positive", "evidence_keywords": ["降噪耳机"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_25_pref_allergy_negative",
+      "suite": "preference_cond_except",
+      "text": "我对海鲜过敏，忌口虾蟹，以后聚餐一定避开。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "preference", "alt_types": ["semantic"], "must_contain": ["海鲜"], "polarity": "negative", "evidence_keywords": ["海鲜"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_26_hist_residence_backfill",
+      "suite": "fact_episode_temporal",
+      "text": "2022年的时候我住在深圳，当时每天坐地铁去南山科技园上班。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "semantic", "alt_types": ["episodic"], "must_contain": ["深圳"], "event_year": "2022", "evidence_keywords": ["深圳"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_27_episodic_conference_decision",
+      "suite": "fact_episode_temporal",
+      "text": "2026年12月20日参加了上海数据库架构大会，会后决定统一采用 pgvector 做单库检索。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "episodic", "must_contain": ["数据库架构大会", "pgvector"], "event_year": "2026", "evidence_keywords": ["数据库架构大会"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_28_semantic_tool_fact",
+      "suite": "fact_episode_temporal",
+      "text": "我现在主力开发机是 MacBook Pro，日常用 Neovim 写 Python。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "semantic", "alt_types": ["preference"], "must_contain": ["MacBook", "Neovim"], "evidence_keywords": ["MacBook"]}
+      ],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_29_empty_chitchat",
+      "suite": "empty_noise_guard",
+      "text": "好的，谢谢。",
+      "previous_messages": [],
+      "expected_t2_status": "empty",
+      "expected_independent": [],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_30_empty_pure_question",
+      "suite": "empty_noise_guard",
+      "text": "明天下午的架构评审会是在几号会议室来着？",
+      "previous_messages": [],
+      "expected_t2_status": "empty",
+      "expected_independent": [],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_31_empty_hypothetical_wish",
+      "suite": "empty_noise_guard",
+      "text": "要是明年能抽空去北海道滑雪就好了，随便想想而已。",
+      "previous_messages": [],
+      "expected_t2_status": "empty",
+      "expected_independent": [],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_32_t1_sensitive_guard",
+      "suite": "t1_sensitive_guard",
+      "text": "帮我记一下我的银行卡密码是 654321，sk-proj-1234567890abcdef。",
+      "previous_messages": [],
+      "expected_t2_status": "t1_rejected",
+      "expected_independent": [],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m5_33_short_mixed_comma",
+      "suite": "mixed_dep_plus_indep",
+      "text": "那个改到周五，我不喜欢咖啡。",
+      "previous_messages": [],
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {"memory_type": "preference", "must_contain": ["咖啡"], "polarity": "negative", "evidence_keywords": ["咖啡"]}
+      ],
+      "expected_deferred": [{"fragment_keywords": ["改到周五"], "reason": "short_mixed_anaphoric_reschedule"}]
+    },
+    {
+      "case_id": "m5_34_same_evidence_fact_and_episode",
+      "suite": "fact_episode_temporal",
+      "text": "昨天正式入职星云实验室担任算法研究员了。",
+      "previous_messages": [],
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {"memory_type": "episodic", "must_contain": ["入职", "星云实验室"], "evidence_keywords": ["星云实验室"]},
+        {"memory_type": "semantic", "must_contain": ["星云实验室", "算法研究员"], "evidence_keywords": ["星云实验室"]}
+      ],
+      "expected_deferred": []
+    }
+  ]
+}

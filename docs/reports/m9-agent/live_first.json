@@ -1,0 +1,50 @@
+[
+  {
+    "orig_idx": 11,
+    "question": "Where did Caroline move from 4 years ago?",
+    "status_code": 503,
+    "status": "Agent dependency unavailable",
+    "answer": null,
+    "calls": 0,
+    "tool": null,
+    "citations": 0,
+    "ms": 43,
+    "trace": {}
+  },
+  {
+    "orig_idx": 40,
+    "question": "How many times has Melanie gone to the beach in 2023?",
+    "status_code": 503,
+    "status": "Agent dependency unavailable",
+    "answer": null,
+    "calls": 0,
+    "tool": null,
+    "citations": 0,
+    "ms": 4,
+    "trace": {}
+  },
+  {
+    "orig_idx": 29,
+    "question": "When did Melanie go to the pottery workshop?",
+    "status_code": 503,
+    "status": "Agent dependency unavailable",
+    "answer": null,
+    "calls": 0,
+    "tool": null,
+    "citations": 0,
+    "ms": 4,
+    "trace": {}
+  },
+  {
+    "orig_idx": 184,
+    "question": "What type of instrument does Caroline play?",
+    "status_code": 503,
+    "status": "Agent dependency unavailable",
+    "answer": null,
+    "calls": 0,
+    "tool": null,
+    "citations": 0,
+    "ms": 3,
+    "trace": {}
+  }
+]

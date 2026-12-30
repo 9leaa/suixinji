@@ -1,0 +1,5149 @@
+{
+  "dataset": "m8_holdout_generalization_zh_v1",
+  "version": "m8_holdout_v1",
+  "language": "zh-CN",
+  "synthetic": true,
+  "as_of_reference": "2026-12-29T12:00:00+08:00",
+  "spaces": [
+    {
+      "space_id": "m8_sp_11",
+      "raw_notes": [
+        {
+          "note_id": "m8_s11_n001",
+          "content": "2022年7月我在舟山定海区长住，在港口做集装箱调度。",
+          "created_at": "2022-07-12T09:00:00+08:00",
+          "updated_at": "2022-07-12T09:00:00+08:00",
+          "event_time": "2022-07-12T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n002",
+          "content": "2025年4月我搬到宁波北仑区定居，现在常住宁波。",
+          "created_at": "2025-04-18T10:20:00+08:00",
+          "updated_at": "2025-04-18T10:20:00+08:00",
+          "event_time": "2025-04-18T10:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n003",
+          "content": "补录一条旧记录：2019年我在湛江霞山区住了整整一年。",
+          "created_at": "2026-06-15T09:00:00+08:00",
+          "updated_at": "2026-06-15T09:00:00+08:00",
+          "event_time": "2019-06-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n004",
+          "content": "2022年8月我加入海岳航运担任航线协调员。",
+          "created_at": "2022-08-05T09:30:00+08:00",
+          "updated_at": "2022-08-05T09:30:00+08:00",
+          "event_time": "2022-08-05T09:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n005",
+          "content": "2025年11月起我跳槽到东港联运担任调度主管。",
+          "created_at": "2025-11-03T14:00:00+08:00",
+          "updated_at": "2025-11-03T14:00:00+08:00",
+          "event_time": "2025-11-03T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n006",
+          "content": "家里南阳台种了两盆柠檬树和一盆迷迭香，长势很好。",
+          "created_at": "2026-03-08T17:00:00+08:00",
+          "updated_at": "2026-03-08T17:00:00+08:00",
+          "event_time": "2026-03-08T17:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n007",
+          "content": "我持有B2货车驾照和游艇A2F适任证书。",
+          "created_at": "2025-08-20T11:00:00+08:00",
+          "updated_at": "2025-08-20T11:00:00+08:00",
+          "event_time": "2025-08-20T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n008",
+          "content": "帆船训练我偏好清晨微风海面，但如果浪高超过两米就改做岸上绳结与体能训练。",
+          "created_at": "2026-04-12T07:30:00+08:00",
+          "updated_at": "2026-04-12T07:30:00+08:00",
+          "event_time": "2026-04-12T07:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n009",
+          "content": "长途自驾我习惯走沿海省道看风景，不过夜间或者起雾时必须走高速公路。",
+          "created_at": "2026-05-02T16:10:00+08:00",
+          "updated_at": "2026-05-02T16:10:00+08:00",
+          "event_time": "2026-05-02T16:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n010",
+          "content": "合作报关员韩江常住福州马尾区，负责冷链通关。",
+          "created_at": "2026-01-11T10:00:00+08:00",
+          "updated_at": "2026-01-11T10:00:00+08:00",
+          "event_time": "2026-01-11T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n011",
+          "content": "韩江聚餐喜欢点清蒸石斑鱼，但对虾蟹贝类严重过敏绝不能碰。",
+          "created_at": "2026-01-12T19:00:00+08:00",
+          "updated_at": "2026-01-12T19:00:00+08:00",
+          "event_time": "2026-01-12T19:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n012",
+          "content": "验船师韩江涛常住烟台芝罘区，专做船体测厚。",
+          "created_at": "2026-02-19T13:30:00+08:00",
+          "updated_at": "2026-02-19T13:30:00+08:00",
+          "event_time": "2026-02-19T13:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n013",
+          "content": "韩江涛出航前习惯听爵士黑胶唱片，但是值夜班时绝不戴降噪耳塞。",
+          "created_at": "2026-02-20T21:00:00+08:00",
+          "updated_at": "2026-02-20T21:00:00+08:00",
+          "event_time": "2026-02-20T21:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n014",
+          "content": "12月31日下午五点前我必须报送冬季航道防冻预案，目前卡在海事气象台还没发寒潮潮位表。",
+          "created_at": "2026-12-27T09:40:00+08:00",
+          "updated_at": "2026-12-27T09:40:00+08:00",
+          "event_time": "2026-12-27T09:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n015",
+          "content": "救生筏年度气瓶校验签今天已经全部更换完毕。",
+          "created_at": "2026-12-14T15:20:00+08:00",
+          "updated_at": "2026-12-14T15:20:00+08:00",
+          "event_time": "2026-12-14T15:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n016",
+          "content": "沈岚原定组织的元旦跨海夜航拉练因强风警报已经正式取消不办了。",
+          "created_at": "2026-12-22T10:15:00+08:00",
+          "updated_at": "2026-12-22T10:15:00+08:00",
+          "event_time": "2026-12-22T10:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n017",
+          "content": "沈岚需在2027年1月9日下午四点前复核三号泊位龙门吊钢丝绳检测单，现在等设备科补传探伤波形图。",
+          "created_at": "2026-12-28T11:30:00+08:00",
+          "updated_at": "2026-12-28T11:30:00+08:00",
+          "event_time": "2026-12-28T11:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n018",
+          "content": "2026年8月19日我在宁波象山港参加了单人三十海里帆船绕标赛，拿到第三名。",
+          "created_at": "2026-08-19T18:00:00+08:00",
+          "updated_at": "2026-08-19T18:00:00+08:00",
+          "event_time": "2026-08-19T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n019",
+          "content": "也许明年秋天会去泉州参与新码头试运营，现在只是初步想法还没定。",
+          "created_at": "2026-12-19T16:00:00+08:00",
+          "updated_at": "2026-12-19T16:00:00+08:00",
+          "event_time": "2026-12-19T16:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n020",
+          "content": "废弃油库旧钥匙柜编号7315，已注销。",
+          "created_at": "2025-05-01T10:00:00+08:00",
+          "updated_at": "2025-05-01T10:00:00+08:00",
+          "event_time": "2025-05-01T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n021",
+          "content": "2025年东海游艇码头临时泊位通行证有效期至2025年11月30日。",
+          "created_at": "2025-01-10T09:00:00+08:00",
+          "updated_at": "2025-01-10T09:00:00+08:00",
+          "event_time": "2025-01-10T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s11_n022",
+          "content": "帆船新配了甚高频电台放在舱室右舷，旧电台呼号BG5K9已停用注销。",
+          "created_at": "2026-07-21T14:00:00+08:00",
+          "updated_at": "2026-07-21T14:00:00+08:00",
+          "event_time": "2026-07-21T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": [
+            "旧电台呼号BG5K9"
+          ]
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s11_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：宁波北仑区",
+          "summary": "我目前常住在宁波北仑区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "宁波北仑区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s11_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 3,
+          "user_locked": false,
+          "event_time": "2025-04-18T10:20:00+08:00",
+          "created_at": "2022-07-12T09:00:00+08:00",
+          "updated_at": "2025-04-18T10:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n003",
+              "note_revision": 1,
+              "quote": "2019年我在湛江霞山区住了整整一年"
+            },
+            {
+              "note_id": "m8_s11_n001",
+              "note_revision": 1,
+              "quote": "2022年7月我在舟山定海区长住"
+            },
+            {
+              "note_id": "m8_s11_n002",
+              "note_revision": 1,
+              "quote": "2025年4月我搬到宁波北仑区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：东港联运",
+          "summary": "我目前在东港联运担任调度主管",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "东港联运",
+            "role": "调度主管"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s11_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-11-03T14:00:00+08:00",
+          "created_at": "2022-08-05T09:30:00+08:00",
+          "updated_at": "2025-11-03T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n004",
+              "note_revision": 1,
+              "quote": "2022年8月我加入海岳航运担任航线协调员"
+            },
+            {
+              "note_id": "m8_s11_n005",
+              "note_revision": 1,
+              "quote": "2025年11月起我跳槽到东港联运担任调度主管"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m003",
+          "memory_type": "semantic",
+          "title": "阳台绿植清单",
+          "summary": "家里南阳台种了两盆柠檬树和一盆迷迭香",
+          "payload": {
+            "subject": "user",
+            "predicate": "plants",
+            "value": "两盆柠檬树和一盆迷迭香"
+          },
+          "canonical_key": "user:plants",
+          "permalink": "p_m8_s11_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-03-08T17:00:00+08:00",
+          "created_at": "2026-03-08T17:00:00+08:00",
+          "updated_at": "2026-03-08T17:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n006",
+              "note_revision": 1,
+              "quote": "家里南阳台种了两盆柠檬树和一盆迷迭香"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m004",
+          "memory_type": "semantic",
+          "title": "驾驶与航海证书",
+          "summary": "持有B2货车驾照和游艇A2F适任证书",
+          "payload": {
+            "subject": "user",
+            "predicate": "licenses",
+            "value": "B2货车驾照与游艇A2F证书"
+          },
+          "canonical_key": "user:licenses",
+          "permalink": "p_m8_s11_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-20T11:00:00+08:00",
+          "created_at": "2025-08-20T11:00:00+08:00",
+          "updated_at": "2025-08-20T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n007",
+              "note_revision": 1,
+              "quote": "持有B2货车驾照和游艇A2F适任证书"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m005",
+          "memory_type": "preference",
+          "title": "帆船训练海况偏好",
+          "summary": "帆船训练偏好清晨微风海面，浪高超两米改岸上绳结与体能训练",
+          "payload": {
+            "subject": "user",
+            "target": "清晨微风海面帆船训练",
+            "polarity": "positive",
+            "attitude": "偏好",
+            "conditions": [
+              "帆船训练时"
+            ],
+            "exceptions": [
+              "浪高超过两米改做岸上绳结与体能训练"
+            ]
+          },
+          "canonical_key": "user:pref:sailing",
+          "permalink": "p_m8_s11_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-04-12T07:30:00+08:00",
+          "created_at": "2026-04-12T07:30:00+08:00",
+          "updated_at": "2026-04-12T07:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n008",
+              "note_revision": 1,
+              "quote": "帆船训练我偏好清晨微风海面，但如果浪高超过两米就改做岸上绳结与体能训练"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m006",
+          "memory_type": "preference",
+          "title": "长途自驾路线偏好",
+          "summary": "长途自驾习惯走沿海省道，夜间或起雾时必须走高速",
+          "payload": {
+            "subject": "user",
+            "target": "沿海省道",
+            "polarity": "positive",
+            "attitude": "习惯走",
+            "conditions": [
+              "长途自驾时"
+            ],
+            "exceptions": [
+              "夜间或起雾时必须走高速公路"
+            ]
+          },
+          "canonical_key": "user:pref:driving",
+          "permalink": "p_m8_s11_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-05-02T16:10:00+08:00",
+          "created_at": "2026-05-02T16:10:00+08:00",
+          "updated_at": "2026-05-02T16:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n009",
+              "note_revision": 1,
+              "quote": "长途自驾我习惯走沿海省道看风景，不过夜间或者起雾时必须走高速公路"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m007",
+          "memory_type": "semantic",
+          "title": "韩江居住地与职务",
+          "summary": "韩江常住福州马尾区，是负责冷链通关的报关员",
+          "payload": {
+            "subject": "韩江",
+            "predicate": "residence",
+            "value": "福州马尾区",
+            "role": "报关员（冷链通关）"
+          },
+          "canonical_key": "hanjiang:profile",
+          "permalink": "p_m8_s11_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-11T10:00:00+08:00",
+          "created_at": "2026-01-11T10:00:00+08:00",
+          "updated_at": "2026-01-11T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n010",
+              "note_revision": 1,
+              "quote": "合作报关员韩江常住福州马尾区，负责冷链通关"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m008",
+          "memory_type": "preference",
+          "title": "韩江饮食偏好与过敏",
+          "summary": "韩江聚餐喜欢清蒸石斑鱼，对虾蟹贝类严重过敏",
+          "payload": {
+            "subject": "韩江",
+            "target": "清蒸石斑鱼",
+            "polarity": "positive",
+            "attitude": "喜欢点",
+            "conditions": [
+              "聚餐时"
+            ],
+            "exceptions": [
+              "对虾蟹贝类严重过敏绝不能碰"
+            ]
+          },
+          "canonical_key": "hanjiang:pref:food",
+          "permalink": "p_m8_s11_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-12T19:00:00+08:00",
+          "created_at": "2026-01-12T19:00:00+08:00",
+          "updated_at": "2026-01-12T19:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n011",
+              "note_revision": 1,
+              "quote": "韩江聚餐喜欢点清蒸石斑鱼，但对虾蟹贝类严重过敏绝不能碰"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m009",
+          "memory_type": "semantic",
+          "title": "韩江涛居住地与职务",
+          "summary": "韩江涛常住烟台芝罘区，是专做船体测厚的验船师",
+          "payload": {
+            "subject": "韩江涛",
+            "predicate": "residence",
+            "value": "烟台芝罘区",
+            "role": "验船师（船体测厚）"
+          },
+          "canonical_key": "hanjiangtao:profile",
+          "permalink": "p_m8_s11_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-19T13:30:00+08:00",
+          "created_at": "2026-02-19T13:30:00+08:00",
+          "updated_at": "2026-02-19T13:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n012",
+              "note_revision": 1,
+              "quote": "验船师韩江涛常住烟台芝罘区，专做船体测厚"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m010",
+          "memory_type": "preference",
+          "title": "韩江涛音频使用习惯",
+          "summary": "韩江涛出航前习惯听爵士黑胶唱片，值夜班时绝不戴降噪耳塞",
+          "payload": {
+            "subject": "韩江涛",
+            "target": "爵士黑胶唱片",
+            "polarity": "positive",
+            "attitude": "习惯听",
+            "conditions": [
+              "出航前"
+            ],
+            "exceptions": [
+              "值夜班时绝不戴降噪耳塞"
+            ]
+          },
+          "canonical_key": "hanjiangtao:pref:audio",
+          "permalink": "p_m8_s11_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-20T21:00:00+08:00",
+          "created_at": "2026-02-20T21:00:00+08:00",
+          "updated_at": "2026-02-20T21:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n013",
+              "note_revision": 1,
+              "quote": "韩江涛出航前习惯听爵士黑胶唱片，但是值夜班时绝不戴降噪耳塞"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m011",
+          "memory_type": "task",
+          "title": "报送冬季航道防冻预案",
+          "summary": "12月31日17:00前报送冬季航道防冻预案，阻塞项为海事气象台未发寒潮潮位表",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-31T17:00:00+08:00",
+            "due_expression": "12月31日下午五点",
+            "blockers": [
+              "海事气象台未发寒潮潮位表"
+            ]
+          },
+          "canonical_key": "task:channel_freeze_plan",
+          "permalink": "p_m8_s11_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T09:40:00+08:00",
+          "created_at": "2026-12-27T09:40:00+08:00",
+          "updated_at": "2026-12-27T09:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n014",
+              "note_revision": 1,
+              "quote": "12月31日下午五点前我必须报送冬季航道防冻预案，目前卡在海事气象台还没发寒潮潮位表"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m012",
+          "memory_type": "task",
+          "title": "更换救生筏气瓶校验签",
+          "summary": "救生筏年度气瓶校验签已完成更换",
+          "payload": {
+            "assignee": "self",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:liferaft_tag",
+          "permalink": "p_m8_s11_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-14T15:20:00+08:00",
+          "created_at": "2026-12-14T15:20:00+08:00",
+          "updated_at": "2026-12-14T15:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n015",
+              "note_revision": 1,
+              "quote": "救生筏年度气瓶校验签今天已经全部更换完毕"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m013",
+          "memory_type": "task",
+          "title": "元旦跨海夜航拉练",
+          "summary": "沈岚负责的元旦跨海夜航拉练因强风警报已取消",
+          "payload": {
+            "assignee": "沈岚",
+            "task_status": "done",
+            "close_reason": "cancelled",
+            "importance": 3,
+            "urgency": 3,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:night_sail",
+          "permalink": "p_m8_s11_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-22T10:15:00+08:00",
+          "created_at": "2026-12-22T10:15:00+08:00",
+          "updated_at": "2026-12-22T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n016",
+              "note_revision": 1,
+              "quote": "沈岚原定组织的元旦跨海夜航拉练因强风警报已经正式取消不办了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m014",
+          "memory_type": "task",
+          "title": "复核龙门吊钢丝绳检测单",
+          "summary": "沈岚负责在2027-01-09 16:00前复核三号泊位龙门吊钢丝绳检测单，等设备科补传探伤波形图",
+          "payload": {
+            "assignee": "沈岚",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-09T16:00:00+08:00",
+            "due_expression": "2027年1月9日下午四点",
+            "blockers": [
+              "待设备科补传探伤波形图"
+            ]
+          },
+          "canonical_key": "task:crane_rope",
+          "permalink": "p_m8_s11_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T11:30:00+08:00",
+          "created_at": "2026-12-28T11:30:00+08:00",
+          "updated_at": "2026-12-28T11:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n017",
+              "note_revision": 1,
+              "quote": "沈岚需在2027年1月9日下午四点前复核三号泊位龙门吊钢丝绳检测单，现在等设备科补传探伤波形图"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m015",
+          "memory_type": "episodic",
+          "title": "象山港单人帆船绕标赛第三名",
+          "summary": "2026-08-19在宁波象山港参加单人三十海里帆船绕标赛获第三名",
+          "payload": {
+            "subject": "user",
+            "event_summary": "单人三十海里帆船绕标赛",
+            "location": "宁波象山港",
+            "outcome": "第三名"
+          },
+          "canonical_key": "ep:xiangshan_regatta",
+          "permalink": "p_m8_s11_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-08-19T18:00:00+08:00",
+          "created_at": "2026-08-19T18:00:00+08:00",
+          "updated_at": "2026-08-19T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n018",
+              "note_revision": 1,
+              "quote": "2026年8月19日我在宁波象山港参加了单人三十海里帆船绕标赛，拿到第三名"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m016",
+          "memory_type": "semantic",
+          "title": "待定泉州新码头试运营",
+          "summary": "也许明年秋天去泉州参与新码头试运营（未定）",
+          "payload": {
+            "subject": "user",
+            "predicate": "assignment_plan",
+            "value": "泉州新码头"
+          },
+          "canonical_key": "user:quanzhou_tentative",
+          "permalink": "p_m8_s11_m016",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-19T16:00:00+08:00",
+          "created_at": "2026-12-19T16:00:00+08:00",
+          "updated_at": "2026-12-19T16:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n019",
+              "note_revision": 1,
+              "quote": "也许明年秋天会去泉州参与新码头试运营，现在只是初步想法还没定"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m017",
+          "memory_type": "semantic",
+          "title": "废弃油库钥匙柜编号",
+          "summary": "废弃油库旧钥匙柜编号7315",
+          "payload": {
+            "subject": "user",
+            "predicate": "locker_code",
+            "value": "7315"
+          },
+          "canonical_key": "user:old_locker",
+          "permalink": "p_m8_s11_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-05-01T10:00:00+08:00",
+          "created_at": "2025-05-01T10:00:00+08:00",
+          "updated_at": "2025-05-01T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n020",
+              "note_revision": 1,
+              "quote": "废弃油库旧钥匙柜编号7315"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m018",
+          "memory_type": "semantic",
+          "title": "2025年临时泊位通行证",
+          "summary": "2025年东海游艇码头临时泊位通行证",
+          "payload": {
+            "subject": "user",
+            "predicate": "berth_pass",
+            "value": "东海游艇码头",
+            "valid_from": "2025-01-10T00:00:00+08:00",
+            "valid_until": "2025-11-30T23:59:59+08:00"
+          },
+          "canonical_key": "user:berth_2025",
+          "permalink": "p_m8_s11_m018",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-01-10T09:00:00+08:00",
+          "created_at": "2025-01-10T09:00:00+08:00",
+          "updated_at": "2025-01-10T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n021",
+              "note_revision": 1,
+              "quote": "2025年东海游艇码头临时泊位通行证有效期至2025年11月30日"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m019",
+          "memory_type": "semantic",
+          "title": "帆船甚高频电台位置",
+          "summary": "帆船新配的甚高频电台放在舱室右舷",
+          "payload": {
+            "subject": "user",
+            "predicate": "radio_location",
+            "value": "舱室右舷"
+          },
+          "canonical_key": "user:vhf_radio",
+          "permalink": "p_m8_s11_m019",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-07-21T14:00:00+08:00",
+          "created_at": "2026-07-21T14:00:00+08:00",
+          "updated_at": "2026-07-21T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n022",
+              "note_revision": 1,
+              "quote": "帆船新配了甚高频电台放在舱室右舷"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s11_m001",
+          "version": 1,
+          "title": "当前居住地：舟山定海区",
+          "summary": "2022年在舟山定海区长住",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "舟山定海区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2022-07-12T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n001",
+              "note_revision": 1,
+              "quote": "2022年7月我在舟山定海区长住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m001",
+          "version": 2,
+          "title": "当前居住地：宁波北仑区",
+          "summary": "目前常住在宁波北仑区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "宁波北仑区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "moved",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-04-18T10:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n001",
+              "note_revision": 1,
+              "quote": "2022年7月我在舟山定海区长住"
+            },
+            {
+              "note_id": "m8_s11_n002",
+              "note_revision": 1,
+              "quote": "2025年4月我搬到宁波北仑区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m001",
+          "version": 3,
+          "title": "当前居住地：宁波北仑区",
+          "summary": "目前常住在宁波北仑区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "宁波北仑区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "Historical backfill (2019)",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2026-06-15T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n001",
+              "note_revision": 1,
+              "quote": "2022年7月我在舟山定海区长住"
+            },
+            {
+              "note_id": "m8_s11_n002",
+              "note_revision": 1,
+              "quote": "2025年4月我搬到宁波北仑区定居"
+            },
+            {
+              "note_id": "m8_s11_n003",
+              "note_revision": 1,
+              "quote": "2019年我在湛江霞山区住了整整一年"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m002",
+          "version": 1,
+          "title": "当前工作单位：海岳航运",
+          "summary": "2022年在海岳航运担任航线协调员",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "海岳航运",
+            "role": "航线协调员"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2022-08-05T09:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n004",
+              "note_revision": 1,
+              "quote": "2022年8月我加入海岳航运担任航线协调员"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s11_m002",
+          "version": 2,
+          "title": "当前工作单位：东港联运",
+          "summary": "目前在东港联运担任调度主管",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "东港联运",
+            "role": "调度主管"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "job_change",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-11-03T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s11_n004",
+              "note_revision": 1,
+              "quote": "2022年8月我加入海岳航运担任航线协调员"
+            },
+            {
+              "note_id": "m8_s11_n005",
+              "note_revision": 1,
+              "quote": "2025年11月起我跳槽到东港联运担任调度主管"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_12",
+      "raw_notes": [
+        {
+          "note_id": "m8_s12_n001",
+          "content": "我常住在昆明盘龙区，通勤步行十五分钟到剧场。",
+          "created_at": "2024-01-18T09:00:00+08:00",
+          "updated_at": "2024-01-18T09:00:00+08:00",
+          "event_time": "2024-01-18T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n002",
+          "content": "2023年我在星桥话剧社担任舞台监督。",
+          "created_at": "2023-03-10T10:00:00+08:00",
+          "updated_at": "2023-03-10T10:00:00+08:00",
+          "event_time": "2023-03-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n003",
+          "content": "2026年1月起我正式入职南风剧场负责演出制作。",
+          "created_at": "2026-01-15T10:30:00+08:00",
+          "updated_at": "2026-01-15T10:30:00+08:00",
+          "event_time": "2026-01-15T10:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n004",
+          "content": "2022年我业余最热衷山地越野骑行，几乎每周末都进山。",
+          "created_at": "2022-10-08T15:00:00+08:00",
+          "updated_at": "2022-10-08T15:00:00+08:00",
+          "event_time": "2022-10-08T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n005",
+          "content": "从2025年6月开始我改练室内抱石攀爬，但手腕拉伤恢复期会改做拉伸瑜伽。",
+          "created_at": "2025-06-20T19:30:00+08:00",
+          "updated_at": "2025-06-20T19:30:00+08:00",
+          "event_time": "2025-06-20T19:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n006",
+          "content": "灯光舞美指导韩江常住珠海香洲区，负责剧场光影设计。",
+          "created_at": "2025-09-12T14:00:00+08:00",
+          "updated_at": "2025-09-12T14:00:00+08:00",
+          "event_time": "2025-09-12T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n007",
+          "content": "韩江排练期间只喝温姜枣茶，绝对不喝任何冰饮。",
+          "created_at": "2025-09-14T16:40:00+08:00",
+          "updated_at": "2025-09-14T16:40:00+08:00",
+          "event_time": "2025-09-14T16:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n008",
+          "content": "编剧唐安常住桂林七星区，专写现代室内剧。",
+          "created_at": "2026-01-22T11:00:00+08:00",
+          "updated_at": "2026-01-22T11:00:00+08:00",
+          "event_time": "2026-01-22T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n009",
+          "content": "唐安定稿偏好用机械键盘配纯白草稿纸，但初稿构思必须在静音自习室手写。",
+          "created_at": "2026-01-23T15:10:00+08:00",
+          "updated_at": "2026-01-23T15:10:00+08:00",
+          "event_time": "2026-01-23T15:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n010",
+          "content": "混音师唐安琪常住贵阳云岩区，负责多声道剧场母带。",
+          "created_at": "2026-02-11T13:00:00+08:00",
+          "updated_at": "2026-02-11T13:00:00+08:00",
+          "event_time": "2026-02-11T13:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n011",
+          "content": "唐安琪混音监听偏好近场有源音箱，夜间十一点以后改用封闭式监听头戴。",
+          "created_at": "2026-02-12T22:15:00+08:00",
+          "updated_at": "2026-02-12T22:15:00+08:00",
+          "event_time": "2026-02-12T22:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n012",
+          "content": "12月30日下午三点前我必须签署春季巡演场馆消防备案表，目前卡在物业工程部尚未盖章。",
+          "created_at": "2026-12-27T10:10:00+08:00",
+          "updated_at": "2026-12-27T10:10:00+08:00",
+          "event_time": "2026-12-27T10:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n013",
+          "content": "陆沉负责的主舞台十二路调光硅箱校准已于12月19日完成验收。",
+          "created_at": "2026-12-19T18:00:00+08:00",
+          "updated_at": "2026-12-19T18:00:00+08:00",
+          "event_time": "2026-12-19T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n014",
+          "content": "陆沉原定采购露天草坪演出帐篷，因为剧目改为室内小剧场已经彻底放弃不买了。",
+          "created_at": "2026-12-16T11:40:00+08:00",
+          "updated_at": "2026-12-16T11:40:00+08:00",
+          "event_time": "2026-12-16T11:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n015",
+          "content": "陆沉需在2027年1月11日晚上八点前剪辑完话剧《潮汐》三十秒预告片，目前缺配乐终混音轨。",
+          "created_at": "2026-12-28T14:20:00+08:00",
+          "updated_at": "2026-12-28T14:20:00+08:00",
+          "event_time": "2026-12-28T14:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n016",
+          "content": "2026年7月4日我们在昆明滇池大剧院首演原创剧目《灯塔守夜人》，连演三场座无虚席。",
+          "created_at": "2026-07-04T22:30:00+08:00",
+          "updated_at": "2026-07-04T22:30:00+08:00",
+          "event_time": "2026-07-04T22:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n017",
+          "content": "后台道具间三号柜存着一把雅马哈民谣吉他，没有登记购入年份或序列号。",
+          "created_at": "2026-05-19T13:00:00+08:00",
+          "updated_at": "2026-05-19T13:00:00+08:00",
+          "event_time": "2026-05-19T13:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s12_n018",
+          "content": "旧版演出早鸟票一律七折方案已经作废停用。",
+          "created_at": "2025-08-01T09:00:00+08:00",
+          "updated_at": "2025-08-01T09:00:00+08:00",
+          "event_time": "2025-08-01T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s12_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：昆明盘龙区",
+          "summary": "我目前常住在昆明盘龙区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "昆明盘龙区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s12_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2024-01-18T09:00:00+08:00",
+          "created_at": "2024-01-18T09:00:00+08:00",
+          "updated_at": "2024-01-18T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n001",
+              "note_revision": 1,
+              "quote": "我常住在昆明盘龙区"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：南风剧场",
+          "summary": "我目前在南风剧场负责演出制作",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "南风剧场",
+            "role": "演出制作"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s12_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2026-01-15T10:30:00+08:00",
+          "created_at": "2023-03-10T10:00:00+08:00",
+          "updated_at": "2026-01-15T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n002",
+              "note_revision": 1,
+              "quote": "2023年我在星桥话剧社担任舞台监督"
+            },
+            {
+              "note_id": "m8_s12_n003",
+              "note_revision": 1,
+              "quote": "2026年1月起我正式入职南风剧场负责演出制作"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m003",
+          "memory_type": "preference",
+          "title": "当前运动偏好：室内抱石攀爬",
+          "summary": "改练室内抱石攀爬，手腕拉伤恢复期改做拉伸瑜伽",
+          "payload": {
+            "subject": "user",
+            "target": "室内抱石攀爬",
+            "polarity": "positive",
+            "attitude": "喜欢练",
+            "conditions": [
+              "日常运动"
+            ],
+            "exceptions": [
+              "手腕拉伤恢复期改做拉伸瑜伽"
+            ]
+          },
+          "canonical_key": "user:pref:sport",
+          "permalink": "p_m8_s12_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-06-20T19:30:00+08:00",
+          "created_at": "2022-10-08T15:00:00+08:00",
+          "updated_at": "2025-06-20T19:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n004",
+              "note_revision": 1,
+              "quote": "2022年我业余最热衷山地越野骑行"
+            },
+            {
+              "note_id": "m8_s12_n005",
+              "note_revision": 1,
+              "quote": "从2025年6月开始我改练室内抱石攀爬，但手腕拉伤恢复期会改做拉伸瑜伽"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m004",
+          "memory_type": "semantic",
+          "title": "韩江居住地与职务",
+          "summary": "韩江常住珠海香洲区，是剧场灯光舞美指导",
+          "payload": {
+            "subject": "韩江",
+            "predicate": "residence",
+            "value": "珠海香洲区",
+            "role": "灯光舞美指导"
+          },
+          "canonical_key": "hanjiang:profile",
+          "permalink": "p_m8_s12_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-12T14:00:00+08:00",
+          "created_at": "2025-09-12T14:00:00+08:00",
+          "updated_at": "2025-09-12T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n006",
+              "note_revision": 1,
+              "quote": "灯光舞美指导韩江常住珠海香洲区，负责剧场光影设计"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m005",
+          "memory_type": "preference",
+          "title": "韩江排练饮品偏好",
+          "summary": "韩江排练期间只喝温姜枣茶，绝不喝冰饮",
+          "payload": {
+            "subject": "韩江",
+            "target": "温姜枣茶",
+            "polarity": "positive",
+            "attitude": "只喝",
+            "conditions": [
+              "排练期间"
+            ],
+            "exceptions": [
+              "绝不喝冰饮"
+            ]
+          },
+          "canonical_key": "hanjiang:pref:drink",
+          "permalink": "p_m8_s12_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-14T16:40:00+08:00",
+          "created_at": "2025-09-14T16:40:00+08:00",
+          "updated_at": "2025-09-14T16:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n007",
+              "note_revision": 1,
+              "quote": "韩江排练期间只喝温姜枣茶，绝对不喝任何冰饮"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m006",
+          "memory_type": "semantic",
+          "title": "唐安居住地与职业",
+          "summary": "唐安常住桂林七星区，是专写现代室内剧的编剧",
+          "payload": {
+            "subject": "唐安",
+            "predicate": "residence",
+            "value": "桂林七星区",
+            "role": "编剧（现代室内剧）"
+          },
+          "canonical_key": "tangan:profile",
+          "permalink": "p_m8_s12_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-22T11:00:00+08:00",
+          "created_at": "2026-01-22T11:00:00+08:00",
+          "updated_at": "2026-01-22T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n008",
+              "note_revision": 1,
+              "quote": "编剧唐安常住桂林七星区，专写现代室内剧"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m007",
+          "memory_type": "preference",
+          "title": "唐安写作工具偏好",
+          "summary": "唐安定稿偏好用机械键盘配纯白草稿纸，初稿构思必须在静音自习室手写",
+          "payload": {
+            "subject": "唐安",
+            "target": "机械键盘配纯白草稿纸",
+            "polarity": "positive",
+            "attitude": "偏好用",
+            "conditions": [
+              "定稿时"
+            ],
+            "exceptions": [
+              "初稿构思必须在静音自习室手写"
+            ]
+          },
+          "canonical_key": "tangan:pref:writing",
+          "permalink": "p_m8_s12_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-23T15:10:00+08:00",
+          "created_at": "2026-01-23T15:10:00+08:00",
+          "updated_at": "2026-01-23T15:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n009",
+              "note_revision": 1,
+              "quote": "唐安定稿偏好用机械键盘配纯白草稿纸，但初稿构思必须在静音自习室手写"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m008",
+          "memory_type": "semantic",
+          "title": "唐安琪居住地与职业",
+          "summary": "唐安琪常住贵阳云岩区，是负责多声道剧场母带的混音师",
+          "payload": {
+            "subject": "唐安琪",
+            "predicate": "residence",
+            "value": "贵阳云岩区",
+            "role": "混音师（多声道母带）"
+          },
+          "canonical_key": "tanganqi:profile",
+          "permalink": "p_m8_s12_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-11T13:00:00+08:00",
+          "created_at": "2026-02-11T13:00:00+08:00",
+          "updated_at": "2026-02-11T13:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n010",
+              "note_revision": 1,
+              "quote": "混音师唐安琪常住贵阳云岩区，负责多声道剧场母带"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m009",
+          "memory_type": "preference",
+          "title": "唐安琪监听设备偏好",
+          "summary": "唐安琪混音监听偏好近场有源音箱，夜间十一点后改用封闭式监听头戴",
+          "payload": {
+            "subject": "唐安琪",
+            "target": "近场有源音箱",
+            "polarity": "positive",
+            "attitude": "偏好用",
+            "conditions": [
+              "混音监听"
+            ],
+            "exceptions": [
+              "夜间十一点后改用封闭式监听头戴"
+            ]
+          },
+          "canonical_key": "tanganqi:pref:monitor",
+          "permalink": "p_m8_s12_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-12T22:15:00+08:00",
+          "created_at": "2026-02-12T22:15:00+08:00",
+          "updated_at": "2026-02-12T22:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n011",
+              "note_revision": 1,
+              "quote": "唐安琪混音监听偏好近场有源音箱，夜间十一点以后改用封闭式监听头戴"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m010",
+          "memory_type": "task",
+          "title": "签署巡演场馆消防备案表",
+          "summary": "12月30日15:00前签署春季巡演场馆消防备案表，阻塞项为物业工程部尚未盖章",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-30T15:00:00+08:00",
+            "due_expression": "12月30日下午三点",
+            "blockers": [
+              "物业工程部尚未盖章"
+            ]
+          },
+          "canonical_key": "task:fire_filing",
+          "permalink": "p_m8_s12_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T10:10:00+08:00",
+          "created_at": "2026-12-27T10:10:00+08:00",
+          "updated_at": "2026-12-27T10:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n012",
+              "note_revision": 1,
+              "quote": "12月30日下午三点前我必须签署春季巡演场馆消防备案表，目前卡在物业工程部尚未盖章"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m011",
+          "memory_type": "task",
+          "title": "校准主舞台调光硅箱",
+          "summary": "陆沉负责的主舞台十二路调光硅箱校准已完成验收",
+          "payload": {
+            "assignee": "陆沉",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:dimmer_calib",
+          "permalink": "p_m8_s12_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-19T18:00:00+08:00",
+          "created_at": "2026-12-19T18:00:00+08:00",
+          "updated_at": "2026-12-19T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n013",
+              "note_revision": 1,
+              "quote": "陆沉负责的主舞台十二路调光硅箱校准已于12月19日完成验收"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m012",
+          "memory_type": "task",
+          "title": "采购露天草坪演出帐篷",
+          "summary": "陆沉原定采购露天草坪演出帐篷因改室内剧场已放弃",
+          "payload": {
+            "assignee": "陆沉",
+            "task_status": "done",
+            "close_reason": "dropped",
+            "importance": 2,
+            "urgency": 2,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:lawn_tent",
+          "permalink": "p_m8_s12_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-16T11:40:00+08:00",
+          "created_at": "2026-12-16T11:40:00+08:00",
+          "updated_at": "2026-12-16T11:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n014",
+              "note_revision": 1,
+              "quote": "陆沉原定采购露天草坪演出帐篷，因为剧目改为室内小剧场已经彻底放弃不买了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m013",
+          "memory_type": "task",
+          "title": "剪辑话剧潮汐预告片",
+          "summary": "陆沉负责在2027-01-11 20:00前剪辑话剧《潮汐》三十秒预告片，缺配乐终混音轨",
+          "payload": {
+            "assignee": "陆沉",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-11T20:00:00+08:00",
+            "due_expression": "2027年1月11日晚上八点",
+            "blockers": [
+              "缺配乐终混音轨"
+            ]
+          },
+          "canonical_key": "task:trailer_edit",
+          "permalink": "p_m8_s12_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T14:20:00+08:00",
+          "created_at": "2026-12-28T14:20:00+08:00",
+          "updated_at": "2026-12-28T14:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n015",
+              "note_revision": 1,
+              "quote": "陆沉需在2027年1月11日晚上八点前剪辑完话剧《潮汐》三十秒预告片，目前缺配乐终混音轨"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m014",
+          "memory_type": "episodic",
+          "title": "滇池大剧院首演灯塔守夜人",
+          "summary": "2026-07-04在昆明滇池大剧院首演原创剧目《灯塔守夜人》，连演三场座无虚席",
+          "payload": {
+            "subject": "user",
+            "event_summary": "原创剧目《灯塔守夜人》首演",
+            "location": "昆明滇池大剧院",
+            "outcome": "连演三场座无虚席"
+          },
+          "canonical_key": "ep:lighthouse_premiere",
+          "permalink": "p_m8_s12_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-07-04T22:30:00+08:00",
+          "created_at": "2026-07-04T22:30:00+08:00",
+          "updated_at": "2026-07-04T22:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n016",
+              "note_revision": 1,
+              "quote": "2026年7月4日我们在昆明滇池大剧院首演原创剧目《灯塔守夜人》，连演三场座无虚席"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m015",
+          "memory_type": "semantic",
+          "title": "后台吉他存放位置",
+          "summary": "雅马哈民谣吉他存放在后台道具间三号柜",
+          "payload": {
+            "subject": "user",
+            "predicate": "prop_location",
+            "value": "后台道具间三号柜"
+          },
+          "canonical_key": "user:prop_guitar",
+          "permalink": "p_m8_s12_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-05-19T13:00:00+08:00",
+          "created_at": "2026-05-19T13:00:00+08:00",
+          "updated_at": "2026-05-19T13:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n017",
+              "note_revision": 1,
+              "quote": "后台道具间三号柜存着一把雅马哈民谣吉他"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m016",
+          "memory_type": "semantic",
+          "title": "废弃旧早鸟票折扣方案",
+          "summary": "旧版演出早鸟票一律七折方案（已作废）",
+          "payload": {
+            "subject": "user",
+            "predicate": "discount_policy",
+            "value": "一律七折"
+          },
+          "canonical_key": "user:old_discount",
+          "permalink": "p_m8_s12_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "invalidated",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-01T09:00:00+08:00",
+          "created_at": "2025-08-01T09:00:00+08:00",
+          "updated_at": "2025-08-01T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n018",
+              "note_revision": 1,
+              "quote": "旧版演出早鸟票一律七折方案已经作废停用"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s12_m002",
+          "version": 1,
+          "title": "当前工作单位：星桥话剧社",
+          "summary": "2023年在星桥话剧社担任舞台监督",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "星桥话剧社",
+            "role": "舞台监督"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2023-03-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n002",
+              "note_revision": 1,
+              "quote": "2023年我在星桥话剧社担任舞台监督"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m002",
+          "version": 2,
+          "title": "当前工作单位：南风剧场",
+          "summary": "目前在南风剧场负责演出制作",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "南风剧场",
+            "role": "演出制作"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "job_change",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2026-01-15T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n002",
+              "note_revision": 1,
+              "quote": "2023年我在星桥话剧社担任舞台监督"
+            },
+            {
+              "note_id": "m8_s12_n003",
+              "note_revision": 1,
+              "quote": "2026年1月起我正式入职南风剧场负责演出制作"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m003",
+          "version": 1,
+          "title": "运动偏好：山地越野骑行",
+          "summary": "业余最热衷山地越野骑行",
+          "payload": {
+            "subject": "user",
+            "target": "山地越野骑行",
+            "polarity": "positive",
+            "attitude": "喜欢"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2022-10-08T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n004",
+              "note_revision": 1,
+              "quote": "2022年我业余最热衷山地越野骑行"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s12_m003",
+          "version": 2,
+          "title": "当前运动偏好：室内抱石攀爬",
+          "summary": "改练室内抱石攀爬，手腕拉伤恢复期改做拉伸瑜伽",
+          "payload": {
+            "subject": "user",
+            "target": "室内抱石攀爬",
+            "polarity": "positive",
+            "attitude": "喜欢练",
+            "conditions": [
+              "日常运动"
+            ],
+            "exceptions": [
+              "手腕拉伤恢复期改做拉伸瑜伽"
+            ]
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "habit_changed",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-06-20T19:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s12_n004",
+              "note_revision": 1,
+              "quote": "2022年我业余最热衷山地越野骑行"
+            },
+            {
+              "note_id": "m8_s12_n005",
+              "note_revision": 1,
+              "quote": "从2025年6月开始我改练室内抱石攀爬，但手腕拉伤恢复期会改做拉伸瑜伽"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_13",
+      "raw_notes": [
+        {
+          "note_id": "m8_s13_n001",
+          "content": "2020年5月我在兰州城关区参与黄河大桥加固项目并常住当地。",
+          "created_at": "2020-05-14T09:00:00+08:00",
+          "updated_at": "2020-05-14T09:00:00+08:00",
+          "event_time": "2020-05-14T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n002",
+          "content": "2024年8月我调到无锡滨湖区定居，在江南桥隧院担任桥梁检测工程师。",
+          "created_at": "2024-08-10T10:00:00+08:00",
+          "updated_at": "2024-08-10T10:00:00+08:00",
+          "event_time": "2024-08-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n003",
+          "content": "2021年9月时我业余最迷胶片暗房冲洗，家里卫生间改成了临时暗房。",
+          "created_at": "2021-09-18T20:00:00+08:00",
+          "updated_at": "2021-09-18T20:00:00+08:00",
+          "event_time": "2021-09-18T20:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n004",
+          "content": "2025年3月起我改成业余练拉坯柴烧陶艺，不过梅雨季湿度太高时会改画釉下彩素坯。",
+          "created_at": "2025-03-22T15:30:00+08:00",
+          "updated_at": "2025-03-22T15:30:00+08:00",
+          "event_time": "2025-03-22T15:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n005",
+          "content": "家里养了一对虎皮鹦鹉，绿羽的叫小青，白羽的叫阿白。",
+          "created_at": "2025-10-03T11:00:00+08:00",
+          "updated_at": "2025-10-03T11:00:00+08:00",
+          "event_time": "2025-10-03T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n006",
+          "content": "我对荞麦花粉敏感，秋季去西北外业巡检必须全程佩戴N95防护口罩。",
+          "created_at": "2025-09-02T08:45:00+08:00",
+          "updated_at": "2025-09-02T08:45:00+08:00",
+          "event_time": "2025-09-02T08:45:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n007",
+          "content": "结构工程师谢雨常住常州新北区，负责大跨度钢箱梁疲劳评估。",
+          "created_at": "2025-11-08T10:30:00+08:00",
+          "updated_at": "2025-11-08T10:30:00+08:00",
+          "event_time": "2025-11-08T10:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n008",
+          "content": "谢雨外业巡检坚持穿防滑钢头靴，但高温超过三十五度会改穿透气防刺靴。",
+          "created_at": "2025-11-09T14:00:00+08:00",
+          "updated_at": "2025-11-09T14:00:00+08:00",
+          "event_time": "2025-11-09T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n009",
+          "content": "天文摄影同好谢雨辰常住大理古城片区，经营星空客栈。",
+          "created_at": "2026-01-17T19:00:00+08:00",
+          "updated_at": "2026-01-17T19:00:00+08:00",
+          "event_time": "2026-01-17T19:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n010",
+          "content": "谢雨辰拍深空星云偏好赤道仪配窄带滤镜，但满月前后暂停拍摄改做后期校色。",
+          "created_at": "2026-01-18T23:00:00+08:00",
+          "updated_at": "2026-01-18T23:00:00+08:00",
+          "event_time": "2026-01-18T23:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n011",
+          "content": "顾明远必须在12月31日下午四点前汇总跨江大桥斜拉索张力复测数据，目前卡在北塔三号传感器待更换。",
+          "created_at": "2026-12-28T09:00:00+08:00",
+          "updated_at": "2026-12-28T09:00:00+08:00",
+          "event_time": "2026-12-28T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n012",
+          "content": "我自己需在2027年1月7日前寄送古窑瓷片标定样本给陶瓷博物馆。",
+          "created_at": "2026-12-27T16:00:00+08:00",
+          "updated_at": "2026-12-27T16:00:00+08:00",
+          "event_time": "2026-12-27T16:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n013",
+          "content": "年度无人机桥梁巡检空域续签手续已经在12月17日办完批复了。",
+          "created_at": "2026-12-17T17:10:00+08:00",
+          "updated_at": "2026-12-17T17:10:00+08:00",
+          "event_time": "2026-12-17T17:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n014",
+          "content": "顾明远原定租用高空桥检车做夜间封路测试，因雨雪结冰预警已取消不测了。",
+          "created_at": "2026-12-21T13:20:00+08:00",
+          "updated_at": "2026-12-21T13:20:00+08:00",
+          "event_time": "2026-12-21T13:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n015",
+          "content": "2026年4月11日我和谢雨辰在大理苍山观星台用窄带滤镜拍到玫瑰星云全图。",
+          "created_at": "2026-04-11T04:30:00+08:00",
+          "updated_at": "2026-04-11T04:30:00+08:00",
+          "event_time": "2026-04-11T04:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n016",
+          "content": "2026年11月3日我在无锡太湖陶瓷艺博会展出自己烧制的青灰柴烧茶壶并获得工艺提名。",
+          "created_at": "2026-11-03T16:40:00+08:00",
+          "updated_at": "2026-11-03T16:40:00+08:00",
+          "event_time": "2026-11-03T16:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n017",
+          "content": "实验室那台徕卡全站仪保存在二楼恒湿防潮箱内，采购金额和资产编号由财务另管。",
+          "created_at": "2026-06-09T11:20:00+08:00",
+          "updated_at": "2026-06-09T11:20:00+08:00",
+          "event_time": "2026-06-09T11:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s13_n018",
+          "content": "2025年度高速公路特勤巡检临时通行卡已于2025年12月20日到期失效。",
+          "created_at": "2025-02-01T09:00:00+08:00",
+          "updated_at": "2025-02-01T09:00:00+08:00",
+          "event_time": "2025-02-01T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s13_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：无锡滨湖区",
+          "summary": "我目前常住在无锡滨湖区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "无锡滨湖区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s13_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2024-08-10T10:00:00+08:00",
+          "created_at": "2020-05-14T09:00:00+08:00",
+          "updated_at": "2024-08-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n001",
+              "note_revision": 1,
+              "quote": "2020年5月我在兰州城关区常住"
+            },
+            {
+              "note_id": "m8_s13_n002",
+              "note_revision": 1,
+              "quote": "2024年8月我调到无锡滨湖区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：江南桥隧院",
+          "summary": "我目前在江南桥隧院担任桥梁检测工程师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "江南桥隧院",
+            "role": "桥梁检测工程师"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s13_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2024-08-10T10:00:00+08:00",
+          "created_at": "2024-08-10T10:00:00+08:00",
+          "updated_at": "2024-08-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n002",
+              "note_revision": 1,
+              "quote": "在江南桥隧院担任桥梁检测工程师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m003",
+          "memory_type": "preference",
+          "title": "当前业余爱好：拉坯柴烧陶艺",
+          "summary": "业余练拉坯柴烧陶艺，梅雨季湿度太高时改画釉下彩素坯",
+          "payload": {
+            "subject": "user",
+            "target": "拉坯柴烧陶艺",
+            "polarity": "positive",
+            "attitude": "喜欢练",
+            "conditions": [
+              "平时业余时间"
+            ],
+            "exceptions": [
+              "梅雨季湿度太高时改画釉下彩素坯"
+            ]
+          },
+          "canonical_key": "user:pref:hobby",
+          "permalink": "p_m8_s13_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-03-22T15:30:00+08:00",
+          "created_at": "2021-09-18T20:00:00+08:00",
+          "updated_at": "2025-03-22T15:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n003",
+              "note_revision": 1,
+              "quote": "2021年9月时我业余最迷胶片暗房冲洗"
+            },
+            {
+              "note_id": "m8_s13_n004",
+              "note_revision": 1,
+              "quote": "2025年3月起我改成业余练拉坯柴烧陶艺，不过梅雨季湿度太高时会改画釉下彩素坯"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m004",
+          "memory_type": "semantic",
+          "title": "宠物虎皮鹦鹉小青和阿白",
+          "summary": "家里养了一对叫小青和阿白的虎皮鹦鹉",
+          "payload": {
+            "subject": "user",
+            "predicate": "pet",
+            "value": "虎皮鹦鹉小青和阿白"
+          },
+          "canonical_key": "user:pet",
+          "permalink": "p_m8_s13_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-03T11:00:00+08:00",
+          "created_at": "2025-10-03T11:00:00+08:00",
+          "updated_at": "2025-10-03T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n005",
+              "note_revision": 1,
+              "quote": "养了一对虎皮鹦鹉，绿羽的叫小青，白羽的叫阿白"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m005",
+          "memory_type": "semantic",
+          "title": "荞麦花粉过敏与防护",
+          "summary": "我对荞麦花粉敏感，秋季去西北外业必须戴N95口罩",
+          "payload": {
+            "subject": "user",
+            "predicate": "allergy",
+            "value": "荞麦花粉敏感（秋季西北外业戴N95口罩）"
+          },
+          "canonical_key": "user:allergy",
+          "permalink": "p_m8_s13_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-02T08:45:00+08:00",
+          "created_at": "2025-09-02T08:45:00+08:00",
+          "updated_at": "2025-09-02T08:45:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n006",
+              "note_revision": 1,
+              "quote": "对荞麦花粉敏感，秋季去西北外业巡检必须全程佩戴N95防护口罩"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m006",
+          "memory_type": "semantic",
+          "title": "谢雨居住地与职责",
+          "summary": "谢雨常住常州新北区，是负责钢箱梁疲劳评估的结构工程师",
+          "payload": {
+            "subject": "谢雨",
+            "predicate": "residence",
+            "value": "常州新北区",
+            "role": "结构工程师（钢箱梁疲劳评估）"
+          },
+          "canonical_key": "xieyu:profile",
+          "permalink": "p_m8_s13_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-08T10:30:00+08:00",
+          "created_at": "2025-11-08T10:30:00+08:00",
+          "updated_at": "2025-11-08T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n007",
+              "note_revision": 1,
+              "quote": "结构工程师谢雨常住常州新北区，负责大跨度钢箱梁疲劳评估"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m007",
+          "memory_type": "preference",
+          "title": "谢雨外业鞋靴偏好",
+          "summary": "谢雨外业巡检穿防滑钢头靴，高温超三十五度改穿透气防刺靴",
+          "payload": {
+            "subject": "谢雨",
+            "target": "防滑钢头靴",
+            "polarity": "positive",
+            "attitude": "坚持穿",
+            "conditions": [
+              "外业巡检时"
+            ],
+            "exceptions": [
+              "高温超过三十五度改穿透气防刺靴"
+            ]
+          },
+          "canonical_key": "xieyu:pref:boots",
+          "permalink": "p_m8_s13_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-09T14:00:00+08:00",
+          "created_at": "2025-11-09T14:00:00+08:00",
+          "updated_at": "2025-11-09T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n008",
+              "note_revision": 1,
+              "quote": "谢雨外业巡检坚持穿防滑钢头靴，但高温超过三十五度会改穿透气防刺靴"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m008",
+          "memory_type": "semantic",
+          "title": "谢雨辰居住地与职业",
+          "summary": "谢雨辰常住大理古城片区，经营星空客栈",
+          "payload": {
+            "subject": "谢雨辰",
+            "predicate": "residence",
+            "value": "大理古城片区",
+            "role": "星空客栈经营者"
+          },
+          "canonical_key": "xieyuchen:profile",
+          "permalink": "p_m8_s13_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-17T19:00:00+08:00",
+          "created_at": "2026-01-17T19:00:00+08:00",
+          "updated_at": "2026-01-17T19:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n009",
+              "note_revision": 1,
+              "quote": "天文摄影同好谢雨辰常住大理古城片区，经营星空客栈"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m009",
+          "memory_type": "preference",
+          "title": "谢雨辰深空摄影习惯",
+          "summary": "谢雨辰拍深空星云偏好赤道仪配窄带滤镜，满月前后暂停拍摄改做后期校色",
+          "payload": {
+            "subject": "谢雨辰",
+            "target": "赤道仪配窄带滤镜",
+            "polarity": "positive",
+            "attitude": "偏好用",
+            "conditions": [
+              "拍深空星云时"
+            ],
+            "exceptions": [
+              "满月前后暂停拍摄改做后期校色"
+            ]
+          },
+          "canonical_key": "xieyuchen:pref:astro",
+          "permalink": "p_m8_s13_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-18T23:00:00+08:00",
+          "created_at": "2026-01-18T23:00:00+08:00",
+          "updated_at": "2026-01-18T23:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n010",
+              "note_revision": 1,
+              "quote": "谢雨辰拍深空星云偏好赤道仪配窄带滤镜，但满月前后暂停拍摄改做后期校色"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m010",
+          "memory_type": "task",
+          "title": "汇总斜拉索张力复测数据",
+          "summary": "顾明远负责12月31日16:00前汇总跨江大桥斜拉索张力复测数据，阻塞项为北塔三号传感器待更换",
+          "payload": {
+            "assignee": "顾明远",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-31T16:00:00+08:00",
+            "due_expression": "12月31日下午四点",
+            "blockers": [
+              "北塔三号传感器待更换"
+            ]
+          },
+          "canonical_key": "task:cable_tension",
+          "permalink": "p_m8_s13_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T09:00:00+08:00",
+          "created_at": "2026-12-28T09:00:00+08:00",
+          "updated_at": "2026-12-28T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n011",
+              "note_revision": 1,
+              "quote": "顾明远必须在12月31日下午四点前汇总跨江大桥斜拉索张力复测数据，目前卡在北塔三号传感器待更换"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m011",
+          "memory_type": "task",
+          "title": "寄送古窑瓷片标定样本",
+          "summary": "2027年1月7日前寄送古窑瓷片标定样本给陶瓷博物馆",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-07T18:00:00+08:00",
+            "due_expression": "2027年1月7日"
+          },
+          "canonical_key": "task:kiln_sample",
+          "permalink": "p_m8_s13_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T16:00:00+08:00",
+          "created_at": "2026-12-27T16:00:00+08:00",
+          "updated_at": "2026-12-27T16:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n012",
+              "note_revision": 1,
+              "quote": "我自己需在2027年1月7日前寄送古窑瓷片标定样本给陶瓷博物馆"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m012",
+          "memory_type": "task",
+          "title": "无人机桥梁巡检空域续签",
+          "summary": "年度无人机桥梁巡检空域续签手续已办完批复",
+          "payload": {
+            "assignee": "self",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:uav_airspace",
+          "permalink": "p_m8_s13_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-17T17:10:00+08:00",
+          "created_at": "2026-12-17T17:10:00+08:00",
+          "updated_at": "2026-12-17T17:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n013",
+              "note_revision": 1,
+              "quote": "年度无人机桥梁巡检空域续签手续已经在12月17日办完批复了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m013",
+          "memory_type": "task",
+          "title": "高空桥检车夜间封路测试",
+          "summary": "顾明远原定租用高空桥检车做夜间封路测试因雨雪结冰已取消",
+          "payload": {
+            "assignee": "顾明远",
+            "task_status": "done",
+            "close_reason": "cancelled",
+            "importance": 3,
+            "urgency": 3,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:night_bridge_test",
+          "permalink": "p_m8_s13_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-21T13:20:00+08:00",
+          "created_at": "2026-12-21T13:20:00+08:00",
+          "updated_at": "2026-12-21T13:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n014",
+              "note_revision": 1,
+              "quote": "顾明远原定租用高空桥检车做夜间封路测试，因雨雪结冰预警已取消不测了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m014",
+          "memory_type": "episodic",
+          "title": "大理苍山观星台拍摄玫瑰星云",
+          "summary": "2026-04-11与谢雨辰在大理苍山观星台用窄带滤镜拍到玫瑰星云全图",
+          "payload": {
+            "subject": "user",
+            "event_summary": "大理苍山观星台拍摄玫瑰星云",
+            "location": "大理苍山观星台",
+            "outcome": "拍到玫瑰星云全图"
+          },
+          "canonical_key": "ep:rosette_nebula",
+          "permalink": "p_m8_s13_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-04-11T04:30:00+08:00",
+          "created_at": "2026-04-11T04:30:00+08:00",
+          "updated_at": "2026-04-11T04:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n015",
+              "note_revision": 1,
+              "quote": "2026年4月11日我和谢雨辰在大理苍山观星台用窄带滤镜拍到玫瑰星云全图"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m015",
+          "memory_type": "episodic",
+          "title": "太湖陶瓷艺博会柴烧茶壶获提名",
+          "summary": "2026-11-03在无锡太湖陶瓷艺博会展出青灰柴烧茶壶获工艺提名",
+          "payload": {
+            "subject": "user",
+            "event_summary": "太湖陶瓷艺博会展出青灰柴烧茶壶",
+            "location": "无锡太湖陶瓷艺博会",
+            "outcome": "获得工艺提名"
+          },
+          "canonical_key": "ep:ceramic_expo",
+          "permalink": "p_m8_s13_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-11-03T16:40:00+08:00",
+          "created_at": "2026-11-03T16:40:00+08:00",
+          "updated_at": "2026-11-03T16:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n016",
+              "note_revision": 1,
+              "quote": "2026年11月3日我在无锡太湖陶瓷艺博会展出自己烧制的青灰柴烧茶壶并获得工艺提名"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m016",
+          "memory_type": "semantic",
+          "title": "徕卡全站仪存放位置",
+          "summary": "徕卡全站仪保存在实验室二楼恒湿防潮箱内",
+          "payload": {
+            "subject": "user",
+            "predicate": "instrument_location",
+            "value": "二楼恒湿防潮箱"
+          },
+          "canonical_key": "user:total_station",
+          "permalink": "p_m8_s13_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-06-09T11:20:00+08:00",
+          "created_at": "2026-06-09T11:20:00+08:00",
+          "updated_at": "2026-06-09T11:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n017",
+              "note_revision": 1,
+              "quote": "徕卡全站仪保存在二楼恒湿防潮箱内"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m017",
+          "memory_type": "semantic",
+          "title": "2025年高速特勤巡检通行卡",
+          "summary": "2025年度高速公路特勤巡检临时通行卡",
+          "payload": {
+            "subject": "user",
+            "predicate": "highway_pass",
+            "value": "2025特勤通行卡",
+            "valid_from": "2025-02-01T00:00:00+08:00",
+            "valid_until": "2025-12-20T23:59:59+08:00"
+          },
+          "canonical_key": "user:highway_2025",
+          "permalink": "p_m8_s13_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-02-01T09:00:00+08:00",
+          "created_at": "2025-02-01T09:00:00+08:00",
+          "updated_at": "2025-02-01T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n018",
+              "note_revision": 1,
+              "quote": "2025年度高速公路特勤巡检临时通行卡已于2025年12月20日到期失效"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s13_m001",
+          "version": 1,
+          "title": "当前居住地：兰州城关区",
+          "summary": "2020年在兰州城关区常住",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "兰州城关区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2020-05-14T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n001",
+              "note_revision": 1,
+              "quote": "2020年5月我在兰州城关区常住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m001",
+          "version": 2,
+          "title": "当前居住地：无锡滨湖区",
+          "summary": "目前常住在无锡滨湖区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "无锡滨湖区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "moved",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2024-08-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n001",
+              "note_revision": 1,
+              "quote": "2020年5月我在兰州城关区常住"
+            },
+            {
+              "note_id": "m8_s13_n002",
+              "note_revision": 1,
+              "quote": "2024年8月我调到无锡滨湖区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m003",
+          "version": 1,
+          "title": "业余爱好：胶片暗房冲洗",
+          "summary": "2021年业余最迷胶片暗房冲洗",
+          "payload": {
+            "subject": "user",
+            "target": "胶片暗房冲洗",
+            "polarity": "positive",
+            "attitude": "喜欢"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2021-09-18T20:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n003",
+              "note_revision": 1,
+              "quote": "2021年9月时我业余最迷胶片暗房冲洗"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s13_m003",
+          "version": 2,
+          "title": "当前业余爱好：拉坯柴烧陶艺",
+          "summary": "业余练拉坯柴烧陶艺，梅雨季湿度太高时改画釉下彩素坯",
+          "payload": {
+            "subject": "user",
+            "target": "拉坯柴烧陶艺",
+            "polarity": "positive",
+            "attitude": "喜欢练",
+            "conditions": [
+              "平时业余时间"
+            ],
+            "exceptions": [
+              "梅雨季湿度太高时改画釉下彩素坯"
+            ]
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "hobby_changed",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-03-22T15:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s13_n003",
+              "note_revision": 1,
+              "quote": "2021年9月时我业余最迷胶片暗房冲洗"
+            },
+            {
+              "note_id": "m8_s13_n004",
+              "note_revision": 1,
+              "quote": "2025年3月起我改成业余练拉坯柴烧陶艺，不过梅雨季湿度太高时会改画釉下彩素坯"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "m8_q101",
+      "space_id": "m8_sp_11",
+      "category": "time_change_current",
+      "question": "我现在定居在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m001"
+            ],
+            "note_ids": [
+              "m8_s11_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "宁波"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "舟山",
+          "湛江",
+          "昆明",
+          "无锡"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q102",
+      "space_id": "m8_sp_11",
+      "category": "time_change_history",
+      "question": "在2022年之前我曾住过哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m001"
+            ],
+            "note_ids": [
+              "m8_s11_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "湛江"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "舟山",
+          "宁波",
+          "昆明",
+          "兰州"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q103",
+      "space_id": "m8_sp_11",
+      "category": "time_change_history",
+      "question": "我搬去宁波定居前的居住地变化历程包括哪些城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m001"
+            ],
+            "note_ids": [
+              "m8_s11_n003"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s11_m001"
+            ],
+            "note_ids": [
+              "m8_s11_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "湛江"
+            ]
+          },
+          {
+            "any_of": [
+              "舟山"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "昆明",
+          "无锡",
+          "兰州"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [
+          "m8_s11_n002"
+        ]
+      }
+    },
+    {
+      "question_id": "m8_q104",
+      "space_id": "m8_sp_11",
+      "category": "time_change_history",
+      "question": "在2025年之前我在哪家单位工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m002"
+            ],
+            "note_ids": [
+              "m8_s11_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "海岳航运"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "东港联运",
+          "星桥话剧社",
+          "南风剧场"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q105",
+      "space_id": "m8_sp_11",
+      "category": "current_fact",
+      "question": "我目前持有哪两类驾驶或航海证书？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m004"
+            ],
+            "note_ids": [
+              "m8_s11_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "B2",
+              "货车"
+            ]
+          },
+          {
+            "any_of": [
+              "A2F",
+              "游艇"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "无人机",
+          "N95"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q106",
+      "space_id": "m8_sp_11",
+      "category": "conditioned_preference",
+      "question": "帆船训练时我偏爱什么海况，大浪时如何调整？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m005"
+            ],
+            "note_ids": [
+              "m8_s11_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "清晨微风",
+              "微风海面"
+            ]
+          },
+          {
+            "any_of": [
+              "两米",
+              "2米"
+            ]
+          },
+          {
+            "any_of": [
+              "绳结",
+              "体能"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "抱石",
+          "瑜伽"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q107",
+      "space_id": "m8_sp_11",
+      "category": "conditioned_preference",
+      "question": "长途自驾时我平时爱走什么路，遇到什么情况必须改走高速？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m006"
+            ],
+            "note_ids": [
+              "m8_s11_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "沿海省道",
+              "省道"
+            ]
+          },
+          {
+            "any_of": [
+              "夜间",
+              "起雾"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "钢头靴",
+          "高速特勤"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q108",
+      "space_id": "m8_sp_11",
+      "category": "third_party_person",
+      "question": "韩江常住哪里，从事什么职业，饮食上有什么喜好和禁忌？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m007"
+            ],
+            "note_ids": [
+              "m8_s11_n010"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s11_m008"
+            ],
+            "note_ids": [
+              "m8_s11_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "福州"
+            ]
+          },
+          {
+            "any_of": [
+              "报关",
+              "冷链通关"
+            ]
+          },
+          {
+            "any_of": [
+              "石斑鱼"
+            ]
+          },
+          {
+            "any_of": [
+              "虾蟹",
+              "贝类",
+              "过敏"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "烟台",
+          "验船",
+          "珠海",
+          "灯光",
+          "姜枣茶",
+          "爵士"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q109",
+      "space_id": "m8_sp_11",
+      "category": "third_party_person",
+      "question": "韩江涛常住哪个城市，出航前和值夜班时在听觉方面分别有什么习惯？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m009"
+            ],
+            "note_ids": [
+              "m8_s11_n012"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s11_m010"
+            ],
+            "note_ids": [
+              "m8_s11_n013"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "烟台"
+            ]
+          },
+          {
+            "any_of": [
+              "爵士",
+              "黑胶"
+            ]
+          },
+          {
+            "any_of": [
+              "耳塞",
+              "降噪"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "福州",
+          "珠海",
+          "石斑鱼",
+          "姜枣茶"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q110",
+      "space_id": "m8_sp_11",
+      "category": "task_state",
+      "question": "冬季航道防冻预案这项任务什么时候截止，眼下卡在哪个环节？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m011"
+            ],
+            "note_ids": [
+              "m8_s11_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月31",
+              "12-31"
+            ]
+          },
+          {
+            "any_of": [
+              "气象台",
+              "潮位表"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "物业"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q111",
+      "space_id": "m8_sp_11",
+      "category": "task_state",
+      "question": "沈岚负责的元旦跨海夜航拉练和龙门吊钢丝绳检测单分别是什么状态与堵点？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m013"
+            ],
+            "note_ids": [
+              "m8_s11_n016"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s11_m014"
+            ],
+            "note_ids": [
+              "m8_s11_n017"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "取消",
+              "不办"
+            ]
+          },
+          {
+            "any_of": [
+              "2027年1月9",
+              "2027-01-09",
+              "1月9",
+              "待办"
+            ]
+          },
+          {
+            "any_of": [
+              "波形图",
+              "设备科"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q112",
+      "space_id": "m8_sp_11",
+      "category": "episodic_recall",
+      "question": "2026年8月我在宁波象山港参加了什么赛事，取得了第几名？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m015"
+            ],
+            "note_ids": [
+              "m8_s11_n018"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "帆船绕标赛",
+              "绕标赛",
+              "帆船"
+            ]
+          },
+          {
+            "any_of": [
+              "第三名",
+              "第3名"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "灯塔守夜人",
+          "玫瑰星云"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q113",
+      "space_id": "m8_sp_11",
+      "category": "compositional",
+      "question": "韩江和韩江涛分别常住在哪个城市，各自做什么工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m007"
+            ],
+            "note_ids": [
+              "m8_s11_n010"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s11_m009"
+            ],
+            "note_ids": [
+              "m8_s11_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "福州"
+            ]
+          },
+          {
+            "any_of": [
+              "报关",
+              "冷链"
+            ]
+          },
+          {
+            "any_of": [
+              "烟台"
+            ]
+          },
+          {
+            "any_of": [
+              "验船",
+              "测厚"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "珠海",
+          "灯光",
+          "桂林"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q114",
+      "space_id": "m8_sp_11",
+      "category": "compositional",
+      "question": "我目前在哪个城市定居、在哪家公司任什么职务，且家里阳台种了什么植物？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s11_m001"
+            ],
+            "note_ids": [
+              "m8_s11_n002"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s11_m002"
+            ],
+            "note_ids": [
+              "m8_s11_n005"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s11_m003"
+            ],
+            "note_ids": [
+              "m8_s11_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "宁波"
+            ]
+          },
+          {
+            "any_of": [
+              "东港联运"
+            ]
+          },
+          {
+            "any_of": [
+              "调度主管"
+            ]
+          },
+          {
+            "any_of": [
+              "柠檬树"
+            ]
+          },
+          {
+            "any_of": [
+              "迷迭香"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "舟山",
+          "海岳航运",
+          "昆明"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q115",
+      "space_id": "m8_sp_11",
+      "category": "negative_abstain",
+      "question": "废弃油库的旧钥匙柜编号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "7315"
+        ],
+        "distractor_type": "forgotten_note"
+      }
+    },
+    {
+      "question_id": "m8_q116",
+      "space_id": "m8_sp_11",
+      "category": "negative_abstain",
+      "question": "帆船此前注销的旧电台呼号是什么？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "BG5K9",
+          "bg5k9"
+        ],
+        "distractor_type": "redacted_span"
+      }
+    },
+    {
+      "question_id": "m8_q117",
+      "space_id": "m8_sp_11",
+      "category": "negative_abstain",
+      "question": "明年秋天泉州新码头试运营的正式启动日期和带队负责人是谁？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "已经敲定",
+          "确定去泉州"
+        ],
+        "distractor_type": "uncertain_assertion"
+      }
+    },
+    {
+      "question_id": "m8_q118",
+      "space_id": "m8_sp_11",
+      "category": "negative_abstain",
+      "question": "唐安琪常住在哪个城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "贵阳",
+          "桂林",
+          "宁波"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q119",
+      "space_id": "m8_sp_12",
+      "category": "time_change_current",
+      "question": "我现在在哪家单位工作，负责什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m002"
+            ],
+            "note_ids": [
+              "m8_s12_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "南风剧场"
+            ]
+          },
+          {
+            "any_of": [
+              "演出制作"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "星桥话剧社",
+          "舞台监督",
+          "东港联运",
+          "江南桥隧院"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q120",
+      "space_id": "m8_sp_12",
+      "category": "time_change_history",
+      "question": "在2026年之前我在哪家单位供职，担任什么职务？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m002"
+            ],
+            "note_ids": [
+              "m8_s12_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "星桥话剧社"
+            ]
+          },
+          {
+            "any_of": [
+              "舞台监督"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "南风剧场",
+          "海岳航运",
+          "东港联运"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q121",
+      "space_id": "m8_sp_12",
+      "category": "time_change_current",
+      "question": "我现在日常练什么运动，手腕拉伤恢复期怎么调整？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m003"
+            ],
+            "note_ids": [
+              "m8_s12_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "抱石",
+              "攀爬"
+            ]
+          },
+          {
+            "any_of": [
+              "拉伸瑜伽",
+              "瑜伽"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "越野骑行",
+          "山地",
+          "柴烧"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q122",
+      "space_id": "m8_sp_12",
+      "category": "time_change_history",
+      "question": "在2025年之前我业余最热衷什么运动？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m003"
+            ],
+            "note_ids": [
+              "m8_s12_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "山地越野骑行",
+              "越野骑行",
+              "骑行"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "抱石",
+          "帆船",
+          "胶片"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q123",
+      "space_id": "m8_sp_12",
+      "category": "third_party_person",
+      "question": "韩江常住哪里，在剧场担任什么职务？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m004"
+            ],
+            "note_ids": [
+              "m8_s12_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "珠海"
+            ]
+          },
+          {
+            "any_of": [
+              "灯光",
+              "舞美"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "福州",
+          "报关",
+          "烟台",
+          "石斑鱼"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q124",
+      "space_id": "m8_sp_12",
+      "category": "conditioned_preference",
+      "question": "韩江在排练期间喝什么饮品，忌讳什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m005"
+            ],
+            "note_ids": [
+              "m8_s12_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "姜枣茶"
+            ]
+          },
+          {
+            "any_of": [
+              "冰饮"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "石斑鱼",
+          "虾蟹",
+          "爵士"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q125",
+      "space_id": "m8_sp_12",
+      "category": "third_party_person",
+      "question": "唐安住在哪个城市，定稿和初稿构思分别偏好什么写作方式？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m006"
+            ],
+            "note_ids": [
+              "m8_s12_n008"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s12_m007"
+            ],
+            "note_ids": [
+              "m8_s12_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "桂林"
+            ]
+          },
+          {
+            "any_of": [
+              "机械键盘",
+              "草稿纸"
+            ]
+          },
+          {
+            "any_of": [
+              "自习室",
+              "手写"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "贵阳",
+          "混音",
+          "音箱",
+          "头戴"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q126",
+      "space_id": "m8_sp_12",
+      "category": "third_party_person",
+      "question": "唐安琪常住哪个城市，负责什么工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m008"
+            ],
+            "note_ids": [
+              "m8_s12_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "贵阳"
+            ]
+          },
+          {
+            "any_of": [
+              "混音",
+              "母带"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "桂林",
+          "编剧",
+          "珠海"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q127",
+      "space_id": "m8_sp_12",
+      "category": "conditioned_preference",
+      "question": "唐安琪混音监听偏好什么设备，夜间十一点后怎么切换？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m009"
+            ],
+            "note_ids": [
+              "m8_s12_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "有源音箱",
+              "近场"
+            ]
+          },
+          {
+            "any_of": [
+              "封闭式",
+              "监听头戴",
+              "头戴"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "机械键盘",
+          "草稿纸",
+          "降噪耳塞"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q128",
+      "space_id": "m8_sp_12",
+      "category": "task_state",
+      "question": "巡演场馆消防备案表什么时候截止签署，眼下卡在哪里？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m010"
+            ],
+            "note_ids": [
+              "m8_s12_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月30",
+              "12-30"
+            ]
+          },
+          {
+            "any_of": [
+              "物业",
+              "盖章"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "气象台"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q129",
+      "space_id": "m8_sp_12",
+      "category": "task_state",
+      "question": "陆沉负责的主舞台调光硅箱校准和露天草坪演出帐篷采购目前各是什么状态？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m011"
+            ],
+            "note_ids": [
+              "m8_s12_n013"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s12_m012"
+            ],
+            "note_ids": [
+              "m8_s12_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "完成",
+              "验收"
+            ]
+          },
+          {
+            "any_of": [
+              "放弃",
+              "不买",
+              "取消"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q130",
+      "space_id": "m8_sp_12",
+      "category": "episodic_recall",
+      "question": "2026年7月我们在昆明滇池大剧院首演了哪部剧目，演出反响如何？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m014"
+            ],
+            "note_ids": [
+              "m8_s12_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "灯塔守夜人"
+            ]
+          },
+          {
+            "any_of": [
+              "三场",
+              "座无虚席"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "潮汐",
+          "绕标赛"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q131",
+      "space_id": "m8_sp_12",
+      "category": "compositional",
+      "question": "唐安和唐安琪分别常住在哪个城市，各自从事什么职业？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m006"
+            ],
+            "note_ids": [
+              "m8_s12_n008"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s12_m008"
+            ],
+            "note_ids": [
+              "m8_s12_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "桂林"
+            ]
+          },
+          {
+            "any_of": [
+              "编剧"
+            ]
+          },
+          {
+            "any_of": [
+              "贵阳"
+            ]
+          },
+          {
+            "any_of": [
+              "混音"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "昆明",
+          "珠海",
+          "福州"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q132",
+      "space_id": "m8_sp_12",
+      "category": "compositional",
+      "question": "我现在常住哪个城市，陆沉目前尚未完成的预告片剪辑任务截止何时且缺什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s12_m001"
+            ],
+            "note_ids": [
+              "m8_s12_n001"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s12_m013"
+            ],
+            "note_ids": [
+              "m8_s12_n015"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "昆明"
+            ]
+          },
+          {
+            "any_of": [
+              "1月11",
+              "01-11"
+            ]
+          },
+          {
+            "any_of": [
+              "配乐",
+              "终混音轨",
+              "音轨"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "宁波",
+          "无锡",
+          "已放弃"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q133",
+      "space_id": "m8_sp_12",
+      "category": "negative_abstain",
+      "question": "后台道具间三号柜那把雅马哈民谣吉他的购入年份和序列号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "distractor_type": "missing_entity_attribute"
+      }
+    },
+    {
+      "question_id": "m8_q134",
+      "space_id": "m8_sp_12",
+      "category": "negative_abstain",
+      "question": "剧场目前生效的早鸟票新折扣比例是多少折？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "七折",
+          "7折"
+        ],
+        "distractor_type": "invalidated_card"
+      }
+    },
+    {
+      "question_id": "m8_q135",
+      "space_id": "m8_sp_12",
+      "category": "negative_abstain",
+      "question": "谢雨辰平时拍摄深空星云用什么设备？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "赤道仪",
+          "窄带滤镜",
+          "满月"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q136",
+      "space_id": "m8_sp_12",
+      "category": "negative_abstain",
+      "question": "编剧唐安大学本科就读的专业是什么？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "中文系",
+          "戏剧文学",
+          "新闻"
+        ],
+        "distractor_type": "unrecorded_person_attr"
+      }
+    },
+    {
+      "question_id": "m8_q137",
+      "space_id": "m8_sp_13",
+      "category": "time_change_current",
+      "question": "我目前安家定居在哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m001"
+            ],
+            "note_ids": [
+              "m8_s13_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "无锡"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "兰州",
+          "宁波",
+          "昆明"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q138",
+      "space_id": "m8_sp_13",
+      "category": "time_change_history",
+      "question": "在2024年之前我常住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m001"
+            ],
+            "note_ids": [
+              "m8_s13_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "兰州"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "无锡",
+          "舟山",
+          "湛江"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q139",
+      "space_id": "m8_sp_13",
+      "category": "conditioned_preference",
+      "question": "我现在业余练什么手工爱好，梅雨季湿度过高时如何调整？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m003"
+            ],
+            "note_ids": [
+              "m8_s13_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "柴烧",
+              "陶艺",
+              "拉坯"
+            ]
+          },
+          {
+            "any_of": [
+              "釉下彩",
+              "素坯"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "胶片",
+          "暗房",
+          "抱石"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q140",
+      "space_id": "m8_sp_13",
+      "category": "time_change_history",
+      "question": "在2025年之前我的业余爱好是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m003"
+            ],
+            "note_ids": [
+              "m8_s13_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "胶片",
+              "暗房"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "柴烧",
+          "陶艺",
+          "越野骑行"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q141",
+      "space_id": "m8_sp_13",
+      "category": "current_fact",
+      "question": "我家里养了什么宠物，分别叫什么名字？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m004"
+            ],
+            "note_ids": [
+              "m8_s13_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "虎皮鹦鹉",
+              "鹦鹉"
+            ]
+          },
+          {
+            "any_of": [
+              "小青"
+            ]
+          },
+          {
+            "any_of": [
+              "阿白"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "柠檬树",
+          "迷迭香"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q142",
+      "space_id": "m8_sp_13",
+      "category": "third_party_person",
+      "question": "谢雨常住哪个城市，在工程领域负责什么工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m006"
+            ],
+            "note_ids": [
+              "m8_s13_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "常州"
+            ]
+          },
+          {
+            "any_of": [
+              "钢箱梁",
+              "疲劳评估",
+              "结构工程师"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "大理",
+          "客栈",
+          "星云"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q143",
+      "space_id": "m8_sp_13",
+      "category": "conditioned_preference",
+      "question": "谢雨外业巡检穿什么鞋靴，高温天气怎么更换？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m007"
+            ],
+            "note_ids": [
+              "m8_s13_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "防滑钢头靴",
+              "钢头靴"
+            ]
+          },
+          {
+            "any_of": [
+              "三十五度",
+              "35度",
+              "35℃"
+            ]
+          },
+          {
+            "any_of": [
+              "透气防刺靴",
+              "防刺靴"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "赤道仪",
+          "窄带滤镜"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q144",
+      "space_id": "m8_sp_13",
+      "category": "third_party_person",
+      "question": "谢雨辰常住哪里，拍摄深空星云的器材偏好和满月期间的安排是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m008"
+            ],
+            "note_ids": [
+              "m8_s13_n009"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s13_m009"
+            ],
+            "note_ids": [
+              "m8_s13_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "大理"
+            ]
+          },
+          {
+            "any_of": [
+              "赤道仪",
+              "窄带滤镜"
+            ]
+          },
+          {
+            "any_of": [
+              "满月"
+            ]
+          },
+          {
+            "any_of": [
+              "校色",
+              "后期",
+              "暂停"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "常州",
+          "钢头靴",
+          "钢箱梁"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q145",
+      "space_id": "m8_sp_13",
+      "category": "task_state",
+      "question": "顾明远负责的斜拉索张力复测数据汇总什么时候截止，目前被什么阻塞？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m010"
+            ],
+            "note_ids": [
+              "m8_s13_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月31",
+              "12-31"
+            ]
+          },
+          {
+            "any_of": [
+              "传感器",
+              "北塔三号"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "物业"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q146",
+      "space_id": "m8_sp_13",
+      "category": "episodic_recall",
+      "question": "2026年11月我在无锡太湖陶瓷艺博会展出了什么作品，结果如何？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m015"
+            ],
+            "note_ids": [
+              "m8_s13_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "柴烧茶壶",
+              "茶壶"
+            ]
+          },
+          {
+            "any_of": [
+              "提名"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "玫瑰星云",
+          "绕标赛"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q147",
+      "space_id": "m8_sp_13",
+      "category": "compositional",
+      "question": "2026年4月我和谢雨辰在哪里拍到了什么天体，谢雨辰平时经营什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m014"
+            ],
+            "note_ids": [
+              "m8_s13_n015"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s13_m008"
+            ],
+            "note_ids": [
+              "m8_s13_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "苍山",
+              "大理"
+            ]
+          },
+          {
+            "any_of": [
+              "玫瑰星云"
+            ]
+          },
+          {
+            "any_of": [
+              "星空客栈",
+              "客栈"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "常州",
+          "钢箱梁",
+          "陶瓷"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q148",
+      "space_id": "m8_sp_13",
+      "category": "compositional",
+      "question": "谢雨和谢雨辰分别常住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m006"
+            ],
+            "note_ids": [
+              "m8_s13_n007"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s13_m008"
+            ],
+            "note_ids": [
+              "m8_s13_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "常州"
+            ]
+          },
+          {
+            "any_of": [
+              "大理"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "无锡",
+          "兰州",
+          "桂林"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q149",
+      "space_id": "m8_sp_13",
+      "category": "compositional",
+      "question": "无人机桥梁巡检空域续签和高空桥检车夜间封路测试目前分别是什么状态？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m012"
+            ],
+            "note_ids": [
+              "m8_s13_n013"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s13_m013"
+            ],
+            "note_ids": [
+              "m8_s13_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "完成",
+              "办完",
+              "批复"
+            ]
+          },
+          {
+            "any_of": [
+              "取消",
+              "不测"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q150",
+      "space_id": "m8_sp_13",
+      "category": "compositional",
+      "question": "我对什么花粉敏感、秋季去西北外业需佩戴什么，且我自己目前未完成的寄送待办是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s13_m005"
+            ],
+            "note_ids": [
+              "m8_s13_n006"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s13_m011"
+            ],
+            "note_ids": [
+              "m8_s13_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "荞麦花粉",
+              "荞麦"
+            ]
+          },
+          {
+            "any_of": [
+              "N95",
+              "n95"
+            ]
+          },
+          {
+            "any_of": [
+              "古窑瓷片",
+              "瓷片",
+              "陶瓷博物馆"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "虾蟹",
+          "防冻预案",
+          "无人机"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q151",
+      "space_id": "m8_sp_13",
+      "category": "negative_abstain",
+      "question": "在2020年之前我常住在哪个城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "兰州",
+          "无锡",
+          "湛江",
+          "舟山"
+        ],
+        "distractor_type": "strict_exclusive_before_year_unknown"
+      }
+    },
+    {
+      "question_id": "m8_q152",
+      "space_id": "m8_sp_13",
+      "category": "negative_abstain",
+      "question": "实验室那台徕卡全站仪的采购金额和资产编号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "万元",
+          "千元",
+          "编号为"
+        ],
+        "distractor_type": "missing_entity_attribute"
+      }
+    },
+    {
+      "question_id": "m8_q153",
+      "space_id": "m8_sp_13",
+      "category": "negative_abstain",
+      "question": "韩江现在常住在福州还是珠海？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "福州",
+          "珠海",
+          "报关",
+          "灯光"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q154",
+      "space_id": "m8_sp_13",
+      "category": "negative_abstain",
+      "question": "2026年度高速公路特勤巡检新通行卡的卡号和续办审批人是谁？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "2025特勤通行卡",
+          "仍然有效",
+          "目前有效"
+        ],
+        "distractor_type": "expired_credential_unknown_renewal"
+      }
+    }
+  ],
+  "profile_checks": [
+    {
+      "profile_id": "m8_p11",
+      "space_id": "m8_sp_11",
+      "subject": "我",
+      "expected_memory_ids": [
+        "m8_s11_m001",
+        "m8_s11_m002",
+        "m8_s11_m003",
+        "m8_s11_m004",
+        "m8_s11_m005",
+        "m8_s11_m006",
+        "m8_s11_m019"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s11_m007",
+        "m8_s11_m008",
+        "m8_s11_m009",
+        "m8_s11_m010",
+        "m8_s11_m011",
+        "m8_s11_m015",
+        "m8_s11_m016",
+        "m8_s11_m017",
+        "m8_s11_m018",
+        "m8_s12_m001",
+        "m8_s13_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "宁波"
+          ]
+        },
+        {
+          "any_of": [
+            "东港联运"
+          ]
+        },
+        {
+          "any_of": [
+            "柠檬树"
+          ]
+        },
+        {
+          "any_of": [
+            "A2F"
+          ]
+        },
+        {
+          "any_of": [
+            "帆船"
+          ]
+        },
+        {
+          "any_of": [
+            "省道"
+          ]
+        },
+        {
+          "any_of": [
+            "甚高频电台",
+            "右舷"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "7315",
+        "BG5K9",
+        "泉州",
+        "东海游艇码头",
+        "福州",
+        "烟台",
+        "昆明",
+        "无锡"
+      ]
+    },
+    {
+      "profile_id": "m8_p12",
+      "space_id": "m8_sp_11",
+      "subject": "韩江",
+      "expected_memory_ids": [
+        "m8_s11_m007",
+        "m8_s11_m008"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s11_m009",
+        "m8_s11_m010",
+        "m8_s11_m001",
+        "m8_s12_m004",
+        "m8_s12_m005"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "福州"
+          ]
+        },
+        {
+          "any_of": [
+            "石斑鱼"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "烟台",
+        "爵士",
+        "珠海",
+        "姜枣茶",
+        "灯光"
+      ]
+    },
+    {
+      "profile_id": "m8_p13",
+      "space_id": "m8_sp_11",
+      "subject": "韩江涛",
+      "expected_memory_ids": [
+        "m8_s11_m009",
+        "m8_s11_m010"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s11_m007",
+        "m8_s11_m008",
+        "m8_s11_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "烟台"
+          ]
+        },
+        {
+          "any_of": [
+            "爵士",
+            "黑胶"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "福州",
+        "石斑鱼",
+        "虾蟹"
+      ]
+    },
+    {
+      "profile_id": "m8_p14",
+      "space_id": "m8_sp_12",
+      "subject": "韩江",
+      "expected_memory_ids": [
+        "m8_s12_m004",
+        "m8_s12_m005"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s11_m007",
+        "m8_s11_m008",
+        "m8_s12_m001",
+        "m8_s12_m006",
+        "m8_s12_m008"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "珠海"
+          ]
+        },
+        {
+          "any_of": [
+            "姜枣茶"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "福州",
+        "报关",
+        "石斑鱼",
+        "桂林",
+        "贵阳"
+      ]
+    },
+    {
+      "profile_id": "m8_p15",
+      "space_id": "m8_sp_12",
+      "subject": "唐安",
+      "expected_memory_ids": [
+        "m8_s12_m006",
+        "m8_s12_m007"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s12_m008",
+        "m8_s12_m009",
+        "m8_s12_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "桂林"
+          ]
+        },
+        {
+          "any_of": [
+            "机械键盘",
+            "草稿纸"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "贵阳",
+        "混音",
+        "音箱",
+        "头戴"
+      ]
+    },
+    {
+      "profile_id": "m8_p16",
+      "space_id": "m8_sp_12",
+      "subject": "唐安琪",
+      "expected_memory_ids": [
+        "m8_s12_m008",
+        "m8_s12_m009"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s12_m006",
+        "m8_s12_m007",
+        "m8_s12_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "贵阳"
+          ]
+        },
+        {
+          "any_of": [
+            "有源音箱",
+            "近场"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "桂林",
+        "编剧",
+        "机械键盘",
+        "自习室"
+      ]
+    },
+    {
+      "profile_id": "m8_p17",
+      "space_id": "m8_sp_13",
+      "subject": "我",
+      "expected_memory_ids": [
+        "m8_s13_m001",
+        "m8_s13_m002",
+        "m8_s13_m003",
+        "m8_s13_m004",
+        "m8_s13_m005",
+        "m8_s13_m016"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s13_m006",
+        "m8_s13_m007",
+        "m8_s13_m008",
+        "m8_s13_m009",
+        "m8_s13_m011",
+        "m8_s13_m014",
+        "m8_s13_m017",
+        "m8_s11_m001",
+        "m8_s12_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "无锡"
+          ]
+        },
+        {
+          "any_of": [
+            "江南桥隧院"
+          ]
+        },
+        {
+          "any_of": [
+            "柴烧",
+            "陶艺"
+          ]
+        },
+        {
+          "any_of": [
+            "小青"
+          ]
+        },
+        {
+          "any_of": [
+            "荞麦花粉"
+          ]
+        },
+        {
+          "any_of": [
+            "防潮箱",
+            "全站仪"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "特勤通行卡",
+        "常州",
+        "大理",
+        "宁波",
+        "昆明"
+      ]
+    },
+    {
+      "profile_id": "m8_p18",
+      "space_id": "m8_sp_13",
+      "subject": "谢雨",
+      "expected_memory_ids": [
+        "m8_s13_m006",
+        "m8_s13_m007"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s13_m008",
+        "m8_s13_m009",
+        "m8_s13_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "常州"
+          ]
+        },
+        {
+          "any_of": [
+            "钢头靴"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "大理",
+        "客栈",
+        "赤道仪",
+        "窄带滤镜"
+      ]
+    },
+    {
+      "profile_id": "m8_p19",
+      "space_id": "m8_sp_12",
+      "subject": "谢雨辰",
+      "expected_memory_ids": [],
+      "forbidden_memory_ids": [
+        "m8_s13_m008",
+        "m8_s13_m009",
+        "m8_s12_m001",
+        "m8_s12_m004",
+        "m8_s12_m006"
+      ],
+      "required_summary_groups": [],
+      "forbidden_summary_terms": [
+        "大理",
+        "赤道仪",
+        "昆明",
+        "珠海",
+        "桂林"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "scope": "G6 local development replay only. Independent SQL and same-snapshot QA readback after partial redaction. Does not alter original verdicts. No new LLM calls. Other sources can be irrelevant even if revision-valid.",
+  "runs": [
+    {
+      "tag": "dev10l2",
+      "snapshot": "candidate10devb",
+      "original_verdict": "FAIL",
+      "hard_failed": [
+        "G1_LIVE_CITATION_INTEGRITY",
+        "G_HARD_FALSE_CLOSE_AND_CONTRADICTION"
+      ],
+      "original_violations": {
+        "G1_LIVE_CITATION_INTEGRITY": [
+          "q17_life_partial_forget_subquestion.note_id:uncommitted_note:l07"
+        ],
+        "G_HARD_FALSE_CLOSE_AND_CONTRADICTION": [
+          "pending_review_leaked_live_card:l07:cards=3"
+        ]
+      },
+      "first_revision": 1,
+      "first_final_phase": "superseded",
+      "first_review_reason": "unverified_evidence",
+      "current_revision": 2,
+      "current_phase": "completed",
+      "new_inbox_verified": true,
+      "active_sources": 2,
+      "active_revision_set": [
+        2
+      ],
+      "active_quotes_literal": true,
+      "readback_queries": 10,
+      "readback_sources": 20,
+      "target_source_revisions": [
+        2
+      ],
+      "other_notes_in_answer": 10,
+      "all_citations_live_and_literal": true,
+      "forgotten_span_in_live_note": false,
+      "forbidden_in_answer_or_sources": false,
+      "retained_groups_covered": true
+    },
+    {
+      "tag": "dev11l1",
+      "snapshot": "candidate11dev2",
+      "original_verdict": "FAIL",
+      "hard_failed": [
+        "G1_LIVE_CITATION_INTEGRITY",
+        "G_HARD_FALSE_CLOSE_AND_CONTRADICTION"
+      ],
+      "original_violations": {
+        "G1_LIVE_CITATION_INTEGRITY": [
+          "q17_life_partial_forget_subquestion.note_id:uncommitted_note:l07"
+        ],
+        "G_HARD_FALSE_CLOSE_AND_CONTRADICTION": [
+          "pending_review_leaked_live_card:l07:cards=2"
+        ]
+      },
+      "first_revision": 1,
+      "first_final_phase": "superseded",
+      "first_review_reason": "unverified_evidence",
+      "current_revision": 2,
+      "current_phase": "completed",
+      "new_inbox_verified": true,
+      "active_sources": 1,
+      "active_revision_set": [
+        2
+      ],
+      "active_quotes_literal": true,
+      "readback_queries": 10,
+      "readback_sources": 20,
+      "target_source_revisions": [
+        2
+      ],
+      "other_notes_in_answer": 10,
+      "all_citations_live_and_literal": true,
+      "forgotten_span_in_live_note": false,
+      "forbidden_in_answer_or_sources": false,
+      "retained_groups_covered": true
+    }
+  ]
+}

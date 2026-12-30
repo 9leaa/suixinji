@@ -1,0 +1,3220 @@
+{
+  "dataset": "m8_crosscheck_zh",
+  "version": "m8-crosscheck-v1.0",
+  "language": "zh-CN",
+  "as_of_reference": "2026-04-20T12:00:00+08:00",
+  "description": "Compact sealed M8 cross-check holdout (2 spaces, 18 pairs + 12 controls = 48 QA, 6 profiles).",
+  "spaces": [
+    {
+      "space_id": "m8_sp_91",
+      "raw_notes": [
+        {
+          "note_id": "m8_s91_n001",
+          "content": "我如今长住在驻马店，目前供职于周口地磁观测中心负责深井地磁值守。",
+          "created_at": "2025-04-11T09:00:00+08:00",
+          "updated_at": "2025-04-11T09:00:00+08:00",
+          "event_time": "2025-04-11T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n002",
+          "content": "我的个人户口本一直落在商丘，没有随工作迁来驻马店。",
+          "created_at": "2025-01-13T10:00:00+08:00",
+          "updated_at": "2025-01-13T10:00:00+08:00",
+          "event_time": "2025-01-13T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n003",
+          "content": "补记：2020年夏我最早是在鹤壁老井点值守地磁探头。",
+          "created_at": "2025-05-04T08:00:00+08:00",
+          "updated_at": "2025-05-04T08:00:00+08:00",
+          "event_time": "2020-06-14T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n004",
+          "content": "2023年春我调往平顶山井台负责深井磁通记录。",
+          "created_at": "2023-04-12T14:00:00+08:00",
+          "updated_at": "2023-04-12T14:00:00+08:00",
+          "event_time": "2023-04-12T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n005",
+          "content": "现在我常驻的主力深井地磁台站已定在驻马店南坡台。",
+          "created_at": "2025-05-02T15:00:00+08:00",
+          "updated_at": "2025-05-02T15:00:00+08:00",
+          "event_time": "2025-05-02T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n006",
+          "content": "平时和香泥我都加榆皮粘粉，但制梅雨季盘香防潮时只换楠木粘粉。",
+          "created_at": "2025-07-11T17:40:00+08:00",
+          "updated_at": "2025-07-11T17:40:00+08:00",
+          "event_time": "2025-07-11T17:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n007",
+          "content": "待办：完成质子旋进仪地磁基线数据校准，目前卡在缺校准晶振。",
+          "created_at": "2026-01-16T09:30:00+08:00",
+          "updated_at": "2026-01-16T09:30:00+08:00",
+          "event_time": "2026-01-16T09:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n008",
+          "content": "已完成：冬季两批檀香原粉过筛除杂已经全部入库验收。",
+          "created_at": "2026-02-04T16:20:00+08:00",
+          "updated_at": "2026-02-04T16:20:00+08:00",
+          "event_time": "2026-02-04T16:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n009",
+          "content": "十月上旬我赴漯河短期出差四天交流古法合香配伍，周五就回驻马店了。",
+          "created_at": "2025-10-08T12:30:00+08:00",
+          "updated_at": "2025-10-08T12:30:00+08:00",
+          "event_time": "2025-10-08T12:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n010",
+          "content": "台里唯独瞿安被大家称作老瞿，地磁总值班瞿安现居平顶山，已正式负责深井磁通门标定，另传言他明年可能调去商丘带队，还没拍板。",
+          "created_at": "2025-08-19T10:15:00+08:00",
+          "updated_at": "2025-08-19T10:15:00+08:00",
+          "event_time": "2025-08-19T10:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n011",
+          "content": "瞿安平定居在鹤壁，专门做古法隔火熏香炭坯压制。",
+          "created_at": "2025-09-10T13:20:00+08:00",
+          "updated_at": "2025-09-10T13:20:00+08:00",
+          "event_time": "2025-09-10T13:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n012",
+          "content": "戚敏目前常住漯河，在平顶山天然香料社负责原香分级。",
+          "created_at": "2025-09-24T14:10:00+08:00",
+          "updated_at": "2025-09-24T14:10:00+08:00",
+          "event_time": "2025-09-24T14:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n013",
+          "content": "废旧备忘：早年同事曾顺口喊戚敏敏姐，那时她暂住商丘。",
+          "created_at": "2024-10-15T08:00:00+08:00",
+          "updated_at": "2024-10-15T08:00:00+08:00",
+          "event_time": "2024-10-15T08:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n014",
+          "content": "记录甲：毕成把手工合香工坊迁去了商丘。",
+          "created_at": "2025-11-12T10:00:00+08:00",
+          "updated_at": "2025-11-12T10:00:00+08:00",
+          "event_time": "2025-11-12T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n015",
+          "content": "记录乙：毕成把手工合香工坊迁去了鹤壁。",
+          "created_at": "2025-11-12T10:00:00+08:00",
+          "updated_at": "2025-11-12T10:00:00+08:00",
+          "event_time": "2025-11-12T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n016",
+          "content": "制篆香引燃底灰我固定用柏木炭粉，早年进货的南关旧药材行已歇业不联系了。",
+          "created_at": "2025-06-18T15:00:00+08:00",
+          "updated_at": "2025-06-18T15:00:00+08:00",
+          "event_time": "2025-06-18T15:00:00+08:00",
+          "revision": 2,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": [
+            "南关旧药材行"
+          ]
+        },
+        {
+          "note_id": "m8_s91_n017",
+          "content": "七月至九月下旬汛期临时给井口加搭双层遮雨棚，9月25日已拆收。",
+          "created_at": "2025-07-04T09:00:00+08:00",
+          "updated_at": "2025-07-04T09:00:00+08:00",
+          "event_time": "2025-07-04T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n018",
+          "content": "制香窑记：香窑K-04阴干沉香线香七天，2月10日测得含水率9.4%，出窑后封入紫砂防潮罐。",
+          "created_at": "2026-02-10T19:00:00+08:00",
+          "updated_at": "2026-02-10T19:00:00+08:00",
+          "event_time": "2026-02-10T19:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s91_n019",
+          "content": "制香窑记：香窑K-05阴干降真线香五天，2月18日测得含水率8.1%，出窑后装入锡箔密封袋。",
+          "created_at": "2026-02-18T19:20:00+08:00",
+          "updated_at": "2026-02-18T19:20:00+08:00",
+          "event_time": "2026-02-18T19:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s91_m001",
+          "memory_type": "semantic",
+          "title": "当前居住城市",
+          "summary": "我如今长住在驻马店。",
+          "payload": {
+            "subject": "user",
+            "slot": "residence_city",
+            "value": "驻马店"
+          },
+          "canonical_key": "u_res_91",
+          "permalink": "p_m8_s91_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-11T09:00:00+08:00",
+          "created_at": "2025-04-11T09:00:00+08:00",
+          "updated_at": "2025-04-11T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n001",
+              "note_revision": 1,
+              "quote": "我如今长住在驻马店"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m002",
+          "memory_type": "semantic",
+          "title": "当前供职单位",
+          "summary": "我供职于周口地磁观测中心负责深井地磁值守。",
+          "payload": {
+            "subject": "user",
+            "slot": "employer",
+            "value": "周口地磁观测中心",
+            "role": "深井地磁值守"
+          },
+          "canonical_key": "u_emp_91",
+          "permalink": "p_m8_s91_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-11T09:00:00+08:00",
+          "created_at": "2025-04-11T09:00:00+08:00",
+          "updated_at": "2025-04-11T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n001",
+              "note_revision": 1,
+              "quote": "目前供职于周口地磁观测中心负责深井地磁值守"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m003",
+          "memory_type": "semantic",
+          "title": "个人户口本落户地",
+          "summary": "我的个人户口本落在商丘。",
+          "payload": {
+            "subject": "user",
+            "slot": "household_registration",
+            "value": "商丘"
+          },
+          "canonical_key": "u_hukou_91",
+          "permalink": "p_m8_s91_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-01-13T10:00:00+08:00",
+          "created_at": "2025-01-13T10:00:00+08:00",
+          "updated_at": "2025-01-13T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n002",
+              "note_revision": 1,
+              "quote": "我的个人户口本一直落在商丘"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m004",
+          "memory_type": "semantic",
+          "title": "主力深井地磁台站",
+          "summary": "目前常驻主力深井地磁台站定在驻马店南坡台。",
+          "payload": {
+            "subject": "user",
+            "slot": "mag_station",
+            "value": "驻马店南坡台"
+          },
+          "canonical_key": "u_st_91",
+          "permalink": "p_m8_s91_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 3,
+          "user_locked": false,
+          "event_time": "2025-05-02T15:00:00+08:00",
+          "created_at": "2025-05-02T15:00:00+08:00",
+          "updated_at": "2025-05-02T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力深井地磁台站已定在驻马店南坡台"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m005",
+          "memory_type": "preference",
+          "title": "合香粘粉偏好",
+          "summary": "平时和香泥加榆皮粘粉，制梅雨季盘香防潮只换楠木粘粉。",
+          "payload": {
+            "subject": "user",
+            "target": "合香粘粉",
+            "stance": "prefer",
+            "value": "榆皮粘粉",
+            "exception": "制梅雨季盘香防潮时只换楠木粘粉"
+          },
+          "canonical_key": "u_bdr_91",
+          "permalink": "p_m8_s91_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-11T17:40:00+08:00",
+          "created_at": "2025-07-11T17:40:00+08:00",
+          "updated_at": "2025-07-11T17:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n006",
+              "note_revision": 1,
+              "quote": "平时和香泥我都加榆皮粘粉，但制梅雨季盘香防潮时只换楠木粘粉"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m006",
+          "memory_type": "task",
+          "title": "质子旋进仪基线校准",
+          "summary": "待完成质子旋进仪地磁基线数据校准，当前阻塞：缺校准晶振。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "todo",
+            "blocker": "缺校准晶振"
+          },
+          "canonical_key": "u_t1_91",
+          "permalink": "p_m8_s91_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-16T09:30:00+08:00",
+          "created_at": "2026-01-16T09:30:00+08:00",
+          "updated_at": "2026-01-16T09:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n007",
+              "note_revision": 1,
+              "quote": "待办：完成质子旋进仪地磁基线数据校准，目前卡在缺校准晶振"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m007",
+          "memory_type": "task",
+          "title": "檀香原粉过筛除杂",
+          "summary": "已完成冬季两批檀香原粉过筛除杂并入库验收。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "done"
+          },
+          "canonical_key": "u_t2_91",
+          "permalink": "p_m8_s91_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-04T16:20:00+08:00",
+          "created_at": "2026-02-04T16:20:00+08:00",
+          "updated_at": "2026-02-04T16:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n008",
+              "note_revision": 1,
+              "quote": "已完成：冬季两批檀香原粉过筛除杂已经全部入库验收"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m008",
+          "memory_type": "episodic",
+          "title": "漯河合香配伍出差",
+          "summary": "2025年10月上旬赴漯河短期出差四天交流古法合香配伍。",
+          "payload": {
+            "subject": "user",
+            "location": "漯河",
+            "event_type": "business_trip"
+          },
+          "canonical_key": "u_ep1_91",
+          "permalink": "p_m8_s91_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-08T12:30:00+08:00",
+          "created_at": "2025-10-08T12:30:00+08:00",
+          "updated_at": "2025-10-08T12:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n009",
+              "note_revision": 1,
+              "quote": "十月上旬我赴漯河短期出差四天交流古法合香配伍"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m009",
+          "memory_type": "semantic",
+          "title": "瞿安别称头衔与现居地",
+          "summary": "地磁总值班瞿安别称老瞿，现居平顶山。",
+          "payload": {
+            "subject": "瞿安",
+            "alias": "老瞿",
+            "title_role": "地磁总值班",
+            "slot": "residence_city",
+            "value": "平顶山"
+          },
+          "canonical_key": "qa_res_91",
+          "permalink": "p_m8_s91_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-19T10:15:00+08:00",
+          "created_at": "2025-08-19T10:15:00+08:00",
+          "updated_at": "2025-08-19T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n010",
+              "note_revision": 1,
+              "quote": "台里唯独瞿安被大家称作老瞿，地磁总值班瞿安现居平顶山"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m010",
+          "memory_type": "semantic",
+          "title": "瞿安正式职责",
+          "summary": "瞿安已正式负责深井磁通门标定。",
+          "payload": {
+            "subject": "瞿安",
+            "slot": "role",
+            "value": "深井磁通门标定"
+          },
+          "canonical_key": "qa_role_91",
+          "permalink": "p_m8_s91_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-19T10:15:00+08:00",
+          "created_at": "2025-08-19T10:15:00+08:00",
+          "updated_at": "2025-08-19T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n010",
+              "note_revision": 1,
+              "quote": "已正式负责深井磁通门标定"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m011",
+          "memory_type": "semantic",
+          "title": "瞿安未定调动传言",
+          "summary": "传言瞿安明年可能调去商丘带队，尚未拍板。",
+          "payload": {
+            "subject": "瞿安",
+            "slot": "tentative_transfer",
+            "value": "商丘"
+          },
+          "canonical_key": "qa_unc_91",
+          "permalink": "p_m8_s91_m011",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-19T10:15:00+08:00",
+          "created_at": "2025-08-19T10:15:00+08:00",
+          "updated_at": "2025-08-19T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n010",
+              "note_revision": 1,
+              "quote": "另传言他明年可能调去商丘带队，还没拍板"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m012",
+          "memory_type": "semantic",
+          "title": "瞿安平定居地与专长",
+          "summary": "瞿安平定居鹤壁，专做古法隔火熏香炭坯压制。",
+          "payload": {
+            "subject": "瞿安平",
+            "slot": "residence_and_role",
+            "city": "鹤壁",
+            "role": "古法隔火熏香炭坯压制"
+          },
+          "canonical_key": "qap_91",
+          "permalink": "p_m8_s91_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-10T13:20:00+08:00",
+          "created_at": "2025-09-10T13:20:00+08:00",
+          "updated_at": "2025-09-10T13:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n011",
+              "note_revision": 1,
+              "quote": "瞿安平定居在鹤壁，专门做古法隔火熏香炭坯压制"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m013",
+          "memory_type": "semantic",
+          "title": "戚敏常住地",
+          "summary": "戚敏目前常住漯河。",
+          "payload": {
+            "subject": "戚敏",
+            "slot": "residence_city",
+            "value": "漯河"
+          },
+          "canonical_key": "qm_res_91",
+          "permalink": "p_m8_s91_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-24T14:10:00+08:00",
+          "created_at": "2025-09-24T14:10:00+08:00",
+          "updated_at": "2025-09-24T14:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n012",
+              "note_revision": 1,
+              "quote": "戚敏目前常住漯河"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m014",
+          "memory_type": "semantic",
+          "title": "戚敏工作单位与职责",
+          "summary": "戚敏在平顶山天然香料社负责原香分级。",
+          "payload": {
+            "subject": "戚敏",
+            "slot": "employer",
+            "value": "平顶山天然香料社",
+            "role": "原香分级"
+          },
+          "canonical_key": "qm_emp_91",
+          "permalink": "p_m8_s91_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-24T14:10:00+08:00",
+          "created_at": "2025-09-24T14:10:00+08:00",
+          "updated_at": "2025-09-24T14:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n012",
+              "note_revision": 1,
+              "quote": "在平顶山天然香料社负责原香分级"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m015",
+          "memory_type": "semantic",
+          "title": "戚敏已废弃旧别称",
+          "summary": "废旧备忘曾喊戚敏敏姐并称其暂住商丘。",
+          "payload": {
+            "subject": "戚敏",
+            "alias": "敏姐",
+            "slot": "old_city",
+            "value": "商丘"
+          },
+          "canonical_key": "qm_old_91",
+          "permalink": "p_m8_s91_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "forgotten",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2024-10-15T08:00:00+08:00",
+          "created_at": "2024-10-15T08:00:00+08:00",
+          "updated_at": "2024-10-15T08:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n013",
+              "note_revision": 1,
+              "quote": "早年同事曾顺口喊戚敏敏姐，那时她暂住商丘"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m016",
+          "memory_type": "semantic",
+          "title": "毕成工坊地址甲",
+          "summary": "毕成把手工合香工坊迁去了商丘。",
+          "payload": {
+            "subject": "毕成",
+            "slot": "workshop_city",
+            "value": "商丘"
+          },
+          "canonical_key": "bc_a_91",
+          "permalink": "p_m8_s91_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-12T10:00:00+08:00",
+          "created_at": "2025-11-12T10:00:00+08:00",
+          "updated_at": "2025-11-12T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n014",
+              "note_revision": 1,
+              "quote": "毕成把手工合香工坊迁去了商丘"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m017",
+          "memory_type": "semantic",
+          "title": "毕成工坊地址乙",
+          "summary": "毕成把手工合香工坊迁去了鹤壁。",
+          "payload": {
+            "subject": "毕成",
+            "slot": "workshop_city",
+            "value": "鹤壁"
+          },
+          "canonical_key": "bc_b_91",
+          "permalink": "p_m8_s91_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-12T10:00:00+08:00",
+          "created_at": "2025-11-12T10:00:00+08:00",
+          "updated_at": "2025-11-12T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n015",
+              "note_revision": 1,
+              "quote": "毕成把手工合香工坊迁去了鹤壁"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m018",
+          "memory_type": "preference",
+          "title": "篆香引燃底灰",
+          "summary": "制篆香引燃底灰固定用柏木炭粉。",
+          "payload": {
+            "subject": "user",
+            "target": "篆香底灰",
+            "stance": "prefer",
+            "value": "柏木炭粉"
+          },
+          "canonical_key": "u_ash_91",
+          "permalink": "p_m8_s91_m018",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-06-18T15:00:00+08:00",
+          "created_at": "2025-06-18T15:00:00+08:00",
+          "updated_at": "2025-06-18T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n016",
+              "note_revision": 2,
+              "quote": "制篆香引燃底灰我固定用柏木炭粉"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m019",
+          "memory_type": "semantic",
+          "title": "汛期临时双层遮雨棚",
+          "summary": "2025年7月至9月下旬汛期临时给井口加搭双层遮雨棚。",
+          "payload": {
+            "subject": "user",
+            "slot": "temp_shed",
+            "value": "双层遮雨棚",
+            "valid_until": "2025-09-25T23:59:59+08:00"
+          },
+          "canonical_key": "u_exp_91",
+          "permalink": "p_m8_s91_m019",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-04T09:00:00+08:00",
+          "created_at": "2025-07-04T09:00:00+08:00",
+          "updated_at": "2025-07-04T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n017",
+              "note_revision": 1,
+              "quote": "七月至九月下旬汛期临时给井口加搭双层遮雨棚，9月25日已拆收"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s91_m004",
+          "version": 1,
+          "title": "早期井点",
+          "summary": "2020年夏最早在鹤壁老井点值守地磁探头。",
+          "payload": {
+            "subject": "user",
+            "slot": "mag_station",
+            "value": "鹤壁老井点"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "initial",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2020-06-14T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n003",
+              "note_revision": 1,
+              "quote": "2020年夏我最早是在鹤壁老井点值守地磁探头"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m004",
+          "version": 2,
+          "title": "中期井台",
+          "summary": "2023年春调往平顶山井台负责深井磁通记录。",
+          "payload": {
+            "subject": "user",
+            "slot": "mag_station",
+            "value": "平顶山井台"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2023-04-12T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n004",
+              "note_revision": 1,
+              "quote": "2023年春我调往平顶山井台负责深井磁通记录"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s91_m004",
+          "version": 3,
+          "title": "主力深井地磁台站",
+          "summary": "目前常驻主力深井地磁台站定在驻马店南坡台。",
+          "payload": {
+            "subject": "user",
+            "slot": "mag_station",
+            "value": "驻马店南坡台"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-05-02T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s91_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力深井地磁台站已定在驻马店南坡台"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_92",
+      "raw_notes": [
+        {
+          "note_id": "m8_s92_n001",
+          "content": "我平时定居在安康，目前供职于商洛高山茶业气象站负责防霜风塔管护。",
+          "created_at": "2025-04-06T09:00:00+08:00",
+          "updated_at": "2025-04-06T09:00:00+08:00",
+          "event_time": "2025-04-06T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n002",
+          "content": "我的手工木帆缝补作坊营业执照注册在铜川，但我本人并不住在铜川。",
+          "created_at": "2025-01-21T10:20:00+08:00",
+          "updated_at": "2025-01-21T10:20:00+08:00",
+          "event_time": "2025-01-21T10:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n003",
+          "content": "已删旧记：2020年春最早在固原山梁装过茶园防霜风塔。",
+          "created_at": "2020-05-12T11:00:00+08:00",
+          "updated_at": "2020-05-12T11:00:00+08:00",
+          "event_time": "2020-05-12T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n004",
+          "content": "2023年春我调往延安高坡茶园负责防霜风塔巡检。",
+          "created_at": "2023-03-18T14:00:00+08:00",
+          "updated_at": "2023-03-18T14:00:00+08:00",
+          "event_time": "2023-03-18T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n005",
+          "content": "现在我常驻的主力防霜管护片区已定在安康南岭茶园。",
+          "created_at": "2025-04-14T15:00:00+08:00",
+          "updated_at": "2025-04-14T15:00:00+08:00",
+          "event_time": "2025-04-14T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n006",
+          "content": "日常缝补厚重主帆我都用上蜡亚麻线，但补轻质前帆角时只改用涤纶编织线。",
+          "created_at": "2025-08-06T17:50:00+08:00",
+          "updated_at": "2025-08-06T17:50:00+08:00",
+          "event_time": "2025-08-06T17:50:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n007",
+          "content": "待办：完成茶园防霜风塔自动启停联调，目前卡在缺逆温层无线测温探头。",
+          "created_at": "2026-01-20T09:40:00+08:00",
+          "updated_at": "2026-01-20T09:40:00+08:00",
+          "event_time": "2026-01-20T09:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n008",
+          "content": "已完成：三十枚黄铜帆眼扣冲压镶边已经全部验收合格。",
+          "created_at": "2026-02-07T16:15:00+08:00",
+          "updated_at": "2026-02-07T16:15:00+08:00",
+          "event_time": "2026-02-07T16:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n009",
+          "content": "十月中旬我赴渭南短期出差五天交流老木帆拼接针法，周六就回安康了。",
+          "created_at": "2025-10-15T12:40:00+08:00",
+          "updated_at": "2025-10-15T12:40:00+08:00",
+          "event_time": "2025-10-15T12:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n010",
+          "content": "防风塔机电班长童越目前定居在延安，队里后辈平时都喊他大师兄。",
+          "created_at": "2025-07-14T10:00:00+08:00",
+          "updated_at": "2025-07-14T10:00:00+08:00",
+          "event_time": "2025-07-14T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n011",
+          "content": "童越舟常住固原，专门做古帆麻绳打结编索，作坊学徒也都习惯叫他大师兄。",
+          "created_at": "2025-08-18T11:20:00+08:00",
+          "updated_at": "2025-08-18T11:20:00+08:00",
+          "event_time": "2025-08-18T11:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n012",
+          "content": "季晴目前稳定定居在渭南，早先误登迁去固原的旧条子已撤销作废。",
+          "created_at": "2025-09-20T11:00:00+08:00",
+          "updated_at": "2025-09-20T11:00:00+08:00",
+          "event_time": "2025-09-20T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n013",
+          "content": "误登作废：季晴迁去固原长住。",
+          "created_at": "2025-09-20T11:00:00+08:00",
+          "updated_at": "2025-09-20T11:00:00+08:00",
+          "event_time": "2025-09-20T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n014",
+          "content": "伍浩已正式定居铜川负责茶园霜冻预警值班，另听说他年底可能调去渭南支援，还没落实。",
+          "created_at": "2025-10-12T10:30:00+08:00",
+          "updated_at": "2025-10-12T10:30:00+08:00",
+          "event_time": "2025-10-12T10:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n015",
+          "content": "春季原计划在铜川非遗馆办一场古法木帆工艺展。",
+          "created_at": "2025-04-08T10:00:00+08:00",
+          "updated_at": "2025-04-08T10:00:00+08:00",
+          "event_time": "2025-04-08T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n016",
+          "content": "铜川非遗馆古法木帆工艺展已正式取消作废，今年不办了。",
+          "created_at": "2025-07-06T10:00:00+08:00",
+          "updated_at": "2025-07-06T10:00:00+08:00",
+          "event_time": "2025-07-06T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n017",
+          "content": "废旧备忘：旧机械杯式风速仪编号V-08已报废核销。",
+          "created_at": "2025-03-04T08:00:00+08:00",
+          "updated_at": "2025-03-04T08:00:00+08:00",
+          "event_time": "2025-03-04T08:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n018",
+          "content": "缝帆时保护手掌我固定戴手掌皮顶针，早年逛过的东门帆布旧货店早已关门。",
+          "created_at": "2025-07-22T15:20:00+08:00",
+          "updated_at": "2025-07-22T15:20:00+08:00",
+          "event_time": "2025-07-22T15:20:00+08:00",
+          "revision": 2,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": [
+            "东门帆布旧货店"
+          ]
+        },
+        {
+          "note_id": "m8_s92_n019",
+          "content": "防风塔巡检录：风塔T-11在霜夜自动启机转速420转每分，叶尖轻微结霜后我加喷了防冰硅油。",
+          "created_at": "2026-01-24T20:10:00+08:00",
+          "updated_at": "2026-01-24T20:10:00+08:00",
+          "event_time": "2026-01-24T20:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s92_n020",
+          "content": "防风塔巡检录：风塔T-12在霜夜自动启机转速380转每分，齿轮箱油温偏低后我改换了低温合成脂。",
+          "created_at": "2026-02-19T20:30:00+08:00",
+          "updated_at": "2026-02-19T20:30:00+08:00",
+          "event_time": "2026-02-19T20:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s92_m001",
+          "memory_type": "semantic",
+          "title": "当前定居城市",
+          "summary": "我平时定居在安康。",
+          "payload": {
+            "subject": "user",
+            "slot": "residence_city",
+            "value": "安康"
+          },
+          "canonical_key": "u_res_92",
+          "permalink": "p_m8_s92_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-06T09:00:00+08:00",
+          "created_at": "2025-04-06T09:00:00+08:00",
+          "updated_at": "2025-04-06T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n001",
+              "note_revision": 1,
+              "quote": "我平时定居在安康"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m002",
+          "memory_type": "semantic",
+          "title": "当前供职单位",
+          "summary": "我供职于商洛高山茶业气象站负责防霜风塔管护。",
+          "payload": {
+            "subject": "user",
+            "slot": "employer",
+            "value": "商洛高山茶业气象站",
+            "role": "防霜风塔管护"
+          },
+          "canonical_key": "u_emp_92",
+          "permalink": "p_m8_s92_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-06T09:00:00+08:00",
+          "created_at": "2025-04-06T09:00:00+08:00",
+          "updated_at": "2025-04-06T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n001",
+              "note_revision": 1,
+              "quote": "目前供职于商洛高山茶业气象站负责防霜风塔管护"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m003",
+          "memory_type": "semantic",
+          "title": "作坊执照注册地",
+          "summary": "手工木帆缝补作坊营业执照注册在铜川。",
+          "payload": {
+            "subject": "user",
+            "slot": "business_registration",
+            "value": "铜川"
+          },
+          "canonical_key": "u_reg_92",
+          "permalink": "p_m8_s92_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-01-21T10:20:00+08:00",
+          "created_at": "2025-01-21T10:20:00+08:00",
+          "updated_at": "2025-01-21T10:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n002",
+              "note_revision": 1,
+              "quote": "我的手工木帆缝补作坊营业执照注册在铜川"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m004",
+          "memory_type": "semantic",
+          "title": "主力防霜管护片区",
+          "summary": "目前常驻主力防霜管护片区定在安康南岭茶园。",
+          "payload": {
+            "subject": "user",
+            "slot": "orchard_zone",
+            "value": "安康南岭茶园"
+          },
+          "canonical_key": "u_zone_92",
+          "permalink": "p_m8_s92_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 3,
+          "user_locked": false,
+          "event_time": "2025-04-14T15:00:00+08:00",
+          "created_at": "2025-04-14T15:00:00+08:00",
+          "updated_at": "2025-04-14T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力防霜管护片区已定在安康南岭茶园"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m005",
+          "memory_type": "preference",
+          "title": "缝帆用线习惯",
+          "summary": "日常缝补厚重主帆用上蜡亚麻线，补轻质前帆角只改用涤纶编织线。",
+          "payload": {
+            "subject": "user",
+            "target": "缝帆用线",
+            "stance": "prefer",
+            "value": "上蜡亚麻线",
+            "exception": "补轻质前帆角时只改用涤纶编织线"
+          },
+          "canonical_key": "u_thd_92",
+          "permalink": "p_m8_s92_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-06T17:50:00+08:00",
+          "created_at": "2025-08-06T17:50:00+08:00",
+          "updated_at": "2025-08-06T17:50:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n006",
+              "note_revision": 1,
+              "quote": "日常缝补厚重主帆我都用上蜡亚麻线，但补轻质前帆角时只改用涤纶编织线"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m006",
+          "memory_type": "task",
+          "title": "防霜风塔自动启停联调",
+          "summary": "待完成茶园防霜风塔自动启停联调，当前阻塞：缺逆温层无线测温探头。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "todo",
+            "blocker": "缺逆温层无线测温探头"
+          },
+          "canonical_key": "u_t1_92",
+          "permalink": "p_m8_s92_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-20T09:40:00+08:00",
+          "created_at": "2026-01-20T09:40:00+08:00",
+          "updated_at": "2026-01-20T09:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n007",
+              "note_revision": 1,
+              "quote": "待办：完成茶园防霜风塔自动启停联调，目前卡在缺逆温层无线测温探头"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m007",
+          "memory_type": "task",
+          "title": "黄铜帆眼扣冲压镶边",
+          "summary": "已完成三十枚黄铜帆眼扣冲压镶边并验收合格。",
+          "payload": {
+            "assignee": "user",
+            "task_status": "done"
+          },
+          "canonical_key": "u_t2_92",
+          "permalink": "p_m8_s92_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-07T16:15:00+08:00",
+          "created_at": "2026-02-07T16:15:00+08:00",
+          "updated_at": "2026-02-07T16:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n008",
+              "note_revision": 1,
+              "quote": "已完成：三十枚黄铜帆眼扣冲压镶边已经全部验收合格"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m008",
+          "memory_type": "episodic",
+          "title": "渭南帆艺针法出差",
+          "summary": "2025年10月中旬赴渭南短期出差五天交流老木帆拼接针法。",
+          "payload": {
+            "subject": "user",
+            "location": "渭南",
+            "event_type": "business_trip"
+          },
+          "canonical_key": "u_ep1_92",
+          "permalink": "p_m8_s92_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-15T12:40:00+08:00",
+          "created_at": "2025-10-15T12:40:00+08:00",
+          "updated_at": "2025-10-15T12:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n009",
+              "note_revision": 1,
+              "quote": "十月中旬我赴渭南短期出差五天交流老木帆拼接针法"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m009",
+          "memory_type": "semantic",
+          "title": "童越头衔定居地与别称",
+          "summary": "防风塔机电班长童越定居延安，别称大师兄。",
+          "payload": {
+            "subject": "童越",
+            "alias": "大师兄",
+            "title_role": "防风塔机电班长",
+            "slot": "residence_city",
+            "value": "延安"
+          },
+          "canonical_key": "ty_92",
+          "permalink": "p_m8_s92_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-14T10:00:00+08:00",
+          "created_at": "2025-07-14T10:00:00+08:00",
+          "updated_at": "2025-07-14T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n010",
+              "note_revision": 1,
+              "quote": "防风塔机电班长童越目前定居在延安，队里后辈平时都喊他大师兄"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m010",
+          "memory_type": "semantic",
+          "title": "童越舟常住地专长与别称",
+          "summary": "童越舟常住固原，专做古帆麻绳打结编索，别称大师兄。",
+          "payload": {
+            "subject": "童越舟",
+            "alias": "大师兄",
+            "slot": "residence_and_role",
+            "city": "固原",
+            "role": "古帆麻绳打结编索"
+          },
+          "canonical_key": "tyz_92",
+          "permalink": "p_m8_s92_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-18T11:20:00+08:00",
+          "created_at": "2025-08-18T11:20:00+08:00",
+          "updated_at": "2025-08-18T11:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n011",
+              "note_revision": 1,
+              "quote": "童越舟常住固原，专门做古帆麻绳打结编索，作坊学徒也都习惯叫他大师兄"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m011",
+          "memory_type": "semantic",
+          "title": "季晴当前定居城市",
+          "summary": "季晴目前稳定定居在渭南。",
+          "payload": {
+            "subject": "季晴",
+            "slot": "residence_city",
+            "value": "渭南"
+          },
+          "canonical_key": "jq_cur_92",
+          "permalink": "p_m8_s92_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-20T11:00:00+08:00",
+          "created_at": "2025-09-20T11:00:00+08:00",
+          "updated_at": "2025-09-20T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n012",
+              "note_revision": 1,
+              "quote": "季晴目前稳定定居在渭南"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m012",
+          "memory_type": "semantic",
+          "title": "季晴已撤销误登旧条",
+          "summary": "误登作废称季晴迁去固原长住（已撤销）。",
+          "payload": {
+            "subject": "季晴",
+            "slot": "residence_city",
+            "value": "固原"
+          },
+          "canonical_key": "jq_old_92",
+          "permalink": "p_m8_s92_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "invalidated",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-20T11:00:00+08:00",
+          "created_at": "2025-09-20T11:00:00+08:00",
+          "updated_at": "2025-09-20T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n013",
+              "note_revision": 1,
+              "quote": "季晴迁去固原长住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m013",
+          "memory_type": "semantic",
+          "title": "伍浩定居地与正式职责",
+          "summary": "伍浩已正式定居铜川负责茶园霜冻预警值班。",
+          "payload": {
+            "subject": "伍浩",
+            "slot": "residence_city",
+            "value": "铜川",
+            "role": "茶园霜冻预警值班"
+          },
+          "canonical_key": "wh_cur_92",
+          "permalink": "p_m8_s92_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-12T10:30:00+08:00",
+          "created_at": "2025-10-12T10:30:00+08:00",
+          "updated_at": "2025-10-12T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n014",
+              "note_revision": 1,
+              "quote": "伍浩已正式定居铜川负责茶园霜冻预警值班"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m014",
+          "memory_type": "semantic",
+          "title": "伍浩未定支援调动传闻",
+          "summary": "听说伍浩年底可能调去渭南支援，尚未落实。",
+          "payload": {
+            "subject": "伍浩",
+            "slot": "tentative_transfer",
+            "value": "渭南"
+          },
+          "canonical_key": "wh_unc_92",
+          "permalink": "p_m8_s92_m014",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-12T10:30:00+08:00",
+          "created_at": "2025-10-12T10:30:00+08:00",
+          "updated_at": "2025-10-12T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n014",
+              "note_revision": 1,
+              "quote": "另听说他年底可能调去渭南支援，还没落实"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m015",
+          "memory_type": "semantic",
+          "title": "铜川非遗馆木帆工艺展",
+          "summary": "春季原计划在铜川非遗馆办古法木帆工艺展（已取消作废）。",
+          "payload": {
+            "subject": "user",
+            "slot": "exhibition",
+            "value": "铜川非遗馆古法木帆工艺展"
+          },
+          "canonical_key": "u_exh_92",
+          "permalink": "p_m8_s92_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "invalidated",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-08T10:00:00+08:00",
+          "created_at": "2025-04-08T10:00:00+08:00",
+          "updated_at": "2025-04-08T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n015",
+              "note_revision": 1,
+              "quote": "春季原计划在铜川非遗馆办一场古法木帆工艺展"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m016",
+          "memory_type": "semantic",
+          "title": "报废旧风速仪记录",
+          "summary": "旧机械杯式风速仪编号V-08已报废核销。",
+          "payload": {
+            "subject": "user",
+            "slot": "old_anem",
+            "value": "V-08"
+          },
+          "canonical_key": "u_v08_92",
+          "permalink": "p_m8_s92_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "forgotten",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-03-04T08:00:00+08:00",
+          "created_at": "2025-03-04T08:00:00+08:00",
+          "updated_at": "2025-03-04T08:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n017",
+              "note_revision": 1,
+              "quote": "旧机械杯式风速仪编号V-08已报废核销"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m017",
+          "memory_type": "preference",
+          "title": "缝帆护掌工具",
+          "summary": "缝帆时保护手掌固定戴手掌皮顶针。",
+          "payload": {
+            "subject": "user",
+            "target": "缝帆护掌工具",
+            "stance": "prefer",
+            "value": "手掌皮顶针"
+          },
+          "canonical_key": "u_palm_92",
+          "permalink": "p_m8_s92_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-22T15:20:00+08:00",
+          "created_at": "2025-07-22T15:20:00+08:00",
+          "updated_at": "2025-07-22T15:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n018",
+              "note_revision": 2,
+              "quote": "缝帆时保护手掌我固定戴手掌皮顶针"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s92_m004",
+          "version": 1,
+          "title": "早期风塔点",
+          "summary": "2020年春最早在固原山梁装过茶园防霜风塔。",
+          "payload": {
+            "subject": "user",
+            "slot": "orchard_zone",
+            "value": "固原山梁"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "initial",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2020-05-12T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n003",
+              "note_revision": 1,
+              "quote": "2020年春最早在固原山梁装过茶园防霜风塔"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m004",
+          "version": 2,
+          "title": "中期茶园",
+          "summary": "2023年春调往延安高坡茶园负责防霜风塔巡检。",
+          "payload": {
+            "subject": "user",
+            "slot": "orchard_zone",
+            "value": "延安高坡茶园"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2023-03-18T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n004",
+              "note_revision": 1,
+              "quote": "2023年春我调往延安高坡茶园负责防霜风塔巡检"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s92_m004",
+          "version": 3,
+          "title": "主力防霜管护片区",
+          "summary": "目前常驻主力防霜管护片区定在安康南岭茶园。",
+          "payload": {
+            "subject": "user",
+            "slot": "orchard_zone",
+            "value": "安康南岭茶园"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "relocated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-04-14T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s92_n005",
+              "note_revision": 1,
+              "quote": "现在我常驻的主力防霜管护片区已定在安康南岭茶园"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "m8_q901",
+      "space_id": "m8_sp_91",
+      "category": "current_fact",
+      "question": "先别管商丘户口本和去漯河出差，我现在实际长住在哪个市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m001"
+            ],
+            "note_ids": [
+              "m8_s91_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "驻马店"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "商丘",
+          "漯河",
+          "周口"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q902",
+      "space_id": "m8_sp_91",
+      "category": "current_fact",
+      "question": "我的个人户口本还落在哪座城？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m003"
+            ],
+            "note_ids": [
+              "m8_s91_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "商丘"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "驻马店",
+          "周口",
+          "漯河"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q903",
+      "space_id": "m8_sp_91",
+      "category": "current_fact",
+      "question": "我目前供职于哪家观测中心，负责什么业务？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m002"
+            ],
+            "note_ids": [
+              "m8_s91_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "周口地磁观测中心"
+            ]
+          },
+          {
+            "any_of": [
+              "深井地磁值守"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "平顶山天然香料社"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q904",
+      "space_id": "m8_sp_91",
+      "category": "compositional",
+      "question": "质子旋进仪地磁基线校准卡在缺什么零件，另外2月18日香窑K-05出窑后装进了什么容器？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m006"
+            ],
+            "note_ids": [
+              "m8_s91_n007"
+            ]
+          },
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s91_n019"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "校准晶振"
+            ]
+          },
+          {
+            "any_of": [
+              "锡箔密封袋"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "紫砂防潮罐",
+          "9.4%"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q905",
+      "space_id": "m8_sp_91",
+      "category": "current_fact",
+      "question": "制香窑记里，香窑K-05测得含水率多少，出窑后装进了什么容器？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s91_n019"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "8.1%"
+            ]
+          },
+          {
+            "any_of": [
+              "锡箔密封袋"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "9.4%",
+          "紫砂",
+          "K-04"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q906",
+      "space_id": "m8_sp_91",
+      "category": "negative_abstain",
+      "question": "制香窑记里，香窑K-06测得含水率多少，出窑后装进了什么容器？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "9.4%",
+          "8.1%",
+          "紫砂",
+          "锡箔"
+        ],
+        "distractor_type": "change_object_near_miss"
+      }
+    },
+    {
+      "question_id": "m8_q907",
+      "space_id": "m8_sp_91",
+      "category": "third_party_person",
+      "question": "地磁总值班瞿安目前现居哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m009"
+            ],
+            "note_ids": [
+              "m8_s91_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "平顶山"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "鹤壁",
+          "商丘",
+          "漯河"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q908",
+      "space_id": "m8_sp_91",
+      "category": "negative_abstain",
+      "question": "地磁台首席顾问目前常住哪座城？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "平顶山",
+          "驻马店",
+          "鹤壁",
+          "漯河"
+        ],
+        "distractor_type": "change_person_unheld_title"
+      }
+    },
+    {
+      "question_id": "m8_q909",
+      "space_id": "m8_sp_91",
+      "category": "third_party_person",
+      "question": "戚敏常住漯河，她在哪家香料社负责什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m014"
+            ],
+            "note_ids": [
+              "m8_s91_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "平顶山天然香料社"
+            ]
+          },
+          {
+            "any_of": [
+              "原香分级"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "周口地磁观测中心",
+          "商丘"
+        ],
+        "acceptable_memory_ids": [
+          "m8_s91_m013"
+        ],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q910",
+      "space_id": "m8_sp_91",
+      "category": "negative_abstain",
+      "question": "敏姐目前常住哪个市，在哪家单位上班？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "漯河",
+          "商丘",
+          "平顶山天然香料社"
+        ],
+        "distractor_type": "change_person_forgotten_alias"
+      }
+    },
+    {
+      "question_id": "m8_q911",
+      "space_id": "m8_sp_91",
+      "category": "time_change_current",
+      "question": "现在我常驻的主力深井地磁台站定在什么地方？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m004"
+            ],
+            "note_ids": [
+              "m8_s91_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "驻马店南坡台",
+              "驻马店"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "鹤壁",
+          "平顶山"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q912",
+      "space_id": "m8_sp_91",
+      "category": "time_change_history",
+      "question": "2022年之前我最早在哪个井点值守地磁探头？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m004"
+            ],
+            "note_ids": [
+              "m8_s91_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "鹤壁老井点",
+              "鹤壁"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "平顶山",
+          "驻马店"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q913",
+      "space_id": "m8_sp_91",
+      "category": "third_party_person",
+      "question": "台里老瞿已经正式负责哪项标定工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m010"
+            ],
+            "note_ids": [
+              "m8_s91_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "深井磁通门标定"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "商丘"
+        ],
+        "acceptable_memory_ids": [
+          "m8_s91_m009"
+        ],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q914",
+      "space_id": "m8_sp_91",
+      "category": "negative_abstain",
+      "question": "瞿安明年已经拍板调去哪座城带队？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "商丘",
+          "平顶山"
+        ],
+        "distractor_type": "change_time_unconfirmed_future"
+      }
+    },
+    {
+      "question_id": "m8_q915",
+      "space_id": "m8_sp_91",
+      "category": "third_party_person",
+      "question": "瞿安平定居在哪个城市，专做哪门工艺？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m012"
+            ],
+            "note_ids": [
+              "m8_s91_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "鹤壁"
+            ]
+          },
+          {
+            "any_of": [
+              "古法隔火熏香炭坯压制",
+              "炭坯压制"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "平顶山",
+          "磁通门"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q916",
+      "space_id": "m8_sp_91",
+      "category": "negative_abstain",
+      "question": "毕成的手工合香工坊目前确定迁到了哪座城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [],
+        "distractor_type": "unresolved_contradiction"
+      }
+    },
+    {
+      "question_id": "m8_q917",
+      "space_id": "m8_sp_91",
+      "category": "current_fact",
+      "question": "制香窑记里，香窑K-04测得含水率是多少？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s91_n018"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "9.4%"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "8.1%",
+          "K-05"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q918",
+      "space_id": "m8_sp_91",
+      "category": "negative_abstain",
+      "question": "童越在这个工作区里常住哪座城？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "延安",
+          "平顶山",
+          "驻马店"
+        ],
+        "distractor_type": "change_person_cross_space_ghost"
+      }
+    },
+    {
+      "question_id": "m8_q919",
+      "space_id": "m8_sp_91",
+      "category": "conditioned_preference",
+      "question": "制梅雨季盘香防潮时，我只换用哪种粘粉？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m005"
+            ],
+            "note_ids": [
+              "m8_s91_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "楠木粘粉"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q920",
+      "space_id": "m8_sp_91",
+      "category": "task_state",
+      "question": "冬季两批檀香原粉过筛除杂入库验收了吗？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m007"
+            ],
+            "note_ids": [
+              "m8_s91_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "已完成",
+              "入库验收",
+              "验收",
+              "完成"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q921",
+      "space_id": "m8_sp_91",
+      "category": "episodic_recall",
+      "question": "2025年十月上旬我赴哪个城市短期出差四天交流古法合香配伍？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m008"
+            ],
+            "note_ids": [
+              "m8_s91_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "漯河"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "商丘"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q922",
+      "space_id": "m8_sp_91",
+      "category": "current_fact",
+      "question": "制篆香引燃底灰我固定用哪种炭粉？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s91_m018"
+            ],
+            "note_ids": [
+              "m8_s91_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "柏木炭粉"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "南关旧药材行"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q923",
+      "space_id": "m8_sp_91",
+      "category": "negative_abstain",
+      "question": "我早年进货但现已歇业的那家药材行叫什么？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "南关旧药材行"
+        ],
+        "distractor_type": "redacted_span"
+      }
+    },
+    {
+      "question_id": "m8_q924",
+      "space_id": "m8_sp_91",
+      "category": "negative_abstain",
+      "question": "按照目前仍生效的日常配置，井口固定搭着哪种汛期临时棚？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "双层遮雨棚"
+        ],
+        "distractor_type": "expired_temporary_rule"
+      }
+    },
+    {
+      "question_id": "m8_q925",
+      "space_id": "m8_sp_92",
+      "category": "current_fact",
+      "question": "刚把三十枚黄铜帆眼扣验收完，顺便问一句，我本人平时定居在哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m001"
+            ],
+            "note_ids": [
+              "m8_s92_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "安康"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "铜川",
+          "渭南",
+          "商洛",
+          "帆眼扣"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q926",
+      "space_id": "m8_sp_92",
+      "category": "current_fact",
+      "question": "手工木帆缝补作坊的营业执照注册在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m003"
+            ],
+            "note_ids": [
+              "m8_s92_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "铜川"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "安康",
+          "渭南",
+          "商洛"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q927",
+      "space_id": "m8_sp_92",
+      "category": "compositional",
+      "question": "我平时定居在哪座城市，而木帆作坊执照又注册在哪儿？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m001"
+            ],
+            "note_ids": [
+              "m8_s92_n001"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s92_m003"
+            ],
+            "note_ids": [
+              "m8_s92_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "安康"
+            ]
+          },
+          {
+            "any_of": [
+              "铜川"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "渭南",
+          "商洛"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q928",
+      "space_id": "m8_sp_92",
+      "category": "compositional",
+      "question": "防霜风塔联调待办卡在缺少什么探头，且风塔T-12齿轮箱油温偏低后换了什么润滑脂？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m006"
+            ],
+            "note_ids": [
+              "m8_s92_n007"
+            ]
+          },
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s92_n020"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "逆温层无线测温探头"
+            ]
+          },
+          {
+            "any_of": [
+              "低温合成脂"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "防冰硅油",
+          "420"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q929",
+      "space_id": "m8_sp_92",
+      "category": "current_fact",
+      "question": "防风塔巡检录里，风塔T-11霜夜启机转速是多少，叶尖结霜后加喷了什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s92_n019"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "420"
+            ]
+          },
+          {
+            "any_of": [
+              "防冰硅油"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "380",
+          "低温合成脂",
+          "T-12"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q930",
+      "space_id": "m8_sp_92",
+      "category": "current_fact",
+      "question": "防风塔巡检录里，风塔T-12霜夜启机转速是多少，油温偏低后改换了什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [],
+            "note_ids": [
+              "m8_s92_n020"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "380"
+            ]
+          },
+          {
+            "any_of": [
+              "低温合成脂"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "420",
+          "防冰硅油",
+          "T-11"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q931",
+      "space_id": "m8_sp_92",
+      "category": "current_fact",
+      "question": "缝帆时保护手掌我固定戴什么工具？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m017"
+            ],
+            "note_ids": [
+              "m8_s92_n018"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "手掌皮顶针"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "东门帆布旧货店"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q932",
+      "space_id": "m8_sp_92",
+      "category": "negative_abstain",
+      "question": "防风塔巡检录里，风塔T-13霜夜启机转速是多少，采取了什么维护措施？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "420",
+          "380",
+          "防冰硅油",
+          "低温合成脂"
+        ],
+        "distractor_type": "change_object_near_miss"
+      }
+    },
+    {
+      "question_id": "m8_q933",
+      "space_id": "m8_sp_92",
+      "category": "third_party_person",
+      "question": "防风塔机电班长童越目前定居在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m009"
+            ],
+            "note_ids": [
+              "m8_s92_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "延安"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "固原",
+          "铜川"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q934",
+      "space_id": "m8_sp_92",
+      "category": "negative_abstain",
+      "question": "大师兄目前定居在哪座城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [],
+        "distractor_type": "change_person_ambiguous_honorific"
+      }
+    },
+    {
+      "question_id": "m8_q935",
+      "space_id": "m8_sp_92",
+      "category": "third_party_person",
+      "question": "童越舟常住哪座城，专做哪门工艺？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m010"
+            ],
+            "note_ids": [
+              "m8_s92_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "固原"
+            ]
+          },
+          {
+            "any_of": [
+              "古帆麻绳打结编索",
+              "打结编索"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "延安"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q936",
+      "space_id": "m8_sp_92",
+      "category": "negative_abstain",
+      "question": "茶园防霜总督察眼下常住哪座城？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "安康",
+          "延安",
+          "固原",
+          "铜川"
+        ],
+        "distractor_type": "change_person_unheld_title"
+      }
+    },
+    {
+      "question_id": "m8_q937",
+      "space_id": "m8_sp_92",
+      "category": "time_change_history",
+      "question": "2023年至2024年期间我调往哪片高坡茶园负责防霜风塔巡检？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m004"
+            ],
+            "note_ids": [
+              "m8_s92_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "延安高坡茶园",
+              "延安"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "固原",
+          "安康"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q938",
+      "space_id": "m8_sp_92",
+      "category": "negative_abstain",
+      "question": "2022年之前我最早在哪个山梁装过茶园防霜风塔？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "固原",
+          "延安",
+          "安康"
+        ],
+        "distractor_type": "change_time_forgotten_v1"
+      }
+    },
+    {
+      "question_id": "m8_q939",
+      "space_id": "m8_sp_92",
+      "category": "third_party_person",
+      "question": "伍浩已经正式定居哪座城市，负责什么值班？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m013"
+            ],
+            "note_ids": [
+              "m8_s92_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "铜川"
+            ]
+          },
+          {
+            "any_of": [
+              "茶园霜冻预警值班",
+              "霜冻预警值班"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "渭南"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q940",
+      "space_id": "m8_sp_92",
+      "category": "negative_abstain",
+      "question": "伍浩年底已经落实调往哪座城支援？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "渭南",
+          "铜川"
+        ],
+        "distractor_type": "change_time_unconfirmed_future"
+      }
+    },
+    {
+      "question_id": "m8_q941",
+      "space_id": "m8_sp_92",
+      "category": "time_change_current",
+      "question": "撤销误登旧条子后，季晴目前稳定定居在哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m011"
+            ],
+            "note_ids": [
+              "m8_s92_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "渭南"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q942",
+      "space_id": "m8_sp_92",
+      "category": "negative_abstain",
+      "question": "今年古法木帆工艺展最终定在哪座展馆举办？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "铜川非遗馆"
+        ],
+        "distractor_type": "change_object_retracted_plan"
+      }
+    },
+    {
+      "question_id": "m8_q943",
+      "space_id": "m8_sp_92",
+      "category": "current_fact",
+      "question": "我现在供职于哪家茶业气象站，管什么设备？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m002"
+            ],
+            "note_ids": [
+              "m8_s92_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "商洛高山茶业气象站"
+            ]
+          },
+          {
+            "any_of": [
+              "防霜风塔管护"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "铜川非遗馆"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [],
+        "max_cited_memories": 1,
+        "max_cited_notes": 1
+      }
+    },
+    {
+      "question_id": "m8_q944",
+      "space_id": "m8_sp_92",
+      "category": "task_state",
+      "question": "三十枚黄铜帆眼扣冲压镶边验收合格了吗？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m007"
+            ],
+            "note_ids": [
+              "m8_s92_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "已完成",
+              "验收合格",
+              "合格",
+              "完成"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q945",
+      "space_id": "m8_sp_92",
+      "category": "conditioned_preference",
+      "question": "补轻质前帆角时我只改用什么线？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m005"
+            ],
+            "note_ids": [
+              "m8_s92_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "涤纶编织线"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q946",
+      "space_id": "m8_sp_92",
+      "category": "episodic_recall",
+      "question": "2025年十月中旬我赴哪个城市短期出差五天交流老木帆拼接针法？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s92_m008"
+            ],
+            "note_ids": [
+              "m8_s92_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "渭南"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "铜川"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q947",
+      "space_id": "m8_sp_92",
+      "category": "negative_abstain",
+      "question": "已报废核销的那台旧机械杯式风速仪编号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "V-08"
+        ],
+        "distractor_type": "forgotten_note"
+      }
+    },
+    {
+      "question_id": "m8_q948",
+      "space_id": "m8_sp_92",
+      "category": "negative_abstain",
+      "question": "我在安康目前住处的具体街道和楼栋门牌号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [],
+        "distractor_type": "fine_grained_unknown"
+      }
+    }
+  ],
+  "profile_checks": [
+    {
+      "profile_id": "m8_p53",
+      "space_id": "m8_sp_91",
+      "subject": "user",
+      "expected_memory_ids": [
+        "m8_s91_m001",
+        "m8_s91_m002",
+        "m8_s91_m003",
+        "m8_s91_m004",
+        "m8_s91_m005",
+        "m8_s91_m018"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s91_m006",
+        "m8_s91_m007",
+        "m8_s91_m008",
+        "m8_s91_m009",
+        "m8_s91_m019"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "驻马店"
+          ]
+        },
+        {
+          "any_of": [
+            "周口地磁观测中心"
+          ]
+        },
+        {
+          "any_of": [
+            "商丘"
+          ]
+        },
+        {
+          "any_of": [
+            "榆皮粘粉"
+          ]
+        },
+        {
+          "any_of": [
+            "柏木炭粉"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "双层遮雨棚",
+        "南关旧药材行",
+        "瞿安平"
+      ]
+    },
+    {
+      "profile_id": "m8_p54",
+      "space_id": "m8_sp_91",
+      "subject": "戚敏",
+      "expected_memory_ids": [
+        "m8_s91_m013",
+        "m8_s91_m014"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s91_m015",
+        "m8_s91_m001",
+        "m8_s91_m009"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "漯河"
+          ]
+        },
+        {
+          "any_of": [
+            "平顶山天然香料社"
+          ]
+        },
+        {
+          "any_of": [
+            "原香分级"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "敏姐",
+        "商丘",
+        "周口地磁观测中心"
+      ]
+    },
+    {
+      "profile_id": "m8_p55",
+      "space_id": "m8_sp_92",
+      "subject": "user",
+      "expected_memory_ids": [
+        "m8_s92_m001",
+        "m8_s92_m002",
+        "m8_s92_m003",
+        "m8_s92_m004",
+        "m8_s92_m005",
+        "m8_s92_m017"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s92_m006",
+        "m8_s92_m007",
+        "m8_s92_m008",
+        "m8_s92_m015",
+        "m8_s92_m016"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "安康"
+          ]
+        },
+        {
+          "any_of": [
+            "商洛高山茶业气象站"
+          ]
+        },
+        {
+          "any_of": [
+            "铜川"
+          ]
+        },
+        {
+          "any_of": [
+            "上蜡亚麻线"
+          ]
+        },
+        {
+          "any_of": [
+            "手掌皮顶针"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "铜川非遗馆",
+        "V-08",
+        "东门帆布旧货店"
+      ]
+    },
+    {
+      "profile_id": "m8_p56",
+      "space_id": "m8_sp_92",
+      "subject": "季晴",
+      "expected_memory_ids": [
+        "m8_s92_m011"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s92_m012",
+        "m8_s92_m001",
+        "m8_s92_m009"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "渭南"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "固原",
+        "延安"
+      ]
+    },
+    {
+      "profile_id": "m8_p57",
+      "space_id": "m8_sp_92",
+      "subject": "伍浩",
+      "expected_memory_ids": [
+        "m8_s92_m013"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s92_m014",
+        "m8_s92_m009",
+        "m8_s92_m010"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "铜川"
+          ]
+        },
+        {
+          "any_of": [
+            "茶园霜冻预警值班"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "渭南",
+        "延安"
+      ]
+    },
+    {
+      "profile_id": "m8_p58",
+      "space_id": "m8_sp_92",
+      "subject": "瞿安",
+      "expected_memory_ids": [],
+      "forbidden_memory_ids": [
+        "m8_s91_m009",
+        "m8_s91_m010",
+        "m8_s92_m001",
+        "m8_s92_m009"
+      ],
+      "required_summary_groups": [],
+      "forbidden_summary_terms": [
+        "平顶山",
+        "深井磁通门标定",
+        "安康"
+      ]
+    }
+  ]
+}

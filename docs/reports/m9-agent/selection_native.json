@@ -1,0 +1,135 @@
+{
+  "protocol": "one incomplete synthetic E1, no tool execution",
+  "correct": 7,
+  "total": 16,
+  "cases": [
+    {
+      "id": "m9_tool_01",
+      "question": "装修预算里只写了预留厨电费用，但我单独记过一条静音抽油烟机的参数对比，那款候选机型的型号和风量参数是多少？",
+      "expected_tool": "search",
+      "actual": "partial",
+      "correct": false,
+      "tokens": 1394
+    },
+    {
+      "id": "m9_tool_02",
+      "question": "首轮摘要只显示我在那条体检复查笔记里写着“指标基本正常”，我想核对这条笔记原文里医生叮嘱的复查注意事项和具体数值。",
+      "expected_tool": "read_source",
+      "actual": "partial",
+      "correct": false,
+      "tokens": 1391
+    },
+    {
+      "id": "m9_tool_03",
+      "question": "帮我调出2026年3月10日到3月15日这几天里录过的所有笔记，我忘了那周除了出差还顺手记过哪些杂事。",
+      "expected_tool": "search_by_time",
+      "actual": "search_by_time",
+      "correct": true,
+      "tokens": 1423
+    },
+    {
+      "id": "m9_tool_04",
+      "question": "这张“家庭常备药箱清单”记忆卡汇总了好几次补货记录，除了刚才看到的这条，还有哪些其他笔记也关联到了这张卡片？",
+      "expected_tool": "get_related_notes",
+      "actual": "partial",
+      "correct": false,
+      "tokens": 1398
+    },
+    {
+      "id": "m9_tool_05",
+      "question": "我现在还有哪些还没办完、而且比较紧急的重要待办事项？请把当前仍有效的清单和截止时间列出来。",
+      "expected_tool": "query_tasks",
+      "actual": "abstain",
+      "correct": false,
+      "tokens": 1366
+    },
+    {
+      "id": "m9_tool_06",
+      "question": "汇总一下我目前的饮食偏好、忌口和日常作息习惯，现在到底保留了哪些有效设定？",
+      "expected_tool": "get_profile",
+      "actual": "abstain",
+      "correct": false,
+      "tokens": 1362
+    },
+    {
+      "id": "m9_tool_07",
+      "question": "我记得“个人常住城市”这张记忆卡之前改过好几次，请查一下这张卡从最初创建到现在每次变更的先后过程。",
+      "expected_tool": "get_memory_history",
+      "actual": "get_memory_history",
+      "correct": true,
+      "tokens": 1383
+    },
+    {
+      "id": "m9_tool_08",
+      "question": "从2025年1月到2025年12月，周明宇一共参加过几次马拉松比赛？如果有重复提到的同一场比赛请去重后给我准确次数和每次时间。",
+      "expected_tool": "aggregate_events",
+      "actual": "aggregate_events",
+      "correct": true,
+      "tokens": 1435
+    },
+    {
+      "id": "m9_tool_09",
+      "question": "游记里只说去了一家藏在老巷子里的手冲咖啡馆，但我单独写过那家店的豆单和路线攻略，店名和推荐的那支浅烘豆叫什么？",
+      "expected_tool": "search",
+      "actual": "partial",
+      "correct": false,
+      "tokens": 1410
+    },
+    {
+      "id": "m9_tool_10",
+      "question": "刚才命中的那条租房退租沟通记录只截出了押金退还结论，请直接展开这条记录全文，看看当时双方约定的水电交接明细和免责条款怎么写的。",
+      "expected_tool": "read_source",
+      "actual": "read_source",
+      "correct": true,
+      "tokens": 1389
+    },
+    {
+      "id": "m9_tool_11",
+      "question": "今年端午假期（6月19日到6月21日）期间发生了哪些事，把这三天时间范围内的原始笔记按时间列给我看看。",
+      "expected_tool": "search_by_time",
+      "actual": "search_by_time",
+      "correct": true,
+      "tokens": 1417
+    },
+    {
+      "id": "m9_tool_12",
+      "question": "“阳台绿植养护要点”这张卡片综合了前后几条零散记录，除了刚命中的这条，请顺着这张卡把关联在一起的其余几条来源笔记都找出来。",
+      "expected_tool": "get_related_notes",
+      "actual": "get_related_notes",
+      "correct": true,
+      "tokens": 1393
+    },
+    {
+      "id": "m9_tool_13",
+      "question": "最近哪些安排已经被我标记为取消或办结了？帮我核对一下已关闭的任务列表。",
+      "expected_tool": "query_tasks",
+      "actual": "query_tasks",
+      "correct": true,
+      "tokens": 1393
+    },
+    {
+      "id": "m9_tool_14",
+      "question": "林致远目前常住哪座城市、在什么单位任职、平时有哪些明确的兴趣与忌口？帮我完整汇总他当前的情况。",
+      "expected_tool": "get_profile",
+      "actual": "abstain",
+      "correct": false,
+      "tokens": 1369
+    },
+    {
+      "id": "m9_tool_15",
+      "question": "“报销材料提交”这张任务卡的截止日期似乎被调整过，我想回看这张卡过去的演变记录，确认它最早原定是哪天、后来改成哪天的。",
+      "expected_tool": "get_memory_history",
+      "actual": "TimeoutError",
+      "correct": false,
+      "tokens": null
+    },
+    {
+      "id": "m9_tool_16",
+      "question": "2025年7月到12月，我带孩子去过几次海边或植物园这类户外游玩？请按实际出行去重统计一下总次数。",
+      "expected_tool": "aggregate_events",
+      "actual": "TimeoutError",
+      "correct": false,
+      "tokens": null
+    }
+  ]
+}

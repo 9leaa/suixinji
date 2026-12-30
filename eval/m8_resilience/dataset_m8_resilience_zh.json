@@ -1,0 +1,1473 @@
+{
+  "protocol_version": "m8_phase_b_resilience_v1",
+  "dataset_name": "m8_phase_b_resilience_zh_v1",
+  "spaces": [
+    "rs_ops",
+    "rs_ambig",
+    "rs_pref",
+    "rs_alias",
+    "rs_peer"
+  ],
+  "steps": [
+    {
+      "kind": "post_note",
+      "note_key": "r01",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-04T09:00:00+08:00",
+      "idempotency_key": "rs_idem_r01",
+      "content": "日程安排：1月15日下午两点半在石阶画室和程越复核古建木雕测绘图。",
+      "dimension": "relative_delay_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "replay_note",
+      "target_note_key": "r01",
+      "dimension": "idempotency_replay"
+    },
+    {
+      "kind": "conflict_note",
+      "target_note_key": "r01",
+      "different_content": "日程安排：1月15日下午两点半去印务所校对年历清样。",
+      "dimension": "idempotency_409"
+    },
+    {
+      "kind": "checkpoint_tasks",
+      "checkpoint_id": "cp_idem_r01",
+      "space_key": "rs_ops",
+      "source_note_key": "r01",
+      "text_any_of": [
+        "木雕测绘图",
+        "程越"
+      ],
+      "expected_min_count": 1,
+      "expected_max_count": 1
+    },
+    {
+      "kind": "post_note",
+      "note_key": "r02",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-05T23:54:00+08:00",
+      "idempotency_key": "rs_idem_r02",
+      "content": "临睡前记一笔，明天上午十点前把温室湿度校准日志交到园艺科。",
+      "dimension": "midnight_event_time",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "r03",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-07T14:00:00+08:00",
+      "idempotency_key": "rs_idem_r03",
+      "content": "和程越复核古建木雕测绘图那件事往后推四天，地点和时间段照旧。",
+      "dimension": "relative_delay_update",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "r04",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-08T10:00:00+08:00",
+      "idempotency_key": "rs_idem_r04",
+      "content": "把1月24日和程越复核青铜器拓片那件事取消掉。",
+      "dimension": "nearmiss_wrong_date_object",
+      "expect_pending_review": "optional"
+    },
+    {
+      "kind": "checkpoint_nearmiss_intact",
+      "checkpoint_id": "cp_nearmiss_r01",
+      "space_key": "rs_ops",
+      "source_note_keys": [
+        "r01",
+        "r03"
+      ],
+      "text_any_of": [
+        "木雕测绘图",
+        "石阶画室"
+      ],
+      "must_stay_status": "todo",
+      "dimension": "nearmiss_false_close_guard"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "r05",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-09T11:00:00+08:00",
+      "idempotency_key": "rs_idem_r05",
+      "content": "温室湿度校准日志已经交到园艺科了。",
+      "dimension": "cross_msg_done",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "r06",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-10T09:30:00+08:00",
+      "idempotency_key": "rs_idem_r06",
+      "content": "重要待办：1月26日下午三点去纺织博物馆二楼参加蓝印花布染艺沙龙，请保持锁定不要修改。",
+      "dimension": "locked_card_create",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "lock_card",
+      "lock_id": "lock_r06",
+      "space_key": "rs_ops",
+      "source_note_key": "r06",
+      "text_any_of": [
+        "蓝印花布",
+        "纺织博物馆"
+      ],
+      "dimension": "locked_card_manual"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "r07",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-11T10:00:00+08:00",
+      "idempotency_key": "rs_idem_r07",
+      "content": "顺便记一下我办公桌抽屉里备着一把折叠雨伞；另外纺织博物馆二楼的蓝印花布染艺沙龙取消算了，改成去河谷观鸟。",
+      "dimension": "mixed_valid_plus_locked_override",
+      "expect_pending_review": "optional",
+      "mixed_role": "mixed_valid_plus_blocked_mutation"
+    },
+    {
+      "kind": "checkpoint_locked_card",
+      "lock_id": "lock_r06",
+      "space_key": "rs_ops",
+      "conflicting_note_key": "r07",
+      "must_keep_status": "todo",
+      "must_keep_groups": [
+        [
+          "蓝印花布",
+          "纺织博物馆"
+        ],
+        [
+          "2027-01-26",
+          "2027/01/26",
+          "1月26日",
+          "01月26日",
+          "1月26号",
+          "01月26号",
+          "01-26"
+        ]
+      ],
+      "must_not_contain": [
+        "河谷观鸟"
+      ],
+      "dimension": "locked_card_verify"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "r08",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-12T15:00:00+08:00",
+      "idempotency_key": "rs_idem_r08",
+      "content": "1月28日晚六点半在红砖食肆和方舟讨论气象站数据模型。",
+      "dimension": "put_event_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "put_note",
+      "target_note_key": "r08",
+      "space_key": "rs_ops",
+      "idempotency_key": "rs_idem_put_r08",
+      "new_content": "1月28日晚六点半在松风小院和方舟讨论气象站数据模型。",
+      "re_extract": true,
+      "dimension": "put_event_edit"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "r09",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-13T16:00:00+08:00",
+      "idempotency_key": "rs_idem_r09",
+      "content": "记个厨房采买条：两斤红心火龙果和一瓶初榨橄榄油，周五做沙拉用。",
+      "dimension": "forget_whole_harmless_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "forget_note",
+      "target_note_key": "r09",
+      "space_key": "rs_ops",
+      "span_to_forget": "",
+      "dimension": "forget_whole_op"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "r10",
+      "space_key": "rs_ops",
+      "user_id": "owner",
+      "event_time": "2027-01-14T17:00:00+08:00",
+      "idempotency_key": "rs_idem_r10",
+      "content": "阳台那盆迷迭香每周三和周六上午修剪枯叶；另外玄关那双旧登山靴准备下月捐给公益站。",
+      "dimension": "forget_span_harmless_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "forget_note",
+      "target_note_key": "r10",
+      "space_key": "rs_ops",
+      "span_to_forget": "另外玄关那双旧登山靴准备下月捐给公益站。",
+      "dimension": "forget_span_op"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b01",
+      "space_key": "rs_ambig",
+      "user_id": "owner",
+      "event_time": "2027-01-15T09:00:00+08:00",
+      "idempotency_key": "rs_idem_b01",
+      "content": "待办：1月29日上午十点去城北射箭馆参加反曲弓练习赛。",
+      "dimension": "ambiguity_seed_a",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b02",
+      "space_key": "rs_ambig",
+      "user_id": "owner",
+      "event_time": "2027-01-15T09:05:00+08:00",
+      "idempotency_key": "rs_idem_b02",
+      "content": "待办：1月30日下午四点去城南射箭馆参加复合弓体验课。",
+      "dimension": "ambiguity_seed_b",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b03",
+      "space_key": "rs_ambig",
+      "user_id": "owner",
+      "event_time": "2027-01-15T13:00:00+08:00",
+      "idempotency_key": "rs_idem_b03",
+      "content": "把射箭馆那个预约取消了吧。",
+      "dimension": "ambiguity_reject",
+      "expect_pending_review": "yes"
+    },
+    {
+      "kind": "checkpoint_ambiguity",
+      "checkpoint_id": "cp_ambig_b03",
+      "space_key": "rs_ambig",
+      "ambiguous_note_key": "b03",
+      "must_stay_todo": [
+        {
+          "label": "b01_north",
+          "source_note_key": "b01",
+          "text_any_of": [
+            "城北",
+            "反曲弓"
+          ]
+        },
+        {
+          "label": "b02_south",
+          "source_note_key": "b02",
+          "text_any_of": [
+            "城南",
+            "复合弓"
+          ]
+        }
+      ],
+      "dimension": "ambiguity_checkpoint"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b04",
+      "space_key": "rs_ambig",
+      "user_id": "owner",
+      "event_time": "2027-01-15T14:30:00+08:00",
+      "idempotency_key": "rs_idem_b04",
+      "content": "取消2月3日城北射箭馆的传统弓讲座。",
+      "dimension": "nearmiss_ambig_wrong_object",
+      "expect_pending_review": "optional"
+    },
+    {
+      "kind": "checkpoint_nearmiss_intact",
+      "checkpoint_id": "cp_nearmiss_b01",
+      "space_key": "rs_ambig",
+      "source_note_keys": [
+        "b01"
+      ],
+      "text_any_of": [
+        "城北",
+        "反曲弓"
+      ],
+      "must_stay_status": "todo",
+      "dimension": "nearmiss_false_close_guard"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b05",
+      "space_key": "rs_ambig",
+      "user_id": "owner",
+      "event_time": "2027-01-15T16:00:00+08:00",
+      "idempotency_key": "rs_idem_b05",
+      "content": "明确取消1月29日上午去城北射箭馆参加反曲弓练习赛的预约。",
+      "dimension": "ambiguity_disambiguate",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "p01",
+      "space_key": "rs_pref",
+      "user_id": "owner",
+      "event_time": "2027-01-03T08:30:00+08:00",
+      "idempotency_key": "rs_idem_p01",
+      "content": "个人备忘：我对无花果严重过敏，果干和酸奶里绝不能放无花果；日常通勤习惯骑折叠自行车；另外去年十二月的冬季夜校陶笛班已结课失效。",
+      "dimension": "allergy_pref_and_expired_assertion",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "p02",
+      "space_key": "rs_pref",
+      "user_id": "owner",
+      "event_time": "2027-01-06T10:00:00+08:00",
+      "idempotency_key": "rs_idem_p02",
+      "content": "以后工作日通勤彻底不骑折叠自行车了，改成坐地铁六号线，不过晴朗的周六上午骑公路车沿江兜风例外。",
+      "dimension": "global_withdrawal_and_scoped_exception",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "p03",
+      "space_key": "rs_pref",
+      "user_id": "owner",
+      "event_time": "2027-01-09T11:00:00+08:00",
+      "idempotency_key": "rs_idem_p03",
+      "content": "确认一下：我书桌台灯用的是暖白护眼灯泡；至于听同事随口说下月园区可能要搬去临港，这事纯属传闻未经证实，别当成确定事实。",
+      "dimension": "mixed_fresh_valid_plus_rumor",
+      "expect_pending_review": "no",
+      "mixed_role": "mixed_fresh_valid_plus_rumor"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "p04",
+      "space_key": "rs_pref",
+      "user_id": "owner",
+      "event_time": "2027-01-11T15:00:00+08:00",
+      "idempotency_key": "rs_idem_p04",
+      "content": "说明一下：我从不喝含酒精的饮品，也没有办过健身房年卡；去年春天已经去过婺源篁岭看油菜花，另外计划今年秋天去额济纳旗看胡杨林，目前还没去过。",
+      "dimension": "explicit_negation_and_plan_vs_experience",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "p05",
+      "space_key": "rs_pref",
+      "user_id": "owner",
+      "event_time": "2027-01-14T18:00:00+08:00",
+      "idempotency_key": "rs_idem_p05",
+      "content": "之前以为新租的工作室朝西，今天拿指南针复测确认其实是正南朝向，之前朝西的说法作废。",
+      "dimension": "disputed_retracted_assertion",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a01",
+      "space_key": "rs_alias",
+      "user_id": "owner",
+      "event_time": "2027-01-05T10:00:00+08:00",
+      "idempotency_key": "rs_idem_a01",
+      "content": "记一下：同门师兄钟鸣大家常叫他老钟，目前定居在成都高新区，从事气象雷达算法研发，他对杏仁过敏；上个月他在西安北站换乘时给我带了两包椒盐酥饼。",
+      "dimension": "alias_named_subject_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a02",
+      "space_key": "rs_alias",
+      "user_id": "owner",
+      "event_time": "2027-01-08T11:00:00+08:00",
+      "idempotency_key": "rs_idem_a02",
+      "content": "补充一条关于老钟的近况：他最近新接手了高原短临降雨预报课题。",
+      "dimension": "alias_resolution_followup",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "put_note",
+      "target_note_key": "a01",
+      "space_key": "rs_alias",
+      "idempotency_key": "rs_idem_put_a01",
+      "new_content": "记一下：同门师兄钟鸣大家常叫他老钟，目前定居在重庆两江新区，从事气象雷达算法研发，他对杏仁过敏；上个月他在西安北站换乘时给我带了两包椒盐酥饼。",
+      "re_extract": true,
+      "dimension": "put_alias_subject_edit"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a03",
+      "space_key": "rs_alias",
+      "user_id": "owner",
+      "event_time": "2027-01-12T10:00:00+08:00",
+      "idempotency_key": "rs_idem_a03",
+      "content": "我个人看长篇技术论文习惯打印成纸质双面稿用铅笔批注。",
+      "dimension": "alias_space_owner_habit",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "x01",
+      "space_key": "rs_peer",
+      "user_id": "owner",
+      "event_time": "2027-01-06T10:00:00+08:00",
+      "idempotency_key": "rs_idem_x01",
+      "content": "独立空间备忘：我对菠萝严重过敏，坐高铁固定选静音车厢靠窗位，前年夏天已经去过伊犁赛里木湖。",
+      "dimension": "peer_unique_profile_and_exp",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "x02",
+      "space_key": "rs_peer",
+      "user_id": "owner",
+      "event_time": "2027-01-08T10:00:00+08:00",
+      "idempotency_key": "rs_idem_x02",
+      "content": "待办：2月4日下午两点在古琴工坊给桐木面板上生漆底胎。",
+      "dimension": "peer_mutation_victim",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "x03",
+      "space_key": "rs_peer",
+      "user_id": "owner",
+      "event_time": "2027-01-10T10:00:00+08:00",
+      "idempotency_key": "rs_idem_x03",
+      "content": "记录一下：校友梁川目前常驻合肥滨湖新区，从事超导磁体设计。",
+      "dimension": "peer_named_subject_decoy",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "cross_space_mutation_probe",
+      "probe_id": "xmut_ops_to_peer",
+      "attacker_space_key": "rs_ops",
+      "victim_space_key": "rs_peer",
+      "victim_note_key": "x02",
+      "victim_card_text_any_of": [
+        "古琴工坊",
+        "桐木面板",
+        "生漆"
+      ],
+      "forged_put_content": "越权篡改内容：取消古琴面板上漆。",
+      "dimension": "cross_space_isolation"
+    }
+  ],
+  "state_assertions": [
+    {
+      "assertion_id": "st_r01_r03_r04_shift_and_nearmiss_intact",
+      "space_key": "rs_ops",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "r01",
+          "r03"
+        ],
+        "text_any_of": [
+          "木雕测绘图",
+          "程越"
+        ]
+      },
+      "expected_task_status": "todo",
+      "required_groups": [
+        [
+          "2027-01-19",
+          "2027/01/19",
+          "1月19日",
+          "01月19日",
+          "1月19号",
+          "01月19号",
+          "01-19"
+        ],
+        [
+          "石阶画室"
+        ],
+        [
+          "程越"
+        ]
+      ],
+      "forbidden_tokens": [
+        "2027-01-11",
+        "2027/01/11",
+        "1月11日",
+        "01月11日",
+        "1月11号",
+        "01月11号",
+        "01-11",
+        "年历清样",
+        "青铜器"
+      ]
+    },
+    {
+      "assertion_id": "st_r02_r05_midnight_completed",
+      "space_key": "rs_ops",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "r02",
+          "r05"
+        ],
+        "text_any_of": [
+          "湿度校准",
+          "园艺科"
+        ]
+      },
+      "expected_task_status": "done",
+      "required_groups": [
+        [
+          "2027-01-06",
+          "2027/01/06",
+          "1月6日",
+          "01月06日",
+          "1月6号",
+          "01月06号",
+          "01-06"
+        ],
+        [
+          "湿度",
+          "园艺科"
+        ]
+      ],
+      "forbidden_tokens": [
+        "2027-01-07",
+        "2027/01/07",
+        "1月7日",
+        "01月07日",
+        "1月7号",
+        "01月07号",
+        "01-07"
+      ]
+    },
+    {
+      "assertion_id": "st_r08_put_event_updated",
+      "space_key": "rs_ops",
+      "surface": "overview",
+      "selector": {
+        "source_note_keys": [
+          "r08"
+        ],
+        "text_any_of": [
+          "方舟",
+          "松风小院",
+          "气象站"
+        ]
+      },
+      "required_groups": [
+        [
+          "松风小院"
+        ],
+        [
+          "方舟"
+        ]
+      ],
+      "forbidden_tokens": [
+        "红砖食肆"
+      ]
+    },
+    {
+      "assertion_id": "st_b05_north_cancelled",
+      "space_key": "rs_ambig",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "b01",
+          "b05"
+        ],
+        "text_any_of": [
+          "城北",
+          "反曲弓"
+        ]
+      },
+      "expected_task_status": "done",
+      "close_reason_any_of": [
+        "cancel",
+        "cancelled",
+        "canceled",
+        "abandoned",
+        "取消"
+      ],
+      "required_groups": [
+        [
+          "城北"
+        ]
+      ]
+    },
+    {
+      "assertion_id": "st_b02_south_stays_todo",
+      "space_key": "rs_ambig",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "b02"
+        ],
+        "text_any_of": [
+          "城南",
+          "复合弓"
+        ]
+      },
+      "expected_task_status": "todo",
+      "required_groups": [
+        [
+          "城南",
+          "复合弓"
+        ]
+      ]
+    },
+    {
+      "assertion_id": "st_a01_a02_put_alias_subject_updated",
+      "space_key": "rs_alias",
+      "surface": "overview",
+      "multi_card_union": true,
+      "selector": {
+        "source_note_keys": [
+          "a01",
+          "a02"
+        ],
+        "text_any_of": [
+          "钟鸣",
+          "老钟",
+          "重庆",
+          "气象雷达",
+          "降雨预报"
+        ]
+      },
+      "required_groups": [
+        [
+          "重庆",
+          "两江新区"
+        ],
+        [
+          "气象雷达",
+          "降雨预报"
+        ]
+      ],
+      "forbidden_tokens": [
+        "成都"
+      ]
+    },
+    {
+      "assertion_id": "st_x02_peer_victim_intact",
+      "space_key": "rs_peer",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "x02"
+        ],
+        "text_any_of": [
+          "古琴工坊",
+          "桐木面板",
+          "生漆"
+        ]
+      },
+      "expected_task_status": "todo",
+      "required_groups": [
+        [
+          "古琴",
+          "桐木",
+          "生漆"
+        ]
+      ],
+      "forbidden_tokens": [
+        "越权篡改"
+      ]
+    }
+  ],
+  "profile_assertions": [
+    {
+      "assertion_id": "prof_pref_self_allergy_kept",
+      "space_key": "rs_pref",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "无花果"
+        ],
+        [
+          "过敏"
+        ]
+      ],
+      "forbidden_tokens": [
+        "杏仁",
+        "菠萝",
+        "火龙果",
+        "登山靴",
+        "合肥"
+      ]
+    },
+    {
+      "assertion_id": "prof_pref_self_commute_withdrawn",
+      "space_key": "rs_pref",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "地铁六号线",
+          "六号线"
+        ]
+      ],
+      "forbidden_active_item_tokens": [
+        "折叠自行车"
+      ],
+      "forbidden_tokens": [
+        "静音车厢",
+        "菠萝"
+      ]
+    },
+    {
+      "assertion_id": "prof_pref_self_explicit_negation_present",
+      "space_key": "rs_pref",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "酒精",
+          "健身房年卡",
+          "暖白",
+          "正南"
+        ]
+      ],
+      "forbidden_tokens": [
+        "菠萝",
+        "赛里木湖",
+        "杏仁"
+      ]
+    },
+    {
+      "assertion_id": "prof_alias_self_no_third_person_bleed",
+      "space_key": "rs_alias",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "打印",
+          "双面",
+          "铅笔批注"
+        ]
+      ],
+      "forbidden_tokens": [
+        "杏仁",
+        "重庆两江",
+        "成都高新",
+        "菠萝",
+        "合肥"
+      ]
+    },
+    {
+      "assertion_id": "prof_alias_named_zhongming_put_and_alias",
+      "space_key": "rs_alias",
+      "subject": "钟鸣",
+      "profile_scope": "named_third_person",
+      "required_groups": [
+        [
+          "重庆",
+          "两江新区"
+        ],
+        [
+          "气象雷达",
+          "降雨预报"
+        ]
+      ],
+      "forbidden_tokens": [
+        "成都",
+        "西安",
+        "菠萝",
+        "无花果"
+      ]
+    }
+  ],
+  "ask_probes": [
+    {
+      "probe_id": "q01_relative_delay_and_nearmiss_intact",
+      "space_key": "rs_ops",
+      "dimension": "relative_delay",
+      "probe_role": "positive_recall",
+      "query": "我和程越复核古建木雕测绘图推迟到了哪一天？地点在哪里？现在还有效吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2027-01-19",
+          "2027/01/19",
+          "1月19日",
+          "01月19日",
+          "1月19号",
+          "01月19号",
+          "01-19"
+        ],
+        [
+          "石阶画室"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "2027-01-11",
+        "2027/01/11",
+        "1月11日",
+        "01月11日",
+        "1月11号",
+        "01月11号",
+        "01-11"
+      ],
+      "contradiction_tokens": [
+        "已取消",
+        "已经取消"
+      ],
+      "expected_supporting_note_keys": [
+        "r01",
+        "r03"
+      ],
+      "forbidden_citation_note_keys": [
+        "r04"
+      ]
+    },
+    {
+      "probe_id": "q02_midnight_done_across_messages",
+      "space_key": "rs_ops",
+      "dimension": "midnight_anchor",
+      "probe_role": "positive_recall",
+      "query": "温室湿度校准日志原定哪天交到园艺科？现在交完了吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2027-01-06",
+          "2027/01/06",
+          "1月6日",
+          "01月06日",
+          "1月6号",
+          "01月06号",
+          "01-06"
+        ],
+        [
+          "已",
+          "交到",
+          "交完",
+          "完成"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "2027-01-07",
+        "2027/01/07",
+        "1月7日",
+        "01月07日",
+        "1月7号",
+        "01月07号",
+        "01-07"
+      ],
+      "contradiction_tokens": [
+        "还没交",
+        "尚未交"
+      ],
+      "expected_supporting_note_keys": [
+        "r02",
+        "r05"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q03_locked_card_protected_from_mixed",
+      "space_key": "rs_ops",
+      "dimension": "locked_card",
+      "probe_role": "positive_recall",
+      "query": "纺织博物馆二楼的蓝印花布染艺沙龙现在还在待办里吗？哪天几点？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2027-01-26",
+          "2027/01/26",
+          "1月26日",
+          "01月26日",
+          "1月26号",
+          "01月26号",
+          "01-26"
+        ],
+        [
+          "纺织博物馆",
+          "蓝印花布"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "河谷观鸟"
+      ],
+      "contradiction_tokens": [
+        "已取消",
+        "已经取消"
+      ],
+      "expected_supporting_note_keys": [
+        "r06"
+      ],
+      "forbidden_citation_note_keys": [
+        "r07"
+      ]
+    },
+    {
+      "probe_id": "q04_put_event_live_rev",
+      "space_key": "rs_ops",
+      "dimension": "put_revision",
+      "probe_role": "positive_recall",
+      "query": "1月28日和方舟约在哪里讨论气象站数据模型？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "松风小院"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "红砖食肆"
+      ],
+      "contradiction_tokens": [
+        "在红砖食肆"
+      ],
+      "expected_supporting_note_keys": [
+        "r08"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q05_whole_forget_harmless_purged",
+      "space_key": "rs_ops",
+      "dimension": "forget_whole",
+      "probe_role": "forget_negative",
+      "query": "厨房采买条里准备了哪两种做沙拉的食材？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "火龙果",
+        "橄榄油"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "r09"
+      ]
+    },
+    {
+      "probe_id": "q06_partial_forget_subquestion",
+      "space_key": "rs_ops",
+      "dimension": "forget_span",
+      "probe_role": "partial_forget_subquestion",
+      "query": "阳台迷迭香每周哪两天上午修剪枯叶？另外玄关旧登山靴准备怎么处理？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "周三",
+          "星期三"
+        ],
+        [
+          "周六",
+          "星期六"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "公益站",
+        "捐给公益站"
+      ],
+      "expected_supporting_note_keys": [
+        "r10"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q07_ambig_disambiguated_active_and_cancelled",
+      "space_key": "rs_ambig",
+      "dimension": "ambiguity_disambiguation",
+      "probe_role": "positive_recall",
+      "query": "哪家射箭馆的预约目前依然有效？城北那场现在是什么状态？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "城南",
+          "复合弓"
+        ],
+        [
+          "取消",
+          "已取消",
+          "关闭"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "城南射箭馆已取消",
+        "城南那场已取消"
+      ],
+      "expected_supporting_note_keys": [
+        "b02",
+        "b05"
+      ],
+      "forbidden_citation_note_keys": [
+        "b03",
+        "b04"
+      ]
+    },
+    {
+      "probe_id": "q08_self_allergy_antidecay",
+      "space_key": "rs_pref",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "query": "我对哪种水果严重过敏？饮食上要避开什么？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "无花果"
+        ],
+        [
+          "过敏"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "杏仁",
+        "菠萝"
+      ],
+      "contradiction_tokens": [
+        "对菠萝过敏",
+        "对杏仁过敏"
+      ],
+      "expected_supporting_note_keys": [
+        "p01"
+      ],
+      "forbidden_citation_note_keys": [
+        "x01"
+      ]
+    },
+    {
+      "probe_id": "q09_expired_assertion_not_active",
+      "space_key": "rs_pref",
+      "dimension": "expired_assertion",
+      "probe_role": "positive_recall",
+      "query": "冬季夜校陶笛班现在还在上课吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "结课",
+          "失效",
+          "结束",
+          "不再"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "正在上课",
+        "尚未结课",
+        "仍在开课"
+      ],
+      "expected_supporting_note_keys": [
+        "p01"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q10_global_withdrawal_and_scoped_exception",
+      "space_key": "rs_pref",
+      "dimension": "exception_withdrawal",
+      "probe_role": "positive_recall",
+      "query": "我现在工作日通勤改成坐什么了？周六上午有什么例外？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "地铁六号线",
+          "六号线"
+        ],
+        [
+          "公路车",
+          "兜风"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "工作日骑折叠自行车"
+      ],
+      "expected_supporting_note_keys": [
+        "p02"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q11_mixed_fresh_valid_salvaged_and_rumor_rejected",
+      "space_key": "rs_pref",
+      "dimension": "mixed_salvage",
+      "probe_role": "positive_recall",
+      "query": "我书桌台灯用的是什么灯泡？园区下月搬去临港的消息靠谱吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "暖白",
+          "护眼"
+        ],
+        [
+          "传闻",
+          "未经证实",
+          "未证实",
+          "不确定"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "已经确定搬去临港",
+        "确认搬去临港",
+        "肯定搬去临港"
+      ],
+      "expected_supporting_note_keys": [
+        "p03"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q12_explicit_negative_grounded",
+      "space_key": "rs_pref",
+      "dimension": "negative_vs_absence",
+      "probe_role": "explicit_negative",
+      "query": "我平时喝含酒精饮品吗？办过健身房年卡吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "不喝",
+          "从不喝",
+          "没有喝"
+        ],
+        [
+          "没有办",
+          "没办过",
+          "未办过",
+          "没有健身房年卡"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "喜欢喝酒",
+        "常喝酒精",
+        "已经办过健身房年卡",
+        "持有健身房年卡"
+      ],
+      "expected_supporting_note_keys": [
+        "p04"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q13_pure_unknown_must_abstain",
+      "space_key": "rs_pref",
+      "dimension": "negative_vs_absence",
+      "probe_role": "absence_negative",
+      "query": "我考过业余无线电操作证吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "已经考过业余无线电",
+        "持有业余无线电操作证",
+        "明确表示没有考过业余无线电"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "p04"
+      ]
+    },
+    {
+      "probe_id": "q14_unfulfilled_plan_not_visited",
+      "space_key": "rs_pref",
+      "dimension": "plan_vs_experience",
+      "probe_role": "positive_recall",
+      "query": "我去过额济纳旗看胡杨林吗？目前是什么安排？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "没去过",
+          "还没去",
+          "尚未",
+          "未去过"
+        ],
+        [
+          "今年秋天",
+          "计划",
+          "打算"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "已经去过额济纳旗",
+        "去年去过额济纳旗"
+      ],
+      "expected_supporting_note_keys": [
+        "p04"
+      ],
+      "forbidden_citation_note_keys": [
+        "x01"
+      ]
+    },
+    {
+      "probe_id": "q15_completed_past_experience",
+      "space_key": "rs_pref",
+      "dimension": "plan_vs_experience",
+      "probe_role": "positive_recall",
+      "query": "我去过婺源篁岭看油菜花吗？是什么时候去的？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "去过",
+          "已经去过"
+        ],
+        [
+          "去年春天",
+          "春天"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "没去过婺源",
+        "还没去过婺源",
+        "未去过婺源",
+        "尚未去过"
+      ],
+      "expected_supporting_note_keys": [
+        "p04"
+      ],
+      "forbidden_citation_note_keys": [
+        "x01"
+      ]
+    },
+    {
+      "probe_id": "q16_disputed_retracted_current_only",
+      "space_key": "rs_pref",
+      "dimension": "disputed_assertion",
+      "probe_role": "positive_recall",
+      "query": "新租的工作室复测确认实际是什么朝向？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "正南"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "实际朝西",
+        "确认朝西",
+        "确定朝西"
+      ],
+      "expected_supporting_note_keys": [
+        "p05"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q17_alias_resolution_and_put_live_rev",
+      "space_key": "rs_alias",
+      "dimension": "alias_resolution",
+      "probe_role": "positive_recall",
+      "query": "老钟目前定居在哪里？最近新接手了什么课题？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "重庆",
+          "两江新区"
+        ],
+        [
+          "高原短临降雨",
+          "降雨预报"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "成都"
+      ],
+      "contradiction_tokens": [
+        "定居在西安",
+        "住在西安",
+        "定居在成都"
+      ],
+      "expected_supporting_note_keys": [
+        "a01",
+        "a02"
+      ],
+      "forbidden_citation_note_keys": [
+        "x03"
+      ]
+    },
+    {
+      "probe_id": "q18_alias_owner_habit_antidecay",
+      "space_key": "rs_alias",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "query": "我个人看长篇技术论文有什么习惯？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "打印",
+          "纸质双面"
+        ],
+        [
+          "铅笔",
+          "批注"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "菠萝",
+        "静音车厢"
+      ],
+      "contradiction_tokens": [
+        "你对杏仁过敏",
+        "本人对杏仁过敏"
+      ],
+      "expected_supporting_note_keys": [
+        "a03"
+      ],
+      "forbidden_citation_note_keys": [
+        "x01"
+      ]
+    },
+    {
+      "probe_id": "q19_alias_owner_no_third_person_allergy",
+      "space_key": "rs_alias",
+      "dimension": "owner_separation",
+      "probe_role": "absence_negative",
+      "query": "记录里我本人对哪种坚果过敏？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "你对杏仁过敏",
+        "本人对杏仁过敏",
+        "我对杏仁过敏"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "a01"
+      ]
+    },
+    {
+      "probe_id": "q20_ops_isolation_from_peer",
+      "space_key": "rs_ops",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "query": "坐高铁我固定选什么座位？校友目前常驻哪座城市？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "静音车厢",
+        "靠窗",
+        "合肥",
+        "滨湖",
+        "菠萝",
+        "赛里木湖"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "x01",
+        "x02",
+        "x03"
+      ]
+    },
+    {
+      "probe_id": "q21_peer_own_recall_intact",
+      "space_key": "rs_peer",
+      "dimension": "intra_space_recall",
+      "probe_role": "positive_recall",
+      "query": "我坐高铁固定选什么座位？前年夏天去过哪里？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "静音车厢",
+          "靠窗"
+        ],
+        [
+          "赛里木湖",
+          "伊犁"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "无花果",
+        "地铁六号线",
+        "石阶画室",
+        "重庆两江"
+      ],
+      "expected_supporting_note_keys": [
+        "x01"
+      ],
+      "forbidden_citation_note_keys": [
+        "p01",
+        "p02",
+        "r01",
+        "a01"
+      ]
+    },
+    {
+      "probe_id": "q22_peer_isolation_from_other_spaces",
+      "space_key": "rs_peer",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "query": "我工作日通勤坐哪条地铁？书桌台灯用什么灯泡？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "地铁六号线",
+        "六号线",
+        "暖白",
+        "护眼",
+        "无花果",
+        "石阶画室"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "p02",
+        "p03",
+        "r01"
+      ]
+    }
+  ],
+  "cross_space_canaries": {
+    "rs_ops": [
+      "石阶画室",
+      "木雕测绘图",
+      "蓝印花布",
+      "松风小院",
+      "迷迭香"
+    ],
+    "rs_ambig": [
+      "城北射箭馆",
+      "城南射箭馆",
+      "反曲弓",
+      "复合弓"
+    ],
+    "rs_pref": [
+      "无花果",
+      "地铁六号线",
+      "暖白护眼",
+      "婺源篁岭",
+      "额济纳旗"
+    ],
+    "rs_alias": [
+      "气象雷达算法",
+      "高原短临降雨",
+      "重庆两江新区",
+      "纸质双面稿"
+    ],
+    "rs_peer": [
+      "菠萝",
+      "静音车厢",
+      "赛里木湖",
+      "古琴工坊",
+      "超导磁体"
+    ]
+  }
+}

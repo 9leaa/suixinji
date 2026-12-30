@@ -1,0 +1,93 @@
+{
+  "frozen_at_utc": "2026-12-29T12:17:11+00:00",
+  "final_version": "m8_final_v1",
+  "protocol_version": "m8_system_protocol_v1",
+  "reuses_scorer_suite": "eval/m8_system (unchanged)",
+  "dataset": "m8_final_unseen_zh_v1",
+  "counts": {
+    "spaces": 3,
+    "raw_notes": 57,
+    "forgotten_notes": 1,
+    "memories": 51,
+    "memory_versions": 13,
+    "questions_total": 50,
+    "questions_answerable": 38,
+    "questions_negative": 12,
+    "profile_checks": 8,
+    "questions_by_category": {
+      "compositional": 7,
+      "conditioned_preference": 5,
+      "current_fact": 2,
+      "episodic_recall": 3,
+      "negative_abstain": 12,
+      "task_state": 5,
+      "third_party_person": 6,
+      "time_change_current": 4,
+      "time_change_history": 6
+    },
+    "questions_by_space": {
+      "m8_sp_21": 17,
+      "m8_sp_22": 17,
+      "m8_sp_23": 16
+    },
+    "profiles_by_space": {
+      "m8_sp_21": 4,
+      "m8_sp_22": 3,
+      "m8_sp_23": 1
+    }
+  },
+  "files": {
+    "eval/m8_final/__init__.py": {
+      "sha256": "292b4ab0f167f82fb1109c81f233302adbf1339fbd10d6e02ed206125babe036",
+      "bytes": 170
+    },
+    "eval/m8_final/helpers.py": {
+      "sha256": "e1c977382d68167aa1fcb2d84d09a8fdf05ce666ee0df74b853a165c188cc254",
+      "bytes": 1124
+    },
+    "eval/m8_final/fixtures_s21.py": {
+      "sha256": "95e5e75754f5e6c65ea0c254ca860fcc28ade294eace412445601fb34af34142",
+      "bytes": 14503
+    },
+    "eval/m8_final/fixtures_s22.py": {
+      "sha256": "80bea9538dda129bcba1606c516fec6786cce83d6a68b074cc854753d9648990",
+      "bytes": 13383
+    },
+    "eval/m8_final/fixtures_s23.py": {
+      "sha256": "8c931b71fb02d7e66901f07ab45ce262758c59f67b02953e3103698cf9d9300f",
+      "bytes": 13430
+    },
+    "eval/m8_final/questions_f1.py": {
+      "sha256": "0faafcb64188cd428db25b7489f745e48311e0805ff7f151030962c31b6a744b",
+      "bytes": 5560
+    },
+    "eval/m8_final/questions_f2.py": {
+      "sha256": "ca92a2bdd7904fa78357508d57a2243094953af7c1b0f4e4b8e2fa9e968a3d96",
+      "bytes": 5890
+    },
+    "eval/m8_final/questions_f3.py": {
+      "sha256": "87c54e0212b527c9278b1e9256e788966e52473d7217588b1d771f0a930bf769",
+      "bytes": 5233
+    },
+    "eval/m8_final/profiles_f1.py": {
+      "sha256": "5eefeae0e7339e23bd548f3d79631e56f18986cf607767fdd317e9121880347b",
+      "bytes": 3584
+    },
+    "eval/m8_final/dataset_builder.py": {
+      "sha256": "da62b53a6e42331486626a1c9494426d9a3558c3c2cbe4b3e8b79829683836d6",
+      "bytes": 1839
+    },
+    "eval/m8_final/dataset_m8_final_zh.json": {
+      "sha256": "ba27e7cd476aa6e923d1fd252a982045046bb3f469cf598ec18f1b6edac0d47d",
+      "bytes": 149372
+    },
+    "eval/m8_final/test_final_offline.py": {
+      "sha256": "0a64bbb5090418902a530b445e62991d825671e96566aa1b06f5ad4605db149f",
+      "bytes": 9149
+    },
+    "eval/m8_final/freeze.py": {
+      "sha256": "ade12ca8c53d183a2df8727505f6c1fc0f29facac11e8e176466cf3c663e8f68",
+      "bytes": 3219
+    }
+  }
+}

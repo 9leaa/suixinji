@@ -1,0 +1,217 @@
+{
+  "method": "Synthetic rule extraction. Both API processes accepted while all workers were stopped. Stopped both API processes and started fresh API and worker processes on the same isolated PG and Redis instances. Second phase uses GET only. Deliberate pause included in elapsed times. No database failover.",
+  "test": "eval.probe_write_barrier",
+  "sha256": "83c2f4383ca77d74c9b7f7dbb32a97fc7ad73c2e5f7eba3df39ca039cfd48f82",
+  "held": {
+    "prefix": "bench_feaf9b0b26a3",
+    "owners": {
+      "1": 8,
+      "0": 8
+    },
+    "phase": "held",
+    "new_notes": 32,
+    "replays": 16,
+    "conflicting_keys": 16,
+    "unknown_sequences": 16,
+    "guarded_reads": 48,
+    "expected_http": 202,
+    "exact_quotes": 0
+  },
+  "held_shard_sql": {
+    "mac": {
+      "spaces": 8,
+      "received": 16,
+      "applied": 0,
+      "gaps": 0
+    },
+    "406": {
+      "spaces": 8,
+      "received": 16,
+      "applied": 0,
+      "gaps": 0
+    }
+  },
+  "released": {
+    "prefix": "bench_feaf9b0b26a3",
+    "owners": {
+      "1": 8,
+      "0": 8
+    },
+    "phase": "released",
+    "new_notes": 0,
+    "replays": 0,
+    "conflicting_keys": 0,
+    "unknown_sequences": 16,
+    "guarded_reads": 48,
+    "expected_http": 200,
+    "exact_quotes": 16
+  },
+  "after": {
+    "mac": {
+      "prefix": "bench_feaf9b0b26a3",
+      "slots": "0-127",
+      "model": "BAAI/bge-m3",
+      "spaces": 8,
+      "received": 16,
+      "applied": 16,
+      "completed": 16,
+      "indexed_notes": 16,
+      "cards": 16,
+      "indexed_cards": 16,
+      "unfinished": 0,
+      "timing": {
+        "commit_s": 25.628,
+        "commit_p95_s": 25.589,
+        "embed_wait_p95_s": 25.212,
+        "embed_run_p95_s": 1.007,
+        "embed_total_p95_s": 25.728,
+        "drained_s": 26.449,
+        "failures": 0.0
+      },
+      "stages": {
+        "write_commit": {
+          "jobs": 7,
+          "completed": 7,
+          "completion_xids": 7,
+          "wait_p95_s": 0.213,
+          "run_p95_s": 0.081,
+          "failures": 0,
+          "deferrals": 0
+        },
+        "write_embed": {
+          "jobs": 32,
+          "completed": 32,
+          "completion_xids": 5,
+          "wait_p95_s": 25.212,
+          "run_p95_s": 1.007,
+          "failures": 0,
+          "deferrals": 0
+        },
+        "write_extract": {
+          "jobs": 16,
+          "completed": 16,
+          "completion_xids": 16,
+          "wait_p95_s": 25.226,
+          "run_p95_s": 0.237,
+          "failures": 0,
+          "deferrals": 0
+        }
+      },
+      "misplaced": [],
+      "stream_pending": {
+        "write_extract": 0,
+        "write_commit": 0,
+        "write_embed": 0
+      },
+      "timeline": {
+        "samples": [
+          {
+            "at_s": 15,
+            "received": 16,
+            "committed": 0,
+            "indexed": 0,
+            "awaiting_commit": 16,
+            "awaiting_index": 0
+          },
+          {
+            "at_s": 26.449,
+            "received": 16,
+            "committed": 16,
+            "indexed": 16,
+            "awaiting_commit": 0,
+            "awaiting_index": 0
+          }
+        ],
+        "indexed_count": 16,
+        "received_to_index_s": {
+          "p50": 26.402,
+          "p95": 26.449,
+          "p99": 26.449
+        }
+      }
+    },
+    "406": {
+      "prefix": "bench_feaf9b0b26a3",
+      "slots": "128-255",
+      "model": "BAAI/bge-m3",
+      "spaces": 8,
+      "received": 16,
+      "applied": 16,
+      "completed": 16,
+      "indexed_notes": 16,
+      "cards": 16,
+      "indexed_cards": 16,
+      "unfinished": 0,
+      "timing": {
+        "commit_s": 26.486,
+        "commit_p95_s": 26.282,
+        "embed_wait_p95_s": 26.192,
+        "embed_run_p95_s": 0.175,
+        "embed_total_p95_s": 26.367,
+        "drained_s": 26.607,
+        "failures": 0.0
+      },
+      "stages": {
+        "write_commit": {
+          "jobs": 5,
+          "completed": 5,
+          "completion_xids": 5,
+          "wait_p95_s": 0.169,
+          "run_p95_s": 0.05,
+          "failures": 0,
+          "deferrals": 0
+        },
+        "write_embed": {
+          "jobs": 32,
+          "completed": 32,
+          "completion_xids": 4,
+          "wait_p95_s": 26.192,
+          "run_p95_s": 0.175,
+          "failures": 0,
+          "deferrals": 0
+        },
+        "write_extract": {
+          "jobs": 16,
+          "completed": 16,
+          "completion_xids": 16,
+          "wait_p95_s": 26.21,
+          "run_p95_s": 0.109,
+          "failures": 0,
+          "deferrals": 0
+        }
+      },
+      "misplaced": [],
+      "stream_pending": {
+        "write_extract": 0,
+        "write_commit": 0,
+        "write_embed": 0
+      },
+      "timeline": {
+        "samples": [
+          {
+            "at_s": 15,
+            "received": 16,
+            "committed": 0,
+            "indexed": 0,
+            "awaiting_commit": 16,
+            "awaiting_index": 0
+          },
+          {
+            "at_s": 26.607,
+            "received": 16,
+            "committed": 16,
+            "indexed": 16,
+            "awaiting_commit": 0,
+            "awaiting_index": 0
+          }
+        ],
+        "indexed_count": 16,
+        "received_to_index_s": {
+          "p50": 26.41,
+          "p95": 26.5,
+          "p99": 26.5
+        }
+      }
+    }
+  }
+}

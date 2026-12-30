@@ -98,7 +98,7 @@ class RawNoteRecord:
             "revision": self.revision,
             "sequence_no": self.sequence_no,
             "is_forgotten": self.is_forgotten,
-            "forgotten_spans": list(self.forgotten_spans),
+            "forgotten_span_count": len(self.forgotten_spans),
             "event_time": self.event_time,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
@@ -128,10 +128,23 @@ class MemoryCardView:
     created_at: str = ""
     updated_at: str = ""
 
-    def searchable_text(self) -> str:
-        parts = [self.title, self.summary, " ".join(self.tags)]
+    def searchable_text(self, *, for_rerank=False) -> str:
+        tags = self.tags
+        if for_rerank:
+            # Internal type markers are not user content. Repeated literal
+            # fields (title/summary/event_summary) can otherwise fill the CE
+            # context, and a verbatim card cannot share its source's score.
+            tags = [tag for tag in tags if tag not in {"episode", "episodic", "fact", "semantic", "task", "preference"}]
+        parts = [self.title, self.summary, " ".join(tags)]
         p = self.payload or {}
+        if p.get("subject") and self.memory_type != "semantic":
+            parts.append(str(p["subject"]))
         if self.memory_type == "task":
+            if (description := p.get("description")) and description not in parts:
+                parts.append(description)
+            if (location := p.get("location")) and location not in parts:
+                parts.append(location)
+            parts.extend(p.get("related_items") or [])
             parts.extend(p.get("blockers") or [])
             parts.extend(p.get("progress_notes") or [])
             if p.get("priority_reason"):
@@ -147,7 +160,8 @@ class MemoryCardView:
             parts.extend([str(p.get("subject") or ""), str(p.get("predicate") or ""), str(p.get("value") or "")])
         elif self.memory_type == "episodic":
             parts.extend([str(p.get("event_summary") or ""), str(p.get("location") or ""), str(p.get("outcome") or "")])
-        return " | ".join(str(x) for x in parts if str(x or "").strip())
+        fields = [str(x) for x in parts if str(x or "").strip()]
+        return " | ".join(dict.fromkeys(fields) if for_rerank else fields)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -197,7 +211,23 @@ def mapping_to_note(row: Any) -> RawNoteRecord:
     )
 
 
-def mapping_to_card(conn: Connection, row: Any) -> MemoryCardView:
+def mappings_to_cards(conn: Connection, rows: list[Any]) -> list[MemoryCardView]:
+    """Hydrate one result set in one query, checking live source revisions at read time."""
+    if not rows:
+        return []
+    sources: dict[str, list[Any]] = {}
+    for source in conn.execute(text("""
+        SELECT s.memory_id,s.note_id,s.note_revision,s.quote
+        FROM memory_sources s JOIN notes n ON n.id=s.note_id JOIN memories m ON m.id=s.memory_id
+        WHERE s.memory_id = ANY(:ids) AND n.space_id=m.space_id AND NOT n.is_forgotten
+          AND s.note_revision=n.revision
+        ORDER BY n.event_time,n.sequence_no,s.created_at,s.note_id
+    """), {"ids": [r["id"] for r in rows]}).mappings():
+        sources.setdefault(source["memory_id"], []).append(source)
+    return [mapping_to_card(conn, r, sources.get(r["id"], ())) for r in rows]
+
+
+def mapping_to_card(conn: Connection, row: Any, src_rows=None) -> MemoryCardView:
     scope = row["scope_json"]
     if isinstance(scope, str):
         scope = json.loads(scope or "{}")
@@ -212,13 +242,13 @@ def mapping_to_card(conn: Connection, row: Any) -> MemoryCardView:
             "predicate": row["predicate"] or "fact",
             "value": row["object_value"] or row["content"],
         }
-    src_rows = conn.execute(
-        text(
-            "SELECT note_id, note_revision, quote FROM memory_sources "
-            "WHERE memory_id = :mid ORDER BY created_at ASC, note_id ASC"
-        ),
-        {"mid": row["id"]},
-    ).mappings().all()
+    if src_rows is None:
+        # Mutation and invalidation code also needs links to superseded revisions.
+        src_rows = conn.execute(
+            text("SELECT note_id, note_revision, quote FROM memory_sources "
+                 "WHERE memory_id = :mid ORDER BY created_at ASC, note_id ASC"),
+            {"mid": row["id"]},
+        ).mappings().all()
     evidences = tuple(
         EvidenceRef(note_id=str(s["note_id"]), note_revision=int(s["note_revision"] or 1), quote=str(s["quote"] or ""))
         for s in src_rows
@@ -345,7 +375,7 @@ class PostgresEvidenceStore:
                 {"sid": space_id},
             )
 
-    def sync_note_indexes(self, conn: Connection, note: RawNoteRecord) -> None:
+    def sync_note_indexes(self, conn: Connection, note: RawNoteRecord, *, vector=None) -> None:
         visible = note.visible_content()
         tokens = "" if (note.is_forgotten or not visible.strip()) else tokenize_for_fts(visible)
         conn.execute(
@@ -355,7 +385,10 @@ class PostgresEvidenceStore:
         if note.is_forgotten or not visible.strip():
             conn.execute(text("DELETE FROM note_embeddings WHERE note_id = :nid"), {"nid": note.note_id})
             return
-        vec = self.embed_text(visible, is_query=False)
+        vec = vector if vector is not None else self.embed_text(visible, is_query=False)
+        self.write_note_vector(conn, note, vec)
+
+    def write_note_vector(self, conn: Connection, note: RawNoteRecord, vec: list[float]) -> None:
         model_name = self.embed_model_name
         conn.execute(
             text("DELETE FROM note_embeddings WHERE note_id = :nid AND model <> :model"),
@@ -378,12 +411,12 @@ class PostgresEvidenceStore:
                 "model": model_name,
                 "dim": len(vec),
                 "vec": _vector_literal(vec),
-                "txt": visible,
+                "txt": note.visible_content(),
                 "meta": json.dumps({"space_id": note.space_id, "revision": note.revision, "is_forgotten": False}, ensure_ascii=False),
             },
         )
 
-    def sync_memory_indexes(self, conn: Connection, card: MemoryCardView) -> None:
+    def sync_memory_indexes(self, conn: Connection, card: MemoryCardView, *, vector=None) -> None:
         if card.status != "active":
             conn.execute(
                 text("UPDATE memories SET fts_title_tokens = '', fts_body_tokens = '' WHERE id = :mid"),
@@ -396,7 +429,10 @@ class PostgresEvidenceStore:
             text("UPDATE memories SET fts_title_tokens = :ft, fts_body_tokens = :fb WHERE id = :mid"),
             {"ft": tokenize_for_fts(card.title), "fb": tokenize_for_fts(searchable), "mid": card.memory_id},
         )
-        vec = self.embed_text(searchable, is_query=False)
+        vec = vector if vector is not None else self.embed_text(searchable, is_query=False)
+        self.write_memory_vector(conn, card, vec)
+
+    def write_memory_vector(self, conn: Connection, card: MemoryCardView, vec: list[float]) -> None:
         model_name = self.embed_model_name
         now_dt = _as_dt(beijing_now_iso())
         conn.execute(

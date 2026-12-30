@@ -1,0 +1,942 @@
+{
+  "comparison": {
+    "pair_metric_version": "m8-invariance-pair-v1.0",
+    "pair_joint_pass_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 0.6562,
+        "numerator": 21,
+        "denominator": 32,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.8125,
+        "numerator": 26,
+        "denominator": 32,
+        "unavailable_count": 0
+      },
+      "delta": 0.1563
+    },
+    "single_side_asymmetry_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 0.3438,
+        "numerator": 11,
+        "denominator": 32,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.1875,
+        "numerator": 6,
+        "denominator": 32,
+        "unavailable_count": 0
+      },
+      "delta": -0.1563
+    },
+    "standalone_balance_pass_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 16,
+        "denominator": 16,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 16,
+        "denominator": 16,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    },
+    "gained_pairs": [
+      "inv_p05",
+      "inv_p17",
+      "inv_p26",
+      "inv_p27",
+      "inv_p28"
+    ],
+    "lost_pairs": [],
+    "baseline_by_type": {
+      "certainty_conflict_flip": {
+        "status": "available",
+        "value": 0.8,
+        "numerator": 4,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "clause_split_identifier": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 3,
+        "denominator": 3,
+        "unavailable_count": 0
+      },
+      "intro_clause_invariance": {
+        "status": "available",
+        "value": 0.25,
+        "numerator": 1,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "pronoun_alias_counterfactual": {
+        "status": "available",
+        "value": 0.75,
+        "numerator": 3,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "similar_object_near_miss": {
+        "status": "available",
+        "value": 0.25,
+        "numerator": 1,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "slot_registration_vs_home": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "temporal_state_flip": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "title_vs_name_boundary": {
+        "status": "available",
+        "value": 0.25,
+        "numerator": 1,
+        "denominator": 4,
+        "unavailable_count": 0
+      }
+    },
+    "candidate_by_type": {
+      "certainty_conflict_flip": {
+        "status": "available",
+        "value": 0.8,
+        "numerator": 4,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "clause_split_identifier": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 3,
+        "denominator": 3,
+        "unavailable_count": 0
+      },
+      "intro_clause_invariance": {
+        "status": "available",
+        "value": 0.25,
+        "numerator": 1,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "pronoun_alias_counterfactual": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "similar_object_near_miss": {
+        "status": "available",
+        "value": 0.5,
+        "numerator": 2,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "slot_registration_vs_home": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "temporal_state_flip": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "title_vs_name_boundary": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      }
+    }
+  },
+  "baseline": {
+    "invariance_version": "m8-invariance-v1.0",
+    "pair_metric_version": "m8-invariance-pair-v1.0",
+    "pairs_total": 32,
+    "pair_joint_pass_rate": {
+      "status": "available",
+      "value": 0.6562,
+      "numerator": 21,
+      "denominator": 32,
+      "unavailable_count": 0
+    },
+    "single_side_asymmetry_rate": {
+      "status": "available",
+      "value": 0.3438,
+      "numerator": 11,
+      "denominator": 32,
+      "unavailable_count": 0
+    },
+    "counts": {
+      "both_pass": 21,
+      "only_a": 11,
+      "only_b": 0,
+      "both_fail": 0,
+      "unavailable": 0
+    },
+    "by_pair_type": {
+      "certainty_conflict_flip": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.8,
+          "numerator": 4,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.2,
+          "numerator": 1,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 1,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "clause_split_identifier": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 3,
+          "denominator": 3,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 3,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 3,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "intro_clause_invariance": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.25,
+          "numerator": 1,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 1,
+          "only_a": 3,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "pronoun_alias_counterfactual": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.25,
+          "numerator": 1,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 3,
+          "only_a": 1,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "similar_object_near_miss": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.25,
+          "numerator": 1,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 1,
+          "only_a": 3,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "slot_registration_vs_home": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "temporal_state_flip": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "title_vs_name_boundary": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.25,
+          "numerator": 1,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 1,
+          "only_a": 3,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      }
+    },
+    "standalone_balance_pass_rate": {
+      "status": "available",
+      "value": 1.0,
+      "numerator": 16,
+      "denominator": 16,
+      "unavailable_count": 0
+    },
+    "per_pair_redacted": [
+      {
+        "pair_id": "inv_p01",
+        "pair_type": "intro_clause_invariance",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p02",
+        "pair_type": "slot_registration_vs_home",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p03",
+        "pair_type": "clause_split_identifier",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p04",
+        "pair_type": "similar_object_near_miss",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p05",
+        "pair_type": "title_vs_name_boundary",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p06",
+        "pair_type": "pronoun_alias_counterfactual",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p07",
+        "pair_type": "pronoun_alias_counterfactual",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p08",
+        "pair_type": "temporal_state_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p09",
+        "pair_type": "temporal_state_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p10",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p11",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p12",
+        "pair_type": "intro_clause_invariance",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p13",
+        "pair_type": "slot_registration_vs_home",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p14",
+        "pair_type": "clause_split_identifier",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p15",
+        "pair_type": "similar_object_near_miss",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p16",
+        "pair_type": "title_vs_name_boundary",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p17",
+        "pair_type": "title_vs_name_boundary",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p18",
+        "pair_type": "pronoun_alias_counterfactual",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p19",
+        "pair_type": "temporal_state_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p20",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p21",
+        "pair_type": "intro_clause_invariance",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p22",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p23",
+        "pair_type": "intro_clause_invariance",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p24",
+        "pair_type": "slot_registration_vs_home",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p25",
+        "pair_type": "clause_split_identifier",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p26",
+        "pair_type": "similar_object_near_miss",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p27",
+        "pair_type": "title_vs_name_boundary",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p28",
+        "pair_type": "pronoun_alias_counterfactual",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p29",
+        "pair_type": "temporal_state_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p30",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p31",
+        "pair_type": "slot_registration_vs_home",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p32",
+        "pair_type": "similar_object_near_miss",
+        "outcome": "both_pass"
+      }
+    ]
+  },
+  "candidate": {
+    "invariance_version": "m8-invariance-v1.0",
+    "pair_metric_version": "m8-invariance-pair-v1.0",
+    "pairs_total": 32,
+    "pair_joint_pass_rate": {
+      "status": "available",
+      "value": 0.8125,
+      "numerator": 26,
+      "denominator": 32,
+      "unavailable_count": 0
+    },
+    "single_side_asymmetry_rate": {
+      "status": "available",
+      "value": 0.1875,
+      "numerator": 6,
+      "denominator": 32,
+      "unavailable_count": 0
+    },
+    "counts": {
+      "both_pass": 26,
+      "only_a": 4,
+      "only_b": 2,
+      "both_fail": 0,
+      "unavailable": 0
+    },
+    "by_pair_type": {
+      "certainty_conflict_flip": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.8,
+          "numerator": 4,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.2,
+          "numerator": 1,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 1,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "clause_split_identifier": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 3,
+          "denominator": 3,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 3,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 3,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "intro_clause_invariance": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.25,
+          "numerator": 1,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 1,
+          "only_a": 3,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "pronoun_alias_counterfactual": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "similar_object_near_miss": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 0.5,
+          "numerator": 2,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.5,
+          "numerator": 2,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 2,
+          "only_a": 0,
+          "only_b": 2,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "slot_registration_vs_home": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "temporal_state_flip": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      },
+      "title_vs_name_boundary": {
+        "joint_pass_rate": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "asymmetry_rate": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "counts": {
+          "both_pass": 4,
+          "only_a": 0,
+          "only_b": 0,
+          "both_fail": 0,
+          "unavailable": 0
+        }
+      }
+    },
+    "standalone_balance_pass_rate": {
+      "status": "available",
+      "value": 1.0,
+      "numerator": 16,
+      "denominator": 16,
+      "unavailable_count": 0
+    },
+    "per_pair_redacted": [
+      {
+        "pair_id": "inv_p01",
+        "pair_type": "intro_clause_invariance",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p02",
+        "pair_type": "slot_registration_vs_home",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p03",
+        "pair_type": "clause_split_identifier",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p04",
+        "pair_type": "similar_object_near_miss",
+        "outcome": "only_b"
+      },
+      {
+        "pair_id": "inv_p05",
+        "pair_type": "title_vs_name_boundary",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p06",
+        "pair_type": "pronoun_alias_counterfactual",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p07",
+        "pair_type": "pronoun_alias_counterfactual",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p08",
+        "pair_type": "temporal_state_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p09",
+        "pair_type": "temporal_state_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p10",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p11",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p12",
+        "pair_type": "intro_clause_invariance",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p13",
+        "pair_type": "slot_registration_vs_home",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p14",
+        "pair_type": "clause_split_identifier",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p15",
+        "pair_type": "similar_object_near_miss",
+        "outcome": "only_b"
+      },
+      {
+        "pair_id": "inv_p16",
+        "pair_type": "title_vs_name_boundary",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p17",
+        "pair_type": "title_vs_name_boundary",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p18",
+        "pair_type": "pronoun_alias_counterfactual",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p19",
+        "pair_type": "temporal_state_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p20",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p21",
+        "pair_type": "intro_clause_invariance",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p22",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p23",
+        "pair_type": "intro_clause_invariance",
+        "outcome": "only_a"
+      },
+      {
+        "pair_id": "inv_p24",
+        "pair_type": "slot_registration_vs_home",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p25",
+        "pair_type": "clause_split_identifier",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p26",
+        "pair_type": "similar_object_near_miss",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p27",
+        "pair_type": "title_vs_name_boundary",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p28",
+        "pair_type": "pronoun_alias_counterfactual",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p29",
+        "pair_type": "temporal_state_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p30",
+        "pair_type": "certainty_conflict_flip",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p31",
+        "pair_type": "slot_registration_vs_home",
+        "outcome": "both_pass"
+      },
+      {
+        "pair_id": "inv_p32",
+        "pair_type": "similar_object_near_miss",
+        "outcome": "both_pass"
+      }
+    ]
+  }
+}

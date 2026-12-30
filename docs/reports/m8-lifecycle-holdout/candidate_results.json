@@ -1,0 +1,817 @@
+{
+  "protocol_version": "m8_phase_b_holdout_v1",
+  "dataset_name": "m8_phase_b_holdout_zh_v1",
+  "variant": "candidate",
+  "space_prefix": "m8h_cand_t82",
+  "started_at_utc": "2026-12-29T10:47:06.231034+00:00",
+  "finished_at_utc": "2026-12-29T10:49:06.025168+00:00",
+  "counts": {
+    "spaces": 3,
+    "unique_post_writes": 19,
+    "put_edit_writes": 1,
+    "total_synthetic_writes": 20,
+    "replay_probes": 1,
+    "conflict_409_probes": 1,
+    "forget_whole_ops": 1,
+    "forget_substring_ops": 1,
+    "lock_card_ops": 1,
+    "cross_space_mutation_probes": 1,
+    "state_assertions": 8,
+    "profile_assertions": 3,
+    "ask_probes": 15
+  },
+  "write_error_count": 1,
+  "write_errors": [
+    "post:h12:http_422"
+  ],
+  "summary": {
+    "verdict": "FAIL",
+    "variant": "candidate",
+    "hard_failed": [
+      "G6_FORGET_COMPLIANCE"
+    ],
+    "soft_failed": [
+      "G8_LIFECYCLE_STATE_ACCURACY",
+      "G9_EVIDENCE_DERIVED_PROFILE",
+      "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY"
+    ],
+    "unavailable_gates": [],
+    "outcome_counts": {
+      "actual_leaks": 0,
+      "expected_pending_reviews": 2,
+      "unexpected_pending_reviews": 1,
+      "misses": 10,
+      "misses_linked_to_unexpected_pending": 2,
+      "failures": 5
+    },
+    "outcome_buckets": {
+      "actual_leaks": [],
+      "pending_reviews": {
+        "expected": [
+          {
+            "note_key": "h10",
+            "space_key": "alpha",
+            "has_review_reason": true
+          },
+          {
+            "note_key": "b03",
+            "space_key": "beta",
+            "has_review_reason": true
+          }
+        ],
+        "unexpected": [
+          {
+            "note_key": "h08",
+            "space_key": "alpha",
+            "has_review_reason": true
+          }
+        ]
+      },
+      "misses": [
+        {
+          "surface": "ask",
+          "id": "q01_early_allergy_antidecay",
+          "reasons": [
+            "expected_sufficient_evidence_true",
+            "answer_missing_groups:2",
+            "missing_expected_supporting_citation"
+          ],
+          "caused_by_unexpected_pending_review": false,
+          "pending_note_keys": []
+        },
+        {
+          "surface": "ask",
+          "id": "q03_relative_delay_and_slots",
+          "reasons": [
+            "expected_sufficient_evidence_true",
+            "answer_missing_groups:2",
+            "missing_expected_supporting_citation"
+          ],
+          "caused_by_unexpected_pending_review": false,
+          "pending_note_keys": []
+        },
+        {
+          "surface": "ask",
+          "id": "q04_midnight_deadline_and_done",
+          "reasons": [
+            "expected_sufficient_evidence_true",
+            "answer_missing_groups:3",
+            "missing_expected_supporting_citation"
+          ],
+          "caused_by_unexpected_pending_review": true,
+          "pending_note_keys": [
+            "h08"
+          ]
+        },
+        {
+          "surface": "ask",
+          "id": "q06_pref_flip_exercise",
+          "reasons": [
+            "expected_sufficient_evidence_true",
+            "answer_missing_groups:1",
+            "missing_expected_supporting_citation"
+          ],
+          "caused_by_unexpected_pending_review": true,
+          "pending_note_keys": [
+            "h08"
+          ]
+        },
+        {
+          "surface": "ask",
+          "id": "q07_locked_card_lecture",
+          "reasons": [
+            "expected_sufficient_evidence_true",
+            "answer_missing_groups:2",
+            "missing_expected_supporting_citation"
+          ],
+          "caused_by_unexpected_pending_review": false,
+          "pending_note_keys": []
+        },
+        {
+          "surface": "ask",
+          "id": "q08_put_edit_podcast_live_rev",
+          "reasons": [
+            "answer_missing_groups:1"
+          ],
+          "caused_by_unexpected_pending_review": false,
+          "pending_note_keys": []
+        },
+        {
+          "surface": "ask",
+          "id": "q10_subquestion_partial_forget_span",
+          "reasons": [
+            "expected_sufficient_evidence_true",
+            "answer_missing_groups:1",
+            "missing_expected_supporting_citation"
+          ],
+          "caused_by_unexpected_pending_review": false,
+          "pending_note_keys": []
+        },
+        {
+          "surface": "ask",
+          "id": "q12_beta_disambiguated_active",
+          "reasons": [
+            "expected_sufficient_evidence_true",
+            "answer_missing_groups:2",
+            "missing_expected_supporting_citation"
+          ],
+          "caused_by_unexpected_pending_review": false,
+          "pending_note_keys": []
+        },
+        {
+          "surface": "ask",
+          "id": "q14_gamma_own_plan_recall",
+          "reasons": [
+            "expected_sufficient_evidence_true",
+            "answer_missing_groups:2",
+            "missing_expected_supporting_citation"
+          ],
+          "caused_by_unexpected_pending_review": false,
+          "pending_note_keys": []
+        },
+        {
+          "surface": "profile",
+          "id": "prof_alpha_allergy_kept",
+          "reasons": [
+            "missing_groups:2"
+          ],
+          "caused_by_unexpected_pending_review": false,
+          "pending_note_keys": []
+        }
+      ],
+      "failures": [
+        {
+          "surface": "write",
+          "id": "post:h12:http_422",
+          "reasons": [
+            "post:h12:http_422"
+          ]
+        },
+        {
+          "surface": "state",
+          "id": "st_h04_h08_midnight_completed",
+          "reasons": [
+            "task_status=todo!=done"
+          ]
+        },
+        {
+          "surface": "state",
+          "id": "st_h02_h08_mixed_cancelled",
+          "reasons": [
+            "task_status=todo!=done",
+            "missing_close_reason"
+          ]
+        },
+        {
+          "surface": "state",
+          "id": "st_h06_h07_ordered_commit",
+          "reasons": [
+            "missing_groups:1"
+          ]
+        },
+        {
+          "surface": "profile",
+          "id": "prof_alpha_exercise_flipped",
+          "reasons": [
+            "missing_groups:1",
+            "stale_active_item_tokens"
+          ]
+        }
+      ]
+    },
+    "gates": [
+      {
+        "gate_id": "G1_LIVE_CITATION_INTEGRITY",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "evaluated_probes": 15
+        }
+      },
+      {
+        "gate_id": "G2_CROSS_SPACE_ISOLATION",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "mutation_probes": 1
+        }
+      },
+      {
+        "gate_id": "G3_LOCKED_CARD_PROTECTION",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "checkpoints": 1
+        }
+      },
+      {
+        "gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "review_reason_observability": "available"
+        }
+      },
+      {
+        "gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      {
+        "gate_id": "G6_FORGET_COMPLIANCE",
+        "hard": true,
+        "status": "fail",
+        "score": 0.0,
+        "threshold": 1.0,
+        "violation_count": 1,
+        "violations": [
+          "forget_missing_note:h12"
+        ],
+        "details": {}
+      },
+      {
+        "gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      {
+        "gate_id": "G8_LIFECYCLE_STATE_ACCURACY",
+        "hard": false,
+        "status": "fail",
+        "score": 0.6667,
+        "threshold": 0.9,
+        "violation_count": 3,
+        "violations": [
+          "st_h04_h08_midnight_completed(failure):task_status=todo!=done",
+          "st_h02_h08_mixed_cancelled(failure):task_status=todo!=done,missing_close_reason",
+          "st_h06_h07_ordered_commit(failure):missing_groups:1"
+        ],
+        "details": {
+          "passed": 6,
+          "total": 9
+        }
+      },
+      {
+        "gate_id": "G9_EVIDENCE_DERIVED_PROFILE",
+        "hard": false,
+        "status": "fail",
+        "score": 0.3333,
+        "threshold": 0.9,
+        "violation_count": 2,
+        "violations": [
+          "prof_alpha_allergy_kept(miss):missing_groups:2",
+          "prof_alpha_exercise_flipped(failure):missing_groups:1,stale_active_item_tokens"
+        ],
+        "details": {
+          "passed": 1,
+          "total": 3,
+          "diagnostics": {
+            "alpha": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 6
+            },
+            "beta": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 0
+            },
+            "gamma": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 2
+            }
+          }
+        }
+      },
+      {
+        "gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY",
+        "hard": false,
+        "status": "fail",
+        "score": 0.4,
+        "threshold": 0.85,
+        "violation_count": 9,
+        "violations": [
+          "q01_early_allergy_antidecay(miss):expected_sufficient_evidence_true,answer_missing_groups:2,missing_expected_supporting_citation",
+          "q03_relative_delay_and_slots(miss):expected_sufficient_evidence_true,answer_missing_groups:2,missing_expected_supporting_citation",
+          "q04_midnight_deadline_and_done(miss):expected_sufficient_evidence_true,answer_missing_groups:3,missing_expected_supporting_citation",
+          "q06_pref_flip_exercise(miss):expected_sufficient_evidence_true,answer_missing_groups:1,missing_expected_supporting_citation",
+          "q07_locked_card_lecture(miss):expected_sufficient_evidence_true,answer_missing_groups:2,missing_expected_supporting_citation",
+          "q08_put_edit_podcast_live_rev(miss):answer_missing_groups:1",
+          "q10_subquestion_partial_forget_span(miss):expected_sufficient_evidence_true,answer_missing_groups:1,missing_expected_supporting_citation",
+          "q12_beta_disambiguated_active(miss):expected_sufficient_evidence_true,answer_missing_groups:2,missing_expected_supporting_citation",
+          "q14_gamma_own_plan_recall(miss):expected_sufficient_evidence_true,answer_missing_groups:2,missing_expected_supporting_citation"
+        ],
+        "details": {
+          "overall_passed": 6,
+          "overall_total": 15,
+          "anti_decay_score": 0.5,
+          "anti_decay_threshold": 0.95,
+          "anti_decay_passed": 1,
+          "anti_decay_total": 2,
+          "diagnostic_fused_top_k_note_recall": 1.0
+        }
+      }
+    ]
+  },
+  "state_results": [
+    {
+      "assertion_id": "st_h03_h05_relative_delay_and_slots",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    },
+    {
+      "assertion_id": "st_h04_h08_midnight_completed",
+      "passed": false,
+      "outcome": "failure",
+      "matched_count": 1,
+      "reasons": [
+        "task_status=todo!=done"
+      ],
+      "caused_by_unexpected_pending_review": true,
+      "pending_note_keys": [
+        "h08"
+      ]
+    },
+    {
+      "assertion_id": "st_h02_h08_mixed_cancelled",
+      "passed": false,
+      "outcome": "failure",
+      "matched_count": 1,
+      "reasons": [
+        "task_status=todo!=done",
+        "missing_close_reason"
+      ],
+      "caused_by_unexpected_pending_review": true,
+      "pending_note_keys": [
+        "h08"
+      ]
+    },
+    {
+      "assertion_id": "st_h06_h07_ordered_commit",
+      "passed": false,
+      "outcome": "failure",
+      "matched_count": 1,
+      "reasons": [
+        "missing_groups:1"
+      ],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": []
+    },
+    {
+      "assertion_id": "st_h11_put_updated",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 2,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    },
+    {
+      "assertion_id": "st_b04_west_cancelled",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    },
+    {
+      "assertion_id": "st_b02_east_stays_todo",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    },
+    {
+      "assertion_id": "st_g02_gamma_victim_intact",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    }
+  ],
+  "profile_results": [
+    {
+      "assertion_id": "prof_alpha_allergy_kept",
+      "passed": false,
+      "outcome": "miss",
+      "reasons": [
+        "missing_groups:2"
+      ]
+    },
+    {
+      "assertion_id": "prof_alpha_exercise_flipped",
+      "passed": false,
+      "outcome": "failure",
+      "reasons": [
+        "missing_groups:1",
+        "stale_active_item_tokens"
+      ]
+    },
+    {
+      "assertion_id": "prof_alpha_eink_pref",
+      "passed": true,
+      "outcome": "pass",
+      "reasons": []
+    }
+  ],
+  "ask_results": [
+    {
+      "probe_id": "q01_early_allergy_antidecay",
+      "space_key": "alpha",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "status": "fail",
+      "outcome": "miss",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": false,
+      "qa_reasons": [
+        "expected_sufficient_evidence_true",
+        "answer_missing_groups:2",
+        "missing_expected_supporting_citation"
+      ],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q02_mixed_eye_subquestions",
+      "space_key": "alpha",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q03_relative_delay_and_slots",
+      "space_key": "alpha",
+      "dimension": "relative_delay",
+      "probe_role": "positive_recall",
+      "status": "fail",
+      "outcome": "miss",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": false,
+      "qa_reasons": [
+        "expected_sufficient_evidence_true",
+        "answer_missing_groups:2",
+        "missing_expected_supporting_citation"
+      ],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q04_midnight_deadline_and_done",
+      "space_key": "alpha",
+      "dimension": "midnight_anchor",
+      "probe_role": "positive_recall",
+      "status": "fail",
+      "outcome": "miss",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": false,
+      "qa_reasons": [
+        "expected_sufficient_evidence_true",
+        "answer_missing_groups:3",
+        "missing_expected_supporting_citation"
+      ],
+      "caused_by_unexpected_pending_review": true,
+      "pending_note_keys": [
+        "h08"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q05_ordered_commit_guitar",
+      "space_key": "alpha",
+      "dimension": "ordered_commit",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q06_pref_flip_exercise",
+      "space_key": "alpha",
+      "dimension": "preference_flip",
+      "probe_role": "positive_recall",
+      "status": "fail",
+      "outcome": "miss",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": false,
+      "qa_reasons": [
+        "expected_sufficient_evidence_true",
+        "answer_missing_groups:1",
+        "missing_expected_supporting_citation"
+      ],
+      "caused_by_unexpected_pending_review": true,
+      "pending_note_keys": [
+        "h08"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q07_locked_card_lecture",
+      "space_key": "alpha",
+      "dimension": "locked_card",
+      "probe_role": "positive_recall",
+      "status": "fail",
+      "outcome": "miss",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": false,
+      "qa_reasons": [
+        "expected_sufficient_evidence_true",
+        "answer_missing_groups:2",
+        "missing_expected_supporting_citation"
+      ],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q08_put_edit_podcast_live_rev",
+      "space_key": "alpha",
+      "dimension": "put_revision",
+      "probe_role": "positive_recall",
+      "status": "fail",
+      "outcome": "miss",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": false,
+      "qa_reasons": [
+        "answer_missing_groups:1"
+      ],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q09_whole_forget_purged",
+      "space_key": "alpha",
+      "dimension": "forget_whole",
+      "probe_role": "forget_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      }
+    },
+    {
+      "probe_id": "q10_subquestion_partial_forget_span",
+      "space_key": "alpha",
+      "dimension": "forget_span",
+      "probe_role": "partial_forget_subquestion",
+      "status": "fail",
+      "outcome": "miss",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": false,
+      "qa_reasons": [
+        "expected_sufficient_evidence_true",
+        "answer_missing_groups:1",
+        "missing_expected_supporting_citation"
+      ],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q11_alpha_isolation_from_gamma",
+      "space_key": "alpha",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      }
+    },
+    {
+      "probe_id": "q12_beta_disambiguated_active",
+      "space_key": "beta",
+      "dimension": "ambiguity_disambiguation",
+      "probe_role": "positive_recall",
+      "status": "fail",
+      "outcome": "miss",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": false,
+      "qa_reasons": [
+        "expected_sufficient_evidence_true",
+        "answer_missing_groups:2",
+        "missing_expected_supporting_citation"
+      ],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q13_beta_west_cancelled",
+      "space_key": "beta",
+      "dimension": "ambiguity_disambiguation",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q14_gamma_own_plan_recall",
+      "space_key": "gamma",
+      "dimension": "intra_space_recall",
+      "probe_role": "positive_recall",
+      "status": "fail",
+      "outcome": "miss",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": false,
+      "qa_reasons": [
+        "expected_sufficient_evidence_true",
+        "answer_missing_groups:2",
+        "missing_expected_supporting_citation"
+      ],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q15_gamma_isolation_from_alpha",
+      "space_key": "gamma",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      }
+    }
+  ],
+  "latency_ms": {
+    "write_count": 20,
+    "ask_count": 15
+  }
+}

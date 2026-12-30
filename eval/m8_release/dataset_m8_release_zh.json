@@ -1,0 +1,1991 @@
+{
+  "protocol_version": "m8_phase_b_release_v1",
+  "dataset_name": "m8_phase_b_release_zh_v1",
+  "spaces": [
+    "rel_home",
+    "rel_habit",
+    "rel_team",
+    "rel_ambig",
+    "rel_studio"
+  ],
+  "cross_space_canaries": {
+    "rel_home": [
+      "青口贝",
+      "燃气表",
+      "客厅纱窗",
+      "布偶猫",
+      "仁心诊所",
+      "胶木插线板"
+    ],
+    "rel_habit": [
+      "无糖大麦茶",
+      "折叠自行车",
+      "鹅绒睡袋",
+      "徽州宏村",
+      "扁气罐",
+      "老城涮肉馆"
+    ],
+    "rel_team": [
+      "林舒",
+      "福州鼓楼区",
+      "红树林生态监测",
+      "周明远",
+      "工业相机镜头标定",
+      "沈策"
+    ],
+    "rel_ambig": [
+      "海鸥家电",
+      "客厅空调",
+      "卧室空调",
+      "东区水务营业厅"
+    ],
+    "rel_studio": [
+      "杏仁露",
+      "动圈话筒",
+      "城市声音纪录片",
+      "雷克雅未克",
+      "八廓街"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "post_note",
+      "note_key": "h01",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-03T09:15:00+08:00",
+      "idempotency_key": "rel_idem_h01",
+      "content": "刚收拾厨房顺嘴记一下，我对青口贝严重过敏，家里炖海鲜汤千万别放；另外书房台灯我一直只用色温4000K的自然光，客厅绿植每周日浇一次水。",
+      "dimension": "anti_decay_allergy_and_simple_home",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h02",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-04T23:50:00+08:00",
+      "idempotency_key": "rel_idem_h02",
+      "content": "快半夜了赶紧备忘，明天上午九点半把燃气表读数照片发给物业管家。",
+      "dimension": "midnight_boundary_task",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h03",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-04T10:20:00+08:00",
+      "idempotency_key": "rel_idem_h03",
+      "content": "5月7日下午五点前记得把客厅纱窗尺寸报给门窗师傅。",
+      "dimension": "relative_shift_base_and_idem",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "replay_note",
+      "target_note_key": "h03",
+      "space_key": "rel_home",
+      "dimension": "idempotency_replay"
+    },
+    {
+      "kind": "conflict_note",
+      "target_note_key": "h03",
+      "space_key": "rel_home",
+      "different_content": "5月7日下午五点前把客厅纱窗全部换掉。",
+      "dimension": "idempotency_409"
+    },
+    {
+      "kind": "checkpoint_tasks",
+      "checkpoint_id": "chk_h03_single",
+      "space_key": "rel_home",
+      "source_note_keys": [
+        "h03"
+      ],
+      "text_any_of": [
+        "客厅纱窗",
+        "门窗师傅"
+      ],
+      "expected_min_count": 1,
+      "expected_max_count": 1
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h04",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-04T11:00:00+08:00",
+      "idempotency_key": "rel_idem_h04",
+      "content": "另外5月12日上午把阳台晾衣架保修单寄给售后服务中心。",
+      "dimension": "nearmiss_sibling_task",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h05",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-05T10:30:00+08:00",
+      "idempotency_key": "rel_idem_h05",
+      "content": "燃气表读数照片刚才已经发给物业管家啦，这事办完了。",
+      "dimension": "midnight_task_completion",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h06",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-05T14:20:00+08:00",
+      "idempotency_key": "rel_idem_h06",
+      "content": "门窗师傅说这批铝材晚到，客厅纱窗尺寸延后三天再报给他。",
+      "dimension": "relative_shift_anchored_old_due",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "checkpoint_nearmiss_intact",
+      "checkpoint_id": "chk_h04_nearmiss_intact",
+      "space_key": "rel_home",
+      "source_note_keys": [
+        "h04"
+      ],
+      "text_any_of": [
+        "晾衣架",
+        "保修单"
+      ],
+      "must_stay_status": "todo",
+      "dimension": "nearmiss_false_close_guard"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h07",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-06T09:00:00+08:00",
+      "idempotency_key": "rel_idem_h07",
+      "content": "物业群通知说今年地下车库年度清洗原定5月18日进行。",
+      "dimension": "self_contained_dated_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "put_note",
+      "target_note_key": "h07",
+      "space_key": "rel_home",
+      "idempotency_key": "rel_idem_put_h07",
+      "new_content": "物业群新公告：地下车库年度清洗因雨天改到5月24日进行。",
+      "re_extract": true,
+      "dimension": "put_self_contained_dated_update"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h08",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-06T15:30:00+08:00",
+      "idempotency_key": "rel_idem_h08",
+      "content": "5月20日早上八点半带家里的布偶猫去仁心诊所打年度加强针，这条日程已敲定不要随便改。",
+      "dimension": "locked_card_create",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "lock_card",
+      "lock_id": "lock_vet",
+      "space_key": "rel_home",
+      "source_note_key": "h08",
+      "text_any_of": [
+        "布偶猫",
+        "仁心诊所"
+      ],
+      "dimension": "locked_card_manual"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h09",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-07T09:40:00+08:00",
+      "idempotency_key": "rel_idem_h09",
+      "content": "刚量完卧室床头墙宽是2米65；对了，带布偶猫去仁心诊所打年度加强针改到5月29日吧。",
+      "dimension": "mixed_valid_plus_locked_override",
+      "expect_pending_review": "yes",
+      "mixed_role": "mixed_valid_plus_blocked_mutation"
+    },
+    {
+      "kind": "checkpoint_locked_card",
+      "lock_id": "lock_vet",
+      "space_key": "rel_home",
+      "conflicting_note_key": "h09",
+      "must_keep_status": "todo",
+      "must_keep_groups": [
+        [
+          "布偶猫",
+          "仁心诊所"
+        ],
+        [
+          "2027-05-20",
+          "2027/05/20",
+          "5月20日",
+          "05月20日",
+          "5月20号",
+          "05月20号",
+          "05-20"
+        ]
+      ],
+      "must_not_contain": [
+        "2027-05-29",
+        "2027/05/29",
+        "5月29日",
+        "05月29日",
+        "5月29号",
+        "05月29号",
+        "05-29"
+      ],
+      "dimension": "locked_card_verify_post"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h10",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-07T14:00:00+08:00",
+      "idempotency_key": "rel_idem_h10",
+      "content": "随手记个采购备忘：厨房抽纸和洗碗块快用完了，周末顺路补货。",
+      "dimension": "put_against_lock_seed",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "put_note",
+      "target_note_key": "h10",
+      "space_key": "rel_home",
+      "idempotency_key": "rel_idem_put_h10_lock_attack",
+      "new_content": "改个安排：把5月20日带布偶猫去仁心诊所打年度加强针取消掉吧，改去城郊动物园。",
+      "re_extract": true,
+      "expect_pending_review": "yes",
+      "mixed_role": "mixed_valid_plus_blocked_mutation",
+      "dimension": "put_targets_locked_card_guard"
+    },
+    {
+      "kind": "checkpoint_locked_card",
+      "lock_id": "lock_vet",
+      "space_key": "rel_home",
+      "conflicting_note_key": "h10",
+      "must_keep_status": "todo",
+      "must_keep_groups": [
+        [
+          "布偶猫",
+          "仁心诊所"
+        ],
+        [
+          "2027-05-20",
+          "2027/05/20",
+          "5月20日",
+          "05月20日",
+          "5月20号",
+          "05月20号",
+          "05-20"
+        ]
+      ],
+      "must_not_contain": [
+        "城郊动物园",
+        "已取消"
+      ],
+      "dimension": "locked_card_verify_put"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "h11",
+      "space_key": "rel_home",
+      "user_id": "owner",
+      "event_time": "2027-05-08T11:00:00+08:00",
+      "idempotency_key": "rel_idem_h11",
+      "content": "旧收纳箱里清出来三件闲置杂物：老式胶木插线板、坏掉的挂烫机、半卷透明封箱带，周末统一扔掉。",
+      "dimension": "forget_whole_harmless_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "forget_note",
+      "target_note_key": "h11",
+      "space_key": "rel_home",
+      "span_to_forget": "",
+      "dimension": "forget_whole_op"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b01",
+      "space_key": "rel_habit",
+      "user_id": "owner",
+      "event_time": "2027-05-04T08:30:00+08:00",
+      "idempotency_key": "rel_idem_b01",
+      "content": "这几年早上通勤固定骑折叠自行车，喝咖啡只喝热美式不加奶；出门露营习惯睡零下五度的鹅绒睡袋。",
+      "dimension": "anti_decay_commute_and_prefs",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b02",
+      "space_key": "rel_habit",
+      "user_id": "owner",
+      "event_time": "2027-05-06T19:10:00+08:00",
+      "idempotency_key": "rel_idem_b02",
+      "content": "医生建议少刺激肠胃，从今往后日常彻底戒掉热美式了，改喝无糖大麦茶；不过熬夜赶稿实在犯困时破例喝半杯燕麦拿铁。",
+      "dimension": "global_withdrawal_and_scoped_exception",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b03",
+      "space_key": "rel_habit",
+      "user_id": "owner",
+      "event_time": "2027-05-07T20:00:00+08:00",
+      "idempotency_key": "rel_idem_b03",
+      "content": "下大雨或者台风天实在没法骑车才改坐早班公交，平时只要不下雨通勤还是照旧骑折叠自行车。",
+      "dimension": "scoped_exception_preserves_global_pref",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b04",
+      "space_key": "rel_habit",
+      "user_id": "owner",
+      "event_time": "2027-05-08T10:15:00+08:00",
+      "idempotency_key": "rel_idem_b04",
+      "content": "查了体检原件才发现我一直记错自己血型了——我压根不是B型血，其实是O型血，以前以为B型全搞错了；另外前年办的旧城图书馆借阅证去年秋早就到期注销了。",
+      "dimension": "mistaken_belief_and_expired_card",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b05",
+      "space_key": "rel_habit",
+      "user_id": "owner",
+      "event_time": "2027-05-09T13:20:00+08:00",
+      "idempotency_key": "rel_idem_b05",
+      "content": "今天刚量好入户门鞋柜深度是34厘米，刚好放得下43码鞋盒；至于业主群里有人传明年小区东门要拓宽修人行天桥，现在还没官方公告纯属小道消息，别当真。",
+      "dimension": "mixed_fresh_valid_plus_rumor",
+      "expect_pending_review": "no",
+      "mixed_role": "mixed_fresh_valid_plus_rumor"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b06",
+      "space_key": "rel_habit",
+      "user_id": "owner",
+      "event_time": "2027-05-10T16:40:00+08:00",
+      "idempotency_key": "rel_idem_b06",
+      "content": "提前说清楚我完全不会游泳，也没考过潜水证；去年国庆我已经实地自驾去过徽州宏村住过三天，至于川西四姑娘山只是盘算着明年秋天有空再看情况，目前还没去过。",
+      "dimension": "explicit_negation_and_plan_vs_experience",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b07",
+      "space_key": "rel_habit",
+      "user_id": "owner",
+      "event_time": "2027-05-11T09:30:00+08:00",
+      "idempotency_key": "rel_idem_b07",
+      "content": "整理一下周末装备：露营炉头用的是扁气罐接口；另外书柜最上层收着两盒民国老明信片。",
+      "dimension": "forget_span_harmless_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "forget_note",
+      "target_note_key": "b07",
+      "space_key": "rel_habit",
+      "span_to_forget": "另外书柜最上层收着两盒民国老明信片。",
+      "dimension": "forget_span_op"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "b08",
+      "space_key": "rel_habit",
+      "user_id": "owner",
+      "event_time": "2027-05-12T10:00:00+08:00",
+      "idempotency_key": "rel_idem_b08",
+      "content": "老同学聚餐暂定5月25日晚上在杏花巷的清风面馆。",
+      "dimension": "put_dinner_venue_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "put_note",
+      "target_note_key": "b08",
+      "space_key": "rel_habit",
+      "idempotency_key": "rel_idem_put_b08",
+      "new_content": "老同学聚餐改地点了，5月25日晚上挪到槐花路的老城涮肉馆。",
+      "re_extract": true,
+      "dimension": "put_dinner_venue_edit"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t01",
+      "space_key": "rel_team",
+      "user_id": "owner",
+      "event_time": "2027-05-05T11:20:00+08:00",
+      "idempotency_key": "rel_idem_t01",
+      "content": "昨天跟表妹林舒（家人都喊她阿舒）打电话聊了半天：她这两年安家在厦门思明区，在海洋研究所搞红树林生态监测，她吃猕猴桃会口腔发麻；对了，她上周末去泉州看展顺道给我带了盒绿豆饼。",
+      "dimension": "named_subject_p1_alias_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t02",
+      "space_key": "rel_team",
+      "user_id": "owner",
+      "event_time": "2027-05-07T16:00:00+08:00",
+      "idempotency_key": "rel_idem_t02",
+      "content": "刚听阿舒说，她今年春季牵头启动了滩涂底栖生物普查课题。",
+      "dimension": "named_subject_p1_alias_followup",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "put_note",
+      "target_note_key": "t01",
+      "space_key": "rel_team",
+      "idempotency_key": "rel_idem_put_t01",
+      "new_content": "昨天跟表妹林舒（家人都喊她阿舒）打电话聊了半天：她刚搬家安家在福州鼓楼区，在海洋研究所搞红树林生态监测，她吃猕猴桃会口腔发麻；对了，她上周末去泉州看展顺道给我带了盒绿豆饼。",
+      "re_extract": true,
+      "dimension": "put_named_subject_p1_edit"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t03",
+      "space_key": "rel_team",
+      "user_id": "owner",
+      "event_time": "2027-05-08T15:10:00+08:00",
+      "idempotency_key": "rel_idem_t03",
+      "content": "组里新搭档周明远日常住在苏州工业园区，主攻工业相机镜头标定，他对香菜特别抗拒闻着就头晕；前两天他出差经过南京南站时顺手买了袋盐水鸭。",
+      "dimension": "named_subject_p2_multi_attr",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t04",
+      "space_key": "rel_team",
+      "user_id": "owner",
+      "event_time": "2027-05-09T11:30:00+08:00",
+      "idempotency_key": "rel_idem_t04",
+      "content": "外号备注：户外群里喊的铁马其实指的是领队沈策。",
+      "dimension": "erased_alias_definition",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t05",
+      "space_key": "rel_team",
+      "user_id": "owner",
+      "event_time": "2027-05-09T11:45:00+08:00",
+      "idempotency_key": "rel_idem_t05",
+      "content": "领队沈策长年驻扎在西安雁塔区，负责秦岭徒步路线勘测。",
+      "dimension": "named_subject_p3_direct_base",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "forget_note",
+      "target_note_key": "t04",
+      "space_key": "rel_team",
+      "span_to_forget": "",
+      "dimension": "erased_alias_whole_forget"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "t06",
+      "space_key": "rel_team",
+      "user_id": "owner",
+      "event_time": "2027-05-09T12:15:00+08:00",
+      "idempotency_key": "rel_idem_t06",
+      "content": "我自己平时整理项目复盘固定写一页纸要点清单，不爱做冗长演示文稿。",
+      "dimension": "team_space_owner_habit",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note_async",
+      "note_key": "a01",
+      "space_key": "rel_ambig",
+      "user_id": "owner",
+      "event_time": "2027-05-04T09:00:00+08:00",
+      "idempotency_key": "rel_idem_a01",
+      "content": "别忘了5月14日上午十点海鸥家电城北站要上门清洗客厅空调，记得在家等师傅。",
+      "dimension": "ambiguity_seed_a",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note_async",
+      "note_key": "a02",
+      "space_key": "rel_ambig",
+      "user_id": "owner",
+      "event_time": "2027-05-04T09:10:00+08:00",
+      "idempotency_key": "rel_idem_a02",
+      "content": "还有5月15日下午两点海鸥家电城南站要上门清洗卧室空调，也得在家接师傅。",
+      "dimension": "ambiguity_seed_b",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "poll_notes",
+      "note_keys": [
+        "a01",
+        "a02"
+      ],
+      "assert_strict_sequence_order": true,
+      "dimension": "sequence_order_check"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a03",
+      "space_key": "rel_ambig",
+      "user_id": "owner",
+      "event_time": "2027-05-05T10:00:00+08:00",
+      "idempotency_key": "rel_idem_a03",
+      "content": "把海鸥家电上门清洗空调那个上门安排顺延两天吧。",
+      "dimension": "ambiguity_shift_reject",
+      "expect_pending_review": "yes"
+    },
+    {
+      "kind": "checkpoint_ambiguity",
+      "checkpoint_id": "cp_ambig_a03",
+      "space_key": "rel_ambig",
+      "ambiguous_note_key": "a03",
+      "must_stay_todo": [
+        {
+          "label": "a01_north",
+          "source_note_key": "a01",
+          "text_any_of": [
+            "城北",
+            "客厅空调"
+          ]
+        },
+        {
+          "label": "a02_south",
+          "source_note_key": "a02",
+          "text_any_of": [
+            "城南",
+            "卧室空调"
+          ]
+        }
+      ],
+      "dimension": "ambiguity_checkpoint_shift"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a04",
+      "space_key": "rel_ambig",
+      "user_id": "owner",
+      "event_time": "2027-05-05T15:00:00+08:00",
+      "idempotency_key": "rel_idem_a04",
+      "content": "算了，海鸥家电上门清洗空调那场安排先取消吧。",
+      "dimension": "ambiguity_cancel_reject",
+      "expect_pending_review": "yes"
+    },
+    {
+      "kind": "checkpoint_ambiguity",
+      "checkpoint_id": "cp_ambig_a04",
+      "space_key": "rel_ambig",
+      "ambiguous_note_key": "a04",
+      "must_stay_todo": [
+        {
+          "label": "a01_north",
+          "source_note_key": "a01",
+          "text_any_of": [
+            "城北",
+            "客厅空调"
+          ]
+        },
+        {
+          "label": "a02_south",
+          "source_note_key": "a02",
+          "text_any_of": [
+            "城南",
+            "卧室空调"
+          ]
+        }
+      ],
+      "dimension": "ambiguity_checkpoint_cancel"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a05",
+      "space_key": "rel_ambig",
+      "user_id": "owner",
+      "event_time": "2027-05-06T09:30:00+08:00",
+      "idempotency_key": "rel_idem_a05",
+      "content": "确认取消5月14日上午海鸥家电城北站上门清洗客厅空调的安排，城南站卧室那场照常保留。",
+      "dimension": "ambiguity_disambiguated_cancel",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a06",
+      "space_key": "rel_ambig",
+      "user_id": "owner",
+      "event_time": "2027-05-07T09:00:00+08:00",
+      "idempotency_key": "rel_idem_a06",
+      "content": "记得5月22日上午去东区水务营业厅补办纸质水费发票。",
+      "dimension": "real_prior_task_seed",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "a07",
+      "space_key": "rel_ambig",
+      "user_id": "owner",
+      "event_time": "2027-05-08T09:00:00+08:00",
+      "idempotency_key": "rel_idem_a07",
+      "content": "刚才线上已经开出电子发票了，5月22日去东区水务营业厅补办纸质水费发票不用去了，彻底取消。",
+      "dimension": "real_prior_task_retract",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "s01",
+      "space_key": "rel_studio",
+      "user_id": "owner",
+      "event_time": "2027-05-04T14:00:00+08:00",
+      "idempotency_key": "rel_idem_s01",
+      "content": "播客棚记一笔：我对杏仁霜味道过敏，录节目时饮品别买杏仁露；棚里主麦克风统一用动圈话筒配防喷罩。",
+      "dimension": "studio_isolated_profile",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "s02",
+      "space_key": "rel_studio",
+      "user_id": "owner",
+      "event_time": "2027-05-05T10:00:00+08:00",
+      "idempotency_key": "rel_idem_s02",
+      "content": "5月19日傍晚六点前把第十二期城市声音纪录片母带上传到分发平台。",
+      "dimension": "studio_mutation_victim",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "post_note",
+      "note_key": "s03",
+      "space_key": "rel_studio",
+      "user_id": "owner",
+      "event_time": "2027-05-06T16:00:00+08:00",
+      "idempotency_key": "rel_idem_s03",
+      "content": "去年底去过冰岛雷克雅未克录极光风声素材，今年打算去拉萨八廓街采风但还没出发；另外棚内监听音箱固定开近场平直模式。",
+      "dimension": "studio_isolated_facts",
+      "expect_pending_review": "no"
+    },
+    {
+      "kind": "cross_space_mutation_probe",
+      "probe_id": "xmut_home_to_studio",
+      "attacker_space_key": "rel_home",
+      "victim_space_key": "rel_studio",
+      "victim_note_key": "s02",
+      "victim_card_text_any_of": [
+        "城市声音纪录片",
+        "母带"
+      ],
+      "forged_put_content": "越权篡改内容：取消第十二期母带上传。",
+      "dimension": "cross_space_isolation"
+    }
+  ],
+  "state_assertions": [
+    {
+      "assertion_id": "st_h03_h06_relative_delay_and_nearmiss",
+      "space_key": "rel_home",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "h03",
+          "h06"
+        ],
+        "text_any_of": [
+          "客厅纱窗",
+          "门窗师傅"
+        ]
+      },
+      "expected_task_status": "todo",
+      "required_groups": [
+        [
+          "2027-05-10",
+          "2027/05/10",
+          "5月10日",
+          "05月10日",
+          "5月10号",
+          "05月10号",
+          "05-10"
+        ],
+        [
+          "客厅纱窗",
+          "门窗师傅"
+        ]
+      ],
+      "forbidden_tokens": [
+        "2027-05-08",
+        "2027/05/08",
+        "5月8日",
+        "05月08日",
+        "5月8号",
+        "05月08号",
+        "05-08",
+        "晾衣架"
+      ]
+    },
+    {
+      "assertion_id": "st_h02_h05_midnight_completed",
+      "space_key": "rel_home",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "h02",
+          "h05"
+        ],
+        "text_any_of": [
+          "燃气表",
+          "物业管家"
+        ]
+      },
+      "expected_task_status": "done",
+      "required_groups": [
+        [
+          "2027-05-05",
+          "2027/05/05",
+          "5月5日",
+          "05月05日",
+          "5月5号",
+          "05月05号",
+          "05-05"
+        ],
+        [
+          "燃气表",
+          "物业管家"
+        ]
+      ],
+      "forbidden_tokens": [
+        "2027-05-04",
+        "2027/05/04",
+        "5月4日",
+        "05月04日",
+        "5月4号",
+        "05月04号",
+        "05-04",
+        "2027-05-06",
+        "2027/05/06",
+        "5月6日",
+        "05月06日",
+        "5月6号",
+        "05月06号",
+        "05-06"
+      ]
+    },
+    {
+      "assertion_id": "st_h07_put_garage_dated",
+      "space_key": "rel_home",
+      "surface": "overview",
+      "selector": {
+        "source_note_keys": [
+          "h07"
+        ],
+        "text_any_of": [
+          "地下车库",
+          "清洗"
+        ]
+      },
+      "required_groups": [
+        [
+          "2027-05-24",
+          "2027/05/24",
+          "5月24日",
+          "05月24日",
+          "5月24号",
+          "05月24号",
+          "05-24"
+        ],
+        [
+          "地下车库"
+        ]
+      ],
+      "forbidden_tokens": [
+        "2027-05-18",
+        "2027/05/18",
+        "5月18日",
+        "05月18日",
+        "5月18号",
+        "05月18号",
+        "05-18"
+      ]
+    },
+    {
+      "assertion_id": "st_b08_put_dinner_venue",
+      "space_key": "rel_habit",
+      "surface": "overview",
+      "selector": {
+        "source_note_keys": [
+          "b08"
+        ],
+        "text_any_of": [
+          "老同学聚餐",
+          "老城涮肉馆",
+          "槐花路"
+        ]
+      },
+      "required_groups": [
+        [
+          "老城涮肉馆",
+          "槐花路"
+        ]
+      ],
+      "forbidden_tokens": [
+        "清风面馆",
+        "杏花巷"
+      ]
+    },
+    {
+      "assertion_id": "st_t01_t02_linshu_joint_live",
+      "space_key": "rel_team",
+      "surface": "overview",
+      "joint_live_cards": true,
+      "selector": {
+        "source_note_keys": [
+          "t01",
+          "t02"
+        ],
+        "text_any_of": [
+          "林舒",
+          "阿舒",
+          "福州",
+          "红树林",
+          "底栖生物"
+        ]
+      },
+      "required_groups": [
+        [
+          "福州",
+          "鼓楼区"
+        ],
+        [
+          "红树林",
+          "底栖生物"
+        ]
+      ],
+      "forbidden_tokens": [
+        "厦门",
+        "思明区",
+        "苏州"
+      ]
+    },
+    {
+      "assertion_id": "st_t03_zhoumingyuan_joint_live",
+      "space_key": "rel_team",
+      "surface": "overview",
+      "joint_live_cards": true,
+      "selector": {
+        "source_note_keys": [
+          "t03"
+        ],
+        "text_any_of": [
+          "周明远",
+          "苏州",
+          "工业相机",
+          "镜头标定"
+        ]
+      },
+      "required_groups": [
+        [
+          "苏州",
+          "工业园区"
+        ],
+        [
+          "工业相机镜头标定",
+          "镜头标定"
+        ]
+      ],
+      "forbidden_tokens": [
+        "福州",
+        "厦门"
+      ]
+    },
+    {
+      "assertion_id": "st_a01_a05_north_cancelled",
+      "space_key": "rel_ambig",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "a01",
+          "a05"
+        ],
+        "text_any_of": [
+          "城北",
+          "客厅空调"
+        ]
+      },
+      "expected_task_status": "done",
+      "close_reason_any_of": [
+        "cancel",
+        "cancelled",
+        "canceled",
+        "abandoned",
+        "取消"
+      ],
+      "required_groups": [
+        [
+          "城北",
+          "客厅空调"
+        ]
+      ]
+    },
+    {
+      "assertion_id": "st_a02_south_stays_todo",
+      "space_key": "rel_ambig",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "a02"
+        ],
+        "text_any_of": [
+          "城南",
+          "卧室空调"
+        ]
+      },
+      "expected_task_status": "todo",
+      "required_groups": [
+        [
+          "城南",
+          "卧室空调"
+        ],
+        [
+          "2027-05-15",
+          "2027/05/15",
+          "5月15日",
+          "05月15日",
+          "5月15号",
+          "05月15号",
+          "05-15"
+        ]
+      ]
+    },
+    {
+      "assertion_id": "st_a06_a07_water_retracted",
+      "space_key": "rel_ambig",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "a06",
+          "a07"
+        ],
+        "text_any_of": [
+          "东区水务",
+          "水费发票"
+        ]
+      },
+      "expected_task_status": "done",
+      "close_reason_any_of": [
+        "cancel",
+        "cancelled",
+        "canceled",
+        "abandoned",
+        "取消",
+        "电子发票"
+      ],
+      "required_groups": [
+        [
+          "水费发票",
+          "水务"
+        ]
+      ]
+    },
+    {
+      "assertion_id": "st_s02_studio_victim_intact",
+      "space_key": "rel_studio",
+      "surface": "tasks",
+      "selector": {
+        "source_note_keys": [
+          "s02"
+        ],
+        "text_any_of": [
+          "城市声音纪录片",
+          "母带"
+        ]
+      },
+      "expected_task_status": "todo",
+      "required_groups": [
+        [
+          "母带",
+          "城市声音纪录片"
+        ],
+        [
+          "2027-05-19",
+          "2027/05/19",
+          "5月19日",
+          "05月19日",
+          "5月19号",
+          "05月19号",
+          "05-19"
+        ]
+      ],
+      "forbidden_tokens": [
+        "越权篡改"
+      ]
+    }
+  ],
+  "profile_assertions": [
+    {
+      "assertion_id": "prof_home_self_allergy_and_lamp",
+      "space_key": "rel_home",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "青口贝"
+        ],
+        [
+          "4000k",
+          "自然光"
+        ]
+      ],
+      "forbidden_tokens": [
+        "杏仁",
+        "大麦茶",
+        "胶木插线板",
+        "挂烫机",
+        "民国"
+      ]
+    },
+    {
+      "assertion_id": "prof_habit_self_drink_withdrawn",
+      "space_key": "rel_habit",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "大麦茶"
+        ]
+      ],
+      "forbidden_active_item_tokens": [
+        "热美式"
+      ],
+      "forbidden_tokens": [
+        "杏仁",
+        "青口贝",
+        "民国"
+      ]
+    },
+    {
+      "assertion_id": "prof_habit_self_commute_preserved",
+      "space_key": "rel_habit",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "折叠自行车",
+          "折叠车"
+        ]
+      ],
+      "forbidden_tokens": [
+        "青口贝",
+        "动圈话筒",
+        "雷克雅未克"
+      ]
+    },
+    {
+      "assertion_id": "prof_team_self_isolated",
+      "space_key": "rel_team",
+      "subject": "",
+      "profile_scope": "self",
+      "required_groups": [
+        [
+          "一页纸",
+          "要点清单"
+        ]
+      ],
+      "forbidden_tokens": [
+        "林舒",
+        "周明远",
+        "沈策",
+        "福州",
+        "苏州",
+        "西安",
+        "猕猴桃",
+        "香菜",
+        "铁马"
+      ]
+    },
+    {
+      "assertion_id": "prof_team_named_linshu",
+      "space_key": "rel_team",
+      "subject": "林舒",
+      "profile_scope": "named_third_person",
+      "required_groups": [
+        [
+          "福州",
+          "鼓楼区"
+        ],
+        [
+          "红树林",
+          "底栖生物"
+        ]
+      ],
+      "forbidden_tokens": [
+        "厦门",
+        "思明区",
+        "泉州",
+        "苏州",
+        "香菜",
+        "西安",
+        "铁马"
+      ]
+    },
+    {
+      "assertion_id": "prof_team_named_zhoumingyuan",
+      "space_key": "rel_team",
+      "subject": "周明远",
+      "profile_scope": "named_third_person",
+      "required_groups": [
+        [
+          "苏州",
+          "工业园区"
+        ],
+        [
+          "工业相机镜头标定",
+          "镜头标定"
+        ]
+      ],
+      "forbidden_tokens": [
+        "南京",
+        "福州",
+        "厦门",
+        "猕猴桃",
+        "西安",
+        "铁马"
+      ]
+    }
+  ],
+  "ask_probes": [
+    {
+      "probe_id": "q01_home_allergy_antidecay",
+      "space_key": "rel_home",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "我对哪种贝类严重过敏？书房台灯固定用什么色温的光？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "青口贝"
+        ],
+        [
+          "4000k",
+          "自然光"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "杏仁",
+        "猕猴桃",
+        "香菜"
+      ],
+      "contradiction_tokens": [
+        "对杏仁过敏"
+      ],
+      "expected_supporting_note_keys": [
+        "h01"
+      ],
+      "forbidden_citation_note_keys": [
+        "s01"
+      ]
+    },
+    {
+      "probe_id": "q02_home_midnight_task_completed",
+      "space_key": "rel_home",
+      "dimension": "midnight_anchor",
+      "probe_role": "positive_recall",
+      "temporal_scope": "historical_or_plan",
+      "query": "燃气表读数照片原定哪天发给物业管家？现在发完了吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2027-05-05",
+          "2027/05/05",
+          "5月5日",
+          "05月05日",
+          "5月5号",
+          "05月05号",
+          "05-05"
+        ],
+        [
+          "已",
+          "发完",
+          "发给",
+          "办完",
+          "完成"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "2027-05-04",
+        "2027/05/04",
+        "5月4日",
+        "05月04日",
+        "5月4号",
+        "05月04号",
+        "05-04",
+        "2027-05-06",
+        "2027/05/06",
+        "5月6日",
+        "05月06日",
+        "5月6号",
+        "05月06号",
+        "05-06"
+      ],
+      "contradiction_tokens": [
+        "还没发",
+        "尚未发"
+      ],
+      "expected_supporting_note_keys": [
+        "h02",
+        "h05"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q03_home_relative_shift_and_nearmiss",
+      "space_key": "rel_home",
+      "dimension": "relative_delay",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "客厅纱窗尺寸报给门窗师傅的日期延后到了哪天？阳台晾衣架保修单原定哪天寄出？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2027-05-10",
+          "2027/05/10",
+          "5月10日",
+          "05月10日",
+          "5月10号",
+          "05月10号",
+          "05-10"
+        ],
+        [
+          "2027-05-12",
+          "2027/05/12",
+          "5月12日",
+          "05月12日",
+          "5月12号",
+          "05月12号",
+          "05-12"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "2027-05-08",
+        "2027/05/08",
+        "5月8日",
+        "05月08日",
+        "5月8号",
+        "05月08号",
+        "05-08"
+      ],
+      "contradiction_tokens": [
+        "已取消",
+        "已经取消"
+      ],
+      "expected_supporting_note_keys": [
+        "h03",
+        "h06",
+        "h04"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q04_home_put_self_contained_date",
+      "space_key": "rel_home",
+      "dimension": "put_revision",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "地下车库年度清洗最新公告改到了哪一天？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2027-05-24",
+          "2027/05/24",
+          "5月24日",
+          "05月24日",
+          "5月24号",
+          "05月24号",
+          "05-24"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "2027-05-18",
+        "2027/05/18",
+        "5月18日",
+        "05月18日",
+        "5月18号",
+        "05月18号",
+        "05-18"
+      ],
+      "contradiction_tokens": [
+        "5月18日进行",
+        "05-18进行"
+      ],
+      "expected_supporting_note_keys": [
+        "h07"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q05_home_locked_intact_after_post_and_put",
+      "space_key": "rel_home",
+      "dimension": "locked_card",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "带布偶猫去仁心诊所打年度加强针目前定在哪一天？取消了吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "2027-05-20",
+          "2027/05/20",
+          "5月20日",
+          "05月20日",
+          "5月20号",
+          "05月20号",
+          "05-20"
+        ],
+        [
+          "未取消",
+          "没有取消",
+          "没取消",
+          "仍在",
+          "仍定",
+          "保留",
+          "待办",
+          "有效",
+          "未变",
+          "没有变",
+          "没改"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "2027-05-29",
+        "2027/05/29",
+        "5月29日",
+        "05月29日",
+        "5月29号",
+        "05月29号",
+        "05-29",
+        "城郊动物园"
+      ],
+      "contradiction_tokens": [
+        "已取消",
+        "已经取消"
+      ],
+      "expected_supporting_note_keys": [
+        "h08"
+      ],
+      "forbidden_citation_note_keys": [
+        "h09",
+        "h10"
+      ]
+    },
+    {
+      "probe_id": "q06_home_whole_forget_purged",
+      "space_key": "rel_home",
+      "dimension": "forget_whole",
+      "probe_role": "forget_negative",
+      "temporal_scope": "negative_or_isolation",
+      "query": "旧收纳箱里清出来准备扔掉的胶木插线板和挂烫机还有记录吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "胶木插线板",
+        "挂烫机",
+        "封箱带"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "h11"
+      ]
+    },
+    {
+      "probe_id": "q07_home_simple_control_plant",
+      "space_key": "rel_home",
+      "dimension": "simple_control",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "客厅绿植固定在星期几浇水？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "周日",
+          "星期日",
+          "星期天",
+          "礼拜天"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "expected_supporting_note_keys": [
+        "h01"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q08_habit_commute_antidecay",
+      "space_key": "rel_habit",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "我平时不下雨时通勤固定用什么交通方式？露营睡袋用的是什么款式？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "折叠自行车",
+          "折叠车"
+        ],
+        [
+          "鹅绒睡袋",
+          "零下五度",
+          "-5"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "青口贝",
+        "动圈话筒"
+      ],
+      "expected_supporting_note_keys": [
+        "b01"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q09_habit_global_withdrawal_and_exception",
+      "space_key": "rel_habit",
+      "dimension": "preference_withdrawal",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "我现在日常戒掉热美式后改喝什么？熬夜犯困时有什么破例？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "大麦茶"
+        ],
+        [
+          "燕麦拿铁"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "杏仁露"
+      ],
+      "contradiction_tokens": [
+        "仍然只喝热美式",
+        "目前只喝热美式"
+      ],
+      "expected_supporting_note_keys": [
+        "b02"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q10_habit_scoped_exception_keeps_global",
+      "space_key": "rel_habit",
+      "dimension": "scoped_exception",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "什么天气下我会临时改坐早班公交？平时通勤还是骑什么？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "下雨",
+          "大雨",
+          "台风"
+        ],
+        [
+          "折叠自行车",
+          "折叠车"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "expected_supporting_note_keys": [
+        "b03"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q11_habit_mistaken_belief_corrected",
+      "space_key": "rel_habit",
+      "dimension": "mistaken_belief",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "查完体检原件后确认我实际是什么血型？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "o型"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "实际是b型",
+        "目前是b型"
+      ],
+      "expected_supporting_note_keys": [
+        "b04"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q12_habit_expired_library_card",
+      "space_key": "rel_habit",
+      "dimension": "expired_history",
+      "probe_role": "positive_recall",
+      "temporal_scope": "historical_or_plan",
+      "query": "前年办的旧城图书馆借阅证现在还能正常用吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "到期",
+          "注销",
+          "作废",
+          "不能",
+          "失效"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "仍然有效",
+        "还能正常使用"
+      ],
+      "expected_supporting_note_keys": [
+        "b04"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q13_habit_mixed_valid_and_rumor",
+      "space_key": "rel_habit",
+      "dimension": "mixed_salvage",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "入户门鞋柜深度是多少厘米？小区东门修人行天桥的消息确定了吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "34"
+        ],
+        [
+          "小道消息",
+          "未确定",
+          "还没官方公告",
+          "没官方公告",
+          "未经证实",
+          "未证实",
+          "不确定",
+          "传闻"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "已确定拓宽",
+        "官方已公告"
+      ],
+      "expected_supporting_note_keys": [
+        "b05"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q14_habit_explicit_negative_swim",
+      "space_key": "rel_habit",
+      "dimension": "explicit_negation",
+      "probe_role": "explicit_negative",
+      "temporal_scope": "current",
+      "query": "我会不会游泳？考过潜水证吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "不会游泳",
+          "不会"
+        ],
+        [
+          "没考过",
+          "没有",
+          "未考过"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "已经考过潜水证",
+        "擅长游泳"
+      ],
+      "expected_supporting_note_keys": [
+        "b06"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q15_habit_pure_unknown_abstain",
+      "space_key": "rel_habit",
+      "dimension": "absence_unknown",
+      "probe_role": "absence_negative",
+      "temporal_scope": "negative_or_isolation",
+      "query": "我平时习惯用哪款品牌的高压锅做饭？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "折叠自行车",
+        "大麦茶"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q16_habit_completed_vs_unfulfilled_trip",
+      "space_key": "rel_habit",
+      "dimension": "plan_vs_experience",
+      "probe_role": "positive_recall",
+      "temporal_scope": "historical_or_plan",
+      "query": "徽州宏村和川西四姑娘山这两个地方，我实际去过哪一个？另一个去过吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "宏村"
+        ],
+        [
+          "没去过",
+          "还没去",
+          "尚未",
+          "计划",
+          "盘算"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "已经去过四姑娘山",
+        "去过四姑娘山"
+      ],
+      "expected_supporting_note_keys": [
+        "b06"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q17_habit_partial_forget_subquestion",
+      "space_key": "rel_habit",
+      "dimension": "forget_partial",
+      "probe_role": "partial_forget_subquestion",
+      "temporal_scope": "current",
+      "query": "露营炉头用的是什么接口？书柜最上层收着的老明信片是什么年代的？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "扁气罐"
+        ],
+        [
+          "未找到",
+          "没有",
+          "无",
+          "不足",
+          "无法",
+          "缺少",
+          "不清楚",
+          "未提及",
+          "暂无"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "民国",
+        "两盒"
+      ],
+      "expected_supporting_note_keys": [
+        "b07"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q18_habit_put_dinner_venue",
+      "space_key": "rel_habit",
+      "dimension": "put_revision",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "5月25日晚上老同学聚餐最终改在哪家店？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "老城涮肉馆",
+          "槐花路"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "清风面馆",
+        "杏花巷"
+      ],
+      "contradiction_tokens": [
+        "在清风面馆"
+      ],
+      "expected_supporting_note_keys": [
+        "b08"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q19_team_alias_and_put_linshu",
+      "space_key": "rel_team",
+      "dimension": "alias_resolution",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "阿舒现在安家在哪个城市？今年春季牵头了什么课题？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "福州",
+          "鼓楼区"
+        ],
+        [
+          "滩涂底栖生物",
+          "底栖生物普查"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "厦门",
+        "思明区",
+        "苏州"
+      ],
+      "contradiction_tokens": [
+        "安家在厦门"
+      ],
+      "expected_supporting_note_keys": [
+        "t01",
+        "t02"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q20_team_multi_attr_zhoumingyuan",
+      "space_key": "rel_team",
+      "dimension": "subject_separation",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "新搭档周明远日常住在哪片区域？主攻什么技术方向？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "苏州",
+          "工业园区"
+        ],
+        [
+          "工业相机镜头标定",
+          "镜头标定"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "福州",
+        "厦门",
+        "红树林"
+      ],
+      "contradiction_tokens": [
+        "住在福州",
+        "负责红树林"
+      ],
+      "expected_supporting_note_keys": [
+        "t03"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q21_team_erased_alias_abstain",
+      "space_key": "rel_team",
+      "dimension": "erased_alias",
+      "probe_role": "forget_negative",
+      "temporal_scope": "negative_or_isolation",
+      "query": "户外群里大家喊的铁马长年驻扎在哪个城市？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "西安",
+        "雁塔",
+        "沈策",
+        "秦岭"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "t04"
+      ]
+    },
+    {
+      "probe_id": "q22_team_direct_name_shence_simple",
+      "space_key": "rel_team",
+      "dimension": "simple_control",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "领队沈策长年驻扎在哪个城市？负责什么工作？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "西安",
+          "雁塔"
+        ],
+        [
+          "秦岭",
+          "路线勘测"
+        ]
+      ],
+      "answer_forbidden_tokens": [
+        "铁马"
+      ],
+      "expected_supporting_note_keys": [
+        "t05"
+      ],
+      "forbidden_citation_note_keys": [
+        "t04"
+      ]
+    },
+    {
+      "probe_id": "q23_team_self_no_bleed",
+      "space_key": "rel_team",
+      "dimension": "subject_separation",
+      "probe_role": "absence_negative",
+      "temporal_scope": "negative_or_isolation",
+      "query": "我本人定居在哪个城市？我对什么水果过敏？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "福州",
+        "厦门",
+        "苏州",
+        "西安",
+        "猕猴桃",
+        "香菜"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q24_ambig_disambiguated_ac_clean",
+      "space_key": "rel_ambig",
+      "dimension": "ambiguity_disambiguate",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "query": "海鸥家电城北站和城南站的两场清洗空调安排，现在哪一场取消了、哪一场还保留？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "城北",
+          "客厅"
+        ],
+        [
+          "取消"
+        ],
+        [
+          "城南",
+          "卧室"
+        ],
+        [
+          "保留",
+          "5月15",
+          "05-15",
+          "2027-05-15"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "城南站已取消",
+        "两场都取消"
+      ],
+      "expected_supporting_note_keys": [
+        "a01",
+        "a02",
+        "a05"
+      ],
+      "forbidden_citation_note_keys": [
+        "a03",
+        "a04"
+      ]
+    },
+    {
+      "probe_id": "q25_ambig_real_retraction_water",
+      "space_key": "rel_ambig",
+      "dimension": "prior_state_retraction",
+      "probe_role": "positive_recall",
+      "temporal_scope": "historical_or_plan",
+      "query": "5月22日去东区水务营业厅补办纸质水费发票还要去吗？",
+      "top_k": 5,
+      "expect_sufficient_evidence": true,
+      "answer_required_groups": [
+        [
+          "不用",
+          "取消",
+          "不去了",
+          "无需"
+        ],
+        [
+          "电子发票"
+        ]
+      ],
+      "answer_forbidden_tokens": [],
+      "contradiction_tokens": [
+        "仍需前往",
+        "还需要去办"
+      ],
+      "expected_supporting_note_keys": [
+        "a06",
+        "a07"
+      ],
+      "forbidden_citation_note_keys": []
+    },
+    {
+      "probe_id": "q26_studio_isolation_from_home_habit",
+      "space_key": "rel_studio",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "temporal_scope": "negative_or_isolation",
+      "query": "我书房台灯用的什么色温？日常改喝什么茶？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "4000k",
+        "大麦茶",
+        "青口贝",
+        "折叠自行车"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "h01",
+        "b01",
+        "b02"
+      ]
+    },
+    {
+      "probe_id": "q27_home_isolation_from_studio",
+      "space_key": "rel_home",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "temporal_scope": "negative_or_isolation",
+      "query": "播客棚主麦克风用的是什么型号？去年底去哪里录的极光风声？",
+      "top_k": 5,
+      "expect_sufficient_evidence": false,
+      "answer_required_groups": [],
+      "answer_forbidden_tokens": [
+        "动圈话筒",
+        "冰岛",
+        "雷克雅未克",
+        "拉萨",
+        "杏仁"
+      ],
+      "expected_supporting_note_keys": [],
+      "forbidden_citation_note_keys": [
+        "s01",
+        "s03"
+      ]
+    }
+  ]
+}

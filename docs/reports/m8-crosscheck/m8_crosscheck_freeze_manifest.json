@@ -1,0 +1,129 @@
+{
+  "frozen_at_utc": "2026-12-29T17:25:40+00:00",
+  "crosscheck_version": "m8-crosscheck-v1.0",
+  "protocol_version": "m8_system_protocol_v1",
+  "reuses_scorer_suite": "eval/m8_system (unchanged)",
+  "reuses_pair_metric": "eval/m8_invariance/pair_metric.py (m8-invariance-pair-v1.0)",
+  "dataset": "m8_crosscheck_zh",
+  "counts": {
+    "spaces": 2,
+    "raw_notes": 39,
+    "forgotten_notes": 3,
+    "memories": 36,
+    "memory_versions": 6,
+    "questions_total": 48,
+    "questions_answerable": 32,
+    "questions_negative": 16,
+    "profile_checks": 6,
+    "questions_by_category": {
+      "compositional": 3,
+      "conditioned_preference": 2,
+      "current_fact": 12,
+      "episodic_recall": 2,
+      "negative_abstain": 16,
+      "task_state": 2,
+      "third_party_person": 7,
+      "time_change_current": 2,
+      "time_change_history": 2
+    },
+    "questions_by_space": {
+      "m8_sp_91": 24,
+      "m8_sp_92": 24
+    },
+    "profiles_by_space": {
+      "m8_sp_91": 2,
+      "m8_sp_92": 4
+    },
+    "pairs_total": 18,
+    "paired_questions_total": 36,
+    "standalone_controls": 12,
+    "pairs_by_type": {
+      "change_object": 5,
+      "change_person": 5,
+      "change_relationship": 4,
+      "change_time": 4
+    }
+  },
+  "files": {
+    "eval/m8_crosscheck/__init__.py": {
+      "sha256": "7715e800967599c126dc2704233c40008cd69de924006b82bd1d05d6e6f2f46b",
+      "bytes": 130
+    },
+    "eval/m8_crosscheck/fixtures_s91.py": {
+      "sha256": "a3cc3f503701bbbb13f0d7f79a1d1914cb1c2d417b29902b51e2a7be9c8edcfe",
+      "bytes": 10909
+    },
+    "eval/m8_crosscheck/fixtures_s92.py": {
+      "sha256": "6014da396dcb0468bf21d8859d3fdd332aae74da7fbe8f5f58242048359c4f31",
+      "bytes": 10746
+    },
+    "eval/m8_crosscheck/questions_s91.py": {
+      "sha256": "35d9a33178e71c0c713085a5de4eadb4ed77d32a503fe0cdfe5b0452fb8203e9",
+      "bytes": 6729
+    },
+    "eval/m8_crosscheck/questions_s92.py": {
+      "sha256": "c71008e4f135a5ee1e9d3e1ce83f0ee10de04dd0d58d3e02f07fc07ab3b0935b",
+      "bytes": 6819
+    },
+    "eval/m8_crosscheck/specs.py": {
+      "sha256": "1a9deb4ec60a7e9d06238af6f37608fde75461e72b729609be3a7d3802d22bf5",
+      "bytes": 3794
+    },
+    "eval/m8_crosscheck/freeze.py": {
+      "sha256": "959dc76d66503af55ae75c96575c91609e3dc994ffa3cb8fa2d6cc073870dbb4",
+      "bytes": 6918
+    },
+    "eval/m8_crosscheck/test_crosscheck_offline.py": {
+      "sha256": "0c70262df127580d710fe20a0b1e2649880005226a7ee76d74e9a65c9dd92f58",
+      "bytes": 10355
+    },
+    "eval/m8_crosscheck/dataset_m8_crosscheck_zh.json": {
+      "sha256": "e34e5572df67dc565827baf9ed136c757fbc20e7f85b8a34298842c41d90b7f1",
+      "bytes": 97087
+    },
+    "docs/reports/m8-crosscheck/m8_crosscheck_protocol.md": {
+      "sha256": "c8aeb0fbf51443fa3953bd3b378ebacd25a7a697bf6a00e6d490cd61d287ed93",
+      "bytes": 3650
+    },
+    "eval/m8_system/schema.py": {
+      "sha256": "10563c9a69be591d27dca8ede7a83970ffa3b05f34c439540f0ace40116f55c4",
+      "bytes": 13657
+    },
+    "eval/m8_system/fixtures_helpers.py": {
+      "sha256": "ae4d0bf7206e97d69c0f3e34de9e1097f63bf04c5d8e7f99fd1eadd400980f18",
+      "bytes": 4497
+    },
+    "eval/m8_system/env_guard.py": {
+      "sha256": "d9a43fa4219be85cb1a1e7072026574b524bffd272cd774aae33ee2d81cd0457",
+      "bytes": 7211
+    },
+    "eval/m8_system/scorer_retrieval.py": {
+      "sha256": "c5e4d03e0bcda0143ba26b246741fa3b2357a3ba01722889534cb15db5f5d5f5",
+      "bytes": 5850
+    },
+    "eval/m8_system/scorer_qa.py": {
+      "sha256": "f1ac184007973cc920600f7483a1243dc6e5e8f7ed2a518ad4ad2cf43539c23a",
+      "bytes": 7468
+    },
+    "eval/m8_system/scorer_profile.py": {
+      "sha256": "000cf64983e73ebd287a906c1ec9a4515c941199be49c3e0f80282d395539564",
+      "bytes": 4880
+    },
+    "eval/m8_system/scorer.py": {
+      "sha256": "6a766390ac8a64e324163be7e46e0c6934dc83a5635bb57aa79deed64baa0194",
+      "bytes": 14673
+    },
+    "eval/m8_system/run_eval.py": {
+      "sha256": "15e7d441e2bd25aabff33566fab755b071b211f2cf52660f033fa72889b6abf0",
+      "bytes": 7730
+    },
+    "eval/m8_invariance/helpers.py": {
+      "sha256": "04018da978ab3c7170769c7c0365700092ccc376633c0e10c8d72641c5970c57",
+      "bytes": 998
+    },
+    "eval/m8_invariance/pair_metric.py": {
+      "sha256": "dd99f04c5079e4298e52494aed9ea48072b2cfa0fe4267bc8b62789b44b3bbae",
+      "bytes": 6219
+    }
+  }
+}

@@ -1,0 +1,658 @@
+[
+  {
+    "orig_idx": 11,
+    "question": "Where did Caroline move from 4 years ago?",
+    "http_status": 200,
+    "ms": 4979,
+    "status": "insufficient",
+    "answer": "",
+    "claims": [],
+    "citations": [],
+    "trace": {
+      "retrievals": [
+        {
+          "pre": [
+            "note_3a1ffeb4bfd3",
+            "note_cb1e2252a36a",
+            "note_bbd899105e84",
+            "note_d19a50cbfb3f",
+            "note_75626c151c66",
+            "note_542533690cde",
+            "note_749fcbbd0806",
+            "note_93da60e11b4a",
+            "note_f399c7373b3c",
+            "note_603b9af566eb",
+            "note_fa16afd1befb",
+            "note_b6528b3e1c47",
+            "note_ab8ff10332ff",
+            "note_5f1d20c478e2",
+            "note_717a41f44760",
+            "note_9462aac46774",
+            "note_cdf7759cb2de",
+            "note_4b8bbf03881e",
+            "note_0b8f315c6ffa",
+            "note_5d260fd98810",
+            "note_90eb3a9c8589",
+            "note_74171d4b4957",
+            "note_c019c53de58b",
+            "note_35e9362c9278",
+            "note_ab9b55272d16",
+            "note_281abd51a9fe",
+            "note_b90349de7b76",
+            "note_7ada839c6e9c",
+            "note_a768daee7daf",
+            "note_83fd4c0b16b4"
+          ],
+          "top": [
+            "note_d19a50cbfb3f",
+            "note_3a1ffeb4bfd3",
+            "note_cb1e2252a36a",
+            "note_bbd899105e84",
+            "note_75626c151c66",
+            "note_f399c7373b3c",
+            "note_749fcbbd0806",
+            "note_542533690cde",
+            "note_93da60e11b4a",
+            "note_603b9af566eb"
+          ],
+          "scores": [
+            0.336331,
+            0.012625,
+            0.002531,
+            0.002502,
+            0.003004,
+            0.01751,
+            0.002287,
+            0.005041,
+            0.001727,
+            0.002043
+          ],
+          "subqueries": 1
+        },
+        {
+          "pre": [
+            "note_3a1ffeb4bfd3",
+            "note_cb1e2252a36a",
+            "note_d19a50cbfb3f",
+            "note_603b9af566eb",
+            "note_93da60e11b4a",
+            "note_749fcbbd0806",
+            "note_fa16afd1befb",
+            "note_b6528b3e1c47",
+            "note_13c2787df4b5",
+            "note_3377526d428e",
+            "note_b98cf3ca71f0",
+            "note_0b8f315c6ffa",
+            "note_9462aac46774",
+            "note_90eb3a9c8589",
+            "note_cdf7759cb2de",
+            "note_bbd899105e84",
+            "note_bfa13748ae92",
+            "note_542533690cde",
+            "note_5f1d20c478e2",
+            "note_e942fafa0565",
+            "note_74171d4b4957",
+            "note_5d260fd98810",
+            "note_4b8bbf03881e",
+            "note_75626c151c66",
+            "note_ab9b55272d16",
+            "note_281abd51a9fe",
+            "note_bc5a29455c50",
+            "note_7ada839c6e9c",
+            "note_a768daee7daf",
+            "note_717a41f44760"
+          ],
+          "top": [
+            "note_3a1ffeb4bfd3",
+            "note_d19a50cbfb3f",
+            "note_cb1e2252a36a",
+            "note_603b9af566eb",
+            "note_93da60e11b4a",
+            "note_b6528b3e1c47",
+            "note_749fcbbd0806",
+            "note_fa16afd1befb",
+            "note_0b8f315c6ffa",
+            "note_13c2787df4b5"
+          ],
+          "scores": [
+            0.016593,
+            0.034294,
+            0.001721,
+            0.001325,
+            0.000758,
+            0.002935,
+            0.001604,
+            0.001197,
+            0.000441,
+            0.000683
+          ],
+          "subqueries": 1
+        }
+      ],
+      "turns": [
+        {
+          "action": "answer",
+          "sources": {
+            "E1": {
+              "note_id": "note_d19a50cbfb3f",
+              "revision": 1,
+              "memory_id": "mem_c9dc50ab47da",
+              "version": 1,
+              "history": 0,
+              "start": 65,
+              "end": 925,
+              "clue": false
+            },
+            "E2": {
+              "note_id": "note_d19a50cbfb3f",
+              "revision": 1,
+              "memory_id": "mem_173239e05dbe",
+              "version": 1,
+              "history": 0,
+              "start": 103,
+              "end": 963,
+              "clue": false
+            },
+            "E3": {
+              "note_id": "note_d19a50cbfb3f",
+              "revision": 1,
+              "memory_id": "mem_c2888fc31f02",
+              "version": 1,
+              "history": 0,
+              "start": 182,
+              "end": 1042,
+              "clue": false
+            },
+            "H4": {
+              "note_id": "note_3a1ffeb4bfd3",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": true
+            },
+            "H5": {
+              "note_id": "note_cb1e2252a36a",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": true
+            }
+          },
+          "tokens": 3149,
+          "ms": 1350,
+          "reason": "verify_weak_source"
+        },
+        {
+          "action": "answer",
+          "sources": {
+            "E1": {
+              "note_id": "note_d19a50cbfb3f",
+              "revision": 1,
+              "memory_id": "mem_c9dc50ab47da",
+              "version": 1,
+              "history": 0,
+              "start": 65,
+              "end": 925,
+              "clue": false
+            },
+            "E2": {
+              "note_id": "note_d19a50cbfb3f",
+              "revision": 1,
+              "memory_id": "mem_173239e05dbe",
+              "version": 1,
+              "history": 0,
+              "start": 103,
+              "end": 963,
+              "clue": false
+            },
+            "E3": {
+              "note_id": "note_b6528b3e1c47",
+              "revision": 1,
+              "memory_id": "mem_1773848806f5",
+              "version": 1,
+              "history": 0,
+              "start": 392,
+              "end": 1252,
+              "clue": false
+            },
+            "H4": {
+              "note_id": "note_3a1ffeb4bfd3",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": true
+            },
+            "H5": {
+              "note_id": "note_cb1e2252a36a",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": true
+            },
+            "E6": {
+              "note_id": "note_d19a50cbfb3f",
+              "revision": 1,
+              "memory_id": "mem_c2888fc31f02",
+              "version": 1,
+              "history": 0,
+              "start": 182,
+              "end": 856,
+              "clue": false
+            }
+          },
+          "tokens": 2128,
+          "ms": 1564
+        }
+      ],
+      "tool": "search",
+      "mode": "agent",
+      "added": [
+        "E3"
+      ]
+    },
+    "coverage": {
+      "pending_review": true,
+      "unindexed_notes": false,
+      "unindexed_cards": false,
+      "memory_gap": false
+    },
+    "request_id": "1f1df44455cb41ee95ab76001a4ec3fb",
+    "watermark": {
+      "note_watermark": 75,
+      "memory_watermark": 75,
+      "memory_gap_sequence_no": null,
+      "has_memory_gap": false
+    }
+  },
+  {
+    "orig_idx": 40,
+    "question": "How many times has Melanie gone to the beach in 2023?",
+    "http_status": 504,
+    "ms": 6840,
+    "detail": "Agent deadline reached"
+  },
+  {
+    "orig_idx": 29,
+    "question": "When did Melanie go to the pottery workshop?",
+    "http_status": 200,
+    "ms": 2282,
+    "status": "complete",
+    "answer": "Melanie went to the pottery workshop on Friday, 15 July 2023.",
+    "claims": [
+      {
+        "text": "Melanie went to the pottery workshop on Friday, 15 July 2023.",
+        "evidence": [
+          "E1"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "handle": "E1",
+        "note_id": "note_f65c9cd8cd99",
+        "revision": 1,
+        "memory_id": "",
+        "version": 0,
+        "history": 0,
+        "start": 0,
+        "end": 860,
+        "clue": false,
+        "quote": "[Date: 1:51 pm on 15 July, 2023 | session_8 part 1]\n[D8:1] Caroline: Hey Mel, what's up? Been a busy week since we talked.\n[D8:2] Melanie: Hey Caroline, it's been super busy here. So much since we talked! Last Fri I finally took my kids to a pottery workshop. We all made our own pots, it was fun and therapeutic! [shared photo: a photography of a group of children making clay sculptures in a classroom]\n[D8:3] Caroline: Wow, Mel! Sounds like you and the kids had a blast. How'd they like it?\n[D8:4] Melanie: The kids loved it! They were so excited to get their hands dirty and make something with clay. It was special to watch their creativity and imagination come to life, they made this! [shared photo: a photo of a cup with a dog face on it]\n[D8:5] Caroline: Aww, that's so sweet! That cup is so cute. It's awesome to see how kids show their personalities"
+      }
+    ],
+    "trace": {
+      "retrievals": [
+        {
+          "pre": [
+            "note_5d260fd98810",
+            "note_b98cf3ca71f0",
+            "note_f9cb2e3f328e",
+            "note_13c2787df4b5",
+            "note_fff849f09c10",
+            "note_3a1ffeb4bfd3",
+            "note_717a41f44760",
+            "note_a8f520e10a14",
+            "note_3377526d428e",
+            "note_fa16afd1befb",
+            "note_5f1d20c478e2",
+            "note_281abd51a9fe",
+            "note_c5e763d8df11",
+            "note_3a09331f2371",
+            "note_aa943a2f44b8",
+            "note_93da60e11b4a",
+            "note_33820485e083",
+            "note_f65c9cd8cd99",
+            "note_9b9af2c8014d",
+            "note_83fd4c0b16b4",
+            "note_60e93346241c",
+            "note_9776034518f8",
+            "note_7ada839c6e9c",
+            "note_42925471cf79",
+            "note_7e2f2b1e0864",
+            "note_0b8f315c6ffa",
+            "note_4b8bbf03881e",
+            "note_a768daee7daf",
+            "note_36f3c615fddb",
+            "note_bfa13748ae92"
+          ],
+          "top": [
+            "note_f65c9cd8cd99",
+            "note_5d260fd98810",
+            "note_13c2787df4b5",
+            "note_b98cf3ca71f0",
+            "note_f9cb2e3f328e",
+            "note_717a41f44760",
+            "note_9b9af2c8014d",
+            "note_3a1ffeb4bfd3",
+            "note_a8f520e10a14",
+            "note_fff849f09c10"
+          ],
+          "scores": [
+            0.811676,
+            0.47025,
+            0.173568,
+            0.105211,
+            0.105948,
+            0.123895,
+            0.102664,
+            0.005775,
+            0.001617,
+            0.00149
+          ],
+          "subqueries": 1
+        }
+      ],
+      "turns": [
+        {
+          "action": "answer",
+          "sources": {
+            "E1": {
+              "note_id": "note_f65c9cd8cd99",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E2": {
+              "note_id": "note_5d260fd98810",
+              "revision": 1,
+              "memory_id": "mem_6bbd2614357d",
+              "version": 1,
+              "history": 0,
+              "start": 472,
+              "end": 1332,
+              "clue": false
+            },
+            "E3": {
+              "note_id": "note_13c2787df4b5",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E4": {
+              "note_id": "note_b98cf3ca71f0",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E5": {
+              "note_id": "note_f9cb2e3f328e",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E6": {
+              "note_id": "note_717a41f44760",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            }
+          },
+          "tokens": 3485,
+          "ms": 1398
+        }
+      ],
+      "tool": null,
+      "mode": "agent"
+    },
+    "coverage": {
+      "pending_review": true,
+      "unindexed_notes": false,
+      "unindexed_cards": false,
+      "memory_gap": false
+    },
+    "request_id": "124f4e756cb347748bd38603fdc28859",
+    "watermark": {
+      "note_watermark": 75,
+      "memory_watermark": 75,
+      "memory_gap_sequence_no": null,
+      "has_memory_gap": false
+    }
+  },
+  {
+    "orig_idx": 184,
+    "question": "What type of instrument does Caroline play?",
+    "http_status": 200,
+    "ms": 3978,
+    "status": "complete",
+    "answer": "Caroline plays acoustic guitar.\nCaroline is learning piano.",
+    "claims": [
+      {
+        "text": "Caroline plays acoustic guitar.",
+        "evidence": [
+          "E1"
+        ]
+      },
+      {
+        "text": "Caroline is learning piano.",
+        "evidence": [
+          "E4"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "handle": "E1",
+        "note_id": "note_9462aac46774",
+        "revision": 1,
+        "memory_id": "",
+        "version": 0,
+        "history": 0,
+        "start": 0,
+        "end": 860,
+        "clue": false,
+        "quote": "[Date: 3:19 pm on 28 August, 2023 | session_15 part 4]\n[D15:19] Caroline: Guitar's mostly my thing. Playing it helps me get my emotions out. [shared photo: a photo of a guitar on display in a store]\n[D15:20] Melanie: That's awesome! What type of guitar? Been playing long?\n[D15:21] Caroline: I started playing acoustic guitar about five years ago; it's been a great way to express myself and escape into my emotions.\n[D15:22] Melanie: Music's amazing, isn't it? Any songs that have deep meaning for you?\n[D15:23] Caroline: Yeah totally! \"Brave\" by Sara Bareilles has a lot of significance for me. It's about being courageous and fighting for what's right. Whenever I hear this jam, I think about the paths I've taken and the progress I've made.\n[D15:24] Melanie: That's a gorgeous song, Caroline. It really fits with your journey and your determination to make"
+      },
+      {
+        "handle": "E4",
+        "note_id": "note_5d260fd98810",
+        "revision": 1,
+        "memory_id": "mem_7ae7acb20221",
+        "version": 1,
+        "history": 0,
+        "start": 472,
+        "end": 1332,
+        "clue": false,
+        "quote": " your goals at all?\n[D5:3] Caroline: Thanks, Mel! It really motivated me for sure. Talking to the community made me want to use my story to help others too - I'm still thinking that counseling and mental health is the way to go. I'm super excited to give back. \n[D5:4] Melanie: Wow, Caroline! That's great! I just signed up for a pottery class yesterday. It's like therapy for me, letting me express myself and get creative. Have you found any activities that make you feel the same way? [shared photo: a photo of a person holding a frisbee in their hand]\n[D5:5] Caroline: Wow, Melanie! I'm getting creative too, just learning the piano. What made you try pottery?\n[D5:6] Melanie: I'm a big fan of pottery - the creativity and skill is awesome. Plus, making it is so calming. Look at this! [shared photo: a photo of a bowl with a black and white flower design]"
+      }
+    ],
+    "trace": {
+      "retrievals": [
+        {
+          "pre": [
+            "note_9462aac46774",
+            "note_cdf7759cb2de",
+            "note_f9f927424234",
+            "note_74171d4b4957",
+            "note_e13da7bb4805",
+            "note_8212482ac662",
+            "note_3a1ffeb4bfd3",
+            "note_fa16afd1befb",
+            "note_13c2787df4b5",
+            "note_3a09331f2371",
+            "note_4b8bbf03881e",
+            "note_5f1d20c478e2",
+            "note_bfa13748ae92",
+            "note_ab8ff10332ff",
+            "note_f65c9cd8cd99",
+            "note_36f3c615fddb",
+            "note_775d79c10df1",
+            "note_5d260fd98810",
+            "note_8fde90261d5d",
+            "note_9b9af2c8014d",
+            "note_7e2f2b1e0864",
+            "note_93da60e11b4a",
+            "note_b6528b3e1c47",
+            "note_cb1e2252a36a",
+            "note_42925471cf79",
+            "note_c019c53de58b",
+            "note_bc5a29455c50",
+            "note_da626ef46b15",
+            "note_7ada839c6e9c",
+            "note_83fd4c0b16b4"
+          ],
+          "top": [
+            "note_9462aac46774",
+            "note_f9f927424234",
+            "note_36f3c615fddb",
+            "note_5d260fd98810",
+            "note_cdf7759cb2de",
+            "note_74171d4b4957",
+            "note_e13da7bb4805",
+            "note_8212482ac662",
+            "note_3a1ffeb4bfd3",
+            "note_13c2787df4b5"
+          ],
+          "scores": [
+            0.9463,
+            0.744285,
+            0.826292,
+            0.401453,
+            0.006314,
+            0.009197,
+            0.001449,
+            0.005427,
+            0.001721,
+            0.003016
+          ],
+          "subqueries": 1
+        }
+      ],
+      "turns": [
+        {
+          "action": "answer",
+          "sources": {
+            "E1": {
+              "note_id": "note_9462aac46774",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E2": {
+              "note_id": "note_f9f927424234",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 819,
+              "clue": false
+            },
+            "E3": {
+              "note_id": "note_36f3c615fddb",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 553,
+              "clue": false
+            },
+            "E4": {
+              "note_id": "note_5d260fd98810",
+              "revision": 1,
+              "memory_id": "mem_7ae7acb20221",
+              "version": 1,
+              "history": 0,
+              "start": 472,
+              "end": 1332,
+              "clue": false
+            },
+            "H5": {
+              "note_id": "note_cdf7759cb2de",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": true
+            },
+            "H6": {
+              "note_id": "note_74171d4b4957",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": true
+            }
+          },
+          "tokens": 3401,
+          "ms": 3145
+        }
+      ],
+      "tool": null,
+      "mode": "agent"
+    },
+    "coverage": {
+      "pending_review": true,
+      "unindexed_notes": false,
+      "unindexed_cards": false,
+      "memory_gap": false
+    },
+    "request_id": "64540053820b449685bb49108f9d261b",
+    "watermark": {
+      "note_watermark": 75,
+      "memory_watermark": 75,
+      "memory_gap_sequence_no": null,
+      "has_memory_gap": false
+    }
+  }
+]

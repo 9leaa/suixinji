@@ -1,0 +1,991 @@
+{
+  "as_run": {
+    "ack_s": 1.26,
+    "cases": [
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 40.852,
+        "owner": 0,
+        "space_id": "dualcheck_51bc695e7885",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 49.294,
+        "owner": 1,
+        "space_id": "dualcheck_a12ee1d18cc0",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 40.942,
+        "owner": 0,
+        "space_id": "dualcheck_3246e06b9a58",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 40.975,
+        "owner": 1,
+        "space_id": "dualcheck_4ddbbc0dddb9",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": false
+        },
+        "elapsed_s": 36.643,
+        "owner": 0,
+        "space_id": "dualcheck_7511744d479a",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 45.668,
+        "owner": 1,
+        "space_id": "dualcheck_eb6fc9b4da35",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 45.143,
+        "owner": 0,
+        "space_id": "dualcheck_df3ddf4949fe",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 59.149,
+        "owner": 1,
+        "space_id": "dualcheck_4969892dc7e1",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 53.822,
+        "owner": 0,
+        "space_id": "dualcheck_57be66d48aaf",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 49.969,
+        "owner": 1,
+        "space_id": "dualcheck_7dd890947e42",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 54.528,
+        "owner": 0,
+        "space_id": "dualcheck_643f6b69f663",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 59.234,
+        "owner": 1,
+        "space_id": "dualcheck_11985a7a7a8e",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 49.544,
+        "owner": 0,
+        "space_id": "dualcheck_737451d05965",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 54.96,
+        "owner": 1,
+        "space_id": "dualcheck_898a84b7c256",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 49.544,
+        "owner": 0,
+        "space_id": "dualcheck_02085632bd9b",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      },
+      {
+        "checks": {
+          "current": true,
+          "deadline": true,
+          "one_task": true,
+          "past": true,
+          "preference": true,
+          "preference_qa": true,
+          "profile": true,
+          "sequences": true,
+          "status": true,
+          "task_qa": true
+        },
+        "elapsed_s": 54.123,
+        "owner": 1,
+        "space_id": "dualcheck_70e46862ea13",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ]
+      }
+    ],
+    "checks_passed": 159,
+    "checks_total": 160,
+    "new_ack": {
+      "p50_ms": 119.03,
+      "p95_ms": 630.44,
+      "p99_ms": 664.46
+    },
+    "replays": 16,
+    "spaces": 16,
+    "terminal_s": 59.234,
+    "total_s": 60.343,
+    "writes": 48
+  },
+  "as_run_revision": "candidate12",
+  "evaluator": "eval.probe_dual_topology",
+  "final_fresh": {
+    "as_run": {
+      "ack_s": 0.787,
+      "cases": [
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 40.874,
+          "owner": 0,
+          "space_id": "dualcheck_3e1e6e1d17e5",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 59.569,
+          "owner": 1,
+          "space_id": "dualcheck_3d982586ede0",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 41.632,
+          "owner": 0,
+          "space_id": "dualcheck_269921c8e911",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 54.706,
+          "owner": 1,
+          "space_id": "dualcheck_5adc23140875",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 54.445,
+          "owner": 0,
+          "space_id": "dualcheck_6181d336fef9",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 45.361,
+          "owner": 1,
+          "space_id": "dualcheck_e5ed64316308",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 45.9,
+          "owner": 0,
+          "space_id": "dualcheck_7f4818abe5f7",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 45.489,
+          "owner": 1,
+          "space_id": "dualcheck_5030efbed7a3",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 50.102,
+          "owner": 0,
+          "space_id": "dualcheck_7c47d0ca3ef2",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 55.125,
+          "owner": 1,
+          "space_id": "dualcheck_476b03ed224e",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 49.475,
+          "owner": 0,
+          "space_id": "dualcheck_3508cca5099e",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 60.131,
+          "owner": 1,
+          "space_id": "dualcheck_1ec2be298122",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 45.858,
+          "owner": 0,
+          "space_id": "dualcheck_cfc228fdc98c",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 50.492,
+          "owner": 1,
+          "space_id": "dualcheck_74aa4d5a46d8",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 54.446,
+          "owner": 0,
+          "space_id": "dualcheck_535fedd183c7",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "checks": {
+            "current": true,
+            "deadline": true,
+            "one_task": true,
+            "past": true,
+            "preference": true,
+            "preference_qa": true,
+            "profile": true,
+            "sequences": true,
+            "status": true,
+            "task_qa": true
+          },
+          "elapsed_s": 50.345,
+          "owner": 1,
+          "space_id": "dualcheck_9c20d5252b85",
+          "statuses": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        }
+      ],
+      "checks_passed": 160,
+      "checks_total": 160,
+      "new_ack": {
+        "p50_ms": 88.79,
+        "p95_ms": 316.25,
+        "p99_ms": 317.14
+      },
+      "replays": 16,
+      "spaces": 16,
+      "terminal_s": 60.131,
+      "total_s": 61.506,
+      "writes": 48
+    },
+    "as_run_revision": "candidate17",
+    "method": "New isolated spaces, same synthetic messages and checks, fresh Qwen Plus dual extraction (4 concurrency per extractor), BGE-M3 + CE. Brief separate diagnostic reads shared the Mac model. Wall-clock timings are not a controlled throughput comparison.",
+    "sha256": "83c2f4383ca77d74c9b7f7dbb32a97fc7ad73c2e5f7eba3df39ca039cfd48f82",
+    "shards": {
+      "406": {
+        "active": 37,
+        "completed": 24,
+        "mvec": 37,
+        "nvec": 24,
+        "received": 24,
+        "task_v3": 8,
+        "test": "dual17"
+      },
+      "mac": {
+        "active": 37,
+        "completed": 24,
+        "mvec": 37,
+        "nvec": 24,
+        "received": 24,
+        "task_v3": 8,
+        "test": "dual17"
+      }
+    },
+    "test_id": "dual17"
+  },
+  "method": "16 concurrent, independent spaces. 3 ordered messages and 1 idempotent replay per space. Measured in seconds from start of the client test, including HTTP, waiting and status polling. No sustained LLM throughput inferred.",
+  "read_recheck": {
+    "checks": [
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      },
+      {
+        "current": true,
+        "deadline": true,
+        "one_task": true,
+        "past": true,
+        "preference": true,
+        "preference_qa": true,
+        "profile": true,
+        "sequences": true,
+        "status": true,
+        "task_qa": true
+      }
+    ],
+    "checks_passed": 160,
+    "checks_total": 160,
+    "spaces": 16
+  },
+  "read_recheck_method": "Same 48 notes, GET-only after fixing task-list/status precedence. Per request checked owner slot, space, original content and revision. No new write or LLM extraction.",
+  "shards": {
+    "406": {
+      "active": 37,
+      "completed": 24,
+      "mvec": 37,
+      "nvec": 24,
+      "received": 24,
+      "task_v3": 8,
+      "test": "dual13"
+    },
+    "mac": {
+      "active": 35,
+      "completed": 24,
+      "mvec": 35,
+      "nvec": 24,
+      "received": 24,
+      "task_v3": 8,
+      "test": "dual13"
+    }
+  },
+  "synthetic_only": true,
+  "test_id": "dual13"
+}

@@ -13,6 +13,17 @@ const state = {
 };
 
 const $ = (id) => document.getElementById(id);
+const reviewReasons = new Map(Object.entries({
+  unverified_subject: "人物未核实",
+  unverified_evidence: "提取的内容与原话不符",
+  unverified_condition: "偏好的适用条件不清楚",
+  unverified_change: "无法核实操作或改期时间",
+  unmatched_retraction: "找不到对应的旧事实",
+  conflicting_operations: "同一条记忆有多项冲突操作",
+  user_locked: "目标记忆已锁定",
+  duplicate_identity: "已有同名任务，请补充区别",
+  unresolved_evidence: "缺少明确的对象或依据",
+}));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function toast(msg) {
@@ -25,7 +36,7 @@ function toast(msg) {
 
 async function api(path, opts = {}) {
   const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
-  const data = await res.json().catch(() => ({}));
+  const data = await res.json();
   if (!res.ok) throw new Error(data.detail || `请求失败 (${res.status})`);
   return data;
 }
@@ -42,15 +53,18 @@ function switchTab(tab) {
 }
 
 async function initApp() {
-  const spData = await api("/api/spaces");
+  const [spData, health] = await Promise.all([api("/api/spaces"), api("/health")]);
   state.spaces = spData.spaces || [];
+  if (health.distributed && !state.spaces.some(s => s.space_id === "distributed_demo")) {
+    state.spaces.unshift({space_id:"distributed_demo", label:"分布式写入", notes_count:0, memories_count:0});
+  }
   const sel = $("spaceSelect");
   sel.innerHTML = state.spaces.map((s) => {
     const cleanLbl = s.label.includes("原话") ? s.label : `${s.label} (${s.notes_count}原话/${s.memories_count}卡)`;
     return `<option value="${esc(s.space_id)}">${esc(cleanLbl)}</option>`;
   }).join("");
   // Default to the richest multi-domain test space if present
-  const preferred = state.spaces.find((s) => s.space_id === "test_mega_all_domains") || state.spaces[0];
+  const preferred = state.spaces.find((s) => s.space_id === (health.distributed ? "distributed_demo" : "test_mega_all_domains")) || state.spaces[0];
   if (preferred) {
     state.spaceId = preferred.space_id;
     sel.value = state.spaceId;
@@ -58,18 +72,29 @@ async function initApp() {
   await refreshAll();
 }
 
+let questionEpoch = 0, profileEpoch = 0;
+function clearReadResults() {
+  questionEpoch++;
+  profileEpoch++;
+  state.lastAskResult = null;
+  $("askAnswerBox").innerHTML = "";
+  $("profileResult").innerHTML = "";
+}
+
 async function onSpaceChange() {
   state.spaceId = $("spaceSelect").value;
   state.activeTrace = null;
-  state.lastAskResult = null;
-  $("askAnswerBox").innerHTML = "";
+  clearReadResults();
+  $("profileSubject").value = "我";
   await refreshAll();
   if (!$("view-graph").classList.contains("hidden") && window.loadMemoryGraph) window.loadMemoryGraph();
   if (!$("view-tasks").classList.contains("hidden")) await refreshTasksWithAsOf();
 }
 
 async function refreshAll() {
-  const ov = await api(`/api/overview?space_id=${encodeURIComponent(state.spaceId)}`);
+  const sid = state.spaceId;
+  const ov = await api(`/api/overview?space_id=${encodeURIComponent(sid)}`);
+  if (sid !== state.spaceId) return;
   state.overview = ov;
   renderHeaderKPIs(ov);
   renderPromptChips();
@@ -91,7 +116,7 @@ function renderHeaderKPIs(ov) {
   $("kpiNotes").textContent = spMeta ? spMeta.notes_count : (ov.notes || []).length;
   $("kpiMemories").textContent = spMeta ? spMeta.memories_count : (ov.memories || []).filter((m) => m.status === "active").length;
   $("kpiWatermark").textContent = `${wm.memory_watermark || 0} / ${wm.note_watermark || 0}`;
-  $("kpiWatermarkSub").textContent = wm.has_memory_gap ? `存在失败空洞 #${wm.memory_gap_sequence_no}` : "单库 PG + pgvector 强一致";
+  $("kpiWatermarkSub").textContent = wm.has_memory_gap ? `存在失败空洞 #${wm.memory_gap_sequence_no}` : "已处理序号 / 已接收序号，向量异步更新";
   $("kpiEmbed").textContent = eng.embed_backend === "gpu_neural" ? "RTX 4090 · BGE-M3" : (eng.embed_backend || "离线哈希");
   $("kpiEmbedSub").textContent = eng.rerank_active ? `精排在线：${eng.rerank_model}` : "未连接精排服务";
   $("kpiTraces").textContent = (ov.traces || []).length;
@@ -155,6 +180,7 @@ function renderNotes(notes) {
         <div class="row">
           <span class="pill pill-blue">#${n.sequence_no}</span>
           <span class="pill">rev.${n.revision}</span>
+          ${n.review_inbox_id ? `<span class="pill pill-amber">待确认 · ${reviewReasons.get(n.review_reason) || "整条尚未写入记忆"}</span>` : ""}
           ${n.is_forgotten ? `<span class="pill pill-rose">已遗忘</span>` : ""}
         </div>
         <span style="font-size:11px;color:var(--muted)">${esc((n.event_time || n.created_at || "").slice(0, 16).replace("T", " "))}</span>
@@ -162,13 +188,29 @@ function renderNotes(notes) {
       <div style="font-size:12.5px;margin-bottom:6px">${esc(n.content || "（已彻底遗忘）")}</div>
       ${n.is_forgotten ? "" : `
         <div class="row">
-          <button class="btn btn-sm" onclick="promptEditNote('${esc(n.note_id)}', ${JSON.stringify(n.content).replace(/"/g, "&quot;")})">修订</button>
+          <button class="btn btn-sm" onclick="promptEditNote('${esc(n.note_id)}')">${n.review_inbox_id ? "补充后重试" : "修订"}</button>
           <button class="btn btn-sm" onclick="promptPartialForget('${esc(n.note_id)}')">局部遗忘</button>
           <button class="btn btn-sm btn-danger" onclick="forgetWholeNote('${esc(n.note_id)}')">彻底遗忘</button>
         </div>
       `}
     </div>
   `).join("") || `<div style="color:var(--muted);font-size:12.5px">无匹配原话</div>`;
+}
+
+async function loadProfile() {
+  const subject = $("profileSubject").value.trim();
+  if (!subject) return toast("请输入人物称呼");
+  const epoch = ++profileEpoch;
+  const res = await api("/api/profile?" + new URLSearchParams({subject, space_id: state.spaceId}));
+  if (epoch !== profileEpoch || subject !== $("profileSubject").value.trim()) return;
+  $("profileResult").innerHTML = `
+    <div class="card-desc">${esc(res.summary || "暂无可确认的事实或偏好")}</div>
+    ${res.conflicts.length ? `<span class="pill pill-amber">${res.conflicts.length} 组信息有冲突，未纳入画像</span>` : ""}
+    ${res.items.map(m => `<details class="item-box">
+      <summary>${m.memory_type === "preference" ? "偏好" : "事实"} · ${esc(m.title)} · v${m.version}</summary>
+      ${m.evidences.map(e => `<div>${esc(e.quote)} <small>${esc(e.note_id)} · v${e.note_revision}</small></div>`).join("")}
+    </details>`).join("")}
+  `;
 }
 
 async function submitAsk(preset) {
@@ -178,7 +220,9 @@ async function submitAsk(preset) {
   const enableRerank = $("askRerankToggle").checked;
   const absTh = $("askAbstainSlider").value;
   const url = `/api/ask?space_id=${encodeURIComponent(state.spaceId)}&q=${encodeURIComponent(q)}&enable_rerank=${enableRerank}&abstain_threshold=${absTh}`;
+  const epoch = ++questionEpoch;
   const data = await api(url);
+  if (epoch !== questionEpoch) return;
   state.lastAskResult = data;
   state.activeTrace = data.trace;
   state.selectedSpanIdx = Math.min(1, (data.trace.stages || []).length - 1);
@@ -189,14 +233,18 @@ async function submitAsk(preset) {
 
 function renderAskResult(res) {
   const ok = res.has_sufficient_evidence;
-  const mems = (res.context && res.context.memories) || [];
-  const notes = (res.context && res.context.notes) || [];
-  const vers = (res.context && res.context.memory_versions) || [];
+  const cites = res.answer_citations || res.citations;
+  const mems = [...(res.context.memories || []), ...(res.context.tasks || [])]
+    .filter((m, i, all) => cites.memory_ids.includes(m.memory_id) && all.findIndex(t => t.memory_id === m.memory_id) === i);
+  const notes = cites.sources || (res.context.notes || []).filter(n => cites.note_ids.includes(n.note_id))
+    .map(n => ({note_id:n.note_id, note_revision:n.revision, quote:n.content}));
+  const vers = (res.context.memory_versions || []).filter(v => cites.memory_ids.includes(v.memory_id)
+    && cites.note_ids.includes(v.source_note_id));
   $("askAnswerBox").innerHTML = `
     <div class="item-box" style="border-color:${ok ? "#a7f3d0" : "#fecdd3"};background:${ok ? "#f0fdf4" : "#fff1f2"}">
       <div class="row" style="justify-content:space-between;margin-bottom:6px">
         <div class="row">
-          <span class="pill ${ok ? "pill-green" : "pill-rose"}">${ok ? "证据充分 · 允许作答" : "证据不足 · 拒答不编造"}</span>
+          <span class="pill ${ok ? "pill-green" : "pill-rose"}">${res.answer_status === "partial" ? "部分有依据" : ok ? "有依据" : "证据不足"}</span>
           <span class="pill pill-violet">${res.query_mode === "history" ? "历史变迁模式" : "当前状态模式"}</span>
           <span class="pill">${res.trace.total_duration_ms} ms</span>
         </div>
@@ -205,9 +253,12 @@ function renderAskResult(res) {
           <button class="btn btn-sm btn-danger" onclick="openFeedbackModal()">👎 标错并入飞轮</button>
         </div>
       </div>
-      ${!ok ? `<div style="font-size:12.5px;color:var(--rose)"><strong>门控判定：</strong>${esc(res.abstain_reason || "未找到可靠依据")}</div>` : `
+      <p><strong>${esc(res.answer)}</strong></p>
+      ${!ok ? `<div style="font-size:12.5px;color:var(--rose)">${esc(res.abstain_reason || "未找到可靠依据")}</div>` : `
         <div style="font-size:12.5px;margin-bottom:5px"><strong>命中记忆卡（${mems.length}）：</strong>${mems.slice(0, 4).map((m) => `「${esc(m.title)}」${esc(m.summary)}`).join("；") || "无"}</div>
-        <div style="font-size:12px;color:#334155"><strong>溯源原话（${notes.length}）：</strong>${notes.slice(0, 3).map((n) => esc(n.content.slice(0, 80))).join(" ｜ ") || "无"}</div>
+        <div style="font-size:12px;color:#334155"><strong>引用原话（${notes.length}）</strong>
+          ${notes.map(n => `<div>${esc(n.quote)} <small>${esc(n.note_id)} · v${esc(n.note_revision)}</small></div>`).join("") || "无"}
+        </div>
         ${vers.length ? `<div style="font-size:11.5px;color:var(--violet);margin-top:4px"><strong>历史版本（${vers.length}）：</strong>${vers.map((v) => `v${v.version}:${esc(v.summary.slice(0, 45))}`).join(" → ")}</div>` : ""}
       `}
     </div>
@@ -256,14 +307,64 @@ async function saveNegativeFeedback() {
   toast("已沉淀到飞轮黄金难例库（可在 Tab 3 数据飞轮中查看）");
 }
 
+async function followWrite(data) {
+  const sid = state.spaceId;
+  clearReadResults();
+  toast("原文已保存，正在处理记忆");
+  await refreshAll();
+  for (let i = 0; i < 20 && sid === state.spaceId; i++) {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    const receipt = await api(`/api/writes/${data.inbox_id}?space_id=${encodeURIComponent(sid)}`);
+    if (sid !== state.spaceId) return;
+    if (["completed", "pending_review", "failed", "superseded"].includes(receipt.status)) {
+      clearReadResults();
+      toast(({completed:"记忆已处理", pending_review:"整条暂未写入记忆，请在原话列表补充后重试", failed:"记忆处理失败", superseded:"原文已更新"})[receipt.status]);
+      return refreshAll();
+    }
+  }
+  if (sid === state.spaceId) toast("后台仍在处理，请稍后刷新");
+}
+
+const pendingWrites = new Map();
+
+async function sendNote(path, method, payload) {
+  // Persist only a digest and a random request id. An intentional new write
+  // after a successful receipt must get its own id, even for identical text.
+  const input = JSON.stringify([path, method, payload]);
+  const prev = pendingWrites.get(input);
+  if (prev?.busy) return null;
+  const request = {id: prev?.id || crypto.getRandomValues(new Uint32Array(4)).join("-"), busy: true};
+  pendingWrites.set(input, request);
+  let key;
+  try {
+    if (crypto.subtle) {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+      key = "write:" + Array.from(new Uint8Array(digest)).join(".");
+      request.id = sessionStorage.getItem(key) || request.id;
+      sessionStorage.setItem(key, request.id);
+    }
+    const data = await api(path, {method, body: JSON.stringify({...payload, idempotency_key: request.id})});
+    pendingWrites.delete(input);
+    if (key) sessionStorage.removeItem(key);
+    return data;
+  } catch (error) {
+    if (key) pendingWrites.delete(input);
+    else request.busy = false;
+    toast(error.message + "。重试相同内容会沿用本次请求编号");
+    return null;
+  }
+}
+
 async function submitNote() {
   const content = $("noteInput").value.trim();
   if (!content) return toast("请输入要记录的内容");
-  const data = await api("/api/notes", {
-    method: "POST",
-    body: JSON.stringify({ space_id: state.spaceId, content, event_time: $("noteEventTime").value.trim() }),
+  const data = await sendNote("/api/notes", "POST", {
+    space_id: state.spaceId, content, event_time: $("noteEventTime").value.trim(),
   });
-  $("noteInput").value = "";
+  if (!data) return;
+  if ($("noteInput").value.trim() === content) $("noteInput").value = "";
+  if (data.inbox_id) return followWrite(data);
+  clearReadResults();
   state.activeTrace = data.trace;
   state.selectedSpanIdx = 0;
   if (window.renderWaterfallStudio) window.renderWaterfallStudio(data.trace);
@@ -271,10 +372,17 @@ async function submitNote() {
   await refreshAll();
 }
 
-async function promptEditNote(noteId, oldText) {
-  const next = prompt("修改原话（递增修订号并级联失效旧卡）：", oldText);
-  if (!next || next === oldText) return;
-  const data = await api(`/api/notes/${noteId}`, { method: "PUT", body: JSON.stringify({ space_id: state.spaceId, new_content: next, re_extract: true }) });
+async function promptEditNote(noteId) {
+  const note = state.overview.notes.find(n => n.note_id === noteId);
+  const review = note.review_inbox_id;
+  const next = prompt(review ? "请写清要改的对象和操作，保留其他要记录的内容。确认后会重试整条原话。" : "修改原话并重新提取记忆", note.content);
+  if (!next?.trim() || (!review && next === note.content)) return;
+  const data = await sendNote(`/api/notes/${noteId}`, "PUT", {
+    space_id: state.spaceId, new_content: next, re_extract: true, review_inbox_id: review,
+  });
+  if (!data) return;
+  if (data.inbox_id) return followWrite(data);
+  clearReadResults();
   state.activeTrace = data.trace;
   if (window.renderWaterfallStudio) window.renderWaterfallStudio(data.trace);
   toast(`修订完成，级联失效 ${data.invalidated_memory_ids.length} 张旧卡`);
@@ -283,11 +391,13 @@ async function promptEditNote(noteId, oldText) {
 
 async function promptPartialForget(noteId) {
   const span = prompt("输入要局部抹除的片段（同句其他记忆保留）：");
-  if (!span) return;
+  if (!span?.trim()) return;
   const data = await api(`/api/notes/${noteId}/forget`, { method: "POST", body: JSON.stringify({ space_id: state.spaceId, span_to_forget: span }) });
+  if (data.inbox_id) return followWrite(data);
   state.activeTrace = data.trace;
   if (window.renderWaterfallStudio) window.renderWaterfallStudio(data.trace);
-  toast("局部遗忘完成，向量已物理清理");
+  clearReadResults();
+  toast("已移除指定内容，相关向量会重新生成");
   await refreshAll();
 }
 
@@ -295,7 +405,8 @@ async function forgetWholeNote(noteId) {
   const data = await api(`/api/notes/${noteId}/forget`, { method: "POST", body: JSON.stringify({ space_id: state.spaceId, span_to_forget: "" }) });
   state.activeTrace = data.trace;
   if (window.renderWaterfallStudio) window.renderWaterfallStudio(data.trace);
-  toast("整条原话与派生记忆已彻底遗忘");
+  clearReadResults();
+  toast("原话已删除，有其他来源支持的记忆会保留");
   await refreshAll();
 }
 

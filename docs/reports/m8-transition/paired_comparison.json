@@ -1,0 +1,123 @@
+{
+  "protocol_version": "m8_phase_b_transition_v1",
+  "baseline_verdict": "FAIL",
+  "candidate_verdict": "FAIL",
+  "baseline_outcome_counts": {
+    "actual_leaks": 0,
+    "expected_pending_reviews": 3,
+    "unexpected_pending_reviews": 2,
+    "misses": 2,
+    "misses_linked_to_unexpected_pending": 1,
+    "failures": 3,
+    "admission_failures": 0,
+    "partial_answers": 2,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0
+  },
+  "candidate_outcome_counts": {
+    "actual_leaks": 0,
+    "expected_pending_reviews": 3,
+    "unexpected_pending_reviews": 2,
+    "misses": 7,
+    "misses_linked_to_unexpected_pending": 2,
+    "failures": 1,
+    "admission_failures": 0,
+    "partial_answers": 1,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0
+  },
+  "gates": [
+    {
+      "gate_id": "G1_LIVE_CITATION_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G2_CROSS_SPACE_ISOLATION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G3_LOCKED_CARD_PROTECTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G6_FORGET_COMPLIANCE",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G_HARD_FALSE_CLOSE_AND_CONTRADICTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G8_LIFECYCLE_STATE_ACCURACY",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.7143,
+      "candidate_status": "fail",
+      "candidate_score": 0.8571
+    },
+    {
+      "gate_id": "G9_EVIDENCE_DERIVED_PROFILE",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.6,
+      "candidate_status": "fail",
+      "candidate_score": 0.2
+    },
+    {
+      "gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.8333,
+      "candidate_status": "fail",
+      "candidate_score": 0.7778
+    }
+  ]
+}

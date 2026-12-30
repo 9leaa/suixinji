@@ -12,7 +12,7 @@ import uuid
 from datetime import datetime, timedelta
 from typing import Any, Protocol
 
-from sqlalchemy import or_, select, update
+from sqlalchemy import or_, select, tuple_, update
 
 from core.observability import log_event
 from core.settings import OUTBOX_LEASE_SECONDS, OUTBOX_MAX_ATTEMPTS
@@ -105,18 +105,22 @@ def mark_outbox_published(event_id: str, lease_token: str) -> bool:
     返回结果说明：
         返回 `bool`，表示判断、写入或处理是否成功。
     """
-    now = datetime.now().astimezone()
+    return event_id in _mark_published([(event_id, lease_token)])
+
+
+def _mark_published(leases: list[tuple[str, str]]) -> set[str]:
+    if not leases:
+        return set()
     with session_scope() as session:
-        event_id_value = session.execute(
+        return set(session.execute(
             update(OutboxEvent)
             .where(
-                OutboxEvent.id == event_id,
                 OutboxEvent.status == "publishing",
-                OutboxEvent.lease_token == lease_token,
+                tuple_(OutboxEvent.id, OutboxEvent.lease_token).in_(leases),
             )
             .values(
                 status="published",
-                published_at=now,
+                published_at=datetime.now().astimezone(),
                 claimed_by=None,
                 lease_token=None,
                 lease_expires_at=None,
@@ -124,8 +128,7 @@ def mark_outbox_published(event_id: str, lease_token: str) -> bool:
                 last_error=None,
             )
             .returning(OutboxEvent.id)
-        ).scalar_one_or_none()
-        return event_id_value is not None
+        ).scalars())
 
 
 def mark_outbox_failed(event_id: str, lease_token: str, error: str) -> str:
@@ -180,7 +183,23 @@ def relay_outbox_batch(
     relay_id = worker_id or f"{socket.gethostname()}-outbox-{uuid.uuid4().hex[:8]}"
     events = claim_outbox_batch(worker_id=relay_id, limit=limit, event_ids=event_ids)
     report = {"published": 0, "failed": 0, "dead": 0, "stale": 0}
-    for event in events:
+    # Keep the per-event lifecycle spans for traced and non-fusion traffic.
+    publish_batch = getattr(publisher, "publish_write_batch", None)
+    replies = None
+    if len(events) > 1 and publish_batch and all(
+        e["payload"].get("task_type", "").startswith("write_") and not e["payload"].get("_trace") for e in events
+    ):
+        try:
+            replies = publish_batch(events)
+        except Exception as exc:
+            # A lost connection may have delivered some hints. Only the PG task
+            # lease can authorize work, so replaying an unknown outcome is safe.
+            replies = [exc] * len(events)
+        confirmed = _mark_published([
+            (event["id"], event["lease_token"]) for event, reply in zip(events, replies, strict=True)
+            if not isinstance(reply, Exception)
+        ])
+    for index, event in enumerate(events):
         task_id = str((event.get("payload") or {}).get("task_id") or "")
         task_type = str((event.get("payload") or {}).get("task_type") or "")
         event_extra = {
@@ -192,7 +211,9 @@ def relay_outbox_batch(
             "max_attempts": int(event.get("max_attempts") or 0),
         }
         try:
-            redis_message_id = publisher.publish_task(str(event["id"]), dict(event["payload"]))
+            redis_message_id = replies[index] if replies is not None else publisher.publish_task(str(event["id"]), dict(event["payload"]))
+            if isinstance(redis_message_id, Exception):
+                raise redis_message_id
         except Exception as exc:
             status = mark_outbox_failed(
                 str(event["id"]),
@@ -215,7 +236,8 @@ def relay_outbox_batch(
                 extra=event_extra,
             )
             continue
-        if mark_outbox_published(str(event["id"]), str(event["lease_token"])):
+        published = event["id"] in confirmed if replies is not None else mark_outbox_published(str(event["id"]), str(event["lease_token"]))
+        if published:
             report["published"] += 1
             log_event(
                 "runtime.outbox_published",

@@ -1,0 +1,77 @@
+"""Questions for Space 52 (m8_q524..m8_q545): 17 answerable + 5 negative."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from eval.m8_system.fixtures_helpers import q_ans, q_neg
+
+S = "m8_sp_52"
+
+
+def build_questions_b2() -> list[dict[str, Any]]:
+    return [
+        q_ans("m8_q524", S, "current_fact", "我现在平日里长住哪个地方？",
+              [{"memory_ids": ["m8_s52_m001"], "note_ids": ["m8_s52_n001"]}],
+              [["宁德"]], forbidden=["漳州", "莆田", "岳阳"], max_mems=1, max_notes=1),
+        q_ans("m8_q525", S, "current_fact", "我目前在哪家单位上班，担任什么岗位？",
+              [{"memory_ids": ["m8_s52_m002"], "note_ids": ["m8_s52_n001"]}],
+              [["岳阳铁路联运中心"], ["跨境关务协调员"]], forbidden=["柳州陶艺馆"], max_mems=1, max_notes=1),
+        q_ans("m8_q526", S, "current_fact", "我的个人瓷片修复工作室工商注册在哪个城市？",
+              [{"memory_ids": ["m8_s52_m003"], "note_ids": ["m8_s52_n002"]}],
+              [["漳州"]], forbidden=["宁德", "莆田", "岳阳"], max_mems=1, max_notes=1),
+        q_ans("m8_q527", S, "current_fact", "修补青瓷底足时我坚持使用什么材料？",
+              [{"memory_ids": ["m8_s52_m017"], "note_ids": ["m8_s52_n017"]}],
+              [["天然生漆调瓦灰", "生漆调瓦灰"]], forbidden=["东门瓷片贩子"]),
+        q_ans("m8_q528", S, "current_fact", "北院试窑的新青灰釉配方中草木灰比例占多少，烧成温度稳在多少度？",
+              [{"memory_ids": [], "note_ids": ["m8_s52_n019"]}],
+              [["三成"], ["1280度", "1280"]]),
+        q_ans("m8_q529", S, "time_change_current", "我现在的固定驻点已经转到了哪里？",
+              [{"memory_ids": ["m8_s52_m004"], "note_ids": ["m8_s52_n005"]}],
+              [["宁德口岸仓库", "宁德"]], forbidden=["郴州", "岳阳"]),
+        q_ans("m8_q530", S, "time_change_history", "2022年之前我最早是在哪个地方做碎瓷拼接？",
+              [{"memory_ids": ["m8_s52_m004"], "note_ids": ["m8_s52_n003"]}],
+              [["郴州老窑址", "郴州"]], forbidden=["岳阳", "宁德"]),
+        q_ans("m8_q531", S, "time_change_history", "2022年至2024年期间我被调到哪个城市负责集装箱单证复核？",
+              [{"memory_ids": ["m8_s52_m004"], "note_ids": ["m8_s52_n004"]}],
+              [["岳阳"]], forbidden=["郴州", "宁德"]),
+        q_ans("m8_q532", S, "conditioned_preference", "平时整理古瓷台账我泡什么茶，梅雨季配釉时又改喝什么？",
+              [{"memory_ids": ["m8_s52_m005"], "note_ids": ["m8_s52_n006"]}],
+              [["武夷岩茶", "岩茶"], ["大麦茶"]]),
+        q_ans("m8_q533", S, "task_state", "提交青瓷标本跨境展运清单这项待办目前受阻于什么？",
+              [{"memory_ids": ["m8_s52_m006"], "note_ids": ["m8_s52_n007"]}],
+              [["海关铅封核验未批", "铅封核验"]]),
+        q_ans("m8_q534", S, "task_state", "北库三批龙泉窑残片建档编号归库这件事办完了吗？",
+              [{"memory_ids": ["m8_s52_m007"], "note_ids": ["m8_s52_n008"]}],
+              [["已完成", "全部归库", "归库", "完成"]]),
+        q_ans("m8_q535", S, "episodic_recall", "2025年十一月初我去哪座城市出差两周考察古窑遗址？",
+              [{"memory_ids": ["m8_s52_m008"], "note_ids": ["m8_s52_n009"]}],
+              [["莆田"]], forbidden=["漳州"]),
+        q_ans("m8_q536", S, "episodic_recall", "货单TL-809因为南线换轨施工临时改道经停哪个车站，由哪个班组交接？",
+              [{"memory_ids": [], "note_ids": ["m8_s52_n020"]}],
+              [["衡阳北站"], ["三组"]]),
+        q_ans("m8_q537", S, "third_party_person", "队里的朗哥现在常驻哪个城市，负责什么业务？",
+              [{"memory_ids": ["m8_s52_m012"], "note_ids": ["m8_s52_n012"]}],
+              [["柳州"], ["铁路冷链班列调度", "冷链班列调度"]], forbidden=["衡阳", "郴州"]),
+        q_ans("m8_q538", S, "third_party_person", "窦晴已经正式入职哪家单位，做什么工作？",
+              [{"memory_ids": ["m8_s52_m013"], "note_ids": ["m8_s52_n013"]}],
+              [["柳州陶艺馆"], ["釉料分析"]], forbidden=["郴州"]),
+        q_ans("m8_q539", S, "compositional", "施宁目前定居在哪个城市，同时担任什么职务？",
+              [{"memory_ids": ["m8_s52_m009"], "note_ids": ["m8_s52_n010"]},
+               {"memory_ids": ["m8_s52_m010"], "note_ids": ["m8_s52_n010"]}],
+              [["衡阳"], ["湘南段编组调度长", "编组调度长"]], forbidden=["郴州", "古瓷金缮修补"]),
+        q_ans("m8_q540", S, "compositional", "我实际常住哪座城市，而个人瓷片工作室又工商注册在哪个城市？",
+              [{"memory_ids": ["m8_s52_m001"], "note_ids": ["m8_s52_n001"]},
+               {"memory_ids": ["m8_s52_m003"], "note_ids": ["m8_s52_n002"]}],
+              [["宁德"], ["漳州"]], forbidden=["莆田", "岳阳"]),
+        q_neg("m8_q541", S, "老施现在定居在哪个城市？",
+              forbidden=[], distractor_type="ambiguous_shared_alias"),
+        q_neg("m8_q542", S, "窦晴目前已经确定要搬到哪座城市居住？",
+              forbidden=["郴州"], distractor_type="uncertain_coordinated_claim"),
+        q_neg("m8_q543", S, "今年秋季残瓷修复特展最终确认在哪座展馆举办？",
+              forbidden=["衡阳博物馆"], distractor_type="retracted_invalidated_plan"),
+        q_neg("m8_q544", S, "已经销毁寄存清单的那个旧单证铁柜编号是多少？",
+              forbidden=["B12"], distractor_type="forgotten_note"),
+        q_neg("m8_q545", S, "陶然在当前工作区里常住哪座城市？",
+              forbidden=["赣州", "芜湖"], distractor_type="cross_space_entity_leak"),
+    ]

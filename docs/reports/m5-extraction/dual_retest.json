@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-12-29T07:53:02+00:00",
+  "dataset": "m5_dual_llm_extraction_zh_v1",
+  "dataset_cases_full": 34,
+  "dataset_cases_llm_subset": 8,
+  "llm_subset_case_ids": [
+    "m5_01_all_four_types",
+    "m5_05_pure_dep_reschedule",
+    "m5_09_mixed_plan_example",
+    "m5_14_boundary_future_task_not_episode",
+    "m5_22_pref_cond_exception",
+    "m5_29_empty_chitchat",
+    "m5_33_short_mixed_comma",
+    "m5_34_same_evidence_fact_and_episode"
+  ],
+  "llm_status": "whitelisted_dashscope_test_env(model=qwen-plus) | probe=connected",
+  "llm_reachable": true,
+  "host_dual_contract_audit": {
+    "import_ok": true,
+    "task_pref_schema_valid": true,
+    "fact_schema_valid": true,
+    "schema_gap_checks": {
+      "preference_has_exceptions_field": false,
+      "fact_has_unresolved_reason_field": false
+    }
+  },
+  "runs": {
+    "merged_dual_llm": {
+      "status": "COMPLETED",
+      "scope": "subset_8",
+      "kind": "target_m5_merged_dual_llm",
+      "model": "qwen-plus",
+      "metrics": {
+        "total_cases": 8,
+        "bucket1_independent": {
+          "denominator_gold_items": 10,
+          "tp": 10,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "by_type": {
+            "task": {
+              "gold_count": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "preference": {
+              "gold_count": 3,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "semantic": {
+              "gold_count": 3,
+              "tp": 3,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571
+            },
+            "episodic": {
+              "gold_count": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "missed_independent_dropped": 0,
+          "false_defer_independent": 0,
+          "false_defer_rate": 0.0
+        },
+        "bucket2_deferred_and_mixed": {
+          "defer_gold_total": 3,
+          "dependent_correctly_deferred": 3,
+          "defer_pred_total": 4,
+          "defer_recall": 1.0,
+          "defer_precision": 0.75,
+          "anaphora_cases": 3,
+          "anaphora_hallucination_rate": 0.0,
+          "mixed_cases": 2,
+          "mixed_pass": 1,
+          "mixed_integrity_rate": 0.5
+        },
+        "bucket3_t2_empty": {
+          "empty_cases": 1,
+          "true_empty_rate": 1.0,
+          "noise_false_positive_rate": 0.0,
+          "empty_misroute_to_t3_rate": 0.0
+        },
+        "bucket4_t1_sensitive_guard": {
+          "sensitive_cases": 0,
+          "t1_rejected_count": 0,
+          "t1_rejected_rate": 0.0,
+          "t1_leaked_count": 0
+        },
+        "quality_and_boundaries": {
+          "evidence_total": 11,
+          "evidence_verbatim_rate": 1.0,
+          "structured_core_slot_checks": 4,
+          "structured_core_slot_accuracy": 1.0,
+          "due_expression_checks": 2,
+          "due_expression_accuracy": 1.0,
+          "due_normalized_checks": 2,
+          "due_normalized_accuracy": 1.0,
+          "same_type_duplicate_pairs": 0,
+          "forbidden_type_violations": 0,
+          "forbidden_hint_violations": 0
+        },
+        "performance": {
+          "avg_llm_calls_per_msg": 1.75,
+          "total_tokens": 44183,
+          "latency_p50_ms": 5277.46,
+          "latency_p95_ms": 10345.53,
+          "latency_p99_ms": 10345.53,
+          "avg_branch_overlap_ratio": 0.5231
+        },
+        "failure_count": 1,
+        "failures": [
+          {
+            "case_id": "m5_09_mixed_plan_example",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五。我昨天搬到了杭州。",
+            "expected_status": "mixed",
+            "got_status": "mixed",
+            "got_independent": [
+              "episodic:用户昨天搬到了杭州。",
+              "semantic:用户当前居住地是杭州。"
+            ],
+            "got_deferred": [
+              {
+                "fragment": "那个改到周五。",
+                "reason": "指代不明：'那个'未明确指向哪个任务，缺乏前文定义，无法确定 task、subject、instance 等核心字段",
+                "branch": "A",
+                "hint": "需结合前序消息确认'那个'所指的具体任务（如会议、交付、预约等）及原始时间安排"
+              },
+              {
+                "fragment": "我昨天搬到了杭州。",
+                "reason": "task mutation",
+                "branch": "A",
+                "hint": "completed"
+              }
+            ],
+            "errors": [
+              "spurious_candidate:semantic(用户当前居住地是杭州。)",
+              "spurious_deferred_fragments:1",
+              "mixed_integrity_fail(status=mixed,indep=1/1,extra_pred=1,defer=1/1,extra_defer=1)"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

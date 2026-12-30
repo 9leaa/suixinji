@@ -10,18 +10,21 @@ import time
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import HTMLResponse
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import text
+from sqlalchemy.exc import OperationalError
 
 from apps.flywheel_studio_routes import build_studio_router
+from apps.qa_router import build_agent_router
 from core.time_tools import beijing_now_iso
 from memory.models import PermissionDeniedError, StaleSourceRevisionError, VersionConflictError, new_id
 from memory.pg_evidence_engine import PostgresMergedMemoryEngine
-from memory.pg_evidence_store import PostgresEvidenceStore, mapping_to_card, mapping_to_note
+from memory.pg_evidence_store import PostgresEvidenceStore, mappings_to_cards, mapping_to_note
 from memory.pg_hybrid_retrieval import PostgresHybridRetriever
-from memory.semantic_embedder import PluggableEmbedder, PluggableReranker
+from memory.semantic_embedder import NeuralUnavailable, PluggableEmbedder, PluggableReranker
 
 PG_URL = os.getenv("TRACETODO_EVAL_PG_URL") or os.getenv("DATABASE_URL") or (
     "postgresql+psycopg://suixinji:suixinji_eval_pw@127.0.0.1:5439/suixinji_eval"
@@ -34,9 +37,23 @@ _rerank_url = os.getenv("TRACETODO_RERANK_URL", "").strip() or _embed_url
 _embedder = PluggableEmbedder(embed_url=_embed_url) if _embed_url else None
 _reranker = PluggableReranker(rerank_url=_rerank_url) if _rerank_url else None
 
-store = PostgresEvidenceStore(PG_URL, embedder=_embedder, reranker=_reranker)
+_distributed = os.getenv("TRACETODO_DISTRIBUTED") == "1"
+_db_engine = None
+if _distributed:
+    from core.settings import DATABASE_URL
+    from infrastructure.database import get_engine
+    from memory.distributed_write import Conflict, Pipeline
+
+    if PG_URL != os.environ["DATABASE_URL"] or PG_URL != DATABASE_URL:
+        raise RuntimeError("Distributed API and workers must share DATABASE_URL")
+    # Use the same pool budget and connection lifecycle as the write workers.
+    _db_engine = get_engine("memory-api")
+
+store = PostgresEvidenceStore(PG_URL, embedder=_embedder, reranker=_reranker, engine=_db_engine)
 engine = PostgresMergedMemoryEngine(store)
 retriever = PostgresHybridRetriever(store, reranker=_reranker)
+pipeline = Pipeline(store) if _distributed else None
+
 _TRACE_LOG: deque[dict[str, Any]] = deque(maxlen=100)
 
 
@@ -51,11 +68,19 @@ def _record_trace(space_id: str, operation: str, user_input: str, stages: list[d
         "result_summary": result_summary,
         "stages": stages,
     }
-    _TRACE_LOG.appendleft(entry)
+    # A replica cannot revoke raw traces cached by another API process.
+    # Keep only timing and operation metadata in the shared history view.
+    _TRACE_LOG.appendleft({
+        **entry, "input": "",
+        "stages": [{key: st[key] for key in ("stage", "kind", "start_ms", "duration_ms") if key in st} for st in stages],
+    })
     return entry
 
 
 app = FastAPI(title="记忆工作台 · 埋点与阶段观测", version="0.4.0")
+if pipeline is not None:
+    # Full traces and evidence repeat many of the same spans on the WAN hop.
+    app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=1)
 _STATIC_DIR = Path(__file__).resolve().parent / "static"
 _STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(_STATIC_DIR)), name="static")
@@ -71,6 +96,8 @@ class RecordNoteReq(BaseModel):
 
 
 class EditNoteReq(BaseModel):
+    idempotency_key: str = ""
+    review_inbox_id: str = ""
     space_id: str = "demo"
     new_content: str
     re_extract: bool = True
@@ -91,6 +118,16 @@ class ManualUpdateReq(BaseModel):
     lock_for_user: bool = True
 
 
+@app.exception_handler(OperationalError)
+async def database_unavailable(request, exc):
+    return JSONResponse({"detail": "database unavailable"}, status_code=503, headers={"Retry-After": "2"})
+
+
+@app.exception_handler(NeuralUnavailable)
+async def unavailable(request, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=503)
+
+
 @app.get("/", response_class=HTMLResponse)
 def console_page() -> HTMLResponse:
     if not CONSOLE_HTML_PATH.exists():
@@ -103,6 +140,7 @@ def health() -> dict[str, Any]:
     return {
         "status": "ok",
         "backend": "postgresql+pgvector",
+        "distributed": pipeline is not None,
         "embed_backend": getattr(store.embedder, "active_backend", "offline_hash"),
         "embed_model": store.embed_model_name,
         "rerank_active": bool(_reranker and _reranker.active),
@@ -118,19 +156,29 @@ def overview(space_id: str = "demo") -> dict[str, Any]:
             {"sid": space_id},
         ).mappings().all()
         notes = [mapping_to_note(r).to_dict() for r in n_rows]
+        if pipeline:
+            pending = conn.execute(
+                text("""SELECT n.*, e.inbox_id, e.review_reason FROM write_events e
+                     JOIN notes n ON n.id=e.note_id AND n.revision=e.revision
+                     WHERE e.space_id=:sid AND e.phase='pending_review' AND NOT n.is_forgotten
+                     ORDER BY e.seq LIMIT 30"""), {"sid": space_id},
+            ).mappings().all()
+            reviews = {r["id"]: dict(mapping_to_note(r).to_dict(), review_inbox_id=r["inbox_id"],
+                                     review_reason=r["review_reason"]) for r in pending}
+            notes = [*reviews.values(), *(n for n in notes if n["note_id"] not in reviews)]
 
         m_rows = conn.execute(
-            text("SELECT * FROM memories WHERE space_id = :sid AND status != 'forgotten' ORDER BY updated_at DESC LIMIT 80"),
+            text("SELECT * FROM memories WHERE space_id = :sid AND status = 'active' ORDER BY updated_at DESC LIMIT 80"),
             {"sid": space_id},
         ).mappings().all()
-        memories = [mapping_to_card(conn, r).to_dict() for r in m_rows]
+        memories = [card.to_dict() for card in mappings_to_cards(conn, m_rows)]
 
     tasks, _ = retriever.query_tasks(space_id, task_status="all", limit=80)
     traces = [t for t in _TRACE_LOG if t["space_id"] == space_id][:25]
     return {
         "space_id": space_id,
         "engine": health(),
-        "watermark": engine.get_space_watermark(space_id),
+        "watermark": (pipeline.progress(space_id) if pipeline else None) or engine.get_space_watermark(space_id),
         "notes": notes,
         "memories": memories,
         "tasks": tasks,
@@ -165,12 +213,63 @@ def get_flywheel_report() -> dict[str, Any]:
 
 @app.get("/api/traces")
 def list_traces(space_id: str = "demo", limit: int = 30) -> dict[str, Any]:
-    items = [t for t in _TRACE_LOG if not space_id or t["space_id"] == space_id][:limit]
+    items = [t for t in _TRACE_LOG if t["space_id"] == space_id][:limit]
     return {"total": len(items), "traces": items}
+
+
+def accept(req, **kwargs):
+    try:
+        receipt = pipeline.receive(**req.model_dump(), **kwargs)
+    except PermissionDeniedError as exc:
+        raise HTTPException(403, str(exc)) from exc
+    except Conflict as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except OverflowError as exc:
+        raise HTTPException(429, str(exc), headers={"Retry-After":"1"}) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return JSONResponse(receipt, status_code=202)
+
+
+@app.get("/api/writes/{inbox_id}")
+def write_status(inbox_id: str, space_id: str):
+    if pipeline:
+        with store.read_conn() as conn:
+            event = conn.execute(text("""SELECT e.note_id,e.inbox_id,e.seq AS sequence_no,e.revision,e.phase AS status,e.review_reason,
+                       c.received AS note_watermark,h.applied AS memory_watermark,
+                       h.first_gap AS memory_gap_sequence_no,h.first_gap IS NOT NULL AS has_memory_gap
+                FROM write_events e JOIN write_counters c USING(space_id) JOIN write_heads h USING(space_id)
+                WHERE e.space_id=:s AND e.inbox_id=:i"""),
+                                 {"s":space_id,"i":inbox_id}).mappings().first()
+        if event:
+            return dict(event)
+    raise HTTPException(404, "Unknown receipt")
+
+
+def barrier(space_id, target):
+    if not target:
+        return None
+    if not pipeline:
+        raise HTTPException(400, "Distributed mode required")
+    until = time.monotonic()+0.5
+    while True:
+        state = pipeline.progress(space_id)
+        if not state or state["note_watermark"] < target:
+            raise HTTPException(409,"Unknown sequence")
+        if state["memory_watermark"] >= target:
+            return state
+        if time.monotonic() >= until:
+            return JSONResponse({"status":"processing",**state},status_code=202)
+        time.sleep(0.05)
+
+
+app.include_router(build_agent_router(retriever, barrier))
 
 
 @app.post("/api/notes")
 def record_note(req: RecordNoteReq) -> dict[str, Any]:
+    if pipeline:
+        return accept(req)
     t0 = time.perf_counter()
     stages: list[dict[str, Any]] = []
 
@@ -244,6 +343,11 @@ def record_note(req: RecordNoteReq) -> dict[str, Any]:
 
 @app.put("/api/notes/{note_id}")
 def edit_note(note_id: str, req: EditNoteReq) -> dict[str, Any]:
+    if pipeline:
+        return accept(
+            RecordNoteReq(space_id=req.space_id, content=req.new_content, idempotency_key=req.idempotency_key),
+            edit_id=note_id, re_extract=req.re_extract, review_inbox_id=req.review_inbox_id,
+        )
     t0 = time.perf_counter()
     try:
         note, invalidated, re_out = engine.edit_raw_note(
@@ -283,13 +387,14 @@ def edit_note(note_id: str, req: EditNoteReq) -> dict[str, Any]:
 def forget_note(note_id: str, req: ForgetNoteReq) -> dict[str, Any]:
     t0 = time.perf_counter()
     try:
-        out = engine.forget_note(req.space_id, note_id, span_to_forget=req.span_to_forget)
+        out = (pipeline.mutate(req.space_id, "forget", note_id, span_to_forget=req.span_to_forget)
+               if pipeline else engine.forget_note(req.space_id, note_id, span_to_forget=req.span_to_forget))
     except PermissionDeniedError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     total_ms = (time.perf_counter() - t0) * 1000
-    mode_txt = f"片段遗忘「{req.span_to_forget}」" if req.span_to_forget.strip() else "整条彻底遗忘"
+    mode_txt = "片段遗忘" if req.span_to_forget.strip() else "整条彻底遗忘"
     stages = [{
         "stage": "1. 脱敏原话 + 级联遗忘相关记忆 + 物理清向量",
         "kind": "gate",
@@ -305,8 +410,9 @@ def forget_note(note_id: str, req: ForgetNoteReq) -> dict[str, Any]:
 def manual_update(memory_id: str, req: ManualUpdateReq) -> dict[str, Any]:
     t0 = time.perf_counter()
     try:
-        out = engine.manual_update_memory(
-            req.space_id,
+        from functools import partial
+        update = partial(pipeline.mutate, req.space_id, "manual") if pipeline else partial(engine.manual_update_memory, req.space_id)
+        out = update(
             memory_id,
             expected_version=req.expected_version,
             action=req.action,
@@ -349,14 +455,29 @@ def manual_update(memory_id: str, req: ManualUpdateReq) -> dict[str, Any]:
     return {"status": out.status, "message": out.message, "memory": out.card.to_dict() if out.card else None, "trace": trace}
 
 
+@app.get("/api/profile")
+def profile(subject: str = "我", space_id: str = "demo", after_sequence: int = 0):
+    progress = barrier(space_id, after_sequence)
+    if isinstance(progress, JSONResponse):
+        return progress
+    result = retriever.profile(space_id, subject.strip() or "我")
+    if progress:
+        result["progress"] = progress
+    return result
+
+
 @app.get("/api/ask")
 def ask(
     q: str = Query(..., description="提问内容"),
     space_id: str = "test_mega_all_domains",
-    top_k: int = 8,
+    top_k: int = Query(8, ge=1, le=50),
     enable_rerank: bool = True,
     abstain_threshold: float = 0.28,
+    after_sequence: int = 0,
 ) -> dict[str, Any]:
+    progress = barrier(space_id, after_sequence)
+    if isinstance(progress, JSONResponse):
+        return progress
     active_ret = (
         retriever
         if (enable_rerank and abs(abstain_threshold - retriever.abstain_rerank_threshold) < 1e-6)
@@ -383,6 +504,8 @@ def ask(
         f"模式={res['query_mode']} | 证据充分={res['has_sufficient_evidence']} | 引用 {len(res['citations']['memory_ids'])} 卡 / {len(res['citations']['note_ids'])} 原话",
     )
     res["trace"] = logged
+    if progress:
+        res["progress"] = progress
     return res
 
 
@@ -393,7 +516,11 @@ def list_tasks(
     close_reason: str = "",
     quadrants: str = Query(default=""),
     as_of: str = Query(default=""),
+    after_sequence: int = 0,
 ) -> dict[str, Any]:
+    progress = barrier(space_id, after_sequence)
+    if isinstance(progress, JSONResponse):
+        return progress
     t0 = time.perf_counter()
     q_list = [x.strip() for x in quadrants.split(",") if x.strip()]
     items, total = retriever.query_tasks(
@@ -414,7 +541,7 @@ def list_tasks(
         total_ms,
         f"命中 {total} 条任务",
     )
-    return {"total": total, "tasks": items, "trace": trace}
+    return {**({"progress": progress} if progress else {}), "total": total, "tasks": items, "trace": trace}
 
 
 @app.get("/api/notes/by-date")
@@ -447,6 +574,8 @@ def notes_by_date(
 
 @app.post("/api/demo/seed")
 def seed_demo(space_id: str = "demo") -> dict[str, Any]:
+    if pipeline:
+        raise HTTPException(409, "Use an isolated fixture database")
     """One-click seed a rich demo story to try current/history, preferences, 4-quadrant tasks, and partial forget."""
     store.clear_space(space_id)
     samples = [
@@ -480,5 +609,7 @@ def seed_demo(space_id: str = "demo") -> dict[str, Any]:
 
 @app.delete("/api/spaces/{space_id}")
 def clear_space(space_id: str) -> dict[str, str]:
+    if pipeline:
+        raise HTTPException(409, "Disable distributed mode before resetting fixtures")
     store.clear_space(space_id)
     return {"status": "cleared", "space_id": space_id}

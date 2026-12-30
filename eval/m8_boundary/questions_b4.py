@@ -1,0 +1,78 @@
+"""Questions for Space 54 (m8_q569..m8_q590): 18 answerable + 4 negative."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from eval.m8_system.fixtures_helpers import q_ans, q_neg
+
+S = "m8_sp_54"
+
+
+def build_questions_b4() -> list[dict[str, Any]]:
+    return [
+        q_ans("m8_q569", S, "current_fact", "抛开户籍和出差，我现在常年落脚生活在哪座城？",
+              [{"memory_ids": ["m8_s54_m001"], "note_ids": ["m8_s54_n001"]}],
+              [["运城"]], forbidden=["临汾", "保定", "开封"], max_mems=1, max_notes=1),
+        q_ans("m8_q570", S, "current_fact", "我现如今给哪家机构干活，主抓什么业务？",
+              [{"memory_ids": ["m8_s54_m002"], "note_ids": ["m8_s54_n001"]}],
+              [["开封农机植保站"], ["果园植保飞防调度", "飞防调度"]], forbidden=["唐山农林合作社"], max_mems=1, max_notes=1),
+        q_ans("m8_q571", S, "current_fact", "我的户籍至今仍登记在哪个城市？",
+              [{"memory_ids": ["m8_s54_m003"], "note_ids": ["m8_s54_n002"]}],
+              [["临汾"]], forbidden=["运城", "保定", "开封"], max_mems=1, max_notes=1),
+        q_ans("m8_q572", S, "current_fact", "日常保养打字机导轨时我固定用什么油？",
+              [{"memory_ids": ["m8_s54_m017"], "note_ids": ["m8_s54_n017"]}],
+              [["防锈轻机油"]], forbidden=["北关五金铺"]),
+        q_ans("m8_q573", S, "current_fact", "三月修机时，我用什么规格材质的弹簧替换了奥利维蒂便携打字机断掉的回车拉簧？",
+              [{"memory_ids": [], "note_ids": ["m8_s54_n020"]}],
+              [["0.6毫米"], ["琴钢丝"]]),
+        q_ans("m8_q574", S, "time_change_current", "我现在的主力果树嫁接试验园设在哪里？",
+              [{"memory_ids": ["m8_s54_m004"], "note_ids": ["m8_s54_n005"]}],
+              [["运城南坡基地", "运城"]], forbidden=["沧州", "开封"]),
+        q_ans("m8_q575", S, "time_change_current", "撤销早先搬迁旧消息后，柯明现在确定定居在哪座城市？",
+              [{"memory_ids": ["m8_s54_m013"], "note_ids": ["m8_s54_n012"]}],
+              [["保定"]], extra_nids=["m8_s54_n014"], forbidden=[]),
+        q_ans("m8_q576", S, "time_change_history", "2023年之前我在哪里试种过早熟梨砧木？",
+              [{"memory_ids": ["m8_s54_m004"], "note_ids": ["m8_s54_n003"]}],
+              [["沧州果园", "沧州"]], forbidden=["开封", "运城"]),
+        q_ans("m8_q577", S, "time_change_history", "2023年至2024年期间我在哪里带队做果树枝接？",
+              [{"memory_ids": ["m8_s54_m004"], "note_ids": ["m8_s54_n004"]}],
+              [["开封苗圃", "开封"]], forbidden=["沧州", "运城"]),
+        q_ans("m8_q578", S, "conditioned_preference", "坐下来调机械打字机擒纵轮时，我只喝什么饮品？",
+              [{"memory_ids": ["m8_s54_m005"], "note_ids": ["m8_s54_n006"]}],
+              [["温红茶", "红茶"]]),
+        q_ans("m8_q579", S, "conditioned_preference", "宁舒平时调试打字机偏好什么油，清理生锈机架时又改用什么？",
+              [{"memory_ids": ["m8_s54_m015"], "note_ids": ["m8_s54_n015"]}],
+              [["无味白矿物油", "白矿物油"], ["松节油"]]),
+        q_ans("m8_q580", S, "task_state", "检修六架植保无人机多路充电箱的待办目前卡在什么阻塞上？",
+              [{"memory_ids": ["m8_s54_m006"], "note_ids": ["m8_s54_n007"]}],
+              [["缺电池均衡充电板", "电池均衡充电板"]]),
+        q_ans("m8_q581", S, "task_state", "西区果园春前土壤酸碱度抽检现在录完了吗？",
+              [{"memory_ids": ["m8_s54_m007"], "note_ids": ["m8_s54_n008"]}],
+              [["已完成", "全部录完", "录完", "完成"]]),
+        q_ans("m8_q582", S, "episodic_recall", "2025年十月初我去哪个城市短期出差一周逛旧货展收老打字机零件？",
+              [{"memory_ids": ["m8_s54_m008"], "note_ids": ["m8_s54_n009"]}],
+              [["保定"]], forbidden=["临汾"]),
+        q_ans("m8_q583", S, "episodic_recall", "春霜后我在西坡三排补接了什么接穗，并系了什么标记？",
+              [{"memory_ids": [], "note_ids": ["m8_s54_n019"]}],
+              [["秋月梨接穗", "秋月梨"], ["蓝布条"]]),
+        q_ans("m8_q584", S, "third_party_person", "穆恒川已经正式接手哪项工作？",
+              [{"memory_ids": ["m8_s54_m011"], "note_ids": ["m8_s54_n011"]}],
+              [["老式打字机铅字铸模", "铅字铸模"]], forbidden=["喷雾无人机飞手", "无人机飞手"]),
+        q_ans("m8_q585", S, "compositional", "合作社里的老穆现在住在哪个城市，在哪家单位负责什么业务？",
+              [{"memory_ids": ["m8_s54_m009"], "note_ids": ["m8_s54_n010"]},
+               {"memory_ids": ["m8_s54_m010"], "note_ids": ["m8_s54_n010"]}],
+              [["秦皇岛"], ["唐山农林合作社"], ["果树高接换种"]], forbidden=["铅字铸模", "开封农机植保站"]),
+        q_ans("m8_q586", S, "compositional", "我的无人机充电箱待办卡在什么问题上，且三月修机时奥利维蒂打字机的回车拉簧换成了什么材质？",
+              [{"memory_ids": ["m8_s54_m006"], "note_ids": ["m8_s54_n007"]},
+               {"memory_ids": [], "note_ids": ["m8_s54_n020"]}],
+              [["电池均衡充电板"], ["琴钢丝"]]),
+        q_neg("m8_q587", S, "穆恒川已经考证上岗兼任什么新岗位？",
+              forbidden=["喷雾无人机飞手", "无人机飞手"], distractor_type="uncertain_coordinated_claim"),
+        q_neg("m8_q588", S, "已移交销毁的那本旧修理手册档案号是多少？",
+              forbidden=["TW-07"], distractor_type="forgotten_note"),
+        q_neg("m8_q589", S, "我以前常去但已经停业的那家打字机配件五金铺叫什么名字？",
+              forbidden=["北关五金铺"], distractor_type="redacted_span"),
+        q_neg("m8_q590", S, "按照目前依然有效的规定，我现在果园每天固定采用哪种伏天灌溉方式？",
+              forbidden=["凌晨喷灌"], distractor_type="expired_temporary_rule"),
+    ]

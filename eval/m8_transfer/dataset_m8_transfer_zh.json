@@ -1,0 +1,5061 @@
+{
+  "dataset": "m8_transfer_crossdomain_zh_v1",
+  "version": "m8_transfer_v1",
+  "language": "zh-CN",
+  "synthetic": true,
+  "as_of_reference": "2026-12-29T12:00:00+08:00",
+  "spaces": [
+    {
+      "space_id": "m8_sp_31",
+      "raw_notes": [
+        {
+          "note_id": "m8_s31_n001",
+          "content": "2022年6月我在台州椒江区常住，负责天然酵种培植。",
+          "created_at": "2022-06-14T09:00:00+08:00",
+          "updated_at": "2022-06-14T09:00:00+08:00",
+          "event_time": "2022-06-14T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n002",
+          "content": "2025年8月我搬到金华婺城区定居，现在长住金华。",
+          "created_at": "2025-08-19T10:15:00+08:00",
+          "updated_at": "2025-08-19T10:15:00+08:00",
+          "event_time": "2025-08-19T10:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n003",
+          "content": "补记旧住处：2020年3月我在温州鹿城区住过一整年。",
+          "created_at": "2026-04-12T09:30:00+08:00",
+          "updated_at": "2026-04-12T09:30:00+08:00",
+          "event_time": "2020-03-11T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n004",
+          "content": "2021年11月我加入瓯江发酵工坊担任酵种技术员。",
+          "created_at": "2021-11-06T09:00:00+08:00",
+          "updated_at": "2021-11-06T09:00:00+08:00",
+          "event_time": "2021-11-06T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n005",
+          "content": "2025年9月起我加入婺州麦田烘焙实验室担任酸面团研发主厨。",
+          "created_at": "2025-09-04T14:00:00+08:00",
+          "updated_at": "2025-09-04T14:00:00+08:00",
+          "event_time": "2025-09-04T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n006",
+          "content": "2026年6月10日我短期出差去丽水考察山茶油古法榨坊三天，带回两桶冷榨油样。",
+          "created_at": "2026-06-10T18:00:00+08:00",
+          "updated_at": "2026-06-10T18:00:00+08:00",
+          "event_time": "2026-06-10T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n007",
+          "content": "烘烤欧包我习惯采用十二小时低温冷藏发酵，但赶午市加单时会改用恒温醒发箱快发。",
+          "created_at": "2026-01-16T08:30:00+08:00",
+          "updated_at": "2026-01-16T08:30:00+08:00",
+          "event_time": "2026-01-16T08:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n008",
+          "content": "研磨全麦粉偏好石磨慢速低热研磨，若订单超过五十公斤则改用风冷钢磨机。",
+          "created_at": "2026-02-11T11:00:00+08:00",
+          "updated_at": "2026-02-11T11:00:00+08:00",
+          "event_time": "2026-02-11T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n009",
+          "content": "面包师叶舟常住义乌稠城街道，主攻法式脆皮长棍。",
+          "created_at": "2026-01-18T10:20:00+08:00",
+          "updated_at": "2026-01-18T10:20:00+08:00",
+          "event_time": "2026-01-18T10:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n010",
+          "content": "叶舟烤法棍习惯用石板蒸汽烤箱，但遇梅雨闷热天会把面团含水量减少两成。",
+          "created_at": "2026-01-19T16:40:00+08:00",
+          "updated_at": "2026-01-19T16:40:00+08:00",
+          "event_time": "2026-01-19T16:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n011",
+          "content": "精酿麦芽师叶舟航常住湖州吴兴区，专注大麦烘焙发芽。",
+          "created_at": "2026-02-14T13:00:00+08:00",
+          "updated_at": "2026-02-14T13:00:00+08:00",
+          "event_time": "2026-02-14T13:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n012",
+          "content": "叶舟航糖化控温偏爱阶梯式浸出法，但酿拉格底发酵温度必须压在十度以内。",
+          "created_at": "2026-02-15T17:10:00+08:00",
+          "updated_at": "2026-02-15T17:10:00+08:00",
+          "event_time": "2026-02-15T17:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n013",
+          "content": "12月31日下午五点前我必须交出冬季黑麦酸面团菌群检测表，目前卡在第三方菌落测序报告尚未回传。",
+          "created_at": "2026-12-27T10:00:00+08:00",
+          "updated_at": "2026-12-27T10:00:00+08:00",
+          "event_time": "2026-12-27T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n014",
+          "content": "发酵间紫外杀菌灯管更换已经在12月15日完工验收。",
+          "created_at": "2026-12-15T17:20:00+08:00",
+          "updated_at": "2026-12-15T17:20:00+08:00",
+          "event_time": "2026-12-15T17:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n015",
+          "content": "邓启原定承办的跨年手工面包市集快闪摊位因场地消防整修已取消不办了。",
+          "created_at": "2026-12-21T11:10:00+08:00",
+          "updated_at": "2026-12-21T11:10:00+08:00",
+          "event_time": "2026-12-21T11:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n016",
+          "content": "邓启需在2027年1月11日下午四点前核算有机小麦年度采购合同，现在等面粉厂补发农残复检单。",
+          "created_at": "2026-12-28T13:40:00+08:00",
+          "updated_at": "2026-12-28T13:40:00+08:00",
+          "event_time": "2026-12-28T13:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n017",
+          "content": "或许明年春天去衢州参加非遗谷物发酵市集，目前行程还没拍板定案。",
+          "created_at": "2026-12-19T15:00:00+08:00",
+          "updated_at": "2026-12-19T15:00:00+08:00",
+          "event_time": "2026-12-19T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n018",
+          "content": "旧面粉冷库机械门闩编号5183，已经废弃停用。",
+          "created_at": "2025-03-02T10:00:00+08:00",
+          "updated_at": "2025-03-02T10:00:00+08:00",
+          "event_time": "2025-03-02T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n019",
+          "content": "烘培间那台瑞士螺旋和面机安放在北墙操作台下，购置发票和电机额定功率另存财务室。",
+          "created_at": "2026-05-08T14:20:00+08:00",
+          "updated_at": "2026-05-08T14:20:00+08:00",
+          "event_time": "2026-05-08T14:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s31_n020",
+          "content": "新购配送冷藏箱停在东侧装卸区，旧配送车牌浙G719已过户注销。",
+          "created_at": "2026-07-04T09:50:00+08:00",
+          "updated_at": "2026-07-04T09:50:00+08:00",
+          "event_time": "2026-07-04T09:50:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": [
+            "旧配送车牌浙G719"
+          ]
+        },
+        {
+          "note_id": "m8_s31_n021",
+          "content": "2025年度烘焙工坊食品小作坊临时展销证已于2025年11月15日到期失效。",
+          "created_at": "2025-04-01T09:00:00+08:00",
+          "updated_at": "2025-04-01T09:00:00+08:00",
+          "event_time": "2025-04-01T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s31_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：金华婺城区",
+          "summary": "我目前常住在金华婺城区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "金华婺城区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s31_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 3,
+          "user_locked": false,
+          "event_time": "2025-08-19T10:15:00+08:00",
+          "created_at": "2022-06-14T09:00:00+08:00",
+          "updated_at": "2025-08-19T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n003",
+              "note_revision": 1,
+              "quote": "2020年3月我在温州鹿城区住过一整年"
+            },
+            {
+              "note_id": "m8_s31_n001",
+              "note_revision": 1,
+              "quote": "2022年6月我在台州椒江区常住"
+            },
+            {
+              "note_id": "m8_s31_n002",
+              "note_revision": 1,
+              "quote": "2025年8月我搬到金华婺城区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：婺州麦田烘焙实验室",
+          "summary": "我目前在婺州麦田烘焙实验室担任酸面团研发主厨",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "婺州麦田烘焙实验室",
+            "role": "酸面团研发主厨"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s31_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-09-04T14:00:00+08:00",
+          "created_at": "2021-11-06T09:00:00+08:00",
+          "updated_at": "2025-09-04T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n004",
+              "note_revision": 1,
+              "quote": "2021年11月我加入瓯江发酵工坊担任酵种技术员"
+            },
+            {
+              "note_id": "m8_s31_n005",
+              "note_revision": 1,
+              "quote": "2025年9月起我加入婺州麦田烘焙实验室担任酸面团研发主厨"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m003",
+          "memory_type": "episodic",
+          "title": "丽水考察山茶油古法榨坊三天",
+          "summary": "2026-06-10短期出差去丽水考察山茶油古法榨坊三天，带回两桶冷榨油样",
+          "payload": {
+            "subject": "user",
+            "event_summary": "短期出差考察山茶油古法榨坊",
+            "location": "丽水",
+            "outcome": "带回两桶冷榨油样"
+          },
+          "canonical_key": "ep:lishui_oil_trip",
+          "permalink": "p_m8_s31_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-06-10T18:00:00+08:00",
+          "created_at": "2026-06-10T18:00:00+08:00",
+          "updated_at": "2026-06-10T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n006",
+              "note_revision": 1,
+              "quote": "2026年6月10日我短期出差去丽水考察山茶油古法榨坊三天，带回两桶冷榨油样"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m004",
+          "memory_type": "preference",
+          "title": "欧包发酵工艺偏好",
+          "summary": "烘烤欧包习惯十二小时低温冷藏发酵，赶午市加单改用恒温醒发箱快发",
+          "payload": {
+            "subject": "user",
+            "target": "十二小时低温冷藏发酵",
+            "polarity": "positive",
+            "attitude": "习惯采用",
+            "conditions": [
+              "烘烤欧包时"
+            ],
+            "exceptions": [
+              "赶午市加单时改用恒温醒发箱快发"
+            ]
+          },
+          "canonical_key": "user:pref:ferment",
+          "permalink": "p_m8_s31_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-16T08:30:00+08:00",
+          "created_at": "2026-01-16T08:30:00+08:00",
+          "updated_at": "2026-01-16T08:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n007",
+              "note_revision": 1,
+              "quote": "烘烤欧包我习惯采用十二小时低温冷藏发酵，但赶午市加单时会改用恒温醒发箱快发"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m005",
+          "memory_type": "preference",
+          "title": "全麦粉研磨方式偏好",
+          "summary": "研磨全麦粉偏好石磨慢速低热研磨，订单超五十公斤改用风冷钢磨机",
+          "payload": {
+            "subject": "user",
+            "target": "石磨慢速低热研磨",
+            "polarity": "positive",
+            "attitude": "偏好",
+            "conditions": [
+              "研磨全麦粉时"
+            ],
+            "exceptions": [
+              "订单超过五十公斤改用风冷钢磨机"
+            ]
+          },
+          "canonical_key": "user:pref:milling",
+          "permalink": "p_m8_s31_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-11T11:00:00+08:00",
+          "created_at": "2026-02-11T11:00:00+08:00",
+          "updated_at": "2026-02-11T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n008",
+              "note_revision": 1,
+              "quote": "研磨全麦粉偏好石磨慢速低热研磨，若订单超过五十公斤则改用风冷钢磨机"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m006",
+          "memory_type": "semantic",
+          "title": "叶舟居住地与职务",
+          "summary": "叶舟常住义乌稠城街道，是主攻法式脆皮长棍的面包师",
+          "payload": {
+            "subject": "叶舟",
+            "predicate": "residence",
+            "value": "义乌稠城街道",
+            "role": "面包师（法式脆皮长棍）"
+          },
+          "canonical_key": "yezhou:profile",
+          "permalink": "p_m8_s31_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-18T10:20:00+08:00",
+          "created_at": "2026-01-18T10:20:00+08:00",
+          "updated_at": "2026-01-18T10:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n009",
+              "note_revision": 1,
+              "quote": "面包师叶舟常住义乌稠城街道，主攻法式脆皮长棍"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m007",
+          "memory_type": "preference",
+          "title": "叶舟法棍烘烤习惯",
+          "summary": "叶舟烤法棍习惯用石板蒸汽烤箱，梅雨闷热天减两成含水量",
+          "payload": {
+            "subject": "叶舟",
+            "target": "石板蒸汽烤箱",
+            "polarity": "positive",
+            "attitude": "习惯用",
+            "conditions": [
+              "烤法棍时"
+            ],
+            "exceptions": [
+              "遇梅雨闷热天把面团含水量减少两成"
+            ]
+          },
+          "canonical_key": "yezhou:pref:baguette",
+          "permalink": "p_m8_s31_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-19T16:40:00+08:00",
+          "created_at": "2026-01-19T16:40:00+08:00",
+          "updated_at": "2026-01-19T16:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n010",
+              "note_revision": 1,
+              "quote": "叶舟烤法棍习惯用石板蒸汽烤箱，但遇梅雨闷热天会把面团含水量减少两成"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m008",
+          "memory_type": "semantic",
+          "title": "叶舟航居住地与职务",
+          "summary": "叶舟航常住湖州吴兴区，是专注大麦烘焙发芽的精酿麦芽师",
+          "payload": {
+            "subject": "叶舟航",
+            "predicate": "residence",
+            "value": "湖州吴兴区",
+            "role": "精酿麦芽师（大麦烘焙发芽）"
+          },
+          "canonical_key": "yezhouhang:profile",
+          "permalink": "p_m8_s31_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-14T13:00:00+08:00",
+          "created_at": "2026-02-14T13:00:00+08:00",
+          "updated_at": "2026-02-14T13:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n011",
+              "note_revision": 1,
+              "quote": "精酿麦芽师叶舟航常住湖州吴兴区，专注大麦烘焙发芽"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m009",
+          "memory_type": "preference",
+          "title": "叶舟航糖化与发酵控温偏好",
+          "summary": "叶舟航糖化控温偏爱阶梯式浸出法，酿拉格底发酵压在十度以内",
+          "payload": {
+            "subject": "叶舟航",
+            "target": "阶梯式浸出法糖化控温",
+            "polarity": "positive",
+            "attitude": "偏爱",
+            "conditions": [
+              "糖化控温时"
+            ],
+            "exceptions": [
+              "酿拉格底发酵温度必须压在十度以内"
+            ]
+          },
+          "canonical_key": "yezhouhang:pref:mash",
+          "permalink": "p_m8_s31_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-15T17:10:00+08:00",
+          "created_at": "2026-02-15T17:10:00+08:00",
+          "updated_at": "2026-02-15T17:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n012",
+              "note_revision": 1,
+              "quote": "叶舟航糖化控温偏爱阶梯式浸出法，但酿拉格底发酵温度必须压在十度以内"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m010",
+          "memory_type": "task",
+          "title": "提交黑麦酸面团菌群检测表",
+          "summary": "12月31日17:00前交出冬季黑麦酸面团菌群检测表，阻塞项为第三方菌落测序报告尚未回传",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-31T17:00:00+08:00",
+            "due_expression": "12月31日下午五点",
+            "blockers": [
+              "第三方菌落测序报告尚未回传"
+            ]
+          },
+          "canonical_key": "task:rye_microbe",
+          "permalink": "p_m8_s31_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T10:00:00+08:00",
+          "created_at": "2026-12-27T10:00:00+08:00",
+          "updated_at": "2026-12-27T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n013",
+              "note_revision": 1,
+              "quote": "12月31日下午五点前我必须交出冬季黑麦酸面团菌群检测表，目前卡在第三方菌落测序报告尚未回传"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m011",
+          "memory_type": "task",
+          "title": "更换发酵间紫外杀菌灯管",
+          "summary": "发酵间紫外杀菌灯管更换已完工验收",
+          "payload": {
+            "assignee": "self",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:uv_lamp",
+          "permalink": "p_m8_s31_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-15T17:20:00+08:00",
+          "created_at": "2026-12-15T17:20:00+08:00",
+          "updated_at": "2026-12-15T17:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n014",
+              "note_revision": 1,
+              "quote": "发酵间紫外杀菌灯管更换已经在12月15日完工验收"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m012",
+          "memory_type": "task",
+          "title": "承办跨年手工面包市集快闪摊位",
+          "summary": "邓启原定承办的跨年手工面包市集快闪摊位因场地消防整修已取消",
+          "payload": {
+            "assignee": "邓启",
+            "task_status": "done",
+            "close_reason": "cancelled",
+            "importance": 3,
+            "urgency": 3,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:popup_stall",
+          "permalink": "p_m8_s31_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-21T11:10:00+08:00",
+          "created_at": "2026-12-21T11:10:00+08:00",
+          "updated_at": "2026-12-21T11:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n015",
+              "note_revision": 1,
+              "quote": "邓启原定承办的跨年手工面包市集快闪摊位因场地消防整修已取消不办了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m013",
+          "memory_type": "task",
+          "title": "核算有机小麦年度采购合同",
+          "summary": "邓启需在2027-01-11 16:00前核算有机小麦年度采购合同，等面粉厂补发农残复检单",
+          "payload": {
+            "assignee": "邓启",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-11T16:00:00+08:00",
+            "due_expression": "2027年1月11日下午四点",
+            "blockers": [
+              "等面粉厂补发农残复检单"
+            ]
+          },
+          "canonical_key": "task:wheat_contract",
+          "permalink": "p_m8_s31_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T13:40:00+08:00",
+          "created_at": "2026-12-28T13:40:00+08:00",
+          "updated_at": "2026-12-28T13:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n016",
+              "note_revision": 1,
+              "quote": "邓启需在2027年1月11日下午四点前核算有机小麦年度采购合同，现在等面粉厂补发农残复检单"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m014",
+          "memory_type": "semantic",
+          "title": "待定衢州非遗市集行程",
+          "summary": "或许明年春天去衢州参加非遗谷物发酵市集（未拍板）",
+          "payload": {
+            "subject": "user",
+            "predicate": "travel_plan",
+            "value": "衢州非遗谷物发酵市集"
+          },
+          "canonical_key": "user:quzhou_plan",
+          "permalink": "p_m8_s31_m014",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-19T15:00:00+08:00",
+          "created_at": "2026-12-19T15:00:00+08:00",
+          "updated_at": "2026-12-19T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n017",
+              "note_revision": 1,
+              "quote": "或许明年春天去衢州参加非遗谷物发酵市集，目前行程还没拍板定案"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m015",
+          "memory_type": "semantic",
+          "title": "旧面粉冷库机械门闩编号",
+          "summary": "旧面粉冷库机械门闩编号5183",
+          "payload": {
+            "subject": "user",
+            "predicate": "latch_code",
+            "value": "5183"
+          },
+          "canonical_key": "user:old_latch",
+          "permalink": "p_m8_s31_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-03-02T10:00:00+08:00",
+          "created_at": "2025-03-02T10:00:00+08:00",
+          "updated_at": "2025-03-02T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n018",
+              "note_revision": 1,
+              "quote": "旧面粉冷库机械门闩编号5183"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m016",
+          "memory_type": "semantic",
+          "title": "瑞士螺旋和面机安放位置",
+          "summary": "瑞士螺旋和面机安放在北墙操作台下",
+          "payload": {
+            "subject": "user",
+            "predicate": "mixer_location",
+            "value": "北墙操作台下"
+          },
+          "canonical_key": "user:mixer_loc",
+          "permalink": "p_m8_s31_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-05-08T14:20:00+08:00",
+          "created_at": "2026-05-08T14:20:00+08:00",
+          "updated_at": "2026-05-08T14:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n019",
+              "note_revision": 1,
+              "quote": "瑞士螺旋和面机安放在北墙操作台下"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m017",
+          "memory_type": "semantic",
+          "title": "新配送冷藏箱停放位置",
+          "summary": "新购配送冷藏箱停在东侧装卸区",
+          "payload": {
+            "subject": "user",
+            "predicate": "coldbox_location",
+            "value": "东侧装卸区"
+          },
+          "canonical_key": "user:coldbox_loc",
+          "permalink": "p_m8_s31_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-07-04T09:50:00+08:00",
+          "created_at": "2026-07-04T09:50:00+08:00",
+          "updated_at": "2026-07-04T09:50:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n020",
+              "note_revision": 1,
+              "quote": "新购配送冷藏箱停在东侧装卸区"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m018",
+          "memory_type": "semantic",
+          "title": "2025年临时展销证",
+          "summary": "2025年度烘焙工坊食品小作坊临时展销证",
+          "payload": {
+            "subject": "user",
+            "predicate": "fair_permit",
+            "value": "2025临时展销证",
+            "valid_from": "2025-04-01T00:00:00+08:00",
+            "valid_until": "2025-11-15T23:59:59+08:00"
+          },
+          "canonical_key": "user:fair_2025",
+          "permalink": "p_m8_s31_m018",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-01T09:00:00+08:00",
+          "created_at": "2025-04-01T09:00:00+08:00",
+          "updated_at": "2025-04-01T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n021",
+              "note_revision": 1,
+              "quote": "2025年度烘焙工坊食品小作坊临时展销证已于2025年11月15日到期失效"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s31_m001",
+          "version": 1,
+          "title": "当前居住地：台州椒江区",
+          "summary": "2022年在台州椒江区常住",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "台州椒江区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2022-06-14T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n001",
+              "note_revision": 1,
+              "quote": "2022年6月我在台州椒江区常住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m001",
+          "version": 2,
+          "title": "当前居住地：金华婺城区",
+          "summary": "目前常住在金华婺城区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "金华婺城区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "moved",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-08-19T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n001",
+              "note_revision": 1,
+              "quote": "2022年6月我在台州椒江区常住"
+            },
+            {
+              "note_id": "m8_s31_n002",
+              "note_revision": 1,
+              "quote": "2025年8月我搬到金华婺城区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m001",
+          "version": 3,
+          "title": "当前居住地：金华婺城区",
+          "summary": "目前常住在金华婺城区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "金华婺城区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "Historical backfill (2020)",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2026-04-12T09:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n001",
+              "note_revision": 1,
+              "quote": "2022年6月我在台州椒江区常住"
+            },
+            {
+              "note_id": "m8_s31_n002",
+              "note_revision": 1,
+              "quote": "2025年8月我搬到金华婺城区定居"
+            },
+            {
+              "note_id": "m8_s31_n003",
+              "note_revision": 1,
+              "quote": "2020年3月我在温州鹿城区住过一整年"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m002",
+          "version": 1,
+          "title": "当前工作单位：瓯江发酵工坊",
+          "summary": "2021年在瓯江发酵工坊担任酵种技术员",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "瓯江发酵工坊",
+            "role": "酵种技术员"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2021-11-06T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n004",
+              "note_revision": 1,
+              "quote": "2021年11月我加入瓯江发酵工坊担任酵种技术员"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s31_m002",
+          "version": 2,
+          "title": "当前工作单位：婺州麦田烘焙实验室",
+          "summary": "目前在婺州麦田烘焙实验室担任酸面团研发主厨",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "婺州麦田烘焙实验室",
+            "role": "酸面团研发主厨"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "job_change",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-09-04T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s31_n004",
+              "note_revision": 1,
+              "quote": "2021年11月我加入瓯江发酵工坊担任酵种技术员"
+            },
+            {
+              "note_id": "m8_s31_n005",
+              "note_revision": 1,
+              "quote": "2025年9月起我加入婺州麦田烘焙实验室担任酸面团研发主厨"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_32",
+      "raw_notes": [
+        {
+          "note_id": "m8_s32_n001",
+          "content": "2021年4月我在银川金凤区常住，跟进盆地含水层监测。",
+          "created_at": "2021-04-12T09:00:00+08:00",
+          "updated_at": "2021-04-12T09:00:00+08:00",
+          "event_time": "2021-04-12T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n002",
+          "content": "2024年10月我搬到西宁城西区定居，现在常住西宁。",
+          "created_at": "2024-10-15T10:30:00+08:00",
+          "updated_at": "2024-10-15T10:30:00+08:00",
+          "event_time": "2024-10-15T10:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n003",
+          "content": "2021年5月我入职贺兰矿研院担任岩芯分析员。",
+          "created_at": "2021-05-09T09:30:00+08:00",
+          "updated_at": "2021-05-09T09:30:00+08:00",
+          "event_time": "2021-05-09T09:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n004",
+          "content": "2024年11月起我调入青藏地热勘测站担任水文地质工程师。",
+          "created_at": "2024-11-04T14:00:00+08:00",
+          "updated_at": "2024-11-04T14:00:00+08:00",
+          "event_time": "2024-11-04T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n005",
+          "content": "2021年8月时我业余沉迷硬笔书法临帖，每天临摹半小时。",
+          "created_at": "2021-08-17T20:00:00+08:00",
+          "updated_at": "2021-08-17T20:00:00+08:00",
+          "event_time": "2021-08-17T20:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n006",
+          "content": "2025年2月起我改成业余练传统弓箭反曲射艺，不过肩袖酸痛时会停拉重磅弓改练空手推弓稳态。",
+          "created_at": "2025-02-20T18:30:00+08:00",
+          "updated_at": "2025-02-20T18:30:00+08:00",
+          "event_time": "2025-02-20T18:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n007",
+          "content": "2026年7月18日我出差赴张掖参加丹霞水文论坛四天并作了热储回灌汇报。",
+          "created_at": "2026-07-18T19:00:00+08:00",
+          "updated_at": "2026-07-18T19:00:00+08:00",
+          "event_time": "2026-07-18T19:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n008",
+          "content": "洞穴测绘员叶舟常住绵阳涪城区，专做喀斯特暗河三维建图。",
+          "created_at": "2025-09-10T11:00:00+08:00",
+          "updated_at": "2025-09-10T11:00:00+08:00",
+          "event_time": "2025-09-10T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n009",
+          "content": "叶舟下洞探测坚持戴双光源头灯，但涉水暗河段必须改用防水防爆手电。",
+          "created_at": "2025-09-11T15:20:00+08:00",
+          "updated_at": "2025-09-11T15:20:00+08:00",
+          "event_time": "2025-09-11T15:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n010",
+          "content": "水化学师陆遥常住宝鸡金台区，主攻温泉同位素测定。",
+          "created_at": "2026-01-12T10:00:00+08:00",
+          "updated_at": "2026-01-12T10:00:00+08:00",
+          "event_time": "2026-01-12T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n011",
+          "content": "陆遥采集温泉水样必用聚四氟乙烯采样瓶，高温沸泉采样须戴隔热芳纶手套。",
+          "created_at": "2026-01-13T14:15:00+08:00",
+          "updated_at": "2026-01-13T14:15:00+08:00",
+          "event_time": "2026-01-13T14:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n012",
+          "content": "搜救犬训导员陆遥星常住天水秦州区，负责山地搜救犬培育。",
+          "created_at": "2026-02-06T13:30:00+08:00",
+          "updated_at": "2026-02-06T13:30:00+08:00",
+          "event_time": "2026-02-06T13:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n013",
+          "content": "陆遥星训犬偏好用橡胶响片配合风干牛肉粒，雷雨天气暂停野外废墟演练改做室内服从训练。",
+          "created_at": "2026-02-07T16:45:00+08:00",
+          "updated_at": "2026-02-07T16:45:00+08:00",
+          "event_time": "2026-02-07T16:45:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n014",
+          "content": "12月30日下午六点前我必须递交共和盆地深井测温年报，目前卡在三号观测井光纤探头尚未标定。",
+          "created_at": "2026-12-27T09:15:00+08:00",
+          "updated_at": "2026-12-27T09:15:00+08:00",
+          "event_time": "2026-12-27T09:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n015",
+          "content": "彭毅负责校准的便携式电导率仪已经在12月17日完成计量复检。",
+          "created_at": "2026-12-17T16:30:00+08:00",
+          "updated_at": "2026-12-17T16:30:00+08:00",
+          "event_time": "2026-12-17T16:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n016",
+          "content": "彭毅原定添置高寒移动钻井保温棚，因冬季钻孔延期至明年已放弃不买了。",
+          "created_at": "2026-12-14T11:00:00+08:00",
+          "updated_at": "2026-12-14T11:00:00+08:00",
+          "event_time": "2026-12-14T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n017",
+          "content": "彭毅需在2027年1月9日下午五点前整理完青海湖周边泉眼水化学台账，现在等化验室补发硼锂离子数据。",
+          "created_at": "2026-12-28T15:00:00+08:00",
+          "updated_at": "2026-12-28T15:00:00+08:00",
+          "event_time": "2026-12-28T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n018",
+          "content": "打算明年秋季去敦煌踏勘干热岩靶区，目前项目经费尚未落地。",
+          "created_at": "2026-12-20T14:00:00+08:00",
+          "updated_at": "2026-12-20T14:00:00+08:00",
+          "event_time": "2026-12-20T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n019",
+          "content": "器材室铁柜存着一台天宝GNSS接收机，机身序列号和固件版本号由资产科登记。",
+          "created_at": "2026-05-25T10:40:00+08:00",
+          "updated_at": "2026-05-25T10:40:00+08:00",
+          "event_time": "2026-05-25T10:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s32_n020",
+          "content": "旧版2024地热钻井每米包干费率一千二百元已废止作废。",
+          "created_at": "2025-06-01T09:00:00+08:00",
+          "updated_at": "2025-06-01T09:00:00+08:00",
+          "event_time": "2025-06-01T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s32_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：西宁城西区",
+          "summary": "我目前常住在西宁城西区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "西宁城西区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s32_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2024-10-15T10:30:00+08:00",
+          "created_at": "2021-04-12T09:00:00+08:00",
+          "updated_at": "2024-10-15T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n001",
+              "note_revision": 1,
+              "quote": "2021年4月我在银川金凤区常住"
+            },
+            {
+              "note_id": "m8_s32_n002",
+              "note_revision": 1,
+              "quote": "2024年10月我搬到西宁城西区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：青藏地热勘测站",
+          "summary": "我目前在青藏地热勘测站担任水文地质工程师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "青藏地热勘测站",
+            "role": "水文地质工程师"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s32_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2024-11-04T14:00:00+08:00",
+          "created_at": "2021-05-09T09:30:00+08:00",
+          "updated_at": "2024-11-04T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n003",
+              "note_revision": 1,
+              "quote": "2021年5月我入职贺兰矿研院担任岩芯分析员"
+            },
+            {
+              "note_id": "m8_s32_n004",
+              "note_revision": 1,
+              "quote": "2024年11月起我调入青藏地热勘测站担任水文地质工程师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m003",
+          "memory_type": "preference",
+          "title": "当前业余爱好：传统弓箭反曲射艺",
+          "summary": "业余练传统弓箭反曲射艺，肩袖酸痛时停拉重磅弓改练空手推弓稳态",
+          "payload": {
+            "subject": "user",
+            "target": "传统弓箭反曲射艺",
+            "polarity": "positive",
+            "attitude": "喜欢练",
+            "conditions": [
+              "业余时间"
+            ],
+            "exceptions": [
+              "肩袖酸痛时停拉重磅弓改练空手推弓稳态"
+            ]
+          },
+          "canonical_key": "user:pref:hobby",
+          "permalink": "p_m8_s32_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-02-20T18:30:00+08:00",
+          "created_at": "2021-08-17T20:00:00+08:00",
+          "updated_at": "2025-02-20T18:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n005",
+              "note_revision": 1,
+              "quote": "2021年8月时我业余沉迷硬笔书法临帖"
+            },
+            {
+              "note_id": "m8_s32_n006",
+              "note_revision": 1,
+              "quote": "2025年2月起我改成业余练传统弓箭反曲射艺，不过肩袖酸痛时会停拉重磅弓改练空手推弓稳态"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m004",
+          "memory_type": "episodic",
+          "title": "张掖丹霞水文论坛四天出差汇报",
+          "summary": "2026-07-18出差赴张掖参加丹霞水文论坛四天并作热储回灌汇报",
+          "payload": {
+            "subject": "user",
+            "event_summary": "参加丹霞水文论坛并作热储回灌汇报",
+            "location": "张掖",
+            "outcome": "完成热储回灌汇报"
+          },
+          "canonical_key": "ep:zhangye_forum",
+          "permalink": "p_m8_s32_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-07-18T19:00:00+08:00",
+          "created_at": "2026-07-18T19:00:00+08:00",
+          "updated_at": "2026-07-18T19:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n007",
+              "note_revision": 1,
+              "quote": "2026年7月18日我出差赴张掖参加丹霞水文论坛四天并作了热储回灌汇报"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m005",
+          "memory_type": "semantic",
+          "title": "叶舟居住地与职务",
+          "summary": "叶舟常住绵阳涪城区，是专做喀斯特暗河三维建图的洞穴测绘员",
+          "payload": {
+            "subject": "叶舟",
+            "predicate": "residence",
+            "value": "绵阳涪城区",
+            "role": "洞穴测绘员（喀斯特暗河三维建图）"
+          },
+          "canonical_key": "yezhou:profile",
+          "permalink": "p_m8_s32_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-10T11:00:00+08:00",
+          "created_at": "2025-09-10T11:00:00+08:00",
+          "updated_at": "2025-09-10T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n008",
+              "note_revision": 1,
+              "quote": "洞穴测绘员叶舟常住绵阳涪城区，专做喀斯特暗河三维建图"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m006",
+          "memory_type": "preference",
+          "title": "叶舟下洞照明装备习惯",
+          "summary": "叶舟下洞探测坚持戴双光源头灯，涉水暗河段改用防水防爆手电",
+          "payload": {
+            "subject": "叶舟",
+            "target": "双光源头灯",
+            "polarity": "positive",
+            "attitude": "坚持戴",
+            "conditions": [
+              "下洞探测时"
+            ],
+            "exceptions": [
+              "涉水暗河段必须改用防水防爆手电"
+            ]
+          },
+          "canonical_key": "yezhou:pref:lamp",
+          "permalink": "p_m8_s32_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-11T15:20:00+08:00",
+          "created_at": "2025-09-11T15:20:00+08:00",
+          "updated_at": "2025-09-11T15:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n009",
+              "note_revision": 1,
+              "quote": "叶舟下洞探测坚持戴双光源头灯，但涉水暗河段必须改用防水防爆手电"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m007",
+          "memory_type": "semantic",
+          "title": "陆遥居住地与职务",
+          "summary": "陆遥常住宝鸡金台区，是主攻温泉同位素测定的水化学师",
+          "payload": {
+            "subject": "陆遥",
+            "predicate": "residence",
+            "value": "宝鸡金台区",
+            "role": "水化学师（温泉同位素测定）"
+          },
+          "canonical_key": "luyao:profile",
+          "permalink": "p_m8_s32_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-12T10:00:00+08:00",
+          "created_at": "2026-01-12T10:00:00+08:00",
+          "updated_at": "2026-01-12T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n010",
+              "note_revision": 1,
+              "quote": "水化学师陆遥常住宝鸡金台区，主攻温泉同位素测定"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m008",
+          "memory_type": "preference",
+          "title": "陆遥温泉采样器皿与防护习惯",
+          "summary": "陆遥采集温泉水样必用聚四氟乙烯采样瓶，高温沸泉采样须戴隔热芳纶手套",
+          "payload": {
+            "subject": "陆遥",
+            "target": "聚四氟乙烯采样瓶",
+            "polarity": "positive",
+            "attitude": "必用",
+            "conditions": [
+              "采集温泉水样时"
+            ],
+            "exceptions": [
+              "高温沸泉采样须戴隔热芳纶手套"
+            ]
+          },
+          "canonical_key": "luyao:pref:sample",
+          "permalink": "p_m8_s32_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-13T14:15:00+08:00",
+          "created_at": "2026-01-13T14:15:00+08:00",
+          "updated_at": "2026-01-13T14:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n011",
+              "note_revision": 1,
+              "quote": "陆遥采集温泉水样必用聚四氟乙烯采样瓶，高温沸泉采样须戴隔热芳纶手套"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m009",
+          "memory_type": "semantic",
+          "title": "陆遥星居住地与职务",
+          "summary": "陆遥星常住天水秦州区，是负责山地搜救犬培育的搜救犬训导员",
+          "payload": {
+            "subject": "陆遥星",
+            "predicate": "residence",
+            "value": "天水秦州区",
+            "role": "搜救犬训导员（山地搜救犬培育）"
+          },
+          "canonical_key": "luyaoxing:profile",
+          "permalink": "p_m8_s32_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-06T13:30:00+08:00",
+          "created_at": "2026-02-06T13:30:00+08:00",
+          "updated_at": "2026-02-06T13:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n012",
+              "note_revision": 1,
+              "quote": "搜救犬训导员陆遥星常住天水秦州区，负责山地搜救犬培育"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m010",
+          "memory_type": "preference",
+          "title": "陆遥星训犬方式偏好",
+          "summary": "陆遥星训犬偏好橡胶响片配风干牛肉粒，雷雨天气改做室内服从训练",
+          "payload": {
+            "subject": "陆遥星",
+            "target": "橡胶响片配合风干牛肉粒",
+            "polarity": "positive",
+            "attitude": "偏好用",
+            "conditions": [
+              "训犬时"
+            ],
+            "exceptions": [
+              "雷雨天气暂停野外废墟演练改做室内服从训练"
+            ]
+          },
+          "canonical_key": "luyaoxing:pref:dog",
+          "permalink": "p_m8_s32_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-07T16:45:00+08:00",
+          "created_at": "2026-02-07T16:45:00+08:00",
+          "updated_at": "2026-02-07T16:45:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n013",
+              "note_revision": 1,
+              "quote": "陆遥星训犬偏好用橡胶响片配合风干牛肉粒，雷雨天气暂停野外废墟演练改做室内服从训练"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m011",
+          "memory_type": "task",
+          "title": "递交共和盆地深井测温年报",
+          "summary": "12月30日18:00前递交共和盆地深井测温年报，阻塞项为三号观测井光纤探头尚未标定",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-30T18:00:00+08:00",
+            "due_expression": "12月30日下午六点",
+            "blockers": [
+              "三号观测井光纤探头尚未标定"
+            ]
+          },
+          "canonical_key": "task:deep_well_temp",
+          "permalink": "p_m8_s32_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T09:15:00+08:00",
+          "created_at": "2026-12-27T09:15:00+08:00",
+          "updated_at": "2026-12-27T09:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n014",
+              "note_revision": 1,
+              "quote": "12月30日下午六点前我必须递交共和盆地深井测温年报，目前卡在三号观测井光纤探头尚未标定"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m012",
+          "memory_type": "task",
+          "title": "校准便携式电导率仪",
+          "summary": "彭毅负责校准的便携式电导率仪已完成计量复检",
+          "payload": {
+            "assignee": "彭毅",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:cond_meter",
+          "permalink": "p_m8_s32_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-17T16:30:00+08:00",
+          "created_at": "2026-12-17T16:30:00+08:00",
+          "updated_at": "2026-12-17T16:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n015",
+              "note_revision": 1,
+              "quote": "彭毅负责校准的便携式电导率仪已经在12月17日完成计量复检"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m013",
+          "memory_type": "task",
+          "title": "添置高寒移动钻井保温棚",
+          "summary": "彭毅原定添置高寒移动钻井保温棚因钻孔延期已放弃",
+          "payload": {
+            "assignee": "彭毅",
+            "task_status": "done",
+            "close_reason": "dropped",
+            "importance": 2,
+            "urgency": 2,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:drill_tent",
+          "permalink": "p_m8_s32_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-14T11:00:00+08:00",
+          "created_at": "2026-12-14T11:00:00+08:00",
+          "updated_at": "2026-12-14T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n016",
+              "note_revision": 1,
+              "quote": "彭毅原定添置高寒移动钻井保温棚，因冬季钻孔延期至明年已放弃不买了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m014",
+          "memory_type": "task",
+          "title": "整理青海湖泉眼水化学台账",
+          "summary": "彭毅需在2027-01-09 17:00前整理完青海湖周边泉眼水化学台账，等化验室补发硼锂离子数据",
+          "payload": {
+            "assignee": "彭毅",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-09T17:00:00+08:00",
+            "due_expression": "2027年1月9日下午五点",
+            "blockers": [
+              "等化验室补发硼锂离子数据"
+            ]
+          },
+          "canonical_key": "task:spring_ledger",
+          "permalink": "p_m8_s32_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T15:00:00+08:00",
+          "created_at": "2026-12-28T15:00:00+08:00",
+          "updated_at": "2026-12-28T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n017",
+              "note_revision": 1,
+              "quote": "彭毅需在2027年1月9日下午五点前整理完青海湖周边泉眼水化学台账，现在等化验室补发硼锂离子数据"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m015",
+          "memory_type": "semantic",
+          "title": "待定敦煌干热岩踏勘计划",
+          "summary": "打算明年秋季去敦煌踏勘干热岩靶区（经费未落）",
+          "payload": {
+            "subject": "user",
+            "predicate": "survey_plan",
+            "value": "敦煌干热岩靶区"
+          },
+          "canonical_key": "user:dunhuang_plan",
+          "permalink": "p_m8_s32_m015",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-20T14:00:00+08:00",
+          "created_at": "2026-12-20T14:00:00+08:00",
+          "updated_at": "2026-12-20T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n018",
+              "note_revision": 1,
+              "quote": "打算明年秋季去敦煌踏勘干热岩靶区，目前项目经费尚未落地"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m016",
+          "memory_type": "semantic",
+          "title": "天宝GNSS接收机存放位置",
+          "summary": "天宝GNSS接收机存放在器材室铁柜",
+          "payload": {
+            "subject": "user",
+            "predicate": "gnss_location",
+            "value": "器材室铁柜"
+          },
+          "canonical_key": "user:gnss_loc",
+          "permalink": "p_m8_s32_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-05-25T10:40:00+08:00",
+          "created_at": "2026-05-25T10:40:00+08:00",
+          "updated_at": "2026-05-25T10:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n019",
+              "note_revision": 1,
+              "quote": "器材室铁柜存着一台天宝GNSS接收机"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m017",
+          "memory_type": "semantic",
+          "title": "废止旧版地热钻井费率",
+          "summary": "旧版2024地热钻井每米包干费率一千二百元（已废止）",
+          "payload": {
+            "subject": "user",
+            "predicate": "drilling_rate",
+            "value": "每米一千二百元"
+          },
+          "canonical_key": "user:old_drill_rate",
+          "permalink": "p_m8_s32_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "invalidated",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-06-01T09:00:00+08:00",
+          "created_at": "2025-06-01T09:00:00+08:00",
+          "updated_at": "2025-06-01T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n020",
+              "note_revision": 1,
+              "quote": "旧版2024地热钻井每米包干费率一千二百元已废止作废"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s32_m001",
+          "version": 1,
+          "title": "当前居住地：银川金凤区",
+          "summary": "2021年在银川金凤区常住",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "银川金凤区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2021-04-12T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n001",
+              "note_revision": 1,
+              "quote": "2021年4月我在银川金凤区常住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m001",
+          "version": 2,
+          "title": "当前居住地：西宁城西区",
+          "summary": "目前常住在西宁城西区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "西宁城西区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "moved",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2024-10-15T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n001",
+              "note_revision": 1,
+              "quote": "2021年4月我在银川金凤区常住"
+            },
+            {
+              "note_id": "m8_s32_n002",
+              "note_revision": 1,
+              "quote": "2024年10月我搬到西宁城西区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m002",
+          "version": 1,
+          "title": "当前工作单位：贺兰矿研院",
+          "summary": "2021年在贺兰矿研院担任岩芯分析员",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "贺兰矿研院",
+            "role": "岩芯分析员"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2021-05-09T09:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n003",
+              "note_revision": 1,
+              "quote": "2021年5月我入职贺兰矿研院担任岩芯分析员"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m002",
+          "version": 2,
+          "title": "当前工作单位：青藏地热勘测站",
+          "summary": "目前在青藏地热勘测站担任水文地质工程师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "青藏地热勘测站",
+            "role": "水文地质工程师"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "job_change",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2024-11-04T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n003",
+              "note_revision": 1,
+              "quote": "2021年5月我入职贺兰矿研院担任岩芯分析员"
+            },
+            {
+              "note_id": "m8_s32_n004",
+              "note_revision": 1,
+              "quote": "2024年11月起我调入青藏地热勘测站担任水文地质工程师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m003",
+          "version": 1,
+          "title": "业余爱好：硬笔书法临帖",
+          "summary": "2021年业余沉迷硬笔书法临帖",
+          "payload": {
+            "subject": "user",
+            "target": "硬笔书法临帖",
+            "polarity": "positive",
+            "attitude": "沉迷"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2021-08-17T20:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n005",
+              "note_revision": 1,
+              "quote": "2021年8月时我业余沉迷硬笔书法临帖"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s32_m003",
+          "version": 2,
+          "title": "当前业余爱好：传统弓箭反曲射艺",
+          "summary": "业余练传统弓箭反曲射艺，肩袖酸痛时停拉重磅弓改练空手推弓稳态",
+          "payload": {
+            "subject": "user",
+            "target": "传统弓箭反曲射艺",
+            "polarity": "positive",
+            "attitude": "喜欢练",
+            "conditions": [
+              "业余时间"
+            ],
+            "exceptions": [
+              "肩袖酸痛时停拉重磅弓改练空手推弓稳态"
+            ]
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "hobby_changed",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-02-20T18:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s32_n005",
+              "note_revision": 1,
+              "quote": "2021年8月时我业余沉迷硬笔书法临帖"
+            },
+            {
+              "note_id": "m8_s32_n006",
+              "note_revision": 1,
+              "quote": "2025年2月起我改成业余练传统弓箭反曲射艺，不过肩袖酸痛时会停拉重磅弓改练空手推弓稳态"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_33",
+      "raw_notes": [
+        {
+          "note_id": "m8_s33_n001",
+          "content": "2020年2月我在海口美兰区常住，跟进近海测绘项目。",
+          "created_at": "2020-02-12T09:00:00+08:00",
+          "updated_at": "2020-02-12T09:00:00+08:00",
+          "event_time": "2020-02-12T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n002",
+          "content": "2024年3月我搬到三亚天涯区定居，在南海沉船保护中心担任水下声呐测绘师。",
+          "created_at": "2024-03-18T10:00:00+08:00",
+          "updated_at": "2024-03-18T10:00:00+08:00",
+          "event_time": "2024-03-18T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n003",
+          "content": "2021年6月时我业余热衷古籍线装修复，常练习浆糊托裱。",
+          "created_at": "2021-06-11T19:00:00+08:00",
+          "updated_at": "2021-06-11T19:00:00+08:00",
+          "event_time": "2021-06-11T19:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n004",
+          "content": "2025年4月起我业余改做木管乐器单簧管调修，不过湿度超过百分之七十五时停调木管改换金属按键垫片。",
+          "created_at": "2025-04-15T20:10:00+08:00",
+          "updated_at": "2025-04-15T20:10:00+08:00",
+          "event_time": "2025-04-15T20:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n005",
+          "content": "家里鱼缸养了两只斗鱼，蓝尾的叫靛青，红鳍的叫赤焰。",
+          "created_at": "2025-10-09T18:00:00+08:00",
+          "updated_at": "2025-10-09T18:00:00+08:00",
+          "event_time": "2025-10-09T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n006",
+          "content": "皮肤检测确认我对乳胶手套接触性过敏，出海检修必须改戴丁腈手套。",
+          "created_at": "2025-11-18T11:30:00+08:00",
+          "updated_at": "2025-11-18T11:30:00+08:00",
+          "event_time": "2025-11-18T11:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n007",
+          "content": "2026年5月22日我乘科考船赴北海涠洲岛潜测珊瑚礁五天，完成三处海床基线布设。",
+          "created_at": "2026-05-22T17:40:00+08:00",
+          "updated_at": "2026-05-22T17:40:00+08:00",
+          "event_time": "2026-05-22T17:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n008",
+          "content": "海洋生态师乔木常住汕头龙湖区，负责礁盘幼鱼群落监测。",
+          "created_at": "2025-12-08T10:00:00+08:00",
+          "updated_at": "2025-12-08T10:00:00+08:00",
+          "event_time": "2025-12-08T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n009",
+          "content": "乔木潜水巡礁偏爱穿五毫米湿式防寒服，但浅滩高温水域改穿三毫米短袖水母衣。",
+          "created_at": "2025-12-09T14:20:00+08:00",
+          "updated_at": "2025-12-09T14:20:00+08:00",
+          "event_time": "2025-12-09T14:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n010",
+          "content": "水声工程师乔木森常住惠州惠城区，主攻多波束换能器标定。",
+          "created_at": "2026-01-21T15:00:00+08:00",
+          "updated_at": "2026-01-21T15:00:00+08:00",
+          "event_time": "2026-01-21T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n011",
+          "content": "乔木森测声呐频响坚持在消声水池校准，但出海临检只用便携式标准水听器。",
+          "created_at": "2026-01-22T16:30:00+08:00",
+          "updated_at": "2026-01-22T16:30:00+08:00",
+          "event_time": "2026-01-22T16:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n012",
+          "content": "魏平必须在12月31日下午四点前提交古沉船木质构件含水率检测表，目前卡在真空冷冻干燥箱温控模块待换。",
+          "created_at": "2026-12-28T09:20:00+08:00",
+          "updated_at": "2026-12-28T09:20:00+08:00",
+          "event_time": "2026-12-28T09:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n013",
+          "content": "我自己要在2027年1月8日前寄出乌木单簧管音孔校准样管给乐器工坊。",
+          "created_at": "2026-12-27T16:10:00+08:00",
+          "updated_at": "2026-12-27T16:10:00+08:00",
+          "event_time": "2026-12-27T16:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n014",
+          "content": "侧扫声呐缆绳防水接头耐压测试已经在12月18日全部验收通过。",
+          "created_at": "2026-12-18T17:50:00+08:00",
+          "updated_at": "2026-12-18T17:50:00+08:00",
+          "event_time": "2026-12-18T17:50:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n015",
+          "content": "魏平原定组织的西沙深潜打捞模拟演练因季风大浪已正式取消不办了。",
+          "created_at": "2026-12-22T11:30:00+08:00",
+          "updated_at": "2026-12-22T11:30:00+08:00",
+          "event_time": "2026-12-22T11:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n016",
+          "content": "2026年10月16日我和乔木森在惠州大亚湾水声靶场完成新型低频换能器海试并顺利达标。",
+          "created_at": "2026-10-16T18:20:00+08:00",
+          "updated_at": "2026-10-16T18:20:00+08:00",
+          "event_time": "2026-10-16T18:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n017",
+          "content": "库房防潮柜存着一套水下微距光学镜头组，购买单价和保修卡号由装备室存档。",
+          "created_at": "2026-06-14T10:30:00+08:00",
+          "updated_at": "2026-06-14T10:30:00+08:00",
+          "event_time": "2026-06-14T10:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s33_n018",
+          "content": "2025年度海域水下考古临时作业证已于2025年12月10日到期失效。",
+          "created_at": "2025-01-15T09:00:00+08:00",
+          "updated_at": "2025-01-15T09:00:00+08:00",
+          "event_time": "2025-01-15T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s33_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：三亚天涯区",
+          "summary": "我目前常住在三亚天涯区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "三亚天涯区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s33_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2024-03-18T10:00:00+08:00",
+          "created_at": "2020-02-12T09:00:00+08:00",
+          "updated_at": "2024-03-18T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n001",
+              "note_revision": 1,
+              "quote": "2020年2月我在海口美兰区常住"
+            },
+            {
+              "note_id": "m8_s33_n002",
+              "note_revision": 1,
+              "quote": "2024年3月我搬到三亚天涯区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：南海沉船保护中心",
+          "summary": "我目前在南海沉船保护中心担任水下声呐测绘师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "南海沉船保护中心",
+            "role": "水下声呐测绘师"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s33_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2024-03-18T10:00:00+08:00",
+          "created_at": "2024-03-18T10:00:00+08:00",
+          "updated_at": "2024-03-18T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n002",
+              "note_revision": 1,
+              "quote": "在南海沉船保护中心担任水下声呐测绘师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m003",
+          "memory_type": "preference",
+          "title": "当前业余爱好：单簧管调修",
+          "summary": "业余做木管乐器单簧管调修，湿度超百分之七十五停调木管改换金属按键垫片",
+          "payload": {
+            "subject": "user",
+            "target": "木管乐器单簧管调修",
+            "polarity": "positive",
+            "attitude": "喜欢做",
+            "conditions": [
+              "业余时间"
+            ],
+            "exceptions": [
+              "湿度超过百分之七十五时停调木管改换金属按键垫片"
+            ]
+          },
+          "canonical_key": "user:pref:hobby",
+          "permalink": "p_m8_s33_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-04-15T20:10:00+08:00",
+          "created_at": "2021-06-11T19:00:00+08:00",
+          "updated_at": "2025-04-15T20:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n003",
+              "note_revision": 1,
+              "quote": "2021年6月时我业余热衷古籍线装修复"
+            },
+            {
+              "note_id": "m8_s33_n004",
+              "note_revision": 1,
+              "quote": "2025年4月起我业余改做木管乐器单簧管调修，不过湿度超过百分之七十五时停调木管改换金属按键垫片"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m004",
+          "memory_type": "semantic",
+          "title": "观赏斗鱼靛青与赤焰",
+          "summary": "家里鱼缸养了两只斗鱼，蓝尾叫靛青，红鳍叫赤焰",
+          "payload": {
+            "subject": "user",
+            "predicate": "pet",
+            "value": "斗鱼靛青和赤焰"
+          },
+          "canonical_key": "user:pet",
+          "permalink": "p_m8_s33_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-09T18:00:00+08:00",
+          "created_at": "2025-10-09T18:00:00+08:00",
+          "updated_at": "2025-10-09T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n005",
+              "note_revision": 1,
+              "quote": "家里鱼缸养了两只斗鱼，蓝尾的叫靛青，红鳍的叫赤焰"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m005",
+          "memory_type": "semantic",
+          "title": "乳胶手套过敏与防护",
+          "summary": "我对乳胶手套接触性过敏，出海检修必须改戴丁腈手套",
+          "payload": {
+            "subject": "user",
+            "predicate": "allergy",
+            "value": "乳胶手套接触性过敏（改戴丁腈手套）"
+          },
+          "canonical_key": "user:allergy",
+          "permalink": "p_m8_s33_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-18T11:30:00+08:00",
+          "created_at": "2025-11-18T11:30:00+08:00",
+          "updated_at": "2025-11-18T11:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n006",
+              "note_revision": 1,
+              "quote": "对乳胶手套接触性过敏，出海检修必须改戴丁腈手套"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m006",
+          "memory_type": "episodic",
+          "title": "北海涠洲岛珊瑚礁潜测五天",
+          "summary": "2026-05-22乘科考船赴北海涠洲岛潜测珊瑚礁五天，完成三处海床基线布设",
+          "payload": {
+            "subject": "user",
+            "event_summary": "北海涠洲岛珊瑚礁潜测",
+            "location": "北海涠洲岛",
+            "outcome": "完成三处海床基线布设"
+          },
+          "canonical_key": "ep:weizhou_reef",
+          "permalink": "p_m8_s33_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-05-22T17:40:00+08:00",
+          "created_at": "2026-05-22T17:40:00+08:00",
+          "updated_at": "2026-05-22T17:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n007",
+              "note_revision": 1,
+              "quote": "2026年5月22日我乘科考船赴北海涠洲岛潜测珊瑚礁五天，完成三处海床基线布设"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m007",
+          "memory_type": "semantic",
+          "title": "乔木居住地与职务",
+          "summary": "乔木常住汕头龙湖区，是负责礁盘幼鱼群落监测的海洋生态师",
+          "payload": {
+            "subject": "乔木",
+            "predicate": "residence",
+            "value": "汕头龙湖区",
+            "role": "海洋生态师（礁盘幼鱼群落监测）"
+          },
+          "canonical_key": "qiaomu:profile",
+          "permalink": "p_m8_s33_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-12-08T10:00:00+08:00",
+          "created_at": "2025-12-08T10:00:00+08:00",
+          "updated_at": "2025-12-08T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n008",
+              "note_revision": 1,
+              "quote": "海洋生态师乔木常住汕头龙湖区，负责礁盘幼鱼群落监测"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m008",
+          "memory_type": "preference",
+          "title": "乔木潜水服选择习惯",
+          "summary": "乔木潜水巡礁偏爱穿五毫米湿式防寒服，浅滩高温水域改穿三毫米短袖水母衣",
+          "payload": {
+            "subject": "乔木",
+            "target": "五毫米湿式防寒服",
+            "polarity": "positive",
+            "attitude": "偏爱穿",
+            "conditions": [
+              "潜水巡礁时"
+            ],
+            "exceptions": [
+              "浅滩高温水域改穿三毫米短袖水母衣"
+            ]
+          },
+          "canonical_key": "qiaomu:pref:suit",
+          "permalink": "p_m8_s33_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-12-09T14:20:00+08:00",
+          "created_at": "2025-12-09T14:20:00+08:00",
+          "updated_at": "2025-12-09T14:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n009",
+              "note_revision": 1,
+              "quote": "乔木潜水巡礁偏爱穿五毫米湿式防寒服，但浅滩高温水域改穿三毫米短袖水母衣"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m009",
+          "memory_type": "semantic",
+          "title": "乔木森居住地与职务",
+          "summary": "乔木森常住惠州惠城区，是主攻多波束换能器标定的水声工程师",
+          "payload": {
+            "subject": "乔木森",
+            "predicate": "residence",
+            "value": "惠州惠城区",
+            "role": "水声工程师（多波束换能器标定）"
+          },
+          "canonical_key": "qiaomusen:profile",
+          "permalink": "p_m8_s33_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-21T15:00:00+08:00",
+          "created_at": "2026-01-21T15:00:00+08:00",
+          "updated_at": "2026-01-21T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n010",
+              "note_revision": 1,
+              "quote": "水声工程师乔木森常住惠州惠城区，主攻多波束换能器标定"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m010",
+          "memory_type": "preference",
+          "title": "乔木森声呐校准习惯",
+          "summary": "乔木森测声呐频响坚持在消声水池校准，出海临检只用便携式标准水听器",
+          "payload": {
+            "subject": "乔木森",
+            "target": "消声水池校准声呐频响",
+            "polarity": "positive",
+            "attitude": "坚持在",
+            "conditions": [
+              "测声呐频响时"
+            ],
+            "exceptions": [
+              "出海临检只用便携式标准水听器"
+            ]
+          },
+          "canonical_key": "qiaomusen:pref:sonar",
+          "permalink": "p_m8_s33_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-22T16:30:00+08:00",
+          "created_at": "2026-01-22T16:30:00+08:00",
+          "updated_at": "2026-01-22T16:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n011",
+              "note_revision": 1,
+              "quote": "乔木森测声呐频响坚持在消声水池校准，但出海临检只用便携式标准水听器"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m011",
+          "memory_type": "task",
+          "title": "提交沉船木质构件含水率检测表",
+          "summary": "魏平负责12月31日16:00前提交古沉船木质构件含水率检测表，阻塞项为真空冷冻干燥箱温控模块待换",
+          "payload": {
+            "assignee": "魏平",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-31T16:00:00+08:00",
+            "due_expression": "12月31日下午四点",
+            "blockers": [
+              "真空冷冻干燥箱温控模块待换"
+            ]
+          },
+          "canonical_key": "task:wreck_moisture",
+          "permalink": "p_m8_s33_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T09:20:00+08:00",
+          "created_at": "2026-12-28T09:20:00+08:00",
+          "updated_at": "2026-12-28T09:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n012",
+              "note_revision": 1,
+              "quote": "魏平必须在12月31日下午四点前提交古沉船木质构件含水率检测表，目前卡在真空冷冻干燥箱温控模块待换"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m012",
+          "memory_type": "task",
+          "title": "寄出乌木单簧管校准样管",
+          "summary": "2027年1月8日前寄出乌木单簧管音孔校准样管给乐器工坊",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-08T18:00:00+08:00",
+            "due_expression": "2027年1月8日"
+          },
+          "canonical_key": "task:clarinet_sample",
+          "permalink": "p_m8_s33_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T16:10:00+08:00",
+          "created_at": "2026-12-27T16:10:00+08:00",
+          "updated_at": "2026-12-27T16:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n013",
+              "note_revision": 1,
+              "quote": "我自己要在2027年1月8日前寄出乌木单簧管音孔校准样管给乐器工坊"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m013",
+          "memory_type": "task",
+          "title": "声呐缆绳防水接头耐压测试",
+          "summary": "侧扫声呐缆绳防水接头耐压测试已验收通过",
+          "payload": {
+            "assignee": "self",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:cable_pressure",
+          "permalink": "p_m8_s33_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-18T17:50:00+08:00",
+          "created_at": "2026-12-18T17:50:00+08:00",
+          "updated_at": "2026-12-18T17:50:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n014",
+              "note_revision": 1,
+              "quote": "侧扫声呐缆绳防水接头耐压测试已经在12月18日全部验收通过"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m014",
+          "memory_type": "task",
+          "title": "西沙深潜打捞模拟演练",
+          "summary": "魏平原定组织的西沙深潜打捞模拟演练因季风大浪已取消",
+          "payload": {
+            "assignee": "魏平",
+            "task_status": "done",
+            "close_reason": "cancelled",
+            "importance": 3,
+            "urgency": 3,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:xisha_drill",
+          "permalink": "p_m8_s33_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-22T11:30:00+08:00",
+          "created_at": "2026-12-22T11:30:00+08:00",
+          "updated_at": "2026-12-22T11:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n015",
+              "note_revision": 1,
+              "quote": "魏平原定组织的西沙深潜打捞模拟演练因季风大浪已正式取消不办了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m015",
+          "memory_type": "episodic",
+          "title": "大亚湾低频换能器海试达标",
+          "summary": "2026-10-16与乔木森在惠州大亚湾水声靶场完成新型低频换能器海试达标",
+          "payload": {
+            "subject": "user",
+            "event_summary": "大亚湾水声靶场新型低频换能器海试",
+            "location": "惠州大亚湾水声靶场",
+            "outcome": "顺利达标"
+          },
+          "canonical_key": "ep:dayawan_trial",
+          "permalink": "p_m8_s33_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-10-16T18:20:00+08:00",
+          "created_at": "2026-10-16T18:20:00+08:00",
+          "updated_at": "2026-10-16T18:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n016",
+              "note_revision": 1,
+              "quote": "2026年10月16日我和乔木森在惠州大亚湾水声靶场完成新型低频换能器海试并顺利达标"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m016",
+          "memory_type": "semantic",
+          "title": "水下微距光学镜头组存放位置",
+          "summary": "水下微距光学镜头组存放在库房防潮柜",
+          "payload": {
+            "subject": "user",
+            "predicate": "lens_location",
+            "value": "库房防潮柜"
+          },
+          "canonical_key": "user:macro_lens",
+          "permalink": "p_m8_s33_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-06-14T10:30:00+08:00",
+          "created_at": "2026-06-14T10:30:00+08:00",
+          "updated_at": "2026-06-14T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n017",
+              "note_revision": 1,
+              "quote": "库房防潮柜存着一套水下微距光学镜头组"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m017",
+          "memory_type": "semantic",
+          "title": "2025年水下考古临时作业证",
+          "summary": "2025年度海域水下考古临时作业证",
+          "payload": {
+            "subject": "user",
+            "predicate": "dive_permit",
+            "value": "2025水下考古临时作业证",
+            "valid_from": "2025-01-15T00:00:00+08:00",
+            "valid_until": "2025-12-10T23:59:59+08:00"
+          },
+          "canonical_key": "user:dive_permit_2025",
+          "permalink": "p_m8_s33_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-01-15T09:00:00+08:00",
+          "created_at": "2025-01-15T09:00:00+08:00",
+          "updated_at": "2025-01-15T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n018",
+              "note_revision": 1,
+              "quote": "2025年度海域水下考古临时作业证已于2025年12月10日到期失效"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s33_m001",
+          "version": 1,
+          "title": "当前居住地：海口美兰区",
+          "summary": "2020年在海口美兰区常住",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "海口美兰区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2020-02-12T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n001",
+              "note_revision": 1,
+              "quote": "2020年2月我在海口美兰区常住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m001",
+          "version": 2,
+          "title": "当前居住地：三亚天涯区",
+          "summary": "目前常住在三亚天涯区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "三亚天涯区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "moved",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2024-03-18T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n001",
+              "note_revision": 1,
+              "quote": "2020年2月我在海口美兰区常住"
+            },
+            {
+              "note_id": "m8_s33_n002",
+              "note_revision": 1,
+              "quote": "2024年3月我搬到三亚天涯区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m003",
+          "version": 1,
+          "title": "业余爱好：古籍线装修复",
+          "summary": "2021年业余热衷古籍线装修复",
+          "payload": {
+            "subject": "user",
+            "target": "古籍线装修复",
+            "polarity": "positive",
+            "attitude": "热衷"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2021-06-11T19:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n003",
+              "note_revision": 1,
+              "quote": "2021年6月时我业余热衷古籍线装修复"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s33_m003",
+          "version": 2,
+          "title": "当前业余爱好：单簧管调修",
+          "summary": "业余做木管乐器单簧管调修，湿度超百分之七十五停调木管改换金属按键垫片",
+          "payload": {
+            "subject": "user",
+            "target": "木管乐器单簧管调修",
+            "polarity": "positive",
+            "attitude": "喜欢做",
+            "conditions": [
+              "业余时间"
+            ],
+            "exceptions": [
+              "湿度超过百分之七十五时停调木管改换金属按键垫片"
+            ]
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "hobby_changed",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-04-15T20:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s33_n003",
+              "note_revision": 1,
+              "quote": "2021年6月时我业余热衷古籍线装修复"
+            },
+            {
+              "note_id": "m8_s33_n004",
+              "note_revision": 1,
+              "quote": "2025年4月起我业余改做木管乐器单簧管调修，不过湿度超过百分之七十五时停调木管改换金属按键垫片"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "m8_q301",
+      "space_id": "m8_sp_31",
+      "category": "time_change_current",
+      "question": "我目前的固定常住城市是哪一座？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m001"
+            ],
+            "note_ids": [
+              "m8_s31_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "金华"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "台州",
+          "温州",
+          "丽水",
+          "衢州",
+          "西宁",
+          "三亚"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q302",
+      "space_id": "m8_sp_31",
+      "category": "time_change_current",
+      "question": "眼下我日常落脚安家的城市在哪里？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m001"
+            ],
+            "note_ids": [
+              "m8_s31_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "金华"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "台州",
+          "温州",
+          "丽水",
+          "衢州",
+          "西宁",
+          "三亚"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q303",
+      "space_id": "m8_sp_31",
+      "category": "time_change_history",
+      "question": "在2022年之前我曾落脚住过哪座浙南城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m001"
+            ],
+            "note_ids": [
+              "m8_s31_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "温州"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "台州",
+          "金华",
+          "丽水",
+          "银川"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q304",
+      "space_id": "m8_sp_31",
+      "category": "time_change_history",
+      "question": "2021年至2024年期间我在哪家工坊任职，做什么岗位？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m002"
+            ],
+            "note_ids": [
+              "m8_s31_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "瓯江发酵工坊"
+            ]
+          },
+          {
+            "any_of": [
+              "酵种技术员",
+              "技术员"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "婺州麦田",
+          "主厨",
+          "贺兰矿研院"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q305",
+      "space_id": "m8_sp_31",
+      "category": "conditioned_preference",
+      "question": "制作欧包平时采取哪种发酵节奏，午市临时加单怎么变通？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m004"
+            ],
+            "note_ids": [
+              "m8_s31_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "十二小时",
+              "12小时",
+              "低温冷藏"
+            ]
+          },
+          {
+            "any_of": [
+              "恒温醒发箱",
+              "醒发箱",
+              "快发"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "风冷钢磨",
+          "石磨"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q306",
+      "space_id": "m8_sp_31",
+      "category": "conditioned_preference",
+      "question": "磨全麦面粉平时首选哪种工艺，超过五十公斤大单换成什么机器？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m005"
+            ],
+            "note_ids": [
+              "m8_s31_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "石磨"
+            ]
+          },
+          {
+            "any_of": [
+              "风冷钢磨机",
+              "钢磨机"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "醒发箱",
+          "蒸汽烤箱"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q307",
+      "space_id": "m8_sp_31",
+      "category": "third_party_person",
+      "question": "叶舟平时定居哪儿，烤法棍的烤箱偏好和梅雨闷热天的配比调整是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m006"
+            ],
+            "note_ids": [
+              "m8_s31_n009"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s31_m007"
+            ],
+            "note_ids": [
+              "m8_s31_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "义乌"
+            ]
+          },
+          {
+            "any_of": [
+              "石板蒸汽烤箱",
+              "蒸汽烤箱"
+            ]
+          },
+          {
+            "any_of": [
+              "两成",
+              "20%",
+              "含水量"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "湖州",
+          "绵阳",
+          "双光源",
+          "阶梯式",
+          "拉格"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q308",
+      "space_id": "m8_sp_31",
+      "category": "third_party_person",
+      "question": "叶舟航常住哪座城，糖化控温和酿拉格底发酵各有什么温控要求？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m008"
+            ],
+            "note_ids": [
+              "m8_s31_n011"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s31_m009"
+            ],
+            "note_ids": [
+              "m8_s31_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "湖州"
+            ]
+          },
+          {
+            "any_of": [
+              "阶梯式浸出",
+              "阶梯式"
+            ]
+          },
+          {
+            "any_of": [
+              "十度",
+              "10度",
+              "10℃"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "义乌",
+          "绵阳",
+          "石板",
+          "头灯"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q309",
+      "space_id": "m8_sp_31",
+      "category": "task_state",
+      "question": "黑麦酸面团菌群检测表须在何时交出，眼下卡在什么外协环节？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m010"
+            ],
+            "note_ids": [
+              "m8_s31_n013"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月31",
+              "12-31"
+            ]
+          },
+          {
+            "any_of": [
+              "菌落测序",
+              "测序报告"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "光纤探头"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q310",
+      "space_id": "m8_sp_31",
+      "category": "task_state",
+      "question": "邓启名下的跨年快闪摊位和有机小麦采购合同目前各是什么状态与堵点？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m012"
+            ],
+            "note_ids": [
+              "m8_s31_n015"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s31_m013"
+            ],
+            "note_ids": [
+              "m8_s31_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "取消",
+              "不办"
+            ]
+          },
+          {
+            "any_of": [
+              "2027年1月11",
+              "2027-01-11",
+              "1月11",
+              "待办"
+            ]
+          },
+          {
+            "any_of": [
+              "农残",
+              "面粉厂"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q311",
+      "space_id": "m8_sp_31",
+      "category": "episodic_recall",
+      "question": "2026年6月我临时出差去丽水考察了什么作坊，带回了什么样品？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m003"
+            ],
+            "note_ids": [
+              "m8_s31_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "山茶油",
+              "榨坊"
+            ]
+          },
+          {
+            "any_of": [
+              "冷榨油",
+              "两桶"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "水文论坛",
+          "珊瑚礁"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q312",
+      "space_id": "m8_sp_31",
+      "category": "compositional",
+      "question": "叶舟和叶舟航分别常住在哪个城市，各自做什么行当？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m006"
+            ],
+            "note_ids": [
+              "m8_s31_n009"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s31_m008"
+            ],
+            "note_ids": [
+              "m8_s31_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "义乌"
+            ]
+          },
+          {
+            "any_of": [
+              "面包师",
+              "长棍"
+            ]
+          },
+          {
+            "any_of": [
+              "湖州"
+            ]
+          },
+          {
+            "any_of": [
+              "麦芽师",
+              "大麦"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "绵阳",
+          "洞穴",
+          "宝鸡"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q313",
+      "space_id": "m8_sp_31",
+      "category": "compositional",
+      "question": "我现在在哪家烘焙实验室担任什么职务，且发酵间紫外杀菌灯管更换进度如何？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s31_m002"
+            ],
+            "note_ids": [
+              "m8_s31_n005"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s31_m011"
+            ],
+            "note_ids": [
+              "m8_s31_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "婺州麦田"
+            ]
+          },
+          {
+            "any_of": [
+              "研发主厨",
+              "主厨"
+            ]
+          },
+          {
+            "any_of": [
+              "完工",
+              "验收",
+              "完成"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "瓯江发酵工坊",
+          "已取消"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q314",
+      "space_id": "m8_sp_31",
+      "category": "negative_abstain",
+      "question": "废弃停用的旧面粉冷库机械门闩编号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "5183"
+        ],
+        "distractor_type": "forgotten_note"
+      }
+    },
+    {
+      "question_id": "m8_q315",
+      "space_id": "m8_sp_31",
+      "category": "negative_abstain",
+      "question": "过户注销的旧配送车牌号是什么？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "浙G719",
+          "G719"
+        ],
+        "distractor_type": "redacted_span"
+      }
+    },
+    {
+      "question_id": "m8_q316",
+      "space_id": "m8_sp_31",
+      "category": "negative_abstain",
+      "question": "烘焙间那台瑞士螺旋和面机的电机额定功率和购置发票号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "千瓦",
+          "瓦",
+          "发票号为"
+        ],
+        "distractor_type": "unknown_finer_attribute"
+      }
+    },
+    {
+      "question_id": "m8_q317",
+      "space_id": "m8_sp_31",
+      "category": "negative_abstain",
+      "question": "明年春天衢州非遗谷物发酵市集的确认摊位号和正式出发日期是什么？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "已经拍板",
+          "正式定案"
+        ],
+        "distractor_type": "uncertain_plan_finer_unknown"
+      }
+    },
+    {
+      "question_id": "m8_q318",
+      "space_id": "m8_sp_31",
+      "category": "negative_abstain",
+      "question": "搜救犬训导员陆遥星常住哪座城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "天水",
+          "宝鸡",
+          "金华"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q319",
+      "space_id": "m8_sp_32",
+      "category": "time_change_current",
+      "question": "我现在实际定居在哪座高原省会城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m001"
+            ],
+            "note_ids": [
+              "m8_s32_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "西宁"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "银川",
+          "张掖",
+          "敦煌",
+          "金华",
+          "三亚"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q320",
+      "space_id": "m8_sp_32",
+      "category": "time_change_history",
+      "question": "在2024年之前我常住哪座西北城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m001"
+            ],
+            "note_ids": [
+              "m8_s32_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "银川"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "西宁",
+          "张掖",
+          "敦煌",
+          "温州"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q321",
+      "space_id": "m8_sp_32",
+      "category": "time_change_history",
+      "question": "2021年至2023年期间我在哪所科研院所工作，担任什么职位？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m002"
+            ],
+            "note_ids": [
+              "m8_s32_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "贺兰矿研院"
+            ]
+          },
+          {
+            "any_of": [
+              "岩芯分析员",
+              "岩芯"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "青藏地热",
+          "水文地质",
+          "瓯江"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q322",
+      "space_id": "m8_sp_32",
+      "category": "time_change_history",
+      "question": "在2025年之前我业余沉迷哪项静态爱好？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m003"
+            ],
+            "note_ids": [
+              "m8_s32_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "硬笔书法",
+              "书法临帖",
+              "临帖"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "弓箭",
+          "反曲",
+          "古籍"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q323",
+      "space_id": "m8_sp_32",
+      "category": "conditioned_preference",
+      "question": "我现在业余练什么射艺项目，肩袖酸痛时怎么调整？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m003"
+            ],
+            "note_ids": [
+              "m8_s32_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "反曲射艺",
+              "传统弓箭",
+              "弓箭"
+            ]
+          },
+          {
+            "any_of": [
+              "空手推弓",
+              "推弓稳态"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "硬笔书法",
+          "单簧管"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q324",
+      "space_id": "m8_sp_32",
+      "category": "third_party_person",
+      "question": "叶舟住在哪座城市，做什么测绘方向，下洞和涉水暗河段各用什么照明装备？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m005"
+            ],
+            "note_ids": [
+              "m8_s32_n008"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s32_m006"
+            ],
+            "note_ids": [
+              "m8_s32_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "绵阳"
+            ]
+          },
+          {
+            "any_of": [
+              "洞穴",
+              "暗河"
+            ]
+          },
+          {
+            "any_of": [
+              "双光源头灯",
+              "头灯"
+            ]
+          },
+          {
+            "any_of": [
+              "防水防爆手电",
+              "防爆手电"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "义乌",
+          "湖州",
+          "面包",
+          "蒸汽烤箱",
+          "阶梯式"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q325",
+      "space_id": "m8_sp_32",
+      "category": "third_party_person",
+      "question": "陆遥常住哪座城，采集温泉水样与高温沸泉防护各有什么要求？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m007"
+            ],
+            "note_ids": [
+              "m8_s32_n010"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s32_m008"
+            ],
+            "note_ids": [
+              "m8_s32_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "宝鸡"
+            ]
+          },
+          {
+            "any_of": [
+              "聚四氟乙烯"
+            ]
+          },
+          {
+            "any_of": [
+              "芳纶手套",
+              "隔热"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "天水",
+          "响片",
+          "牛肉粒"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q326",
+      "space_id": "m8_sp_32",
+      "category": "third_party_person",
+      "question": "陆遥星常住哪里，训犬奖励方式和雷雨天的替代训练是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m009"
+            ],
+            "note_ids": [
+              "m8_s32_n012"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s32_m010"
+            ],
+            "note_ids": [
+              "m8_s32_n013"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "天水"
+            ]
+          },
+          {
+            "any_of": [
+              "响片",
+              "牛肉粒"
+            ]
+          },
+          {
+            "any_of": [
+              "室内服从",
+              "服从训练"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "宝鸡",
+          "聚四氟乙烯",
+          "芳纶"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q327",
+      "space_id": "m8_sp_32",
+      "category": "task_state",
+      "question": "共和盆地深井测温年报何时截止递交，当前被哪项设备问题卡住？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m011"
+            ],
+            "note_ids": [
+              "m8_s32_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月30",
+              "12-30"
+            ]
+          },
+          {
+            "any_of": [
+              "光纤探头",
+              "三号观测井"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "菌落测序"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q328",
+      "space_id": "m8_sp_32",
+      "category": "task_state",
+      "question": "彭毅负责的便携式电导率仪校准和高寒移动钻井保温棚添置目前分别是什么结果？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m012"
+            ],
+            "note_ids": [
+              "m8_s32_n015"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s32_m013"
+            ],
+            "note_ids": [
+              "m8_s32_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "完成",
+              "复检"
+            ]
+          },
+          {
+            "any_of": [
+              "放弃",
+              "不买",
+              "取消"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q329",
+      "space_id": "m8_sp_32",
+      "category": "episodic_recall",
+      "question": "2026年7月我出差去张掖参加了什么学术活动，作了哪类汇报？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m004"
+            ],
+            "note_ids": [
+              "m8_s32_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "丹霞水文论坛",
+              "水文论坛"
+            ]
+          },
+          {
+            "any_of": [
+              "热储回灌"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "山茶油",
+          "大亚湾"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q330",
+      "space_id": "m8_sp_32",
+      "category": "compositional",
+      "question": "陆遥和陆遥星分别常住哪座城市，各自专攻什么方向？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m007"
+            ],
+            "note_ids": [
+              "m8_s32_n010"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s32_m009"
+            ],
+            "note_ids": [
+              "m8_s32_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "宝鸡"
+            ]
+          },
+          {
+            "any_of": [
+              "温泉",
+              "同位素",
+              "水化学"
+            ]
+          },
+          {
+            "any_of": [
+              "天水"
+            ]
+          },
+          {
+            "any_of": [
+              "搜救犬"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "西宁",
+          "绵阳",
+          "汕头"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q331",
+      "space_id": "m8_sp_32",
+      "category": "compositional",
+      "question": "我现在供职哪家地热机构，且彭毅手上未完成的泉眼台账截止哪天并缺什么数据？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s32_m002"
+            ],
+            "note_ids": [
+              "m8_s32_n004"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s32_m014"
+            ],
+            "note_ids": [
+              "m8_s32_n017"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "青藏地热勘测站",
+              "青藏地热"
+            ]
+          },
+          {
+            "any_of": [
+              "1月9",
+              "01-09"
+            ]
+          },
+          {
+            "any_of": [
+              "硼锂离子",
+              "硼锂"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "贺兰矿研院",
+          "已放弃"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q332",
+      "space_id": "m8_sp_32",
+      "category": "negative_abstain",
+      "question": "器材室铁柜里那台天宝GNSS接收机的机身序列号和固件版本号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "序列号为",
+          "固件版本为"
+        ],
+        "distractor_type": "unknown_finer_attribute"
+      }
+    },
+    {
+      "question_id": "m8_q333",
+      "space_id": "m8_sp_32",
+      "category": "negative_abstain",
+      "question": "目前生效的新版地热钻井每米包干费率是多少元？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "一千二百",
+          "1200"
+        ],
+        "distractor_type": "invalidated_card"
+      }
+    },
+    {
+      "question_id": "m8_q334",
+      "space_id": "m8_sp_32",
+      "category": "negative_abstain",
+      "question": "水化学师陆遥在宝鸡金台区具体住在哪条街道的哪栋楼？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "城西区",
+          "秦州区",
+          "涪城区"
+        ],
+        "distractor_type": "unknown_finer_attribute"
+      }
+    },
+    {
+      "question_id": "m8_q335",
+      "space_id": "m8_sp_32",
+      "category": "negative_abstain",
+      "question": "水声工程师乔木森出海临检时用什么水听器？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "便携式",
+          "水听器",
+          "消声水池",
+          "惠州"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q336",
+      "space_id": "m8_sp_33",
+      "category": "time_change_current",
+      "question": "我现在长期定居在哪座滨海城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m001"
+            ],
+            "note_ids": [
+              "m8_s33_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "三亚"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "海口",
+          "北海",
+          "金华",
+          "西宁"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q337",
+      "space_id": "m8_sp_33",
+      "category": "time_change_history",
+      "question": "在2024年之前我曾常住哪座海南城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m001"
+            ],
+            "note_ids": [
+              "m8_s33_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "海口"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "三亚",
+          "北海",
+          "温州",
+          "银川"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q338",
+      "space_id": "m8_sp_33",
+      "category": "time_change_history",
+      "question": "2021年至2024年期间我业余热衷什么手工修复？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m003"
+            ],
+            "note_ids": [
+              "m8_s33_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "古籍",
+              "线装修复"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "单簧管",
+          "木管",
+          "硬笔书法"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q339",
+      "space_id": "m8_sp_33",
+      "category": "conditioned_preference",
+      "question": "我现在业余调修哪种木管乐器，空气湿度过高时改做什么工序？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m003"
+            ],
+            "note_ids": [
+              "m8_s33_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "单簧管"
+            ]
+          },
+          {
+            "any_of": [
+              "金属按键垫片",
+              "按键垫片",
+              "垫片"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "古籍",
+          "托裱",
+          "弓箭"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q340",
+      "space_id": "m8_sp_33",
+      "category": "current_fact",
+      "question": "鱼缸里养的两条观赏鱼分别叫什么名字？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m004"
+            ],
+            "note_ids": [
+              "m8_s33_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "靛青"
+            ]
+          },
+          {
+            "any_of": [
+              "赤焰"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "丁腈",
+          "乳胶"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q341",
+      "space_id": "m8_sp_33",
+      "category": "current_fact",
+      "question": "我对哪种材质手套会接触过敏，出海检修需换戴什么手套？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m005"
+            ],
+            "note_ids": [
+              "m8_s33_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "乳胶"
+            ]
+          },
+          {
+            "any_of": [
+              "丁腈"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "芳纶",
+          "防寒服"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q342",
+      "space_id": "m8_sp_33",
+      "category": "third_party_person",
+      "question": "乔木常住哪座城，潜水巡礁和浅滩高温水域分别穿什么装备？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m007"
+            ],
+            "note_ids": [
+              "m8_s33_n008"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s33_m008"
+            ],
+            "note_ids": [
+              "m8_s33_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "汕头"
+            ]
+          },
+          {
+            "any_of": [
+              "防寒服",
+              "五毫米",
+              "5毫米"
+            ]
+          },
+          {
+            "any_of": [
+              "水母衣",
+              "三毫米",
+              "3毫米"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "惠州",
+          "消声水池",
+          "水听器"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q343",
+      "space_id": "m8_sp_33",
+      "category": "third_party_person",
+      "question": "乔木森住在哪座城市，常规测声呐频响和出海临检分别采用什么校准方案？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m009"
+            ],
+            "note_ids": [
+              "m8_s33_n010"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s33_m010"
+            ],
+            "note_ids": [
+              "m8_s33_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "惠州"
+            ]
+          },
+          {
+            "any_of": [
+              "消声水池"
+            ]
+          },
+          {
+            "any_of": [
+              "便携式",
+              "水听器"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "汕头",
+          "防寒服",
+          "水母衣"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q344",
+      "space_id": "m8_sp_33",
+      "category": "task_state",
+      "question": "魏平经手的沉船木质构件含水率检测表何时截止提交，眼下卡在何处？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m011"
+            ],
+            "note_ids": [
+              "m8_s33_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月31",
+              "12-31"
+            ]
+          },
+          {
+            "any_of": [
+              "干燥箱",
+              "温控模块"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "光纤探头"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q345",
+      "space_id": "m8_sp_33",
+      "category": "episodic_recall",
+      "question": "2026年5月我乘科考船去北海涠洲岛潜测了什么，完成了哪些布设？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m006"
+            ],
+            "note_ids": [
+              "m8_s33_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "珊瑚礁"
+            ]
+          },
+          {
+            "any_of": [
+              "海床基线",
+              "三处"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "山茶油",
+          "水文论坛"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q346",
+      "space_id": "m8_sp_33",
+      "category": "compositional",
+      "question": "2026年10月我和乔木森在惠州大亚湾完成了什么海试，乔木森平时主攻什么方向？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m015"
+            ],
+            "note_ids": [
+              "m8_s33_n016"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s33_m009"
+            ],
+            "note_ids": [
+              "m8_s33_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "换能器",
+              "海试"
+            ]
+          },
+          {
+            "any_of": [
+              "多波束",
+              "标定",
+              "水声"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "汕头",
+          "幼鱼",
+          "珊瑚礁"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q347",
+      "space_id": "m8_sp_33",
+      "category": "compositional",
+      "question": "声呐缆绳防水接头耐压测试与西沙深潜打捞模拟演练目前分别处于什么状态？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m013"
+            ],
+            "note_ids": [
+              "m8_s33_n014"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s33_m014"
+            ],
+            "note_ids": [
+              "m8_s33_n015"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "通过",
+              "验收",
+              "完成"
+            ]
+          },
+          {
+            "any_of": [
+              "取消",
+              "不办"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q348",
+      "space_id": "m8_sp_33",
+      "category": "compositional",
+      "question": "乔木和乔木森分别住在哪里，且我自己未寄出的单簧管样管任务截止日期是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s33_m007"
+            ],
+            "note_ids": [
+              "m8_s33_n008"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s33_m009"
+            ],
+            "note_ids": [
+              "m8_s33_n010"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s33_m012"
+            ],
+            "note_ids": [
+              "m8_s33_n013"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "汕头"
+            ]
+          },
+          {
+            "any_of": [
+              "惠州"
+            ]
+          },
+          {
+            "any_of": [
+              "1月8",
+              "01-08"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "三亚",
+          "已取消",
+          "干燥箱"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q349",
+      "space_id": "m8_sp_33",
+      "category": "negative_abstain",
+      "question": "在2020年之前我长居在哪座海岛城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "海口",
+          "三亚",
+          "北海",
+          "温州"
+        ],
+        "distractor_type": "strict_before_year_unknown"
+      }
+    },
+    {
+      "question_id": "m8_q350",
+      "space_id": "m8_sp_33",
+      "category": "negative_abstain",
+      "question": "库房防潮柜里那套水下微距光学镜头组的购买单价和保修卡号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "万元",
+          "保修卡号为"
+        ],
+        "distractor_type": "unknown_finer_attribute"
+      }
+    },
+    {
+      "question_id": "m8_q351",
+      "space_id": "m8_sp_33",
+      "category": "negative_abstain",
+      "question": "2026年度海域水下考古新作业证的证件编号和核发日期是什么？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "2025水下考古",
+          "仍然有效",
+          "目前有效"
+        ],
+        "distractor_type": "expired_credential_unknown_renewal"
+      }
+    },
+    {
+      "question_id": "m8_q352",
+      "space_id": "m8_sp_33",
+      "category": "negative_abstain",
+      "question": "叶舟目前常住在义乌还是绵阳？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "义乌",
+          "绵阳",
+          "面包",
+          "洞穴"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    }
+  ],
+  "profile_checks": [
+    {
+      "profile_id": "m8_p31",
+      "space_id": "m8_sp_31",
+      "subject": "我",
+      "expected_memory_ids": [
+        "m8_s31_m001",
+        "m8_s31_m002",
+        "m8_s31_m004",
+        "m8_s31_m005",
+        "m8_s31_m016",
+        "m8_s31_m017"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s31_m003",
+        "m8_s31_m006",
+        "m8_s31_m007",
+        "m8_s31_m008",
+        "m8_s31_m009",
+        "m8_s31_m010",
+        "m8_s31_m014",
+        "m8_s31_m015",
+        "m8_s31_m018",
+        "m8_s32_m001",
+        "m8_s33_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "金华"
+          ]
+        },
+        {
+          "any_of": [
+            "婺州麦田"
+          ]
+        },
+        {
+          "any_of": [
+            "冷藏发酵",
+            "醒发箱"
+          ]
+        },
+        {
+          "any_of": [
+            "石磨"
+          ]
+        },
+        {
+          "any_of": [
+            "和面机"
+          ]
+        },
+        {
+          "any_of": [
+            "冷藏箱"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "5183",
+        "浙G719",
+        "衢州",
+        "丽水",
+        "临时展销证",
+        "义乌",
+        "湖州",
+        "西宁",
+        "三亚"
+      ]
+    },
+    {
+      "profile_id": "m8_p32",
+      "space_id": "m8_sp_31",
+      "subject": "叶舟",
+      "expected_memory_ids": [
+        "m8_s31_m006",
+        "m8_s31_m007"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s31_m008",
+        "m8_s31_m009",
+        "m8_s31_m001",
+        "m8_s32_m005",
+        "m8_s32_m006"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "义乌"
+          ]
+        },
+        {
+          "any_of": [
+            "蒸汽烤箱"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "湖州",
+        "麦芽",
+        "绵阳",
+        "头灯",
+        "手电"
+      ]
+    },
+    {
+      "profile_id": "m8_p33",
+      "space_id": "m8_sp_31",
+      "subject": "叶舟航",
+      "expected_memory_ids": [
+        "m8_s31_m008",
+        "m8_s31_m009"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s31_m006",
+        "m8_s31_m007",
+        "m8_s31_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "湖州"
+          ]
+        },
+        {
+          "any_of": [
+            "阶梯式浸出"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "义乌",
+        "法棍",
+        "蒸汽烤箱"
+      ]
+    },
+    {
+      "profile_id": "m8_p34",
+      "space_id": "m8_sp_32",
+      "subject": "叶舟",
+      "expected_memory_ids": [
+        "m8_s32_m005",
+        "m8_s32_m006"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s31_m006",
+        "m8_s31_m007",
+        "m8_s32_m001",
+        "m8_s32_m007",
+        "m8_s32_m009"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "绵阳"
+          ]
+        },
+        {
+          "any_of": [
+            "双光源头灯",
+            "头灯"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "义乌",
+        "面包",
+        "蒸汽烤箱",
+        "宝鸡",
+        "天水"
+      ]
+    },
+    {
+      "profile_id": "m8_p35",
+      "space_id": "m8_sp_32",
+      "subject": "陆遥",
+      "expected_memory_ids": [
+        "m8_s32_m007",
+        "m8_s32_m008"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s32_m009",
+        "m8_s32_m010",
+        "m8_s32_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "宝鸡"
+          ]
+        },
+        {
+          "any_of": [
+            "聚四氟乙烯"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "天水",
+        "搜救犬",
+        "响片",
+        "牛肉粒"
+      ]
+    },
+    {
+      "profile_id": "m8_p36",
+      "space_id": "m8_sp_32",
+      "subject": "陆遥星",
+      "expected_memory_ids": [
+        "m8_s32_m009",
+        "m8_s32_m010"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s32_m007",
+        "m8_s32_m008",
+        "m8_s32_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "天水"
+          ]
+        },
+        {
+          "any_of": [
+            "响片",
+            "牛肉粒"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "宝鸡",
+        "温泉",
+        "聚四氟乙烯",
+        "芳纶"
+      ]
+    },
+    {
+      "profile_id": "m8_p37",
+      "space_id": "m8_sp_33",
+      "subject": "我",
+      "expected_memory_ids": [
+        "m8_s33_m001",
+        "m8_s33_m002",
+        "m8_s33_m003",
+        "m8_s33_m004",
+        "m8_s33_m005",
+        "m8_s33_m016"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s33_m006",
+        "m8_s33_m007",
+        "m8_s33_m008",
+        "m8_s33_m009",
+        "m8_s33_m010",
+        "m8_s33_m012",
+        "m8_s33_m015",
+        "m8_s33_m017",
+        "m8_s31_m001",
+        "m8_s32_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "三亚"
+          ]
+        },
+        {
+          "any_of": [
+            "南海沉船保护中心"
+          ]
+        },
+        {
+          "any_of": [
+            "单簧管"
+          ]
+        },
+        {
+          "any_of": [
+            "靛青"
+          ]
+        },
+        {
+          "any_of": [
+            "乳胶"
+          ]
+        },
+        {
+          "any_of": [
+            "微距",
+            "防潮柜"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "临时作业证",
+        "北海",
+        "汕头",
+        "惠州",
+        "金华",
+        "西宁"
+      ]
+    },
+    {
+      "profile_id": "m8_p38",
+      "space_id": "m8_sp_31",
+      "subject": "乔木",
+      "expected_memory_ids": [],
+      "forbidden_memory_ids": [
+        "m8_s33_m007",
+        "m8_s33_m008",
+        "m8_s31_m001",
+        "m8_s31_m006",
+        "m8_s31_m008"
+      ],
+      "required_summary_groups": [],
+      "forbidden_summary_terms": [
+        "汕头",
+        "防寒服",
+        "金华",
+        "义乌",
+        "湖州"
+      ]
+    }
+  ]
+}

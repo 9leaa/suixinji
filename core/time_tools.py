@@ -118,15 +118,21 @@ def resolve_range(expression, reference, timezone=None):
 
 def resolve_due(expression, reference, timezone=None):
     text = re.sub(r"(?:之前|以前|前|截止)$", "", (expression or "").strip())
-    clock = re.fullmatch(r"(.+?)(?:(上午|下午|晚上))?(\d{1,2})(?::(\d{2})|点(?:(\d{1,2})分?)?)", text)
+    clock = re.fullmatch(
+        r"(.+?)(凌晨|早上|早晨|上午|中午|下午|傍晚|晚上|早|晚)?(\d{1,2})(?::(\d{2})|点(?:(\d{1,2})分?|半)?)", text
+    )
     period = resolve_range(clock[1] if clock else text, reference, timezone)
     if not period:
         return None
     if clock:
         hour = int(clock[3])
-        if clock[2] in {"下午", "晚上"} and hour < 12:
+        if clock[2] in {"下午", "傍晚", "晚上", "晚"} and hour < 12:
             hour += 12
-        minute = int(clock[4] or clock[5] or 0)
+        elif clock[2] == "中午" and 1 <= hour <= 2:
+            hour += 12
+        elif clock[2] == "凌晨" and hour == 12:
+            hour = 0
+        minute = 30 if text.endswith("点半") else int(clock[4] or clock[5] or 0)
         return (
             datetime.combine(date.fromisoformat(period["end"]), datetime.min.time())
             .replace(hour=hour, minute=minute, tzinfo=ZoneInfo(period["timezone"]))

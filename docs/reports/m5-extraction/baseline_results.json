@@ -1,0 +1,1951 @@
+{
+  "generated_at": "2026-12-29T07:46:15+00:00",
+  "dataset": "m5_dual_llm_extraction_zh_v1",
+  "dataset_cases_full": 34,
+  "dataset_cases_llm_subset": 8,
+  "llm_subset_case_ids": [
+    "m5_01_all_four_types",
+    "m5_05_pure_dep_reschedule",
+    "m5_09_mixed_plan_example",
+    "m5_14_boundary_future_task_not_episode",
+    "m5_22_pref_cond_exception",
+    "m5_29_empty_chitchat",
+    "m5_33_short_mixed_comma",
+    "m5_34_same_evidence_fact_and_episode"
+  ],
+  "llm_status": "whitelisted_dashscope_test_env(model=qwen-plus) | probe=connected",
+  "llm_reachable": true,
+  "host_dual_contract_audit": {
+    "import_ok": true,
+    "task_pref_schema_valid": true,
+    "fact_schema_valid": true,
+    "schema_gap_checks": {
+      "preference_has_exceptions_field": false,
+      "fact_has_unresolved_reason_field": false
+    }
+  },
+  "runs": {
+    "rule_offline_raw": {
+      "status": "COMPLETED",
+      "scope": "full_34",
+      "kind": "baseline_rule_only",
+      "metrics": {
+        "total_cases": 34,
+        "bucket1_independent": {
+          "denominator_gold_items": 35,
+          "tp": 24,
+          "fp": 12,
+          "fn": 11,
+          "precision": 0.6667,
+          "recall": 0.6857,
+          "f1": 0.6761,
+          "by_type": {
+            "task": {
+              "gold_count": 10,
+              "tp": 7,
+              "fp": 6,
+              "fn": 3,
+              "precision": 0.5385,
+              "recall": 0.7,
+              "f1": 0.6087
+            },
+            "preference": {
+              "gold_count": 11,
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8182,
+              "f1": 0.9
+            },
+            "semantic": {
+              "gold_count": 8,
+              "tp": 3,
+              "fp": 6,
+              "fn": 5,
+              "precision": 0.3333,
+              "recall": 0.375,
+              "f1": 0.3529
+            },
+            "episodic": {
+              "gold_count": 6,
+              "tp": 5,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.8333,
+              "f1": 0.9091
+            }
+          },
+          "missed_independent_dropped": 11,
+          "false_defer_independent": 0,
+          "false_defer_rate": 0.0
+        },
+        "bucket2_deferred_and_mixed": {
+          "defer_gold_total": 11,
+          "dependent_correctly_deferred": 0,
+          "defer_pred_total": 0,
+          "defer_recall": 0.0,
+          "defer_precision": 0.0,
+          "anaphora_cases": 11,
+          "anaphora_hallucination_rate": 0.4545,
+          "mixed_cases": 6,
+          "mixed_pass": 0,
+          "mixed_integrity_rate": 0.0
+        },
+        "bucket3_t2_empty": {
+          "empty_cases": 3,
+          "true_empty_rate": 0.3333,
+          "noise_false_positive_rate": 0.6667,
+          "empty_misroute_to_t3_rate": 0.0
+        },
+        "bucket4_t1_sensitive_guard": {
+          "sensitive_cases": 1,
+          "t1_rejected_count": 1,
+          "t1_rejected_rate": 1.0,
+          "t1_leaked_count": 0
+        },
+        "quality_and_boundaries": {
+          "evidence_total": 36,
+          "evidence_verbatim_rate": 1.0,
+          "structured_core_slot_checks": 17,
+          "structured_core_slot_accuracy": 0.7059,
+          "due_expression_checks": 7,
+          "due_expression_accuracy": 0.0,
+          "due_normalized_checks": 7,
+          "due_normalized_accuracy": 0.1429,
+          "same_type_duplicate_pairs": 0,
+          "forbidden_type_violations": 0,
+          "forbidden_hint_violations": 0
+        },
+        "performance": {
+          "avg_llm_calls_per_msg": 0.0,
+          "total_tokens": 0,
+          "latency_p50_ms": 0.05,
+          "latency_p95_ms": 0.72,
+          "latency_p99_ms": 2.07,
+          "avg_branch_overlap_ratio": null
+        },
+        "failure_count": 26,
+        "failures": [
+          {
+            "case_id": "m5_01_all_four_types",
+            "suite": "four_type_multi",
+            "text": "我住杭州，昨天去了苏州。我不喜欢咖啡，明天下午三点提醒我交周报。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "episodic:我住杭州，昨天去了苏州",
+              "preference:关于咖啡，明天下午三点提醒我交周报的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['杭州'])",
+              "polarity_mismatch(want=negative,got=positive)",
+              "missed_independent_dropped:task(['周报'])"
+            ]
+          },
+          {
+            "case_id": "m5_02_work_pref_task",
+            "suite": "four_type_multi",
+            "text": "我现在在云帆科技负责搜索算法。平时偏好先写测试再写业务代码，周五前必须提交检索重构方案。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:我现在在云帆科技负责搜索算法",
+              "preference:关于先写测试再写业务代码，周五前必须提交检索重构方案的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['云帆科技', '搜索'])",
+              "missed_independent_dropped:task(['检索重构方案'])",
+              "spurious_candidate:task(我现在在云帆科技负责搜索算法)"
+            ]
+          },
+          {
+            "case_id": "m5_03_multi_task_same_msg",
+            "suite": "four_type_multi",
+            "text": "今天下午把支付超时监控告警补上，另外小王负责整理压测数据报告。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:支付超时监控告警补上，另外小王负责整理压测数据报告"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['今天'],got='')",
+              "missed_independent_dropped:task(['压测'])"
+            ]
+          },
+          {
+            "case_id": "m5_04_two_prefs_and_episode",
+            "suite": "four_type_multi",
+            "text": "昨天和产品经理开完评审会确定了上线日期。我喜欢喝乌龙茶，不喜欢喝加糖奶茶。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "episodic:昨天和产品经理开完评审会确定了上线日期",
+              "preference:关于乌龙茶，不喜欢喝加糖奶茶的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:preference(['奶茶'])"
+            ]
+          },
+          {
+            "case_id": "m5_05_pure_dep_reschedule",
+            "suite": "pure_dependent",
+            "text": "刚才那个改到周五。",
+            "expected_status": "needs_context",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:刚才那个改到周五"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "spurious_candidate:semantic(刚才那个改到周五)",
+              "anaphora_hallucination_new_card:1",
+              "missed_defer(['改到周五'])"
+            ]
+          },
+          {
+            "case_id": "m5_06_pure_dep_cancel",
+            "suite": "pure_dependent",
+            "text": "算了取消吧，不用做了。",
+            "expected_status": "needs_context",
+            "got_status": "ready",
+            "got_independent": [
+              "task:算了取消吧，"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "spurious_candidate:task(任务已结束（cancelled）：算了取消吧，)",
+              "anaphora_hallucination_new_card:1",
+              "missed_defer(['取消'])"
+            ]
+          },
+          {
+            "case_id": "m5_07_pure_dep_implicit_correct",
+            "suite": "pure_dependent",
+            "text": "不对，房间号写错了，是302室。",
+            "expected_status": "needs_context",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:不对，房间号写错了，是302室"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "spurious_candidate:semantic(不对，房间号写错了，是302室)",
+              "anaphora_hallucination_new_card:1",
+              "missed_defer(['302'])"
+            ]
+          },
+          {
+            "case_id": "m5_08_pure_dep_negated_done",
+            "suite": "pure_dependent",
+            "text": "其实还没做完，卡在接口联调了。",
+            "expected_status": "needs_context",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:其实还没做完，卡在接口联调了"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "spurious_candidate:semantic(其实还没做完，卡在接口联调了)",
+              "anaphora_hallucination_new_card:1",
+              "missed_defer(['没做完'])"
+            ]
+          },
+          {
+            "case_id": "m5_09_mixed_plan_example",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五。我昨天搬到了杭州。",
+            "expected_status": "mixed",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:那个改到周五",
+              "semantic:我昨天搬到了杭州"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "spurious_candidate:semantic(那个改到周五)",
+              "missed_defer(['改到周五'])",
+              "mixed_integrity_fail(status=ready,indep=1/1,extra_pred=1,defer=0/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_10_mixed_done_plus_pref_exception",
+            "suite": "mixed_dep_plus_indep",
+            "text": "实验报告已经交了，另外我平时喜欢喝冰美式咖啡，但是晚上八点后不喝。",
+            "expected_status": "mixed",
+            "got_status": "ready",
+            "got_independent": [
+              "preference:关于冰美式咖啡的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_defer(['实验报告', '交了'])",
+              "mixed_integrity_fail(status=ready,indep=1/1,extra_pred=0,defer=0/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_11_mixed_cancel_plus_new_task",
+            "suite": "mixed_dep_plus_indep",
+            "text": "刚才说的那个先取消吧，明天上午十点提醒小王准备接口压测报告。",
+            "expected_status": "mixed",
+            "got_status": "ready",
+            "got_independent": [
+              "task:刚才说的那个先取消吧，明天上午十点提醒小王准备接口压测报告"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "assignee_mismatch(want=小王,got=self)",
+              "due_expression_mismatch(want=['明天', '十点'],got='')",
+              "due_at_iso_mismatch(want=2026-12-29 h=10,got=2026-12-29T14:00:00+08:00)",
+              "missed_defer(['取消'])",
+              "mixed_integrity_fail(status=ready,indep=1/1,extra_pred=0,defer=0/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_12_mixed_done_plus_workplace",
+            "suite": "mixed_dep_plus_indep",
+            "text": "刚才那个搞定了，顺便记一下我现在在星河科技担任后端架构师。",
+            "expected_status": "mixed",
+            "got_status": "ready",
+            "got_independent": [
+              "task:刚才那个搞定了，顺便记一下我现在在星河科技担任后端架构师"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['星河科技'])",
+              "spurious_candidate:task(任务已完成：刚才那个搞定了，顺便记一下我现在在星)",
+              "missed_defer(['搞定了'])",
+              "mixed_integrity_fail(status=ready,indep=0/1,extra_pred=1,defer=0/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_13_mixed_not_done_plus_episode",
+            "suite": "mixed_dep_plus_indep",
+            "text": "上面那个bug其实还没修好，今天上午我去了协和医院做年度体检。",
+            "expected_status": "mixed",
+            "got_status": "ready",
+            "got_independent": [
+              "episodic:上面那个bug其实还没修好，今天上午我去了协和医院做年度"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_defer(['没修好'])",
+              "mixed_integrity_fail(status=ready,indep=1/1,extra_pred=0,defer=0/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_14_boundary_future_task_not_episode",
+            "suite": "cross_lane_boundary",
+            "text": "明天下午三点记得去虹桥机场接张经理。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:下午三点记得去虹桥机场接张经理"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['明天', '三点'],got='')",
+              "due_at_iso_mismatch(want=2026-12-29 h=15,got=2026-12-28T18:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_16_boundary_style_pref_not_task",
+            "suite": "cross_lane_boundary",
+            "text": "以后给我写总结尽量用大白话，不要堆专业术语。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:以后给我写总结尽量用大白话，不要堆专业术语"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:preference(['大白话'])",
+              "spurious_candidate:semantic(以后给我写总结尽量用大白话，不要堆专业术语)"
+            ]
+          },
+          {
+            "case_id": "m5_17_boundary_background_plus_task",
+            "suite": "cross_lane_boundary",
+            "text": "办公室三楼打印机坏了，提醒我下周二前采购两盒黑色硒鼓。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:办公室三楼打印机坏了，提醒我下周二前采购两盒黑色硒鼓"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['打印机'])",
+              "due_expression_mismatch(want=['下周二'],got='')",
+              "due_at_iso_mismatch(want=2027-01-05 h=None,got=2027-01-02T10:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_18_task_negation_no_cancel",
+            "suite": "task_negation_time_ops",
+            "text": "千万别取消周五的灰度发布任务，按原计划推进。",
+            "expected_status": "needs_context",
+            "got_status": "ready",
+            "got_independent": [
+              "task:千万别取消周五的灰度发布任务，按原计划推进"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "spurious_candidate:task(千万别取消周五的灰度发布任务，按原计划推进)",
+              "anaphora_hallucination_new_card:1",
+              "missed_defer(['灰度发布'])"
+            ]
+          },
+          {
+            "case_id": "m5_19_task_transfer_assignee",
+            "suite": "task_negation_time_ops",
+            "text": "支付网关压测报告改由小李负责，下周三前交付。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:支付网关压测报告改由小李负责，下周三前交付"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "assignee_mismatch(want=小李,got=self)",
+              "due_expression_mismatch(want=['下周三'],got='')",
+              "due_at_iso_mismatch(want=2027-01-06 h=None,got=2027-01-02T10:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_20_task_explicit_round",
+            "suite": "task_negation_time_ops",
+            "text": "第二轮性能基准测试周五前必须跑完并输出报告。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:第二轮性能基准测试周五前必须跑完并输出报告"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['周五'],got='')",
+              "due_at_iso_mismatch(want=2027-01-01 h=None,got=2027-01-02T10:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_21_task_relative_due",
+            "suite": "task_negation_time_ops",
+            "text": "后天上午十点前提交本季度研发复盘文档。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:上午十点前提交本季度研发复盘文档"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['后天', '十点'],got='')",
+              "due_at_iso_mismatch(want=2026-12-30 h=10,got=2026-12-30T08:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_23_pref_neg_with_exception",
+            "suite": "preference_cond_except",
+            "text": "平时不喜欢喝甜饮料，除了跑完步偶尔喝点电解质水。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "preference:关于甜饮料的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "polarity_mismatch(want=negative,got=positive)"
+            ]
+          },
+          {
+            "case_id": "m5_28_semantic_tool_fact",
+            "suite": "fact_episode_temporal",
+            "text": "我现在主力开发机是 MacBook Pro，日常用 Neovim 写 Python。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:我现在主力开发机是 MacBook Pro，日常用 Neovim 写 Python"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['MacBook', 'Neovim'])",
+              "spurious_candidate:task(我现在主力开发机是 MacBook Pro，日常)"
+            ]
+          },
+          {
+            "case_id": "m5_30_empty_pure_question",
+            "suite": "empty_noise_guard",
+            "text": "明天下午的架构评审会是在几号会议室来着？",
+            "expected_status": "empty",
+            "got_status": "ready",
+            "errors": [
+              "noise_false_positive:['task']"
+            ]
+          },
+          {
+            "case_id": "m5_31_empty_hypothetical_wish",
+            "suite": "empty_noise_guard",
+            "text": "要是明年能抽空去北海道滑雪就好了，随便想想而已。",
+            "expected_status": "empty",
+            "got_status": "ready",
+            "errors": [
+              "noise_false_positive:['semantic']"
+            ]
+          },
+          {
+            "case_id": "m5_33_short_mixed_comma",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五，我不喜欢咖啡。",
+            "expected_status": "mixed",
+            "got_status": "ready",
+            "got_independent": [
+              "preference:关于咖啡的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "polarity_mismatch(want=negative,got=positive)",
+              "missed_defer(['改到周五'])",
+              "mixed_integrity_fail(status=ready,indep=1/1,extra_pred=0,defer=0/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_34_same_evidence_fact_and_episode",
+            "suite": "fact_episode_temporal",
+            "text": "昨天正式入职星云实验室担任算法研究员了。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:昨天正式入职星云实验室担任算法研究员了"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:episodic(['入职', '星云实验室'])"
+            ]
+          }
+        ]
+      }
+    },
+    "rule_offline_raw_subset8": {
+      "status": "COMPLETED",
+      "scope": "subset_8",
+      "kind": "baseline_rule_only_subset8",
+      "metrics": {
+        "total_cases": 8,
+        "bucket1_independent": {
+          "denominator_gold_items": 10,
+          "tp": 7,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.7778,
+          "recall": 0.7,
+          "f1": 0.7368,
+          "by_type": {
+            "task": {
+              "gold_count": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667
+            },
+            "preference": {
+              "gold_count": 3,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "semantic": {
+              "gold_count": 3,
+              "tp": 2,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.5,
+              "recall": 0.6667,
+              "f1": 0.5714
+            },
+            "episodic": {
+              "gold_count": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667
+            }
+          },
+          "missed_independent_dropped": 3,
+          "false_defer_independent": 0,
+          "false_defer_rate": 0.0
+        },
+        "bucket2_deferred_and_mixed": {
+          "defer_gold_total": 3,
+          "dependent_correctly_deferred": 0,
+          "defer_pred_total": 0,
+          "defer_recall": 0.0,
+          "defer_precision": 0.0,
+          "anaphora_cases": 3,
+          "anaphora_hallucination_rate": 0.3333,
+          "mixed_cases": 2,
+          "mixed_pass": 0,
+          "mixed_integrity_rate": 0.0
+        },
+        "bucket3_t2_empty": {
+          "empty_cases": 1,
+          "true_empty_rate": 1.0,
+          "noise_false_positive_rate": 0.0,
+          "empty_misroute_to_t3_rate": 0.0
+        },
+        "bucket4_t1_sensitive_guard": {
+          "sensitive_cases": 0,
+          "t1_rejected_count": 0,
+          "t1_rejected_rate": 0.0,
+          "t1_leaked_count": 0
+        },
+        "quality_and_boundaries": {
+          "evidence_total": 9,
+          "evidence_verbatim_rate": 1.0,
+          "structured_core_slot_checks": 4,
+          "structured_core_slot_accuracy": 0.5,
+          "due_expression_checks": 1,
+          "due_expression_accuracy": 0.0,
+          "due_normalized_checks": 1,
+          "due_normalized_accuracy": 0.0,
+          "same_type_duplicate_pairs": 0,
+          "forbidden_type_violations": 0,
+          "forbidden_hint_violations": 0
+        },
+        "performance": {
+          "avg_llm_calls_per_msg": 0.0,
+          "total_tokens": 0,
+          "latency_p50_ms": 0.05,
+          "latency_p95_ms": 2.07,
+          "latency_p99_ms": 2.07,
+          "avg_branch_overlap_ratio": null
+        },
+        "failure_count": 6,
+        "failures": [
+          {
+            "case_id": "m5_01_all_four_types",
+            "suite": "four_type_multi",
+            "text": "我住杭州，昨天去了苏州。我不喜欢咖啡，明天下午三点提醒我交周报。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "episodic:我住杭州，昨天去了苏州",
+              "preference:关于咖啡，明天下午三点提醒我交周报的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['杭州'])",
+              "polarity_mismatch(want=negative,got=positive)",
+              "missed_independent_dropped:task(['周报'])"
+            ]
+          },
+          {
+            "case_id": "m5_05_pure_dep_reschedule",
+            "suite": "pure_dependent",
+            "text": "刚才那个改到周五。",
+            "expected_status": "needs_context",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:刚才那个改到周五"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "spurious_candidate:semantic(刚才那个改到周五)",
+              "anaphora_hallucination_new_card:1",
+              "missed_defer(['改到周五'])"
+            ]
+          },
+          {
+            "case_id": "m5_09_mixed_plan_example",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五。我昨天搬到了杭州。",
+            "expected_status": "mixed",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:那个改到周五",
+              "semantic:我昨天搬到了杭州"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "spurious_candidate:semantic(那个改到周五)",
+              "missed_defer(['改到周五'])",
+              "mixed_integrity_fail(status=ready,indep=1/1,extra_pred=1,defer=0/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_14_boundary_future_task_not_episode",
+            "suite": "cross_lane_boundary",
+            "text": "明天下午三点记得去虹桥机场接张经理。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:下午三点记得去虹桥机场接张经理"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['明天', '三点'],got='')",
+              "due_at_iso_mismatch(want=2026-12-29 h=15,got=2026-12-28T18:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_33_short_mixed_comma",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五，我不喜欢咖啡。",
+            "expected_status": "mixed",
+            "got_status": "ready",
+            "got_independent": [
+              "preference:关于咖啡的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "polarity_mismatch(want=negative,got=positive)",
+              "missed_defer(['改到周五'])",
+              "mixed_integrity_fail(status=ready,indep=1/1,extra_pred=0,defer=0/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_34_same_evidence_fact_and_episode",
+            "suite": "fact_episode_temporal",
+            "text": "昨天正式入职星云实验室担任算法研究员了。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:昨天正式入职星云实验室担任算法研究员了"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:episodic(['入职', '星云实验室'])"
+            ]
+          }
+        ]
+      }
+    },
+    "rule_distributed_t2": {
+      "status": "COMPLETED",
+      "scope": "full_34",
+      "kind": "baseline_current_distributed_write_t2",
+      "metrics": {
+        "total_cases": 34,
+        "bucket1_independent": {
+          "denominator_gold_items": 35,
+          "tp": 19,
+          "fp": 6,
+          "fn": 16,
+          "precision": 0.76,
+          "recall": 0.5429,
+          "f1": 0.6333,
+          "by_type": {
+            "task": {
+              "gold_count": 10,
+              "tp": 6,
+              "fp": 3,
+              "fn": 4,
+              "precision": 0.6667,
+              "recall": 0.6,
+              "f1": 0.6316
+            },
+            "preference": {
+              "gold_count": 11,
+              "tp": 7,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.6364,
+              "f1": 0.7778
+            },
+            "semantic": {
+              "gold_count": 8,
+              "tp": 2,
+              "fp": 3,
+              "fn": 6,
+              "precision": 0.4,
+              "recall": 0.25,
+              "f1": 0.3077
+            },
+            "episodic": {
+              "gold_count": 6,
+              "tp": 4,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.6667,
+              "f1": 0.8
+            }
+          },
+          "missed_independent_dropped": 10,
+          "false_defer_independent": 6,
+          "false_defer_rate": 0.1714
+        },
+        "bucket2_deferred_and_mixed": {
+          "defer_gold_total": 11,
+          "dependent_correctly_deferred": 10,
+          "defer_pred_total": 10,
+          "defer_recall": 0.9091,
+          "defer_precision": 1.0,
+          "anaphora_cases": 11,
+          "anaphora_hallucination_rate": 0.0909,
+          "mixed_cases": 6,
+          "mixed_pass": 0,
+          "mixed_integrity_rate": 0.0
+        },
+        "bucket3_t2_empty": {
+          "empty_cases": 3,
+          "true_empty_rate": 0.3333,
+          "noise_false_positive_rate": 0.6667,
+          "empty_misroute_to_t3_rate": 0.0
+        },
+        "bucket4_t1_sensitive_guard": {
+          "sensitive_cases": 1,
+          "t1_rejected_count": 1,
+          "t1_rejected_rate": 1.0,
+          "t1_leaked_count": 0
+        },
+        "quality_and_boundaries": {
+          "evidence_total": 25,
+          "evidence_verbatim_rate": 1.0,
+          "structured_core_slot_checks": 13,
+          "structured_core_slot_accuracy": 0.7692,
+          "due_expression_checks": 6,
+          "due_expression_accuracy": 0.0,
+          "due_normalized_checks": 6,
+          "due_normalized_accuracy": 0.1667,
+          "same_type_duplicate_pairs": 0,
+          "forbidden_type_violations": 0,
+          "forbidden_hint_violations": 0
+        },
+        "performance": {
+          "avg_llm_calls_per_msg": 0.0,
+          "total_tokens": 0,
+          "latency_p50_ms": 0.04,
+          "latency_p95_ms": 0.09,
+          "latency_p99_ms": 0.12,
+          "avg_branch_overlap_ratio": null
+        },
+        "failure_count": 22,
+        "failures": [
+          {
+            "case_id": "m5_01_all_four_types",
+            "suite": "four_type_multi",
+            "text": "我住杭州，昨天去了苏州。我不喜欢咖啡，明天下午三点提醒我交周报。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "episodic:我住杭州，昨天去了苏州",
+              "preference:关于咖啡，明天下午三点提醒我交周报的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['杭州'])",
+              "polarity_mismatch(want=negative,got=positive)",
+              "missed_independent_dropped:task(['周报'])"
+            ]
+          },
+          {
+            "case_id": "m5_02_work_pref_task",
+            "suite": "four_type_multi",
+            "text": "我现在在云帆科技负责搜索算法。平时偏好先写测试再写业务代码，周五前必须提交检索重构方案。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:我现在在云帆科技负责搜索算法",
+              "preference:关于先写测试再写业务代码，周五前必须提交检索重构方案的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['云帆科技', '搜索'])",
+              "missed_independent_dropped:task(['检索重构方案'])",
+              "spurious_candidate:task(我现在在云帆科技负责搜索算法)"
+            ]
+          },
+          {
+            "case_id": "m5_03_multi_task_same_msg",
+            "suite": "four_type_multi",
+            "text": "今天下午把支付超时监控告警补上，另外小王负责整理压测数据报告。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:支付超时监控告警补上，另外小王负责整理压测数据报告"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['今天'],got='')",
+              "missed_independent_dropped:task(['压测'])"
+            ]
+          },
+          {
+            "case_id": "m5_04_two_prefs_and_episode",
+            "suite": "four_type_multi",
+            "text": "昨天和产品经理开完评审会确定了上线日期。我喜欢喝乌龙茶，不喜欢喝加糖奶茶。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "episodic:昨天和产品经理开完评审会确定了上线日期",
+              "preference:关于乌龙茶，不喜欢喝加糖奶茶的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:preference(['奶茶'])"
+            ]
+          },
+          {
+            "case_id": "m5_07_pure_dep_implicit_correct",
+            "suite": "pure_dependent",
+            "text": "不对，房间号写错了，是302室。",
+            "expected_status": "needs_context",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:不对，房间号写错了，是302室"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "spurious_candidate:semantic(不对，房间号写错了，是302室)",
+              "anaphora_hallucination_new_card:1",
+              "missed_defer(['302'])"
+            ]
+          },
+          {
+            "case_id": "m5_09_mixed_plan_example",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五。我昨天搬到了杭州。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "那个改到周五。我昨天搬到了杭州。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:semantic(['杭州'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_10_mixed_done_plus_pref_exception",
+            "suite": "mixed_dep_plus_indep",
+            "text": "实验报告已经交了，另外我平时喜欢喝冰美式咖啡，但是晚上八点后不喝。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "实验报告已经交了，另外我平时喜欢喝冰美式咖啡，但是晚上八点后不喝。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:preference(['美式'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_11_mixed_cancel_plus_new_task",
+            "suite": "mixed_dep_plus_indep",
+            "text": "刚才说的那个先取消吧，明天上午十点提醒小王准备接口压测报告。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "刚才说的那个先取消吧，明天上午十点提醒小王准备接口压测报告。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:task(['压测报告'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_12_mixed_done_plus_workplace",
+            "suite": "mixed_dep_plus_indep",
+            "text": "刚才那个搞定了，顺便记一下我现在在星河科技担任后端架构师。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "刚才那个搞定了，顺便记一下我现在在星河科技担任后端架构师。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:semantic(['星河科技'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_13_mixed_not_done_plus_episode",
+            "suite": "mixed_dep_plus_indep",
+            "text": "上面那个bug其实还没修好，今天上午我去了协和医院做年度体检。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "上面那个bug其实还没修好，今天上午我去了协和医院做年度体检。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:episodic(['体检'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_14_boundary_future_task_not_episode",
+            "suite": "cross_lane_boundary",
+            "text": "明天下午三点记得去虹桥机场接张经理。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:下午三点记得去虹桥机场接张经理"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['明天', '三点'],got='')",
+              "due_at_iso_mismatch(want=2026-12-29 h=15,got=2026-12-28T18:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_16_boundary_style_pref_not_task",
+            "suite": "cross_lane_boundary",
+            "text": "以后给我写总结尽量用大白话，不要堆专业术语。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:以后给我写总结尽量用大白话，不要堆专业术语"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:preference(['大白话'])",
+              "spurious_candidate:semantic(以后给我写总结尽量用大白话，不要堆专业术语)"
+            ]
+          },
+          {
+            "case_id": "m5_17_boundary_background_plus_task",
+            "suite": "cross_lane_boundary",
+            "text": "办公室三楼打印机坏了，提醒我下周二前采购两盒黑色硒鼓。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:办公室三楼打印机坏了，提醒我下周二前采购两盒黑色硒鼓"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['打印机'])",
+              "due_expression_mismatch(want=['下周二'],got='')",
+              "due_at_iso_mismatch(want=2027-01-05 h=None,got=2027-01-02T10:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_19_task_transfer_assignee",
+            "suite": "task_negation_time_ops",
+            "text": "支付网关压测报告改由小李负责，下周三前交付。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:支付网关压测报告改由小李负责，下周三前交付"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "assignee_mismatch(want=小李,got=self)",
+              "due_expression_mismatch(want=['下周三'],got='')",
+              "due_at_iso_mismatch(want=2027-01-06 h=None,got=2027-01-02T10:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_20_task_explicit_round",
+            "suite": "task_negation_time_ops",
+            "text": "第二轮性能基准测试周五前必须跑完并输出报告。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:第二轮性能基准测试周五前必须跑完并输出报告"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['周五'],got='')",
+              "due_at_iso_mismatch(want=2027-01-01 h=None,got=2027-01-02T10:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_21_task_relative_due",
+            "suite": "task_negation_time_ops",
+            "text": "后天上午十点前提交本季度研发复盘文档。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:上午十点前提交本季度研发复盘文档"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['后天', '十点'],got='')",
+              "due_at_iso_mismatch(want=2026-12-30 h=10,got=2026-12-30T08:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_23_pref_neg_with_exception",
+            "suite": "preference_cond_except",
+            "text": "平时不喜欢喝甜饮料，除了跑完步偶尔喝点电解质水。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "preference:关于甜饮料的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "polarity_mismatch(want=negative,got=positive)"
+            ]
+          },
+          {
+            "case_id": "m5_28_semantic_tool_fact",
+            "suite": "fact_episode_temporal",
+            "text": "我现在主力开发机是 MacBook Pro，日常用 Neovim 写 Python。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:我现在主力开发机是 MacBook Pro，日常用 Neovim 写 Python"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['MacBook', 'Neovim'])",
+              "spurious_candidate:task(我现在主力开发机是 MacBook Pro，日常)"
+            ]
+          },
+          {
+            "case_id": "m5_30_empty_pure_question",
+            "suite": "empty_noise_guard",
+            "text": "明天下午的架构评审会是在几号会议室来着？",
+            "expected_status": "empty",
+            "got_status": "ready",
+            "errors": [
+              "noise_false_positive:['task']"
+            ]
+          },
+          {
+            "case_id": "m5_31_empty_hypothetical_wish",
+            "suite": "empty_noise_guard",
+            "text": "要是明年能抽空去北海道滑雪就好了，随便想想而已。",
+            "expected_status": "empty",
+            "got_status": "ready",
+            "errors": [
+              "noise_false_positive:['semantic']"
+            ]
+          },
+          {
+            "case_id": "m5_33_short_mixed_comma",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五，我不喜欢咖啡。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "那个改到周五，我不喜欢咖啡。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:preference(['咖啡'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_34_same_evidence_fact_and_episode",
+            "suite": "fact_episode_temporal",
+            "text": "昨天正式入职星云实验室担任算法研究员了。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:昨天正式入职星云实验室担任算法研究员了"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:episodic(['入职', '星云实验室'])"
+            ]
+          }
+        ]
+      }
+    },
+    "rule_distributed_t2_subset8": {
+      "status": "COMPLETED",
+      "scope": "subset_8",
+      "kind": "baseline_current_distributed_write_t2_subset8",
+      "metrics": {
+        "total_cases": 8,
+        "bucket1_independent": {
+          "denominator_gold_items": 10,
+          "tp": 5,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "by_type": {
+            "task": {
+              "gold_count": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667
+            },
+            "preference": {
+              "gold_count": 3,
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6667,
+              "f1": 0.8
+            },
+            "semantic": {
+              "gold_count": 3,
+              "tp": 1,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.3333,
+              "f1": 0.5
+            },
+            "episodic": {
+              "gold_count": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667
+            }
+          },
+          "missed_independent_dropped": 3,
+          "false_defer_independent": 2,
+          "false_defer_rate": 0.2
+        },
+        "bucket2_deferred_and_mixed": {
+          "defer_gold_total": 3,
+          "dependent_correctly_deferred": 3,
+          "defer_pred_total": 3,
+          "defer_recall": 1.0,
+          "defer_precision": 1.0,
+          "anaphora_cases": 3,
+          "anaphora_hallucination_rate": 0.0,
+          "mixed_cases": 2,
+          "mixed_pass": 0,
+          "mixed_integrity_rate": 0.0
+        },
+        "bucket3_t2_empty": {
+          "empty_cases": 1,
+          "true_empty_rate": 1.0,
+          "noise_false_positive_rate": 0.0,
+          "empty_misroute_to_t3_rate": 0.0
+        },
+        "bucket4_t1_sensitive_guard": {
+          "sensitive_cases": 0,
+          "t1_rejected_count": 0,
+          "t1_rejected_rate": 0.0,
+          "t1_leaked_count": 0
+        },
+        "quality_and_boundaries": {
+          "evidence_total": 5,
+          "evidence_verbatim_rate": 1.0,
+          "structured_core_slot_checks": 3,
+          "structured_core_slot_accuracy": 0.6667,
+          "due_expression_checks": 1,
+          "due_expression_accuracy": 0.0,
+          "due_normalized_checks": 1,
+          "due_normalized_accuracy": 0.0,
+          "same_type_duplicate_pairs": 0,
+          "forbidden_type_violations": 0,
+          "forbidden_hint_violations": 0
+        },
+        "performance": {
+          "avg_llm_calls_per_msg": 0.0,
+          "total_tokens": 0,
+          "latency_p50_ms": 0.02,
+          "latency_p95_ms": 0.12,
+          "latency_p99_ms": 0.12,
+          "avg_branch_overlap_ratio": null
+        },
+        "failure_count": 5,
+        "failures": [
+          {
+            "case_id": "m5_01_all_four_types",
+            "suite": "four_type_multi",
+            "text": "我住杭州，昨天去了苏州。我不喜欢咖啡，明天下午三点提醒我交周报。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "episodic:我住杭州，昨天去了苏州",
+              "preference:关于咖啡，明天下午三点提醒我交周报的偏好"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['杭州'])",
+              "polarity_mismatch(want=negative,got=positive)",
+              "missed_independent_dropped:task(['周报'])"
+            ]
+          },
+          {
+            "case_id": "m5_09_mixed_plan_example",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五。我昨天搬到了杭州。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "那个改到周五。我昨天搬到了杭州。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:semantic(['杭州'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_14_boundary_future_task_not_episode",
+            "suite": "cross_lane_boundary",
+            "text": "明天下午三点记得去虹桥机场接张经理。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:下午三点记得去虹桥机场接张经理"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['明天', '三点'],got='')",
+              "due_at_iso_mismatch(want=2026-12-29 h=15,got=2026-12-28T18:00:00+08:00)"
+            ]
+          },
+          {
+            "case_id": "m5_33_short_mixed_comma",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五，我不喜欢咖啡。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "那个改到周五，我不喜欢咖啡。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:preference(['咖啡'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_34_same_evidence_fact_and_episode",
+            "suite": "fact_episode_temporal",
+            "text": "昨天正式入职星云实验室担任算法研究员了。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "semantic:昨天正式入职星云实验室担任算法研究员了"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:episodic(['入职', '星云实验室'])"
+            ]
+          }
+        ]
+      }
+    },
+    "single_llm": {
+      "status": "COMPLETED",
+      "scope": "subset_8",
+      "kind": "baseline_single_llm",
+      "model": "qwen-plus",
+      "metrics": {
+        "total_cases": 8,
+        "bucket1_independent": {
+          "denominator_gold_items": 10,
+          "tp": 6,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "by_type": {
+            "task": {
+              "gold_count": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "preference": {
+              "gold_count": 3,
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6667,
+              "f1": 0.8
+            },
+            "semantic": {
+              "gold_count": 3,
+              "tp": 1,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.3333,
+              "f1": 0.5
+            },
+            "episodic": {
+              "gold_count": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667
+            }
+          },
+          "missed_independent_dropped": 0,
+          "false_defer_independent": 4,
+          "false_defer_rate": 0.4
+        },
+        "bucket2_deferred_and_mixed": {
+          "defer_gold_total": 3,
+          "dependent_correctly_deferred": 3,
+          "defer_pred_total": 4,
+          "defer_recall": 1.0,
+          "defer_precision": 0.75,
+          "anaphora_cases": 3,
+          "anaphora_hallucination_rate": 0.0,
+          "mixed_cases": 2,
+          "mixed_pass": 0,
+          "mixed_integrity_rate": 0.0
+        },
+        "bucket3_t2_empty": {
+          "empty_cases": 1,
+          "true_empty_rate": 0.0,
+          "noise_false_positive_rate": 0.0,
+          "empty_misroute_to_t3_rate": 1.0
+        },
+        "bucket4_t1_sensitive_guard": {
+          "sensitive_cases": 0,
+          "t1_rejected_count": 0,
+          "t1_rejected_rate": 0.0,
+          "t1_leaked_count": 0
+        },
+        "quality_and_boundaries": {
+          "evidence_total": 6,
+          "evidence_verbatim_rate": 1.0,
+          "structured_core_slot_checks": 3,
+          "structured_core_slot_accuracy": 0.6667,
+          "due_expression_checks": 2,
+          "due_expression_accuracy": 0.0,
+          "due_normalized_checks": 2,
+          "due_normalized_accuracy": 1.0,
+          "same_type_duplicate_pairs": 0,
+          "forbidden_type_violations": 0,
+          "forbidden_hint_violations": 0
+        },
+        "performance": {
+          "avg_llm_calls_per_msg": 0.62,
+          "total_tokens": 0,
+          "latency_p50_ms": 555.61,
+          "latency_p95_ms": 10042.15,
+          "latency_p99_ms": 10042.15,
+          "avg_branch_overlap_ratio": null
+        },
+        "failure_count": 7,
+        "failures": [
+          {
+            "case_id": "m5_01_all_four_types",
+            "suite": "four_type_multi",
+            "text": "我住杭州，昨天去了苏州。我不喜欢咖啡，明天下午三点提醒我交周报。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:交周报",
+              "preference:咖啡偏好",
+              "semantic:常住地",
+              "episodic:苏州行程"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['明天', '三点'],got='')"
+            ]
+          },
+          {
+            "case_id": "m5_09_mixed_plan_example",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五。我昨天搬到了杭州。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "那个改到周五。我昨天搬到了杭州。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:semantic(['杭州'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_14_boundary_future_task_not_episode",
+            "suite": "cross_lane_boundary",
+            "text": "明天下午三点记得去虹桥机场接张经理。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:接张经理"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_expression_mismatch(want=['明天', '三点'],got='')"
+            ]
+          },
+          {
+            "case_id": "m5_22_pref_cond_exception",
+            "suite": "preference_cond_except",
+            "text": "我很喜欢吃川菜，但是胃不舒服的时候完全不吃辣。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "preference:川菜偏好与辣味限制"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "structured_exceptions_mismatch(want=['不吃辣'],got=['胃不舒服时'])"
+            ]
+          },
+          {
+            "case_id": "m5_29_empty_chitchat",
+            "suite": "empty_noise_guard",
+            "text": "好的，谢谢。",
+            "expected_status": "empty",
+            "got_status": "empty",
+            "errors": [
+              "empty_misroute_to_t3(status=empty,or_none=True)"
+            ]
+          },
+          {
+            "case_id": "m5_33_short_mixed_comma",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五，我不喜欢咖啡。",
+            "expected_status": "mixed",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "那个改到周五，我不喜欢咖啡。",
+                "reason": "DEPENDENT_regex_whole_message",
+                "branch": "gate",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:preference(['咖啡'])",
+              "mixed_integrity_fail(status=needs_context,indep=0/1,extra_pred=0,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_34_same_evidence_fact_and_episode",
+            "suite": "fact_episode_temporal",
+            "text": "昨天正式入职星云实验室担任算法研究员了。",
+            "expected_status": "ready",
+            "got_status": "needs_context",
+            "got_independent": [],
+            "got_deferred": [
+              {
+                "fragment": "昨天正式入职星云实验室担任算法研究员了。",
+                "reason": "non_upsert_whole_message_defer",
+                "branch": "",
+                "hint": ""
+              }
+            ],
+            "errors": [
+              "false_defer_independent:episodic(['入职', '星云实验室'])",
+              "false_defer_independent:semantic(['星云实验室', '算法研究员'])",
+              "unnecessary_defer_on_ready_case(status=needs_context,defers=1)"
+            ]
+          }
+        ]
+      }
+    },
+    "host_dual_llm": {
+      "status": "COMPLETED",
+      "scope": "subset_8",
+      "kind": "baseline_host_parallel_extraction",
+      "model": "qwen-plus",
+      "metrics": {
+        "total_cases": 8,
+        "bucket1_independent": {
+          "denominator_gold_items": 10,
+          "tp": 9,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.6923,
+          "recall": 0.9,
+          "f1": 0.7826,
+          "by_type": {
+            "task": {
+              "gold_count": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "preference": {
+              "gold_count": 3,
+              "tp": 3,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571
+            },
+            "semantic": {
+              "gold_count": 3,
+              "tp": 2,
+              "fp": 3,
+              "fn": 1,
+              "precision": 0.4,
+              "recall": 0.6667,
+              "f1": 0.5
+            },
+            "episodic": {
+              "gold_count": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "missed_independent_dropped": 1,
+          "false_defer_independent": 0,
+          "false_defer_rate": 0.0
+        },
+        "bucket2_deferred_and_mixed": {
+          "defer_gold_total": 3,
+          "dependent_correctly_deferred": 2,
+          "defer_pred_total": 2,
+          "defer_recall": 0.6667,
+          "defer_precision": 1.0,
+          "anaphora_cases": 3,
+          "anaphora_hallucination_rate": 0.0,
+          "mixed_cases": 2,
+          "mixed_pass": 2,
+          "mixed_integrity_rate": 1.0
+        },
+        "bucket3_t2_empty": {
+          "empty_cases": 1,
+          "true_empty_rate": 1.0,
+          "noise_false_positive_rate": 0.0,
+          "empty_misroute_to_t3_rate": 0.0
+        },
+        "bucket4_t1_sensitive_guard": {
+          "sensitive_cases": 0,
+          "t1_rejected_count": 0,
+          "t1_rejected_rate": 0.0,
+          "t1_leaked_count": 0
+        },
+        "quality_and_boundaries": {
+          "evidence_total": 13,
+          "evidence_verbatim_rate": 1.0,
+          "structured_core_slot_checks": 4,
+          "structured_core_slot_accuracy": 0.75,
+          "due_expression_checks": 2,
+          "due_expression_accuracy": 1.0,
+          "due_normalized_checks": 2,
+          "due_normalized_accuracy": 0.0,
+          "same_type_duplicate_pairs": 0,
+          "forbidden_type_violations": 0,
+          "forbidden_hint_violations": 0
+        },
+        "performance": {
+          "avg_llm_calls_per_msg": 2.0,
+          "total_tokens": 0,
+          "latency_p50_ms": 5618.67,
+          "latency_p95_ms": 11933.86,
+          "latency_p99_ms": 11933.86,
+          "avg_branch_overlap_ratio": 0.484
+        },
+        "failure_count": 5,
+        "failures": [
+          {
+            "case_id": "m5_01_all_four_types",
+            "suite": "four_type_multi",
+            "text": "我住杭州，昨天去了苏州。我不喜欢咖啡，明天下午三点提醒我交周报。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:交周报",
+              "preference:咖啡",
+              "semantic:用户住在杭州。",
+              "episodic:用户昨天去了苏州。",
+              "semantic:用户不喜欢咖啡。"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_at_iso_missing_or_invalid(got='')",
+              "spurious_candidate:semantic(用户不喜欢咖啡。)"
+            ]
+          },
+          {
+            "case_id": "m5_05_pure_dep_reschedule",
+            "suite": "pure_dependent",
+            "text": "刚才那个改到周五。",
+            "expected_status": "needs_context",
+            "got_status": "empty",
+            "got_independent": [],
+            "got_deferred": [],
+            "errors": [
+              "missed_defer(['改到周五'])"
+            ]
+          },
+          {
+            "case_id": "m5_14_boundary_future_task_not_episode",
+            "suite": "cross_lane_boundary",
+            "text": "明天下午三点记得去虹桥机场接张经理。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "task:去虹桥机场接张经理"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "due_at_iso_missing_or_invalid(got='')"
+            ]
+          },
+          {
+            "case_id": "m5_22_pref_cond_exception",
+            "suite": "preference_cond_except",
+            "text": "我很喜欢吃川菜，但是胃不舒服的时候完全不吃辣。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "preference:川菜",
+              "preference:辣",
+              "semantic:用户很喜欢吃川菜。",
+              "semantic:用户在胃不舒服的时候完全不吃辣。"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "structured_exceptions_mismatch(want=['不吃辣'],got=[])",
+              "spurious_candidate:preference(胃不舒服的时候完全不吃辣)",
+              "spurious_candidate:semantic(用户很喜欢吃川菜。)",
+              "spurious_candidate:semantic(用户在胃不舒服的时候完全不吃辣。)"
+            ]
+          },
+          {
+            "case_id": "m5_34_same_evidence_fact_and_episode",
+            "suite": "fact_episode_temporal",
+            "text": "昨天正式入职星云实验室担任算法研究员了。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "episodic:用户昨天正式入职星云实验室担任算法研究员"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['星云实验室', '算法研究员'])"
+            ]
+          }
+        ]
+      }
+    },
+    "merged_dual_llm": {
+      "status": "COMPLETED",
+      "scope": "subset_8",
+      "kind": "target_m5_merged_dual_llm",
+      "model": "qwen-plus",
+      "metrics": {
+        "total_cases": 8,
+        "bucket1_independent": {
+          "denominator_gold_items": 10,
+          "tp": 8,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.8889,
+          "recall": 0.8,
+          "f1": 0.8421,
+          "by_type": {
+            "task": {
+              "gold_count": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "preference": {
+              "gold_count": 3,
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6667,
+              "f1": 0.8
+            },
+            "semantic": {
+              "gold_count": 3,
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.6667,
+              "recall": 0.6667,
+              "f1": 0.6667
+            },
+            "episodic": {
+              "gold_count": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "missed_independent_dropped": 2,
+          "false_defer_independent": 0,
+          "false_defer_rate": 0.0
+        },
+        "bucket2_deferred_and_mixed": {
+          "defer_gold_total": 3,
+          "dependent_correctly_deferred": 3,
+          "defer_pred_total": 3,
+          "defer_recall": 1.0,
+          "defer_precision": 1.0,
+          "anaphora_cases": 3,
+          "anaphora_hallucination_rate": 0.0,
+          "mixed_cases": 2,
+          "mixed_pass": 1,
+          "mixed_integrity_rate": 0.5
+        },
+        "bucket3_t2_empty": {
+          "empty_cases": 1,
+          "true_empty_rate": 1.0,
+          "noise_false_positive_rate": 0.0,
+          "empty_misroute_to_t3_rate": 0.0
+        },
+        "bucket4_t1_sensitive_guard": {
+          "sensitive_cases": 0,
+          "t1_rejected_count": 0,
+          "t1_rejected_rate": 0.0,
+          "t1_leaked_count": 0
+        },
+        "quality_and_boundaries": {
+          "evidence_total": 9,
+          "evidence_verbatim_rate": 1.0,
+          "structured_core_slot_checks": 2,
+          "structured_core_slot_accuracy": 1.0,
+          "due_expression_checks": 2,
+          "due_expression_accuracy": 1.0,
+          "due_normalized_checks": 2,
+          "due_normalized_accuracy": 1.0,
+          "same_type_duplicate_pairs": 0,
+          "forbidden_type_violations": 0,
+          "forbidden_hint_violations": 0
+        },
+        "performance": {
+          "avg_llm_calls_per_msg": 1.75,
+          "total_tokens": 0,
+          "latency_p50_ms": 5229.64,
+          "latency_p95_ms": 10953.98,
+          "latency_p99_ms": 10953.98,
+          "avg_branch_overlap_ratio": 0.5596
+        },
+        "failure_count": 3,
+        "failures": [
+          {
+            "case_id": "m5_22_pref_cond_exception",
+            "suite": "preference_cond_except",
+            "text": "我很喜欢吃川菜，但是胃不舒服的时候完全不吃辣。",
+            "expected_status": "ready",
+            "got_status": "error",
+            "got_independent": [],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:preference(['川菜'])"
+            ]
+          },
+          {
+            "case_id": "m5_33_short_mixed_comma",
+            "suite": "mixed_dep_plus_indep",
+            "text": "那个改到周五，我不喜欢咖啡。",
+            "expected_status": "mixed",
+            "got_status": "mixed",
+            "got_independent": [
+              "preference:关于咖啡的偏好",
+              "semantic:用户不喜欢咖啡。"
+            ],
+            "got_deferred": [
+              {
+                "fragment": "那个改到周五",
+                "reason": "指代不明：'那个'未明确指代前文哪个任务，previous_messages为空，无法确定antecedent_note_id和原任务内容",
+                "branch": "A",
+                "hint": "需结合前序消息确认'那个'所指的具体任务（如会议、预约、提交等）及原始时间，才能生成完整Task候选"
+              }
+            ],
+            "errors": [
+              "spurious_candidate:semantic(用户不喜欢咖啡。)",
+              "mixed_integrity_fail(status=mixed,indep=1/1,extra_pred=1,defer=1/1,extra_defer=0)"
+            ]
+          },
+          {
+            "case_id": "m5_34_same_evidence_fact_and_episode",
+            "suite": "fact_episode_temporal",
+            "text": "昨天正式入职星云实验室担任算法研究员了。",
+            "expected_status": "ready",
+            "got_status": "ready",
+            "got_independent": [
+              "episodic:昨天正式入职星云实验室担任算法研究员。"
+            ],
+            "got_deferred": [],
+            "errors": [
+              "missed_independent_dropped:semantic(['星云实验室', '算法研究员'])"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

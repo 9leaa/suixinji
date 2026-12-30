@@ -1,0 +1,89 @@
+{
+  "frozen_at_utc": "2026-12-29T10:41:28+00:00",
+  "holdout_version": "m8_holdout_v1",
+  "protocol_version": "m8_system_protocol_v1",
+  "reuses_scorer_suite": "eval/m8_system (unchanged)",
+  "dataset": "m8_holdout_generalization_zh_v1",
+  "counts": {
+    "spaces": 3,
+    "raw_notes": 58,
+    "forgotten_notes": 1,
+    "memories": 52,
+    "memory_versions": 13,
+    "questions_total": 54,
+    "questions_answerable": 42,
+    "questions_negative": 12,
+    "profile_checks": 9,
+    "questions_by_category": {
+      "compositional": 8,
+      "conditioned_preference": 6,
+      "current_fact": 2,
+      "episodic_recall": 3,
+      "negative_abstain": 12,
+      "task_state": 5,
+      "third_party_person": 7,
+      "time_change_current": 4,
+      "time_change_history": 7
+    },
+    "questions_by_space": {
+      "m8_sp_11": 18,
+      "m8_sp_12": 18,
+      "m8_sp_13": 18
+    },
+    "profiles_by_space": {
+      "m8_sp_11": 3,
+      "m8_sp_12": 4,
+      "m8_sp_13": 2
+    }
+  },
+  "files": {
+    "eval/m8_holdout/__init__.py": {
+      "sha256": "5fbd48053791e33212352aeece1536c520b9b8fe13e4957a029ba89ee3428169",
+      "bytes": 176
+    },
+    "eval/m8_holdout/fixtures_s11.py": {
+      "sha256": "be8bc6f0b3ac17229e647e048bebb65ffb6a7873a8888f09db23cf3a5c98edf4",
+      "bytes": 14224
+    },
+    "eval/m8_holdout/fixtures_s12.py": {
+      "sha256": "d825f4d4d771a365477bbe9fcebbad4b9c27a9e9d779360f931963f60062a296",
+      "bytes": 12422
+    },
+    "eval/m8_holdout/fixtures_s13.py": {
+      "sha256": "f8c0541fccc2a5505cfd85a18470cebec587362375b8aec208f5d77623141f17",
+      "bytes": 13131
+    },
+    "eval/m8_holdout/questions_h1.py": {
+      "sha256": "7c04c465e859cbf0524697963f11c8f822dfc78984e3225f48ed52877ecf9f5b",
+      "bytes": 6091
+    },
+    "eval/m8_holdout/questions_h2.py": {
+      "sha256": "b849aca4a4ad616399007530280ffb63be6673458224d8dc9a9428fdc9a800c6",
+      "bytes": 5841
+    },
+    "eval/m8_holdout/questions_h3.py": {
+      "sha256": "56e98c7db4e3930c18b8b596ba7515e37e174b0eb4cdc91142a80e3aab054199",
+      "bytes": 5985
+    },
+    "eval/m8_holdout/profiles_h1.py": {
+      "sha256": "c555d2e745b4baaca1e7e6235b78848394f76dd1ae733546f711c967ec6b6a45",
+      "bytes": 3920
+    },
+    "eval/m8_holdout/dataset_builder.py": {
+      "sha256": "1e65cc0cbfcc9fbe85159f51524931b100d2d34059fb1a9f5a6ef6763aee8a8a",
+      "bytes": 2002
+    },
+    "eval/m8_holdout/dataset_m8_holdout_zh.json": {
+      "sha256": "d40d6618f72118b8b7e9e24ddea20fc60d305627898577758bf48b4fd5cf3220",
+      "bytes": 154673
+    },
+    "eval/m8_holdout/test_holdout_offline.py": {
+      "sha256": "ced62b0768db8b477fc0018a1d4a2501c09ad1522494b4f77169e4b3a2b1a5c4",
+      "bytes": 9548
+    },
+    "eval/m8_holdout/freeze.py": {
+      "sha256": "7324abb0f8f210fb536d4ea7f76ce1c30fe65c7a9c78f26dac38882e3ed65caa",
+      "bytes": 3259
+    }
+  }
+}

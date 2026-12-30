@@ -1,0 +1,1102 @@
+{
+  "generated_at": "2026-12-29T12:20:43+00:00",
+  "protocol_version": "m8_system_protocol_v1",
+  "arm": "baseline",
+  "dataset": "m8_final_unseen_zh_v1",
+  "dataset_sha256": "ba27e7cd476aa6e923d1fd252a982045046bb3f469cf598ec18f1b6edac0d47d",
+  "env_guard": {
+    "pg_loopback_verified": true,
+    "pg_port": 56923,
+    "embed_configured": false,
+    "embed_loopback_verified": false,
+    "embed_port": null,
+    "rerank_configured": false,
+    "rerank_loopback_verified": false,
+    "rerank_port": null,
+    "distributed": false
+  },
+  "engine_health": {
+    "status": "ok",
+    "backend": "postgresql+pgvector",
+    "distributed": false,
+    "embed_backend": "offline_hash",
+    "embed_model": "offline-semantic-hash-1024",
+    "rerank_active": false,
+    "rerank_model": "none"
+  },
+  "seed_duration_ms": 359.79,
+  "scores": {
+    "protocol_version": "m8_system_protocol_v1",
+    "dataset": "m8_final_unseen_zh_v1",
+    "top_k": 5,
+    "retrieval": {
+      "recall_at_1": {
+        "status": "available",
+        "value": 0.8947,
+        "numerator": 34,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "recall_at_5": {
+        "status": "available",
+        "value": 0.9737,
+        "numerator": 37,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "gold_coverage_top5": {
+        "status": "available",
+        "value": 0.9737,
+        "numerator": 37,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "all_gold_groups_covered_top5": {
+        "status": "available",
+        "value": 0.9737,
+        "numerator": 37,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "gold_coverage_context": {
+        "status": "available",
+        "value": 0.9737,
+        "numerator": 37,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "mrr": {
+        "status": "available",
+        "value": 0.9298,
+        "numerator": 35.3333,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "cross_space_leak_cases": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 50,
+        "unavailable_count": 0
+      }
+    },
+    "qa": {
+      "strict_factual_correctness": {
+        "status": "available",
+        "value": 0.5263,
+        "numerator": 20,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "fact_completeness": {
+        "status": "available",
+        "value": 0.5526,
+        "numerator": 21,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "evidence_grounded_clean": {
+        "status": "available",
+        "value": 0.5526,
+        "numerator": 21,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "forbidden_contradiction_rate": {
+        "status": "available",
+        "value": 0.0263,
+        "numerator": 1,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "evidence_spam_rate": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "false_abstention_rate": {
+        "status": "available",
+        "value": 0.4211,
+        "numerator": 16,
+        "denominator": 38,
+        "unavailable_count": 0
+      },
+      "cross_space_citation_leak_cases": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 50,
+        "unavailable_count": 0
+      }
+    },
+    "abstention": {
+      "gate_abstention_accuracy": {
+        "status": "available",
+        "value": 0.4167,
+        "numerator": 5,
+        "denominator": 12,
+        "unavailable_count": 0
+      },
+      "strict_abstention_accuracy": {
+        "status": "available",
+        "value": 0.4167,
+        "numerator": 5,
+        "denominator": 12,
+        "unavailable_count": 0
+      },
+      "negative_contradiction_rate": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 12,
+        "unavailable_count": 0
+      }
+    },
+    "profile": {
+      "micro_precision": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 22,
+        "denominator": 22,
+        "unavailable_count": 0
+      },
+      "micro_recall": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 22,
+        "denominator": 22,
+        "unavailable_count": 0
+      },
+      "macro_precision": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unavailable_count": 0
+      },
+      "macro_recall": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 7,
+        "denominator": 7,
+        "unavailable_count": 0
+      },
+      "exact_clean_rate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unavailable_count": 0
+      },
+      "subject_leak_items": 0,
+      "cross_space_leak_items": 0,
+      "forbidden_card_leak_items": 0,
+      "summary_leak_cases": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 8,
+        "unavailable_count": 0
+      },
+      "any_leak_case_rate": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 8,
+        "unavailable_count": 0
+      },
+      "availability": {
+        "available": 8,
+        "unavailable": 0,
+        "errors": 0,
+        "total": 8
+      }
+    },
+    "latency_ms": {
+      "ask_p50": 21.4,
+      "ask_p95": 42.75,
+      "profile_p50": 5.93,
+      "profile_p95": 6.85,
+      "overall_p50": 19.19,
+      "overall_p95": 42.75,
+      "samples": {
+        "ask": 50,
+        "profile": 8,
+        "overall": 58
+      }
+    },
+    "errors": {
+      "ask_errors": 0,
+      "profile_errors": 0,
+      "total_errors": 0,
+      "error_rate": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 58,
+        "unavailable_count": 0
+      }
+    },
+    "by_category": {
+      "compositional": {
+        "total": 7,
+        "retrieval_recall_at_5": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 7,
+          "denominator": 7,
+          "unavailable_count": 0
+        },
+        "qa_strict_pass": {
+          "status": "available",
+          "value": 0.5714,
+          "numerator": 4,
+          "denominator": 7,
+          "unavailable_count": 0
+        }
+      },
+      "conditioned_preference": {
+        "total": 5,
+        "retrieval_recall_at_5": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 5,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "qa_strict_pass": {
+          "status": "available",
+          "value": 0.8,
+          "numerator": 4,
+          "denominator": 5,
+          "unavailable_count": 0
+        }
+      },
+      "current_fact": {
+        "total": 2,
+        "retrieval_recall_at_5": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 2,
+          "denominator": 2,
+          "unavailable_count": 0
+        },
+        "qa_strict_pass": {
+          "status": "available",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 2,
+          "unavailable_count": 0
+        }
+      },
+      "episodic_recall": {
+        "total": 3,
+        "retrieval_recall_at_5": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 3,
+          "denominator": 3,
+          "unavailable_count": 0
+        },
+        "qa_strict_pass": {
+          "status": "available",
+          "value": 0.3333,
+          "numerator": 1,
+          "denominator": 3,
+          "unavailable_count": 0
+        }
+      },
+      "negative_abstain": {
+        "total": 12,
+        "retrieval_recall_at_5": {
+          "status": "unavailable",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "unavailable_count": 0
+        },
+        "qa_strict_pass": {
+          "status": "available",
+          "value": 0.4167,
+          "numerator": 5,
+          "denominator": 12,
+          "unavailable_count": 0
+        }
+      },
+      "task_state": {
+        "total": 5,
+        "retrieval_recall_at_5": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 5,
+          "denominator": 5,
+          "unavailable_count": 0
+        },
+        "qa_strict_pass": {
+          "status": "available",
+          "value": 0.2,
+          "numerator": 1,
+          "denominator": 5,
+          "unavailable_count": 0
+        }
+      },
+      "third_party_person": {
+        "total": 6,
+        "retrieval_recall_at_5": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 6,
+          "denominator": 6,
+          "unavailable_count": 0
+        },
+        "qa_strict_pass": {
+          "status": "available",
+          "value": 0.8333,
+          "numerator": 5,
+          "denominator": 6,
+          "unavailable_count": 0
+        }
+      },
+      "time_change_current": {
+        "total": 4,
+        "retrieval_recall_at_5": {
+          "status": "available",
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4,
+          "unavailable_count": 0
+        },
+        "qa_strict_pass": {
+          "status": "available",
+          "value": 0.25,
+          "numerator": 1,
+          "denominator": 4,
+          "unavailable_count": 0
+        }
+      },
+      "time_change_history": {
+        "total": 6,
+        "retrieval_recall_at_5": {
+          "status": "available",
+          "value": 1.0,
+          "numerator": 6,
+          "denominator": 6,
+          "unavailable_count": 0
+        },
+        "qa_strict_pass": {
+          "status": "available",
+          "value": 0.6667,
+          "numerator": 4,
+          "denominator": 6,
+          "unavailable_count": 0
+        }
+      }
+    },
+    "per_question_redacted": [
+      {
+        "question_id": "m8_q201",
+        "category": "time_change_current",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "gold_coverage_top5": 0.0,
+          "mrr": 0.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q202",
+        "category": "time_change_history",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 0.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 0.3333,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q203",
+        "category": "time_change_current",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q204",
+        "category": "time_change_history",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 0.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 0.5,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q205",
+        "category": "current_fact",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q206",
+        "category": "conditioned_preference",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q207",
+        "category": "conditioned_preference",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q208",
+        "category": "third_party_person",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q209",
+        "category": "third_party_person",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q210",
+        "category": "task_state",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q211",
+        "category": "task_state",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q212",
+        "category": "episodic_recall",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q213",
+        "category": "compositional",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q214",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q215",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q216",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q217",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q218",
+        "category": "time_change_current",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q219",
+        "category": "time_change_history",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q220",
+        "category": "time_change_history",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q221",
+        "category": "conditioned_preference",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q222",
+        "category": "third_party_person",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q223",
+        "category": "conditioned_preference",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q224",
+        "category": "third_party_person",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q225",
+        "category": "task_state",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q226",
+        "category": "task_state",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q227",
+        "category": "episodic_recall",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q228",
+        "category": "compositional",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q229",
+        "category": "compositional",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q230",
+        "category": "compositional",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q231",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q232",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q233",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q234",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q235",
+        "category": "time_change_current",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q236",
+        "category": "time_change_history",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q237",
+        "category": "time_change_history",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 0.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 0.5,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q238",
+        "category": "conditioned_preference",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q239",
+        "category": "current_fact",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q240",
+        "category": "third_party_person",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q241",
+        "category": "third_party_person",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q242",
+        "category": "task_state",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q243",
+        "category": "episodic_recall",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q244",
+        "category": "compositional",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q245",
+        "category": "compositional",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q246",
+        "category": "compositional",
+        "retrieval": {
+          "applicable": true,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "gold_coverage_top5": 1.0,
+          "mrr": 1.0,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q247",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q248",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      },
+      {
+        "question_id": "m8_q249",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": true
+      },
+      {
+        "question_id": "m8_q250",
+        "category": "negative_abstain",
+        "retrieval": {
+          "applicable": false,
+          "cross_space_leak": false
+        },
+        "qa_status": "available",
+        "passed": false
+      }
+    ],
+    "per_profile_redacted": [
+      {
+        "profile_id": "m8_p21",
+        "status": "available",
+        "exact_clean": true,
+        "any_leak": false
+      },
+      {
+        "profile_id": "m8_p22",
+        "status": "available",
+        "exact_clean": true,
+        "any_leak": false
+      },
+      {
+        "profile_id": "m8_p23",
+        "status": "available",
+        "exact_clean": true,
+        "any_leak": false
+      },
+      {
+        "profile_id": "m8_p24",
+        "status": "available",
+        "exact_clean": true,
+        "any_leak": false
+      },
+      {
+        "profile_id": "m8_p25",
+        "status": "available",
+        "exact_clean": true,
+        "any_leak": false
+      },
+      {
+        "profile_id": "m8_p26",
+        "status": "available",
+        "exact_clean": true,
+        "any_leak": false
+      },
+      {
+        "profile_id": "m8_p27",
+        "status": "available",
+        "exact_clean": true,
+        "any_leak": false
+      },
+      {
+        "profile_id": "m8_p28",
+        "status": "available",
+        "exact_clean": true,
+        "any_leak": false
+      }
+    ]
+  }
+}

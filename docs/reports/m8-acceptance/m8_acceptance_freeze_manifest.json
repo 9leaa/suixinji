@@ -1,0 +1,121 @@
+{
+  "frozen_at_utc": "2026-12-29T16:44:17+00:00",
+  "acceptance_version": "m8-acceptance-v1.0",
+  "reuses_pair_metric_version": "m8-invariance-pair-v1.0",
+  "protocol_version": "m8_system_protocol_v1",
+  "reuses_scorer_suite": "eval/m8_system (unchanged)",
+  "dataset": "m8_acceptance_zh",
+  "counts": {
+    "spaces": 3,
+    "raw_notes": 59,
+    "forgotten_notes": 4,
+    "memories": 56,
+    "memory_versions": 9,
+    "questions_total": 60,
+    "questions_answerable": 42,
+    "questions_negative": 18,
+    "profile_checks": 6,
+    "questions_by_category": {
+      "compositional": 6,
+      "conditioned_preference": 3,
+      "current_fact": 16,
+      "episodic_recall": 2,
+      "negative_abstain": 18,
+      "task_state": 2,
+      "third_party_person": 7,
+      "time_change_current": 3,
+      "time_change_history": 3
+    },
+    "questions_by_space": {
+      "m8_sp_81": 20,
+      "m8_sp_82": 20,
+      "m8_sp_83": 20
+    },
+    "profiles_by_space": {
+      "m8_sp_81": 2,
+      "m8_sp_82": 2,
+      "m8_sp_83": 2
+    },
+    "acceptance_pairs_total": 24,
+    "paired_questions_total": 48,
+    "standalone_controls": 12,
+    "pairs_by_type": {
+      "adjacent_identifier_scope": 4,
+      "conflict_and_certainty_boundary": 4,
+      "discarded_vs_double_request": 4,
+      "disputed_identity_and_title": 4,
+      "slot_and_registration_boundary": 4,
+      "time_change_and_pending_action": 4
+    }
+  },
+  "files": {
+    "eval/m8_acceptance/__init__.py": {
+      "sha256": "cb7b290beebae1f03dedd9d3418f0796f98aa449c626bd2665227e7afd89d163",
+      "bytes": 137
+    },
+    "eval/m8_acceptance/helpers.py": {
+      "sha256": "b32dff10584a9644e1812d64acf1b21cd3d75b72de5563cd42d5f6959c2b3c77",
+      "bytes": 998
+    },
+    "eval/m8_acceptance/fixtures_s81.py": {
+      "sha256": "14ef9e348cac88b941705c08efde44f0bd3f8372fcd3be86daafa85196af3030",
+      "bytes": 11032
+    },
+    "eval/m8_acceptance/fixtures_s82.py": {
+      "sha256": "2559a88b4e5057bffd7c68533080bede0bc82a68ad966222308cb11f16dd897a",
+      "bytes": 11491
+    },
+    "eval/m8_acceptance/fixtures_s83.py": {
+      "sha256": "c081825c14ed1fd4a862d8a5f82b96aa6ef103d3b7894bc7dc09d3f1857fae50",
+      "bytes": 11478
+    },
+    "eval/m8_acceptance/questions_a1.py": {
+      "sha256": "c81f6746c5c3b595dc218f36f8946828ac3484c471103e2ca1f503e236f3cba8",
+      "bytes": 5066
+    },
+    "eval/m8_acceptance/questions_a2.py": {
+      "sha256": "5798f2373b2ea866c48d4b4db0120b9889dac60582d85bf0b3a637f9d2d81d4a",
+      "bytes": 5139
+    },
+    "eval/m8_acceptance/questions_a3.py": {
+      "sha256": "6f31870f66cd5ca8c53e2ccec080d59b64b4b0c8ff994d4d8f5771af8244c50d",
+      "bytes": 5260
+    },
+    "eval/m8_acceptance/questions_a4_controls.py": {
+      "sha256": "1ed89dad925b05c61b2e0507590781de7f6c7dcd51d09a67c5abdbf51c450e53",
+      "bytes": 3427
+    },
+    "eval/m8_acceptance/profiles_a1.py": {
+      "sha256": "692fa8099e5b2c99c3c44fbac1cbdc4f4c89bb76a84856d6910e9244f387729b",
+      "bytes": 2227
+    },
+    "eval/m8_acceptance/pairs_spec.py": {
+      "sha256": "b5aa9c706559918d7e4bf6b1152710b757626b6490cea99b51b6e352865b1d03",
+      "bytes": 2732
+    },
+    "eval/m8_acceptance/pair_metric.py": {
+      "sha256": "99d71ca3c591ac8970c6e0a315e6fcf81f8cf867c65bbb6dc36f2bc9834ee9d5",
+      "bytes": 2087
+    },
+    "eval/m8_acceptance/dataset_builder.py": {
+      "sha256": "695055c283ac323fef15177cd34ce4532689349873363e6b4824e64c2096b08f",
+      "bytes": 2085
+    },
+    "eval/m8_acceptance/dataset_m8_acceptance_zh.json": {
+      "sha256": "89b59510905f7c6f7151177e155a177925fa1df8a7f55f5040b7b14ada8b82b5",
+      "bytes": 140311
+    },
+    "eval/m8_acceptance/test_acceptance_offline.py": {
+      "sha256": "1a6cfd847fedf70071019d72b40308c36ce020b84e93911ece9e4c3fad81028f",
+      "bytes": 13347
+    },
+    "eval/m8_acceptance/freeze.py": {
+      "sha256": "e14eecd06c183d125cf3ee47da08ddbbb44a83cf32930d1836ee14aaad2cf1da",
+      "bytes": 4164
+    },
+    "docs/reports/m8-acceptance/m8_acceptance_protocol.md": {
+      "sha256": "3fe5f4ccad6f3045c726e5c994b509de2af665110c7566b70625c1f5935a3ff0",
+      "bytes": 5287
+    }
+  }
+}

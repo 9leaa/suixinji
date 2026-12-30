@@ -1,0 +1,168 @@
+{
+  "method": "Engineering read-only check. Same stored M8.15 dev15ag data. Resolve all POST keys using the admission idempotency scheme. Rebuild current revisions, forgotten spans, review status and active card sets from PG. M8.17 retriever calls at original top_k, existing transition ask scorer plus literal quotes checked against their live note text. Does not repeat writes or all gates.",
+  "sha256": "83c2f4383ca77d74c9b7f7dbb32a97fc7ad73c2e5f7eba3df39ca039cfd48f82",
+  "post_keys": 27,
+  "queries": 25,
+  "passed": 22,
+  "quote_refs": 33,
+  "memory_refs": 30,
+  "invalid_citations": [],
+  "per_query": [
+    {
+      "probe_id": "fd_q01_task_allergy_antidecay",
+      "qa_passed": false,
+      "qa_reasons": [
+        "answer_missing_groups:1"
+      ],
+      "is_partial_answer": true
+    },
+    {
+      "probe_id": "fd_q02_task_midnight_done",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q03_task_relative_shift_and_nearmiss",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q04_task_put_grounded_event",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q05_task_partial_redaction_r2",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q06_task_locked_intact_after_redaction_and_put",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q07_task_simple_control_filter",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q08_life_commute_antidecay",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q09_life_withdrawal_and_exception",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q10_life_scoped_exception_keeps_global",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q11_life_mistaken_belief_valve",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q12_life_expired_orchestra_card",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q13_life_mixed_valid_and_rumor",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q14_life_explicit_negative_violin",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q15_life_unknown_abstain",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q16_life_completed_vs_unfulfilled_trip",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q17_life_partial_forget_subquestion",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q18_team_changed_attribution_handover",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q19_team_alias_and_put_suhang",
+      "qa_passed": false,
+      "qa_reasons": [
+        "answer_missing_groups:1"
+      ],
+      "is_partial_answer": true
+    },
+    {
+      "probe_id": "fd_q20_team_multi_attr_yanlu",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q21_team_erased_alias_abstain",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q22_team_direct_name_duchuan",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q23_split_disambiguated_cleaners",
+      "qa_passed": false,
+      "qa_reasons": [
+        "answer_missing_groups:2"
+      ],
+      "is_partial_answer": true
+    },
+    {
+      "probe_id": "fd_q24_safe_isolation_from_task_life",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    },
+    {
+      "probe_id": "fd_q25_task_isolation_from_safe",
+      "qa_passed": true,
+      "qa_reasons": [],
+      "is_partial_answer": false
+    }
+  ]
+}

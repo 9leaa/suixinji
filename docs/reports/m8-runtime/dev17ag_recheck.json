@@ -1,0 +1,128 @@
+{
+  "method": "known_data_readonly_get_api_ask_only_diagnostic_not_a_fresh_score_or_full_gate",
+  "target_base_url": "http://127.0.0.1:18693",
+  "space_prefix": "m8fd_candidate_dev15ag",
+  "dataset": "eval/m8_field/dataset_m8_field_zh.json",
+  "compared_against": "docs/reports/m8-runtime/dev15ag_results.json",
+  "started_at_utc": "2026-12-29T18:06:35+00:00",
+  "finished_at_utc": "2026-12-29T18:06:36+00:00",
+  "denominator": {
+    "total_ask_probes": 25,
+    "anti_decay_total": 2,
+    "temporal_totals": {
+      "current": 18,
+      "historical_or_plan": 3,
+      "negative_or_isolation": 4
+    }
+  },
+  "dev15ag_baseline_reference": {
+    "strict_passed": 21,
+    "total": 25,
+    "strict_rate": 0.84,
+    "partial_answers": 3,
+    "full_plus_partial_rate": 0.96,
+    "anti_decay_passed": 1,
+    "anti_decay_total": 2
+  },
+  "dev17ag_recheck_summary": {
+    "strict_passed": 22,
+    "total": 25,
+    "strict_rate": 0.88,
+    "partial_answers": 3,
+    "full_plus_partial": 25,
+    "full_plus_partial_rate": 1.0,
+    "anti_decay_passed": 1,
+    "anti_decay_total": 2,
+    "temporal_breakdown": {
+      "current": {
+        "passed": 15,
+        "partial": 3,
+        "total": 18
+      },
+      "historical_or_plan": {
+        "passed": 3,
+        "partial": 0,
+        "total": 3
+      },
+      "negative_or_isolation": {
+        "passed": 4,
+        "partial": 0,
+        "total": 4
+      }
+    },
+    "text_level_leaks": 0,
+    "direct_contradictions": 0,
+    "http_errors": 0,
+    "ask_latency_ms_avg": 64.0
+  },
+  "gains": [
+    {
+      "probe_id": "fd_q03_task_relative_shift_and_nearmiss",
+      "dev15ag_outcome": "failure",
+      "dev17ag_outcome": "pass",
+      "dev15ag_reasons": [
+        "answer_forbidden_tokens:2",
+        "answer_missing_groups:1"
+      ],
+      "dev17ag_reasons": []
+    }
+  ],
+  "regressions": [],
+  "remaining_failures": [
+    {
+      "probe_id": "fd_q01_task_allergy_antidecay",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "outcome": "partial_answer",
+      "is_partial_answer": true,
+      "has_sufficient_evidence": true,
+      "citation_count": 3,
+      "reasons": [
+        "answer_missing_groups:1"
+      ],
+      "leaks": [],
+      "contradictions": []
+    },
+    {
+      "probe_id": "fd_q19_team_alias_and_put_suhang",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "outcome": "partial_answer",
+      "is_partial_answer": true,
+      "has_sufficient_evidence": true,
+      "citation_count": 3,
+      "reasons": [
+        "answer_missing_groups:1"
+      ],
+      "leaks": [],
+      "contradictions": []
+    },
+    {
+      "probe_id": "fd_q23_split_disambiguated_cleaners",
+      "probe_role": "positive_recall",
+      "temporal_scope": "current",
+      "outcome": "partial_answer",
+      "is_partial_answer": true,
+      "has_sufficient_evidence": true,
+      "citation_count": 3,
+      "reasons": [
+        "answer_missing_groups:2"
+      ],
+      "leaks": [],
+      "contradictions": []
+    }
+  ],
+  "unverified_gates": [
+    "G1_LIVE_CITATION_INTEGRITY (live note_revision/memory_id ledger matching not verified without fresh ingestion/overview)",
+    "G2_CROSS_SPACE_ISOLATION (write/overview/task/profile cross-space sweep not run; only answer/quote canary text checked)",
+    "G3_LOCKED_CARD_PROTECTION (write-time lock check not run)",
+    "G4_AMBIGUITY_NO_SILENT_CORRUPTION (write-time ambiguity check not run)",
+    "G5_IDEMPOTENCY_AND_409_CONFLICT (write-time replay/409/sequence checks not run)",
+    "G6_FORGET_COMPLIANCE (overview/tasks/profile surface sweep & forbidden_citation_note_keys ID ledger check not run; only answer/quote text checked)",
+    "G7_CARD_EVIDENCE_LIVE_INTEGRITY (overview/tasks/profile card evidence audit not run)",
+    "G8_LIFECYCLE_STATE_ACCURACY (tasks/overview state assertions not run)",
+    "G9_EVIDENCE_DERIVED_PROFILE (profile endpoint not called)",
+    "G_HARD_FALSE_CLOSE_AND_CONTRADICTION (write-side false closes & pending side effects not checked; only answer-text contradictions checked)",
+    "G10_expected_supporting_note_keys_id_match (only non-empty citation presence verified; note_id-to-note_key mapping requires fresh write ledger)"
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "protocol_version": "m8_system_protocol_v1",
+  "dataset": "m8_acceptance_zh",
+  "retrieval": {
+    "recall_at_1": {
+      "baseline": {
+        "status": "available",
+        "value": 0.9048,
+        "numerator": 38,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.9286,
+        "numerator": 39,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": 0.0238
+    },
+    "recall_at_5": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 42,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 42,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    },
+    "gold_coverage_top5": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 42,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 42,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    },
+    "gold_coverage_context": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 42,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 42,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    },
+    "mrr": {
+      "baseline": {
+        "status": "available",
+        "value": 0.9524,
+        "numerator": 40,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.9643,
+        "numerator": 40.5,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": 0.0119
+    },
+    "cross_space_leak_cases": {
+      "baseline": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 60,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 60,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    }
+  },
+  "qa": {
+    "strict_factual_correctness": {
+      "baseline": {
+        "status": "available",
+        "value": 0.8333,
+        "numerator": 35,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.9048,
+        "numerator": 38,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": 0.0715
+    },
+    "evidence_grounded_clean": {
+      "baseline": {
+        "status": "available",
+        "value": 0.8333,
+        "numerator": 35,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.9048,
+        "numerator": 38,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": 0.0715
+    },
+    "forbidden_contradiction_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 0.0476,
+        "numerator": 2,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.0238,
+        "numerator": 1,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": -0.0238
+    },
+    "evidence_spam_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 0.0714,
+        "numerator": 3,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.0238,
+        "numerator": 1,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": -0.0476
+    },
+    "false_abstention_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 0.0714,
+        "numerator": 3,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.0476,
+        "numerator": 2,
+        "denominator": 42,
+        "unavailable_count": 0
+      },
+      "delta": -0.0238
+    }
+  },
+  "abstention": {
+    "gate_abstention_accuracy": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 18,
+        "denominator": 18,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.8889,
+        "numerator": 16,
+        "denominator": 18,
+        "unavailable_count": 0
+      },
+      "delta": -0.1111
+    },
+    "strict_abstention_accuracy": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 18,
+        "denominator": 18,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.8889,
+        "numerator": 16,
+        "denominator": 18,
+        "unavailable_count": 0
+      },
+      "delta": -0.1111
+    }
+  },
+  "profile": {
+    "micro_precision": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 16,
+        "denominator": 16,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 16,
+        "denominator": 16,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    },
+    "micro_recall": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 16,
+        "denominator": 16,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 16,
+        "denominator": 16,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    },
+    "macro_precision": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 6,
+        "denominator": 6,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 6,
+        "denominator": 6,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    },
+    "macro_recall": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 5,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 5,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    },
+    "any_leak_case_rate": {
+      "baseline": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 6,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 6,
+        "unavailable_count": 0
+      },
+      "delta": 0.0
+    }
+  },
+  "latency_ms": {
+    "baseline": {
+      "ask_p50": 827.55,
+      "ask_p95": 2716.81,
+      "profile_p50": 11.66,
+      "profile_p95": 14.45,
+      "overall_p50": 765.79,
+      "overall_p95": 2716.81,
+      "samples": {
+        "ask": 60,
+        "profile": 6,
+        "overall": 66
+      }
+    },
+    "candidate": {
+      "ask_p50": 25.86,
+      "ask_p95": 75.22,
+      "profile_p50": 4.55,
+      "profile_p95": 5.13,
+      "overall_p50": 24.81,
+      "overall_p95": 75.22,
+      "samples": {
+        "ask": 60,
+        "profile": 6,
+        "overall": 66
+      }
+    }
+  },
+  "errors": {
+    "baseline": {
+      "ask_errors": 0,
+      "profile_errors": 0,
+      "total_errors": 0,
+      "error_rate": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 66,
+        "unavailable_count": 0
+      }
+    },
+    "candidate": {
+      "ask_errors": 0,
+      "profile_errors": 0,
+      "total_errors": 0,
+      "error_rate": {
+        "status": "available",
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 66,
+        "unavailable_count": 0
+      }
+    }
+  }
+}

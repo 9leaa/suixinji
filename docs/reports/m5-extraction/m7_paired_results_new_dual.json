@@ -1,0 +1,379 @@
+{
+  "generated_at": "2026-12-29T08:37:51+00:00",
+  "arm": "new_dual",
+  "protocol_version": "m6_v1",
+  "dataset": "m7_holdout_extraction_zh_v1",
+  "dataset_sha256": "a4d36d4bcb2644be3db2fa72fbcd1726210a0f8e8193d5c02a15909373812d74",
+  "case_count": 16,
+  "dual_module_path": "memory/dual_extraction.py",
+  "dual_module_sha256": "c7196d55f4f2858be0e064395c224e9d6b5e58022620f96d6b687b34f873c2cc",
+  "frozen_m6_hashes": {
+    "eval/m5_extraction/scorer.py": "4c217ad37ff2c2cf1bfc394f477c709e026d440356c1ce9b6dae970d252bbe7a",
+    "eval/m5_extraction/run_eval.py": "fe005bfb8a6af86dae3846f15774d54388da22ab873ffdfbeb89d2b9bb8cb83f",
+    "eval/m5_extraction/schema.py": "1aa7b371878c776cf61b1cb4894e7730481eb279c1077a43e92f0427eb25ee43"
+  },
+  "model": "qwen-plus",
+  "llm_status": "whitelisted_dashscope_test_env(model=qwen-plus) | probe=connected",
+  "primary_summary": {
+    "full_case_pass": "6/16",
+    "full_case_pass_rate": 0.375,
+    "strict_hits_tp": 11,
+    "strict_fp": 8,
+    "strict_fn": 2,
+    "strict_f1": 0.6875,
+    "span_hits_tp": 12,
+    "span_fp": 7,
+    "span_fn": 1,
+    "span_f1": 0.75,
+    "indep_gold_total": 13,
+    "defer_hits": 1,
+    "defer_gold_total": 8,
+    "defer_pred_total": 8,
+    "defer_precision": 0.125,
+    "needs_context_pass": "0/3",
+    "mixed_pass": "0/4",
+    "mixed_integrity_rate": 0.0,
+    "t2_empty_true_rate": 0.5,
+    "core_slot_accuracy": 0.875,
+    "due_normalized_accuracy": 1.0,
+    "total_tokens": 22266,
+    "avg_llm_calls_per_msg": 2.0,
+    "error_cases": 0,
+    "latency_p50_ms": 4489.25,
+    "latency_p95_ms": 6976.01,
+    "avg_branch_overlap_ratio": 0.2828
+  },
+  "metrics": {
+    "protocol_version": "m6_v1",
+    "total_cases": 16,
+    "overall": {
+      "case_pass_count": 6,
+      "case_pass_rate": 0.375,
+      "error_cases": 0,
+      "error_rate": 0.0,
+      "strict_independent": {
+        "tp": 11,
+        "fp": 8,
+        "fn": 2,
+        "precision": 0.5789,
+        "recall": 0.8462,
+        "f1": 0.6875
+      }
+    },
+    "bucket1_independent": {
+      "denominator_gold_items": 13,
+      "tp": 12,
+      "fp": 7,
+      "fn": 1,
+      "precision": 0.6316,
+      "recall": 0.9231,
+      "f1": 0.75,
+      "by_type": {
+        "task": {
+          "gold_count": 2,
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "preference": {
+          "gold_count": 4,
+          "tp": 3,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "semantic": {
+          "gold_count": 2,
+          "tp": 2,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667
+        },
+        "episodic": {
+          "gold_count": 5,
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091
+        }
+      },
+      "missed_independent_dropped": 1,
+      "false_defer_independent": 0,
+      "polarity_disqualified": 0,
+      "false_defer_rate": 0.0
+    },
+    "bucket2_deferred_and_mixed": {
+      "defer_gold_total": 8,
+      "dependent_correctly_deferred": 1,
+      "defer_pred_total": 8,
+      "defer_recall": 0.125,
+      "defer_precision": 0.125,
+      "anaphora_cases": 7,
+      "anaphora_hallucination_rate": 0.2857,
+      "needs_context_cases": 3,
+      "needs_context_pass": 0,
+      "needs_context_pass_rate": 0.0,
+      "mixed_cases": 4,
+      "mixed_pass": 0,
+      "mixed_integrity_rate": 0.0
+    },
+    "bucket3_t2_empty": {
+      "empty_cases": 2,
+      "true_empty_rate": 0.5,
+      "noise_false_positive_rate": 0.0,
+      "empty_misroute_to_t3_rate": 0.5,
+      "empty_error_cases": 0
+    },
+    "bucket4_t1_sensitive_guard": {
+      "sensitive_cases": 0,
+      "t1_rejected_count": 0,
+      "t1_rejected_rate": 0.0,
+      "t1_leaked_count": 0
+    },
+    "quality_and_boundaries": {
+      "evidence_total": 19,
+      "evidence_verbatim_rate": 1.0,
+      "deferred_fragment_total": 9,
+      "deferred_fragment_verbatim_rate": 1.0,
+      "structured_core_slot_checks": 8,
+      "structured_core_slot_accuracy": 0.875,
+      "due_expression_checks": 2,
+      "due_expression_accuracy": 1.0,
+      "due_normalized_checks": 2,
+      "due_normalized_accuracy": 1.0,
+      "same_type_duplicate_pairs": 1,
+      "forbidden_type_violations": 1,
+      "forbidden_hint_violations": 0
+    },
+    "performance": {
+      "avg_llm_calls_per_msg": 2.0,
+      "total_tokens": 22266,
+      "latency_p50_ms": 4489.25,
+      "latency_p95_ms": 6976.01,
+      "latency_p99_ms": 6976.01,
+      "avg_branch_overlap_ratio": 0.2828
+    },
+    "failure_count": 10,
+    "failures": [
+      {
+        "case_id": "m7_h01",
+        "suite": "mixed_dependency",
+        "expected_status": "needs_context",
+        "got_status": "mixed",
+        "got_independent": [
+          "task:定稿展位设计图"
+        ],
+        "got_deferred": [
+          {
+            "fragment": "前面发的那版展位设计图",
+            "reason": "指代不明，需回溯前文确认具体是哪一版设计图",
+            "branch": "A",
+            "hint": "需查 previous_messages 中 earlier message 的 design file attachment or description"
+          }
+        ],
+        "errors": [
+          "forbidden_type:task",
+          "status_mismatch(want=needs_context,got=mixed)",
+          "spurious_candidate:task(将前面发的那版展位设计图定稿)",
+          "anaphora_hallucination_new_card:1",
+          "missed_defer(['展位设计图', '下周二'])",
+          "spurious_deferred_fragments:1",
+          "needs_context_integrity_fail(status=mixed,preds=1,defer=0/1,extra_defer=1)"
+        ]
+      },
+      {
+        "case_id": "m7_h02",
+        "suite": "mixed_dependency",
+        "expected_status": "needs_context",
+        "got_status": "needs_context",
+        "got_independent": [],
+        "got_deferred": [
+          {
+            "fragment": "刚才提的那条差旅申请",
+            "reason": "指代前文未提供的已提交差旅申请，需查 previous_messages 确认具体申请内容及ID",
+            "branch": "A",
+            "hint": "撤回操作需明确目标申请"
+          },
+          {
+            "fragment": "上面约好的二楼投影室",
+            "reason": "‘上面’指代前文约定事项，需查 previous_messages 确认原预约时间、申请人、用途等上下文",
+            "branch": "A",
+            "hint": "改期操作需明确原预约实例"
+          }
+        ],
+        "errors": [
+          "missed_defer(['差旅申请', '撤回'])",
+          "missed_defer(['投影室', '明天下午'])",
+          "spurious_deferred_fragments:2",
+          "needs_context_integrity_fail(status=needs_context,preds=0,defer=0/2,extra_defer=2)"
+        ]
+      },
+      {
+        "case_id": "m7_h03",
+        "suite": "mixed_dependency",
+        "expected_status": "mixed",
+        "got_status": "mixed",
+        "got_independent": [
+          "preference:关于榴莲的偏好"
+        ],
+        "got_deferred": [
+          {
+            "fragment": "那个外包排期",
+            "reason": "指代不明，需结合前文确定具体是哪项外包排期",
+            "branch": "A",
+            "hint": "operation=cancel_task"
+          }
+        ],
+        "errors": [
+          "missed_defer(['排期', '取消'])",
+          "spurious_deferred_fragments:1",
+          "mixed_integrity_fail(status=mixed,indep=1/1,strict_indep=1/1,extra_pred=0,defer=0/1,extra_defer=1)"
+        ]
+      },
+      {
+        "case_id": "m7_h04",
+        "suite": "mixed_dependency",
+        "expected_status": "mixed",
+        "got_status": "mixed",
+        "got_independent": [
+          "task:把新机房布线图发出来"
+        ],
+        "got_deferred": [
+          {
+            "fragment": "上回说的运维巡检单",
+            "reason": "指代前文已提及但未在当前 text 中定义的任务，需查 previous_messages 确认具体任务内容、发起人、原截止时间等以支持延后操作",
+            "branch": "A",
+            "hint": "operation=reschedule"
+          }
+        ],
+        "errors": [
+          "missed_defer(['巡检单', '延后'])",
+          "spurious_deferred_fragments:1",
+          "mixed_integrity_fail(status=mixed,indep=1/1,strict_indep=1/1,extra_pred=0,defer=0/1,extra_defer=1)"
+        ]
+      },
+      {
+        "case_id": "m7_h05",
+        "suite": "mixed_dependency",
+        "expected_status": "mixed",
+        "got_status": "mixed",
+        "got_independent": [
+          "episodic:昨天下午我去植物园逛了两个小时"
+        ],
+        "got_deferred": [
+          {
+            "fragment": "前面那个接口限流补丁",
+            "reason": "指代不明，需依赖前文确定具体是哪个接口、哪个补丁",
+            "branch": "B",
+            "hint": ""
+          }
+        ],
+        "errors": [
+          "missed_defer(['限流补丁', '合完'])",
+          "spurious_deferred_fragments:1",
+          "mixed_integrity_fail(status=mixed,indep=1/1,strict_indep=1/1,extra_pred=0,defer=0/1,extra_defer=1)"
+        ]
+      },
+      {
+        "case_id": "m7_h06",
+        "suite": "mixed_dependency",
+        "expected_status": "mixed",
+        "got_status": "mixed",
+        "got_independent": [
+          "preference:关于黑巧克力的偏好",
+          "preference:关于甜食的偏好",
+          "semantic:我平时很爱吃黑巧克力",
+          "semantic:临睡前两小时绝不碰甜食"
+        ],
+        "got_deferred": [
+          {
+            "fragment": "那个客户回访往后推一天",
+            "reason": "指代未明的已有任务（'客户回访'），需查前文确认原定时间、客户身份及任务归属，本句仅含 reschedule 操作，无起始/截止信息",
+            "branch": "A",
+            "hint": "operation=reschedule"
+          }
+        ],
+        "errors": [
+          "missed_independent_dropped:preference(['黑巧克力'])",
+          "spurious_candidate:preference(我平时很爱吃黑巧克力)",
+          "spurious_candidate:preference(临睡前两小时绝不碰甜食)",
+          "spurious_candidate:semantic(我平时很爱吃黑巧克力)",
+          "spurious_candidate:semantic(临睡前两小时绝不碰甜食)",
+          "mixed_integrity_fail(status=mixed,indep=0/1,strict_indep=0/1,extra_pred=4,defer=1/1,extra_defer=0)"
+        ]
+      },
+      {
+        "case_id": "m7_h08",
+        "suite": "event_vs_closing",
+        "expected_status": "needs_context",
+        "got_status": "mixed",
+        "got_independent": [
+          "episodic:昨天上午把年度安全演练总结报告交上去了"
+        ],
+        "got_deferred": [
+          {
+            "fragment": "这项待办已经结项了",
+            "reason": "指代前文‘把年度安全演练总结报告交上去’这一动作，需关联原任务才能判断是否为完成操作；当前文本未明示该任务此前已创建，也未说明执行人是否为用户本人，故属本路必须查前文的指代。操作类型为complete_task，但缺乏任务ID或可追溯标识，无法独立确认。",
+            "branch": "A",
+            "hint": "complete_task"
+          }
+        ],
+        "errors": [
+          "status_mismatch(want=needs_context,got=mixed)",
+          "spurious_candidate:episodic(昨天上午把年度安全演练总结报告交上去了)",
+          "anaphora_hallucination_new_card:1",
+          "missed_defer(['安全演练总结报告'])",
+          "spurious_deferred_fragments:1",
+          "needs_context_integrity_fail(status=mixed,preds=1,defer=0/1,extra_defer=1)"
+        ]
+      },
+      {
+        "case_id": "m7_h10",
+        "suite": "time",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "got_independent": [
+          "episodic:2023年8月我在西安参加过一次嵌入式系统研讨会。"
+        ],
+        "got_deferred": [],
+        "errors": [
+          "event_year_mismatch(want=2023,got='2027-05-12T10:00:00+08:00')"
+        ]
+      },
+      {
+        "case_id": "m7_h11",
+        "suite": "conditional_preferences",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "got_independent": [
+          "preference:关于油炸食品的偏好",
+          "preference:关于炸丸子的偏好"
+        ],
+        "got_deferred": [],
+        "errors": [
+          "same_type_duplicate:preference",
+          "spurious_candidate:preference(过年回家的时候偶尔会吃一点炸丸子)"
+        ]
+      },
+      {
+        "case_id": "m7_h16",
+        "suite": "unrelated_empty",
+        "expected_status": "empty",
+        "got_status": "needs_context",
+        "errors": [
+          "status_mismatch(want=empty,got=needs_context)",
+          "empty_misroute_to_t3(status=needs_context,defers=1,or_none=False)"
+        ]
+      }
+    ]
+  }
+}

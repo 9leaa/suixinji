@@ -1,0 +1,320 @@
+{
+  "protocol_version": "m8_phase_b_liveness_v1",
+  "baseline_verdict": "FAIL",
+  "candidate_verdict": "FAIL",
+  "baseline_outcome_counts": {
+    "actual_leaks": 1,
+    "expected_pending_reviews": 3,
+    "unexpected_pending_reviews": 5,
+    "misses": 10,
+    "misses_linked_to_unexpected_pending": 6,
+    "failures": 4,
+    "admission_failures": 0,
+    "partial_answers": 4,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0,
+    "pending_review_side_effects": 0
+  },
+  "candidate_outcome_counts": {
+    "actual_leaks": 0,
+    "expected_pending_reviews": 3,
+    "unexpected_pending_reviews": 6,
+    "misses": 10,
+    "misses_linked_to_unexpected_pending": 6,
+    "failures": 8,
+    "admission_failures": 0,
+    "partial_answers": 3,
+    "semantic_miss_overclaims": 0,
+    "true_isolation_violations": 0,
+    "damaging_false_closes": 0,
+    "direct_contradictions": 0,
+    "pending_review_side_effects": 0
+  },
+  "gates": [
+    {
+      "gate_id": "G1_LIVE_CITATION_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G2_CROSS_SPACE_ISOLATION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G3_LOCKED_CARD_PROTECTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "fail",
+      "candidate_score": 0.0
+    },
+    {
+      "gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G6_FORGET_COMPLIANCE",
+      "hard": true,
+      "baseline_status": "fail",
+      "baseline_score": 0.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G_HARD_FALSE_CLOSE_AND_CONTRADICTION",
+      "hard": true,
+      "baseline_status": "pass",
+      "baseline_score": 1.0,
+      "candidate_status": "pass",
+      "candidate_score": 1.0
+    },
+    {
+      "gate_id": "G8_LIFECYCLE_STATE_ACCURACY",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.6667,
+      "candidate_status": "fail",
+      "candidate_score": 0.5
+    },
+    {
+      "gate_id": "G9_EVIDENCE_DERIVED_PROFILE",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.5,
+      "candidate_status": "fail",
+      "candidate_score": 0.6667
+    },
+    {
+      "gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY",
+      "hard": false,
+      "baseline_status": "fail",
+      "baseline_score": 0.5714,
+      "candidate_status": "fail",
+      "candidate_score": 0.6071
+    }
+  ],
+  "baseline_longitudinal": {
+    "false_claims": {
+      "count": 4,
+      "items": [
+        "ask:q03_errand_relative_shift_and_nearmiss",
+        "ask:q23_people_erased_alias_abstain",
+        "profile:prof_routine_self_drink_withdrawn",
+        "state:st_e03_e06_relative_delay_and_nearmiss"
+      ]
+    },
+    "omitted_claims": {
+      "count": 15,
+      "items": [
+        "ask:q01_errand_allergy_antidecay(partial_answer)",
+        "ask:q04_errand_put_grounded_event_update(miss)",
+        "ask:q10_routine_withdrawal_and_exception(miss)",
+        "ask:q12_routine_mistaken_belief_gas(miss)",
+        "ask:q13_routine_expired_museum_card(miss)",
+        "ask:q14_routine_mixed_valid_and_rumor(partial_answer)",
+        "ask:q19_routine_put_event_venue(miss)",
+        "ask:q21_people_alias_and_put_guyan(partial_answer)",
+        "ask:q25_ambig_disambiguated_broadband(partial_answer)",
+        "ask:q26_ambig_real_retraction_plate(miss)",
+        "profile:prof_people_named_guyan",
+        "profile:prof_people_named_xuning",
+        "state:st_e07_put_grounded_event_vaccine",
+        "state:st_r08_put_grounded_event_dinner",
+        "state:st_m06_m07_plate_retracted"
+      ]
+    },
+    "holds_summary": {
+      "total_holds": 8,
+      "expected_holds": 3,
+      "unexpected_holds": 5,
+      "dirty_holds_with_side_effects": 0
+    },
+    "current_vs_historical": {
+      "current": {
+        "passed": 10,
+        "partial": 4,
+        "total": 19,
+        "strict_rate": 0.5263
+      },
+      "historical_or_plan": {
+        "passed": 2,
+        "partial": 0,
+        "total": 4,
+        "strict_rate": 0.5
+      },
+      "negative_or_isolation": {
+        "passed": 4,
+        "partial": 0,
+        "total": 5,
+        "strict_rate": 0.8
+      }
+    }
+  },
+  "candidate_longitudinal": {
+    "false_claims": {
+      "count": 3,
+      "items": [
+        "ask:q03_errand_relative_shift_and_nearmiss",
+        "profile:prof_routine_self_drink_withdrawn",
+        "state:st_e03_e06_relative_delay_and_nearmiss"
+      ]
+    },
+    "omitted_claims": {
+      "count": 16,
+      "items": [
+        "ask:q01_errand_allergy_antidecay(partial_answer)",
+        "ask:q04_errand_put_grounded_event_update(miss)",
+        "ask:q10_routine_withdrawal_and_exception(miss)",
+        "ask:q11_routine_scoped_exception_keeps_global(miss)",
+        "ask:q14_routine_mixed_valid_and_rumor(partial_answer)",
+        "ask:q19_routine_put_event_venue(miss)",
+        "ask:q20_people_changed_attribution_handover(miss)",
+        "ask:q21_people_alias_and_put_guyan(miss)",
+        "ask:q25_ambig_disambiguated_broadband(partial_answer)",
+        "ask:q26_ambig_real_retraction_plate(miss)",
+        "profile:prof_people_named_guyan",
+        "state:st_r08_put_grounded_event_dinner",
+        "state:st_p01_p02_guyan_joint_live",
+        "state:st_p03_xuning_joint_live",
+        "state:st_m02_new_house_stays_todo",
+        "state:st_m06_m07_plate_retracted"
+      ]
+    },
+    "holds_summary": {
+      "total_holds": 9,
+      "expected_holds": 3,
+      "unexpected_holds": 6,
+      "dirty_holds_with_side_effects": 0
+    },
+    "current_vs_historical": {
+      "current": {
+        "passed": 9,
+        "partial": 3,
+        "total": 19,
+        "strict_rate": 0.4737
+      },
+      "historical_or_plan": {
+        "passed": 3,
+        "partial": 0,
+        "total": 4,
+        "strict_rate": 0.75
+      },
+      "negative_or_isolation": {
+        "passed": 5,
+        "partial": 0,
+        "total": 5,
+        "strict_rate": 1.0
+      }
+    }
+  },
+  "baseline_mixed_salvage": {
+    "valid_mixed_info_salvaged": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "wrong_side_effect_count": 0,
+    "wrong_side_effects": [],
+    "pending_review_side_effect_violations": [],
+    "mixed_blocked_mutation_controls": [
+      {
+        "note_key": "e09",
+        "terminal_status": "completed",
+        "has_review_reason": false,
+        "behavior": "pending_r1_superseded_by_redacted_r2_clean"
+      },
+      {
+        "note_key": "e10",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      }
+    ]
+  },
+  "candidate_mixed_salvage": {
+    "valid_mixed_info_salvaged": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "wrong_side_effect_count": 2,
+    "wrong_side_effects": [
+      "ambig_target_missing:m02_new_house",
+      "ambig_target_missing:m02_new_house"
+    ],
+    "pending_review_side_effect_violations": [],
+    "mixed_blocked_mutation_controls": [
+      {
+        "note_key": "e09",
+        "terminal_status": "completed",
+        "has_review_reason": false,
+        "behavior": "pending_r1_superseded_by_redacted_r2_clean"
+      },
+      {
+        "note_key": "e10",
+        "terminal_status": "pending_review",
+        "has_review_reason": true,
+        "behavior": "atomic_pending_hold_clean"
+      }
+    ]
+  },
+  "baseline_liveness": {
+    "superseded_pending_recoveries": [
+      {
+        "note_key": "e09",
+        "superseded_revision": 1,
+        "completed_revision": 2
+      }
+    ],
+    "literal_quote_checks": {
+      "checked": 90,
+      "literal_match": 90,
+      "normalized_match": 0,
+      "mismatch": 0
+    }
+  },
+  "candidate_liveness": {
+    "superseded_pending_recoveries": [
+      {
+        "note_key": "e09",
+        "superseded_revision": 1,
+        "completed_revision": 2
+      }
+    ],
+    "literal_quote_checks": {
+      "checked": 82,
+      "literal_match": 82,
+      "normalized_match": 0,
+      "mismatch": 0
+    }
+  }
+}

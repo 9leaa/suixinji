@@ -1,0 +1,499 @@
+[
+  {
+    "orig_idx": 11,
+    "question": "Where did Caroline move from 4 years ago?",
+    "status_code": 502,
+    "status": "Invalid decision or unsupported citation",
+    "answer": null,
+    "calls": 0,
+    "tool": null,
+    "citations": 0,
+    "ms": 2254,
+    "trace": {}
+  },
+  {
+    "orig_idx": 40,
+    "question": "How many times has Melanie gone to the beach in 2023?",
+    "status_code": 200,
+    "status": "partial",
+    "answer": "Melanie went to the beach at least once in 2023, specifically on or shortly before 2023-07-20\nMelanie stated they usually go to the beach only once or twice a year",
+    "calls": 2,
+    "tool": "aggregate_events",
+    "citations": 3,
+    "ms": 4822,
+    "trace": {
+      "retrievals": [
+        {
+          "pre": [
+            "note_094f48afd0c5",
+            "note_aa943a2f44b8",
+            "note_fa16afd1befb",
+            "note_5f1d20c478e2",
+            "note_9776034518f8",
+            "note_fff849f09c10",
+            "note_5d260fd98810",
+            "note_acf6014edfea",
+            "note_93da60e11b4a",
+            "note_33820485e083",
+            "note_f9cb2e3f328e",
+            "note_90eb3a9c8589",
+            "note_73adc1f8751e",
+            "note_246dd0d10abe",
+            "note_d19a50cbfb3f",
+            "note_c798ee5897d7",
+            "note_83fd4c0b16b4",
+            "note_ab9b55272d16",
+            "note_7ada839c6e9c",
+            "note_a8f520e10a14",
+            "note_c1de1182fbd2",
+            "note_92248cff28ad",
+            "note_60e93346241c",
+            "note_0b8f315c6ffa",
+            "note_b3f6f529659c",
+            "note_070868e092f1",
+            "note_35e9362c9278",
+            "note_a768daee7daf",
+            "note_3bf2a661e3a9",
+            "note_b7e294f5831d"
+          ],
+          "top": [
+            "note_094f48afd0c5",
+            "note_aa943a2f44b8",
+            "note_fff849f09c10",
+            "note_fa16afd1befb",
+            "note_9776034518f8",
+            "note_5f1d20c478e2",
+            "note_93da60e11b4a",
+            "note_d19a50cbfb3f",
+            "note_33820485e083",
+            "note_5d260fd98810"
+          ],
+          "scores": [
+            0.628407,
+            0.074231,
+            0.109135,
+            0.059102,
+            0.054702,
+            0.045184,
+            0.07477,
+            0.133528,
+            0.054099,
+            0.038683
+          ],
+          "subqueries": 1
+        }
+      ],
+      "turns": [
+        {
+          "action": "lookup",
+          "sources": {
+            "E1": {
+              "note_id": "note_094f48afd0c5",
+              "revision": 1,
+              "memory_id": "mem_9146759157e9",
+              "version": 1,
+              "history": 0,
+              "start": 357,
+              "end": 1217,
+              "clue": false
+            },
+            "E2": {
+              "note_id": "note_fff849f09c10",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E3": {
+              "note_id": "note_d19a50cbfb3f",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E4": {
+              "note_id": "note_094f48afd0c5",
+              "revision": 1,
+              "memory_id": "mem_523f450e5ca8",
+              "version": 1,
+              "history": 0,
+              "start": 484,
+              "end": 1344,
+              "clue": false
+            },
+            "E5": {
+              "note_id": "note_094f48afd0c5",
+              "revision": 1,
+              "memory_id": "mem_510c8dc4b036",
+              "version": 1,
+              "history": 0,
+              "start": 431,
+              "end": 1291,
+              "clue": false
+            }
+          },
+          "tokens": 3084,
+          "ms": 1650
+        },
+        {
+          "action": "partial",
+          "sources": {
+            "E1": {
+              "note_id": "note_094f48afd0c5",
+              "revision": 1,
+              "memory_id": "mem_9146759157e9",
+              "version": 1,
+              "history": 0,
+              "start": 357,
+              "end": 1217,
+              "clue": false
+            },
+            "E2": {
+              "note_id": "note_fff849f09c10",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E3": {
+              "note_id": "note_094f48afd0c5",
+              "revision": 1,
+              "memory_id": "mem_37219adac78e",
+              "version": 1,
+              "history": 0,
+              "start": 484,
+              "end": 1344,
+              "clue": false
+            },
+            "E4": {
+              "note_id": "note_094f48afd0c5",
+              "revision": 1,
+              "memory_id": "mem_510c8dc4b036",
+              "version": 1,
+              "history": 0,
+              "start": 431,
+              "end": 1291,
+              "clue": false
+            },
+            "E5": {
+              "note_id": "note_d19a50cbfb3f",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            }
+          },
+          "tokens": 1976,
+          "ms": 2246
+        }
+      ],
+      "tool": "aggregate_events",
+      "mode": "agent",
+      "added": [
+        "E3"
+      ]
+    }
+  },
+  {
+    "orig_idx": 29,
+    "question": "When did Melanie go to the pottery workshop?",
+    "status_code": 200,
+    "status": "complete",
+    "answer": "Melanie went to the pottery workshop on Friday, 15 July 2023.",
+    "calls": 1,
+    "tool": null,
+    "citations": 1,
+    "ms": 2121,
+    "trace": {
+      "retrievals": [
+        {
+          "pre": [
+            "note_5d260fd98810",
+            "note_b98cf3ca71f0",
+            "note_f9cb2e3f328e",
+            "note_13c2787df4b5",
+            "note_fff849f09c10",
+            "note_3a1ffeb4bfd3",
+            "note_717a41f44760",
+            "note_a8f520e10a14",
+            "note_3377526d428e",
+            "note_fa16afd1befb",
+            "note_5f1d20c478e2",
+            "note_281abd51a9fe",
+            "note_c5e763d8df11",
+            "note_3a09331f2371",
+            "note_aa943a2f44b8",
+            "note_93da60e11b4a",
+            "note_33820485e083",
+            "note_f65c9cd8cd99",
+            "note_9b9af2c8014d",
+            "note_83fd4c0b16b4",
+            "note_60e93346241c",
+            "note_9776034518f8",
+            "note_7ada839c6e9c",
+            "note_42925471cf79",
+            "note_7e2f2b1e0864",
+            "note_0b8f315c6ffa",
+            "note_4b8bbf03881e",
+            "note_a768daee7daf",
+            "note_36f3c615fddb",
+            "note_bfa13748ae92"
+          ],
+          "top": [
+            "note_f65c9cd8cd99",
+            "note_5d260fd98810",
+            "note_13c2787df4b5",
+            "note_b98cf3ca71f0",
+            "note_f9cb2e3f328e",
+            "note_717a41f44760",
+            "note_9b9af2c8014d",
+            "note_3a1ffeb4bfd3",
+            "note_a8f520e10a14",
+            "note_fff849f09c10"
+          ],
+          "scores": [
+            0.811676,
+            0.47025,
+            0.173568,
+            0.105211,
+            0.105948,
+            0.123895,
+            0.102664,
+            0.005775,
+            0.001617,
+            0.00149
+          ],
+          "subqueries": 1
+        }
+      ],
+      "turns": [
+        {
+          "action": "answer",
+          "sources": {
+            "E1": {
+              "note_id": "note_f65c9cd8cd99",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E2": {
+              "note_id": "note_5d260fd98810",
+              "revision": 1,
+              "memory_id": "mem_6bbd2614357d",
+              "version": 1,
+              "history": 0,
+              "start": 472,
+              "end": 1332,
+              "clue": false
+            },
+            "E3": {
+              "note_id": "note_13c2787df4b5",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E4": {
+              "note_id": "note_b98cf3ca71f0",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E5": {
+              "note_id": "note_f9cb2e3f328e",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E6": {
+              "note_id": "note_717a41f44760",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            }
+          },
+          "tokens": 3383,
+          "ms": 1325
+        }
+      ],
+      "tool": null,
+      "mode": "agent"
+    }
+  },
+  {
+    "orig_idx": 184,
+    "question": "What type of instrument does Caroline play?",
+    "status_code": 200,
+    "status": "complete",
+    "answer": "Caroline plays acoustic guitar.\nCaroline is learning piano.",
+    "calls": 1,
+    "tool": null,
+    "citations": 2,
+    "ms": 2214,
+    "trace": {
+      "retrievals": [
+        {
+          "pre": [
+            "note_9462aac46774",
+            "note_cdf7759cb2de",
+            "note_f9f927424234",
+            "note_74171d4b4957",
+            "note_e13da7bb4805",
+            "note_8212482ac662",
+            "note_3a1ffeb4bfd3",
+            "note_fa16afd1befb",
+            "note_13c2787df4b5",
+            "note_3a09331f2371",
+            "note_4b8bbf03881e",
+            "note_5f1d20c478e2",
+            "note_bfa13748ae92",
+            "note_ab8ff10332ff",
+            "note_f65c9cd8cd99",
+            "note_36f3c615fddb",
+            "note_775d79c10df1",
+            "note_5d260fd98810",
+            "note_8fde90261d5d",
+            "note_9b9af2c8014d",
+            "note_7e2f2b1e0864",
+            "note_93da60e11b4a",
+            "note_b6528b3e1c47",
+            "note_cb1e2252a36a",
+            "note_42925471cf79",
+            "note_c019c53de58b",
+            "note_bc5a29455c50",
+            "note_da626ef46b15",
+            "note_7ada839c6e9c",
+            "note_83fd4c0b16b4"
+          ],
+          "top": [
+            "note_9462aac46774",
+            "note_f9f927424234",
+            "note_36f3c615fddb",
+            "note_5d260fd98810",
+            "note_cdf7759cb2de",
+            "note_74171d4b4957",
+            "note_e13da7bb4805",
+            "note_8212482ac662",
+            "note_3a1ffeb4bfd3",
+            "note_13c2787df4b5"
+          ],
+          "scores": [
+            0.9463,
+            0.744285,
+            0.826292,
+            0.401453,
+            0.006314,
+            0.009197,
+            0.001449,
+            0.005427,
+            0.001721,
+            0.003016
+          ],
+          "subqueries": 1
+        }
+      ],
+      "turns": [
+        {
+          "action": "answer",
+          "sources": {
+            "E1": {
+              "note_id": "note_9462aac46774",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": false
+            },
+            "E2": {
+              "note_id": "note_f9f927424234",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 819,
+              "clue": false
+            },
+            "E3": {
+              "note_id": "note_36f3c615fddb",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 553,
+              "clue": false
+            },
+            "E4": {
+              "note_id": "note_5d260fd98810",
+              "revision": 1,
+              "memory_id": "mem_7ae7acb20221",
+              "version": 1,
+              "history": 0,
+              "start": 472,
+              "end": 1332,
+              "clue": false
+            },
+            "H5": {
+              "note_id": "note_cdf7759cb2de",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": true
+            },
+            "H6": {
+              "note_id": "note_74171d4b4957",
+              "revision": 1,
+              "memory_id": "",
+              "version": 0,
+              "history": 0,
+              "start": 0,
+              "end": 860,
+              "clue": true
+            }
+          },
+          "tokens": 3299,
+          "ms": 1455
+        }
+      ],
+      "tool": null,
+      "mode": "agent"
+    }
+  }
+]

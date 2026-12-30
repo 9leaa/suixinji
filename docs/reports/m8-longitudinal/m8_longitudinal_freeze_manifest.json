@@ -1,0 +1,70 @@
+{
+  "frozen_at": "2026-12-29T14:32:00+00:00",
+  "experiment": "m8_phase_b_longitudinal_generalization",
+  "protocol_version": "m8_phase_b_longitudinal_v1",
+  "status": "FROZEN_AWAITING_GO",
+  "dataset_file": "eval/m8_longitudinal/dataset_m8_longitudinal_zh.json",
+  "dataset_builder": "eval/m8_longitudinal/cases.py",
+  "dataset_name": "m8_phase_b_longitudinal_zh_v1",
+  "disjoint_from": [
+    "eval/m8_lifecycle/dataset_m8_lifecycle_zh.json",
+    "eval/m8_lifecycle_holdout/dataset_m8_holdout_zh.json",
+    "eval/m8_lifecycle_final/dataset_m8_final_zh.json",
+    "eval/m8_transition/dataset_m8_transition_zh.json",
+    "eval/m8_resilience/dataset_m8_resilience_zh.json"
+  ],
+  "counts": {
+    "spaces": 5,
+    "unique_post_writes": 32,
+    "put_edit_writes": 3,
+    "total_synthetic_writes": 35,
+    "replay_probes": 1,
+    "conflict_409_probes": 1,
+    "forget_whole_ops": 2,
+    "forget_substring_ops": 1,
+    "lock_card_ops": 1,
+    "nearmiss_checkpoints": 2,
+    "cross_space_mutation_probes": 1,
+    "state_assertions": 9,
+    "profile_assertions": 6,
+    "ask_probes": 25
+  },
+  "space_post_distribution": {"lg_work": 11, "lg_life": 8, "lg_people": 5, "lg_ambig": 5, "lg_vault": 3},
+  "profile_scope_distribution": {"self": 4, "named_third_person": 2},
+  "ask_role_distribution": {
+    "positive_recall": 17,
+    "forget_negative": 2,
+    "partial_forget_subquestion": 1,
+    "explicit_negative": 1,
+    "absence_negative": 2,
+    "cross_space_negative": 2
+  },
+  "ask_temporal_distribution": {
+    "current": 15,
+    "historical_or_plan": 4,
+    "negative_or_isolation": 6
+  },
+  "sha256": {
+    "eval/m8_longitudinal/__init__.py": "5b7401921acaaa5194b8dff3911f35157908821f23ded56ceba0955804ec4aa3",
+    "eval/m8_longitudinal/cases.py": "59c3a26d058945919ce86eb5c53f295a10b2e608eab40e77740cb17e92c875a5",
+    "eval/m8_longitudinal/dataset_m8_longitudinal_zh.json": "156df438b09871d2a00a85470b0f0faf9d0e264776228db7ab473866b24701ba",
+    "eval/m8_longitudinal/grading.py": "87da502b70ccee2cad3137abb8823d9e16d7afec2803ba16efa4c95b1d43d1ba",
+    "eval/m8_longitudinal/runner.py": "85d3846a4cb8f0b1a9e6fd7f6d91d4deba8f00e3f9b89693ea1378b30c54c65a",
+    "eval/m8_longitudinal/test_longitudinal_offline.py": "f131e5d3f9ae76f4ffd5fdb6fda8c3717751b37f44b40474013244a322928b44",
+    "eval/m8_resilience/grading.py": "fa8783c417143ae1b89194342cbc2f15c350d6998f476b95b692a0266e699052",
+    "eval/m8_resilience/runner.py": "884019d6821b7289b92713b6cd54854e00a3546d4c204aa1881a5ae7293e9b48",
+    "eval/m8_transition/grading.py": "2c98e100a4a7e325d0911d697b3408b8d64d78f47b5df423e6f4d10d7a1b0125",
+    "eval/m8_transition/runner.py": "77cd7bff3cb46adfab630681312bb7e05670a457fa0c0e214cd19a623a0b67f0",
+    "eval/m8_lifecycle_final/grading.py": "023c0c086b42e362c448631eaad3f9a3f56deb074f24bfe16433203be6c95e32",
+    "eval/m8_lifecycle_final/runner.py": "2902dc3635dd7002f9a4fc60402335b265e3d59fd7d5aa12be0ae2a9ed632ba8",
+    "eval/m8_lifecycle_holdout/gates.py": "4eff2f8b902f16f21a85cc2a0c247be762dfbaa1f980a70b84f823ddafc7fd32",
+    "eval/m8_lifecycle_holdout/http_client.py": "cb99475912a1b6d9e9092d93623aeb7e432c09c8c2bdcea95060c442a86d11b1",
+    "eval/m8_lifecycle_holdout/runner.py": "9f00568391eb65d3fa82b58a126cecd17784f8b016b493b3dd7d42a2415b9a1e",
+    "eval/m8_lifecycle_holdout/schema.py": "8adf4679e0e03c1f0b46a74d7b26b4fb61091518640d6a97492a086e4d8a45c9"
+  },
+  "offline_tests": {
+    "command": "PYTHONPATH=. ../server/.venv/bin/pytest -q eval/m8_longitudinal/test_longitudinal_offline.py",
+    "passed": 4,
+    "failed": 0
+  }
+}

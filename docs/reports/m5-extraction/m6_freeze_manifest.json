@@ -1,0 +1,38 @@
+{
+  "frozen_at": "2026-12-29T08:15:00+00:00",
+  "protocol_version": "m6_v1",
+  "dataset_file": "eval/m5_extraction/dataset_m6_holdout_zh.json",
+  "dataset_name": "m6_holdout_extraction_zh_v1",
+  "status": "FROZEN_AWAITING_GO",
+  "live_llm_executed": false,
+  "case_count": 18,
+  "expected_independent_total": 14,
+  "expected_deferred_total": 7,
+  "sensitive_hits": 0,
+  "suite_distribution": {
+    "mixed_dependency": 4,
+    "event_vs_closing": 4,
+    "time": 3,
+    "conditional_preferences": 3,
+    "coexisting_state_event": 2,
+    "unrelated_empty": 2
+  },
+  "expected_status_distribution": {
+    "ready": 10,
+    "needs_context": 4,
+    "mixed": 2,
+    "empty": 2
+  },
+  "sha256": {
+    "eval/m5_extraction/dataset_m6_holdout_zh.json": "1711613a398e883e6dc186ffb62049ce2708c15db27a949939db63f3015a3d0d",
+    "eval/m5_extraction/scorer.py": "4c217ad37ff2c2cf1bfc394f477c709e026d440356c1ce9b6dae970d252bbe7a",
+    "eval/m5_extraction/run_eval.py": "fe005bfb8a6af86dae3846f15774d54388da22ab873ffdfbeb89d2b9bb8cb83f",
+    "eval/m5_extraction/schema.py": "1aa7b371878c776cf61b1cb4894e7730481eb279c1077a43e92f0427eb25ee43",
+    "eval/m5_extraction/test_scorer_counterexamples.py": "e6baf13147c6b23b287384512ec2f5da8162537e0aabcbed6b0a25d242854a89"
+  },
+  "offline_tests": {
+    "command": "PYTHONPATH=. ../server/.venv/bin/pytest -q eval/m5_extraction/test_scorer_counterexamples.py",
+    "passed": 14,
+    "failed": 0
+  }
+}

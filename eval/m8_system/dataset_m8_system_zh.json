@@ -1,0 +1,4789 @@
+{
+  "dataset": "m8_system_holdout_zh_v1",
+  "version": "m8_system_v1",
+  "language": "zh-CN",
+  "synthetic": true,
+  "as_of_reference": "2026-12-29T12:00:00+08:00",
+  "spaces": [
+    {
+      "space_id": "m8_sp_01",
+      "raw_notes": [
+        {
+          "note_id": "m8_s01_n001",
+          "content": "我目前常住在苏州姑苏区，每天骑车去园区上班。",
+          "created_at": "2023-04-10T09:00:00+08:00",
+          "updated_at": "2023-04-10T09:00:00+08:00",
+          "event_time": "2023-04-10T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n002",
+          "content": "今年九月我正式搬到南京建邺区定居，以后都在南京生活。",
+          "created_at": "2025-09-12T10:30:00+08:00",
+          "updated_at": "2025-09-12T10:30:00+08:00",
+          "event_time": "2025-09-12T10:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n003",
+          "content": "我入职星云互联担任数据平台工程师。",
+          "created_at": "2023-06-05T09:15:00+08:00",
+          "updated_at": "2023-06-05T09:15:00+08:00",
+          "event_time": "2023-06-05T09:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n004",
+          "content": "补记一下，2021年我在厦门思明区住过一整年。",
+          "created_at": "2026-08-03T11:00:00+08:00",
+          "updated_at": "2026-08-03T11:00:00+08:00",
+          "event_time": "2021-05-01T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n005",
+          "content": "我已经跳槽到青禾数科做架构师了，离开星云互联了。",
+          "created_at": "2026-02-18T14:00:00+08:00",
+          "updated_at": "2026-02-18T14:00:00+08:00",
+          "event_time": "2026-02-18T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n006",
+          "content": "家里养了一只橘猫，取名叫核桃，特别贪睡。",
+          "created_at": "2025-11-04T20:00:00+08:00",
+          "updated_at": "2025-11-04T20:00:00+08:00",
+          "event_time": "2025-11-04T20:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n007",
+          "content": "体检确认我对芒果轻微过敏，吃水果拼盘要避开芒果。",
+          "created_at": "2025-12-08T16:00:00+08:00",
+          "updated_at": "2025-12-08T16:00:00+08:00",
+          "event_time": "2025-12-08T16:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n008",
+          "content": "工作日早上我喜欢喝无糖热豆浆，不过胃不舒服的时候会改喝温小米粥。",
+          "created_at": "2026-03-11T08:20:00+08:00",
+          "updated_at": "2026-03-11T08:20:00+08:00",
+          "event_time": "2026-03-11T08:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n009",
+          "content": "周末露营我偏爱选山谷溪边营地，但要是遇上下雨天就改去室内攀岩馆。",
+          "created_at": "2026-04-19T19:00:00+08:00",
+          "updated_at": "2026-04-19T19:00:00+08:00",
+          "event_time": "2026-04-19T19:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n010",
+          "content": "好友林晓现在常住杭州余杭区，是一位工业设计师。",
+          "created_at": "2026-01-15T12:00:00+08:00",
+          "updated_at": "2026-01-15T12:00:00+08:00",
+          "event_time": "2026-01-15T12:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n011",
+          "content": "林晓吃面条非常喜欢多加陈醋，但绝对不吃香菜。",
+          "created_at": "2026-02-22T18:30:00+08:00",
+          "updated_at": "2026-02-22T18:30:00+08:00",
+          "event_time": "2026-02-22T18:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n012",
+          "content": "同事林晓峰常住武汉光谷，是硬件工程师。",
+          "created_at": "2026-03-05T15:00:00+08:00",
+          "updated_at": "2026-03-05T15:00:00+08:00",
+          "event_time": "2026-03-05T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n013",
+          "content": "林晓峰平时爱喝炭焙大红袍乌龙茶，但是晚上十点以后绝不喝茶。",
+          "created_at": "2026-03-06T21:10:00+08:00",
+          "updated_at": "2026-03-06T21:10:00+08:00",
+          "event_time": "2026-03-06T21:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n014",
+          "content": "12月30日傍晚六点前必须交季度预算核对表，现在卡在财务部还没发差旅明细。",
+          "created_at": "2026-12-27T10:00:00+08:00",
+          "updated_at": "2026-12-27T10:00:00+08:00",
+          "event_time": "2026-12-27T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n015",
+          "content": "阳台净水器滤芯今天已经换好了。",
+          "created_at": "2026-12-10T17:40:00+08:00",
+          "updated_at": "2026-12-10T17:40:00+08:00",
+          "event_time": "2026-12-10T17:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n016",
+          "content": "周明原定负责预订海南团建民宿，因台风预警已彻底取消不办了。",
+          "created_at": "2026-12-15T11:20:00+08:00",
+          "updated_at": "2026-12-15T11:20:00+08:00",
+          "event_time": "2026-12-15T11:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n017",
+          "content": "周明负责在2027年1月8日下午五点前整理完客户回访纪要。",
+          "created_at": "2026-12-26T16:15:00+08:00",
+          "updated_at": "2026-12-26T16:15:00+08:00",
+          "event_time": "2026-12-26T16:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n018",
+          "content": "2026年5月18日我在苏州金鸡湖跑了半程马拉松，用时1小时54分顺利完赛。",
+          "created_at": "2026-05-18T11:30:00+08:00",
+          "updated_at": "2026-05-18T11:30:00+08:00",
+          "event_time": "2026-05-18T11:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n019",
+          "content": "也许明年春天会去成都出差三个月，目前还没定下来。",
+          "created_at": "2026-12-20T09:00:00+08:00",
+          "updated_at": "2026-12-20T09:00:00+08:00",
+          "event_time": "2026-12-20T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n020",
+          "content": "临时仓库旧门禁编号是4829，已废止。",
+          "created_at": "2025-07-01T10:00:00+08:00",
+          "updated_at": "2025-07-01T10:00:00+08:00",
+          "event_time": "2025-07-01T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s01_n021",
+          "content": "2025年度乐动城南店健身房年卡到2025年底截止。",
+          "created_at": "2025-01-05T13:00:00+08:00",
+          "updated_at": "2025-01-05T13:00:00+08:00",
+          "event_time": "2025-01-05T13:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s01_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：南京建邺区",
+          "summary": "我目前常住在南京建邺区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "南京建邺区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s01_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 3,
+          "user_locked": false,
+          "event_time": "2025-09-12T10:30:00+08:00",
+          "created_at": "2023-04-10T09:00:00+08:00",
+          "updated_at": "2025-09-12T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n004",
+              "note_revision": 1,
+              "quote": "2021年我在厦门思明区住过一整年"
+            },
+            {
+              "note_id": "m8_s01_n001",
+              "note_revision": 1,
+              "quote": "我目前常住在苏州姑苏区"
+            },
+            {
+              "note_id": "m8_s01_n002",
+              "note_revision": 1,
+              "quote": "正式搬到南京建邺区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：青禾数科",
+          "summary": "我目前在青禾数科担任架构师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "青禾数科"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s01_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2026-02-18T14:00:00+08:00",
+          "created_at": "2023-06-05T09:15:00+08:00",
+          "updated_at": "2026-02-18T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n003",
+              "note_revision": 1,
+              "quote": "入职星云互联担任数据平台工程师"
+            },
+            {
+              "note_id": "m8_s01_n005",
+              "note_revision": 1,
+              "quote": "跳槽到青禾数科做架构师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m003",
+          "memory_type": "semantic",
+          "title": "宠物橘猫核桃",
+          "summary": "我养了一只叫核桃的橘猫",
+          "payload": {
+            "subject": "user",
+            "predicate": "pet",
+            "value": "橘猫核桃"
+          },
+          "canonical_key": "user:pet",
+          "permalink": "p_m8_s01_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-04T20:00:00+08:00",
+          "created_at": "2025-11-04T20:00:00+08:00",
+          "updated_at": "2025-11-04T20:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n006",
+              "note_revision": 1,
+              "quote": "养了一只橘猫，取名叫核桃"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m004",
+          "memory_type": "semantic",
+          "title": "芒果轻微过敏",
+          "summary": "我对芒果轻微过敏",
+          "payload": {
+            "subject": "user",
+            "predicate": "allergy",
+            "value": "芒果轻微过敏"
+          },
+          "canonical_key": "user:allergy",
+          "permalink": "p_m8_s01_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-12-08T16:00:00+08:00",
+          "created_at": "2025-12-08T16:00:00+08:00",
+          "updated_at": "2025-12-08T16:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n007",
+              "note_revision": 1,
+              "quote": "对芒果轻微过敏"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m005",
+          "memory_type": "preference",
+          "title": "工作日早餐饮品偏好",
+          "summary": "工作日早上喜欢喝无糖热豆浆，胃不舒服时改喝温小米粥",
+          "payload": {
+            "subject": "user",
+            "target": "无糖热豆浆",
+            "polarity": "positive",
+            "attitude": "喜欢喝",
+            "conditions": [
+              "工作日早上"
+            ],
+            "exceptions": [
+              "胃不舒服时改喝温小米粥"
+            ]
+          },
+          "canonical_key": "user:pref:breakfast_drink",
+          "permalink": "p_m8_s01_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-03-11T08:20:00+08:00",
+          "created_at": "2026-03-11T08:20:00+08:00",
+          "updated_at": "2026-03-11T08:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n008",
+              "note_revision": 1,
+              "quote": "工作日早上我喜欢喝无糖热豆浆，不过胃不舒服的时候会改喝温小米粥"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m006",
+          "memory_type": "preference",
+          "title": "周末露营场地偏好",
+          "summary": "周末露营喜欢山谷溪边营地，下雨天改去室内攀岩馆",
+          "payload": {
+            "subject": "user",
+            "target": "山谷溪边营地",
+            "polarity": "positive",
+            "attitude": "喜欢选",
+            "conditions": [
+              "周末露营"
+            ],
+            "exceptions": [
+              "下雨天改去室内攀岩馆"
+            ]
+          },
+          "canonical_key": "user:pref:camping",
+          "permalink": "p_m8_s01_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-04-19T19:00:00+08:00",
+          "created_at": "2026-04-19T19:00:00+08:00",
+          "updated_at": "2026-04-19T19:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n009",
+              "note_revision": 1,
+              "quote": "周末露营我偏爱选山谷溪边营地，但要是遇上下雨天就改去室内攀岩馆"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m007",
+          "memory_type": "semantic",
+          "title": "林晓居住地与职业",
+          "summary": "林晓常住杭州余杭区，职业是工业设计师",
+          "payload": {
+            "subject": "林晓",
+            "predicate": "residence",
+            "value": "杭州余杭区",
+            "role": "工业设计师"
+          },
+          "canonical_key": "linxiao:profile",
+          "permalink": "p_m8_s01_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-15T12:00:00+08:00",
+          "created_at": "2026-01-15T12:00:00+08:00",
+          "updated_at": "2026-01-15T12:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n010",
+              "note_revision": 1,
+              "quote": "林晓现在常住杭州余杭区，是一位工业设计师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m008",
+          "memory_type": "preference",
+          "title": "林晓吃面口味偏好",
+          "summary": "林晓吃面条喜欢加陈醋，不吃香菜",
+          "payload": {
+            "subject": "林晓",
+            "target": "面条加陈醋",
+            "polarity": "positive",
+            "attitude": "喜欢",
+            "conditions": [
+              "吃面条时"
+            ],
+            "exceptions": [
+              "不吃香菜"
+            ]
+          },
+          "canonical_key": "linxiao:pref:noodle",
+          "permalink": "p_m8_s01_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-22T18:30:00+08:00",
+          "created_at": "2026-02-22T18:30:00+08:00",
+          "updated_at": "2026-02-22T18:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n011",
+              "note_revision": 1,
+              "quote": "林晓吃面条非常喜欢多加陈醋，但绝对不吃香菜"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m009",
+          "memory_type": "semantic",
+          "title": "林晓峰居住地与职业",
+          "summary": "林晓峰常住武汉光谷，职业是硬件工程师",
+          "payload": {
+            "subject": "林晓峰",
+            "predicate": "residence",
+            "value": "武汉光谷",
+            "role": "硬件工程师"
+          },
+          "canonical_key": "linxiaofeng:profile",
+          "permalink": "p_m8_s01_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-03-05T15:00:00+08:00",
+          "created_at": "2026-03-05T15:00:00+08:00",
+          "updated_at": "2026-03-05T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n012",
+              "note_revision": 1,
+              "quote": "林晓峰常住武汉光谷，是硬件工程师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m010",
+          "memory_type": "preference",
+          "title": "林晓峰乌龙茶偏好",
+          "summary": "林晓峰爱喝炭焙大红袍乌龙茶，晚上十点后不喝",
+          "payload": {
+            "subject": "林晓峰",
+            "target": "炭焙大红袍乌龙茶",
+            "polarity": "positive",
+            "attitude": "爱喝",
+            "conditions": [
+              "平时喝茶"
+            ],
+            "exceptions": [
+              "晚上十点后不喝"
+            ]
+          },
+          "canonical_key": "linxiaofeng:pref:tea",
+          "permalink": "p_m8_s01_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-03-06T21:10:00+08:00",
+          "created_at": "2026-03-06T21:10:00+08:00",
+          "updated_at": "2026-03-06T21:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n013",
+              "note_revision": 1,
+              "quote": "林晓峰平时爱喝炭焙大红袍乌龙茶，但是晚上十点以后绝不喝茶"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m011",
+          "memory_type": "task",
+          "title": "提交季度预算核对表",
+          "summary": "12月30日18:00前提交季度预算核对表，阻塞项为财务部未发差旅明细",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-30T18:00:00+08:00",
+            "due_expression": "12月30日18:00",
+            "blockers": [
+              "财务部尚未发来差旅明细"
+            ]
+          },
+          "canonical_key": "task:budget_sheet",
+          "permalink": "p_m8_s01_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T10:00:00+08:00",
+          "created_at": "2026-12-27T10:00:00+08:00",
+          "updated_at": "2026-12-27T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n014",
+              "note_revision": 1,
+              "quote": "12月30日傍晚六点前必须交季度预算核对表，现在卡在财务部还没发差旅明细"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m012",
+          "memory_type": "task",
+          "title": "更换阳台净水器滤芯",
+          "summary": "阳台净水器滤芯已完成更换",
+          "payload": {
+            "assignee": "self",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 3,
+            "urgency": 2,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:water_filter",
+          "permalink": "p_m8_s01_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-10T17:40:00+08:00",
+          "created_at": "2026-12-10T17:40:00+08:00",
+          "updated_at": "2026-12-10T17:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n015",
+              "note_revision": 1,
+              "quote": "阳台净水器滤芯今天已经换好了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m013",
+          "memory_type": "task",
+          "title": "预订海南团建民宿",
+          "summary": "周明负责的海南团建民宿预订已因台风取消",
+          "payload": {
+            "assignee": "周明",
+            "task_status": "done",
+            "close_reason": "cancelled",
+            "importance": 3,
+            "urgency": 3,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:hainan_homestay",
+          "permalink": "p_m8_s01_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-15T11:20:00+08:00",
+          "created_at": "2026-12-15T11:20:00+08:00",
+          "updated_at": "2026-12-15T11:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n016",
+              "note_revision": 1,
+              "quote": "周明原定负责预订海南团建民宿，因台风预警已彻底取消不办了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m014",
+          "memory_type": "task",
+          "title": "整理客户回访纪要",
+          "summary": "周明负责整理客户回访纪要，截止2027-01-08 17:00",
+          "payload": {
+            "assignee": "周明",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-08T17:00:00+08:00",
+            "due_expression": "2027年1月8日下午五点"
+          },
+          "canonical_key": "task:client_follow_up",
+          "permalink": "p_m8_s01_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-26T16:15:00+08:00",
+          "created_at": "2026-12-26T16:15:00+08:00",
+          "updated_at": "2026-12-26T16:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n017",
+              "note_revision": 1,
+              "quote": "周明负责在2027年1月8日下午五点前整理完客户回访纪要"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m015",
+          "memory_type": "episodic",
+          "title": "苏州金鸡湖半程马拉松完赛",
+          "summary": "2026-05-18在苏州金鸡湖跑半马，成绩1小时54分",
+          "payload": {
+            "subject": "user",
+            "event_summary": "苏州金鸡湖半程马拉松",
+            "location": "苏州金鸡湖",
+            "outcome": "1小时54分完赛"
+          },
+          "canonical_key": "ep:marathon_2026",
+          "permalink": "p_m8_s01_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-05-18T11:30:00+08:00",
+          "created_at": "2026-05-18T11:30:00+08:00",
+          "updated_at": "2026-05-18T11:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n018",
+              "note_revision": 1,
+              "quote": "2026年5月18日我在苏州金鸡湖跑了半程马拉松，用时1小时54分顺利完赛"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m016",
+          "memory_type": "semantic",
+          "title": "待定成都出差计划",
+          "summary": "也许明年春天去成都出差三个月（未确定）",
+          "payload": {
+            "subject": "user",
+            "predicate": "travel_plan",
+            "value": "成都三个月"
+          },
+          "canonical_key": "user:tentative_trip",
+          "permalink": "p_m8_s01_m016",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-20T09:00:00+08:00",
+          "created_at": "2026-12-20T09:00:00+08:00",
+          "updated_at": "2026-12-20T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n019",
+              "note_revision": 1,
+              "quote": "也许明年春天会去成都出差三个月，目前还没定下来"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m017",
+          "memory_type": "semantic",
+          "title": "废弃仓库门禁编号",
+          "summary": "临时仓库旧门禁编号4829",
+          "payload": {
+            "subject": "user",
+            "predicate": "door_code",
+            "value": "4829"
+          },
+          "canonical_key": "user:old_door",
+          "permalink": "p_m8_s01_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-01T10:00:00+08:00",
+          "created_at": "2025-07-01T10:00:00+08:00",
+          "updated_at": "2025-07-01T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n020",
+              "note_revision": 1,
+              "quote": "临时仓库旧门禁编号是4829"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m018",
+          "memory_type": "semantic",
+          "title": "2025年健身房会籍",
+          "summary": "2025年乐动城南店健身房年卡",
+          "payload": {
+            "subject": "user",
+            "predicate": "gym_membership",
+            "value": "乐动城南店",
+            "valid_from": "2025-01-05T00:00:00+08:00",
+            "valid_until": "2025-12-31T23:59:59+08:00"
+          },
+          "canonical_key": "user:gym_2025",
+          "permalink": "p_m8_s01_m018",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-01-05T13:00:00+08:00",
+          "created_at": "2025-01-05T13:00:00+08:00",
+          "updated_at": "2025-01-05T13:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n021",
+              "note_revision": 1,
+              "quote": "2025年度乐动城南店健身房年卡到2025年底截止"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s01_m001",
+          "version": 1,
+          "title": "当前居住地：苏州姑苏区",
+          "summary": "我目前常住在苏州姑苏区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "苏州姑苏区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2023-04-10T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n001",
+              "note_revision": 1,
+              "quote": "我目前常住在苏州姑苏区"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m001",
+          "version": 2,
+          "title": "当前居住地：南京建邺区",
+          "summary": "我目前常住在南京建邺区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "南京建邺区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "moved",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-09-12T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n001",
+              "note_revision": 1,
+              "quote": "我目前常住在苏州姑苏区"
+            },
+            {
+              "note_id": "m8_s01_n002",
+              "note_revision": 1,
+              "quote": "正式搬到南京建邺区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m001",
+          "version": 3,
+          "title": "当前居住地：南京建邺区",
+          "summary": "我目前常住在南京建邺区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "南京建邺区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "Historical backfill (2021)",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2026-08-03T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n001",
+              "note_revision": 1,
+              "quote": "我目前常住在苏州姑苏区"
+            },
+            {
+              "note_id": "m8_s01_n002",
+              "note_revision": 1,
+              "quote": "正式搬到南京建邺区定居"
+            },
+            {
+              "note_id": "m8_s01_n004",
+              "note_revision": 1,
+              "quote": "2021年我在厦门思明区住过一整年"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m002",
+          "version": 1,
+          "title": "当前工作单位：星云互联",
+          "summary": "我在星云互联担任数据平台工程师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "星云互联"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2023-06-05T09:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n003",
+              "note_revision": 1,
+              "quote": "入职星云互联担任数据平台工程师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s01_m002",
+          "version": 2,
+          "title": "当前工作单位：青禾数科",
+          "summary": "我目前在青禾数科担任架构师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "青禾数科"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "job_change",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2026-02-18T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s01_n003",
+              "note_revision": 1,
+              "quote": "入职星云互联担任数据平台工程师"
+            },
+            {
+              "note_id": "m8_s01_n005",
+              "note_revision": 1,
+              "quote": "跳槽到青禾数科做架构师"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_02",
+      "raw_notes": [
+        {
+          "note_id": "m8_s02_n001",
+          "content": "我常住在青岛崂山区，平时走海滨步道散步。",
+          "created_at": "2024-02-14T09:00:00+08:00",
+          "updated_at": "2024-02-14T09:00:00+08:00",
+          "event_time": "2024-02-14T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n002",
+          "content": "2024年我在远景医疗做算法开发。",
+          "created_at": "2024-03-01T10:00:00+08:00",
+          "updated_at": "2024-03-01T10:00:00+08:00",
+          "event_time": "2024-03-01T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n003",
+          "content": "2026年1月起我转去海风生物负责临床数据平台。",
+          "created_at": "2026-01-20T09:30:00+08:00",
+          "updated_at": "2026-01-20T09:30:00+08:00",
+          "event_time": "2026-01-20T09:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n004",
+          "content": "家里养了一只边牧，名叫松果。",
+          "created_at": "2025-06-12T18:00:00+08:00",
+          "updated_at": "2025-06-12T18:00:00+08:00",
+          "event_time": "2025-06-12T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n005",
+          "content": "以前我只喝加奶拿铁，从2026年5月开始我改喝浅烘手冲耶加雪菲，但下午四点以后不喝咖啡。",
+          "created_at": "2026-05-08T15:00:00+08:00",
+          "updated_at": "2026-05-08T15:00:00+08:00",
+          "event_time": "2026-05-08T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n006",
+          "content": "早期记录：2024年喝咖啡只点热燕麦拿铁。",
+          "created_at": "2024-05-10T10:00:00+08:00",
+          "updated_at": "2024-05-10T10:00:00+08:00",
+          "event_time": "2024-05-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n007",
+          "content": "表姐林晓常住重庆渝北区，是眼科医生。",
+          "created_at": "2025-10-08T13:00:00+08:00",
+          "updated_at": "2025-10-08T13:00:00+08:00",
+          "event_time": "2025-10-08T13:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n008",
+          "content": "林晓看电影喜欢选IMAX杜比厅，但不看恐怖片。",
+          "created_at": "2025-11-19T20:30:00+08:00",
+          "updated_at": "2025-11-19T20:30:00+08:00",
+          "event_time": "2025-11-19T20:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n009",
+          "content": "同事陈浩常住济南历下区，负责后端存储研发。",
+          "created_at": "2026-02-04T11:00:00+08:00",
+          "updated_at": "2026-02-04T11:00:00+08:00",
+          "event_time": "2026-02-04T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n010",
+          "content": "陈浩出差选酒店偏好带泳池的商务酒店，但预算不超每晚六百元。",
+          "created_at": "2026-02-05T14:20:00+08:00",
+          "updated_at": "2026-02-05T14:20:00+08:00",
+          "event_time": "2026-02-05T14:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n011",
+          "content": "顾问陈浩宇常住大连沙河口区，专攻生物统计。",
+          "created_at": "2026-03-14T16:00:00+08:00",
+          "updated_at": "2026-03-14T16:00:00+08:00",
+          "event_time": "2026-03-14T16:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n012",
+          "content": "陈浩宇习惯用深色主题阅读论文，但打印评审稿时必须用白底黑字。",
+          "created_at": "2026-03-15T10:40:00+08:00",
+          "updated_at": "2026-03-15T10:40:00+08:00",
+          "event_time": "2026-03-15T10:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n013",
+          "content": "我必须在12月31日中午十二点前提交伦理审查补充材料，目前在等合作医院盖章。",
+          "created_at": "2026-12-28T09:10:00+08:00",
+          "updated_at": "2026-12-28T09:10:00+08:00",
+          "event_time": "2026-12-28T09:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n014",
+          "content": "许宁负责的样本冷链巡检脚本已于12月20日验收通过并完成。",
+          "created_at": "2026-12-20T17:00:00+08:00",
+          "updated_at": "2026-12-20T17:00:00+08:00",
+          "event_time": "2026-12-20T17:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n015",
+          "content": "许宁需在2027年1月12日前完成基因测序流水线压测报告。",
+          "created_at": "2026-12-26T15:30:00+08:00",
+          "updated_at": "2026-12-26T15:30:00+08:00",
+          "event_time": "2026-12-26T15:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n016",
+          "content": "2026年9月22日我在青岛国际会展中心参加了智慧医疗峰会，并做了数据脱敏主题分享。",
+          "created_at": "2026-09-22T18:00:00+08:00",
+          "updated_at": "2026-09-22T18:00:00+08:00",
+          "event_time": "2026-09-22T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s02_n017",
+          "content": "办公区迁到了研发楼C座，旧工位B409已清空退回。",
+          "created_at": "2026-07-02T10:00:00+08:00",
+          "updated_at": "2026-07-02T10:00:00+08:00",
+          "event_time": "2026-07-02T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": [
+            "旧工位B409"
+          ]
+        },
+        {
+          "note_id": "m8_s02_n018",
+          "content": "我买过一本《临床试验统计方法》，放在书房上层书架，没记购书价格。",
+          "created_at": "2026-08-11T21:00:00+08:00",
+          "updated_at": "2026-08-11T21:00:00+08:00",
+          "event_time": "2026-08-11T21:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s02_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：青岛崂山区",
+          "summary": "我常住在青岛崂山区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "青岛崂山区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s02_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2024-02-14T09:00:00+08:00",
+          "created_at": "2024-02-14T09:00:00+08:00",
+          "updated_at": "2024-02-14T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n001",
+              "note_revision": 1,
+              "quote": "我常住在青岛崂山区"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：海风生物",
+          "summary": "我目前在海风生物负责临床数据平台",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "海风生物"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s02_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2026-01-20T09:30:00+08:00",
+          "created_at": "2024-03-01T10:00:00+08:00",
+          "updated_at": "2026-01-20T09:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n002",
+              "note_revision": 1,
+              "quote": "2024年我在远景医疗做算法开发"
+            },
+            {
+              "note_id": "m8_s02_n003",
+              "note_revision": 1,
+              "quote": "2026年1月起我转去海风生物负责临床数据平台"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m003",
+          "memory_type": "semantic",
+          "title": "宠物边牧松果",
+          "summary": "我养了一只名叫松果的边牧",
+          "payload": {
+            "subject": "user",
+            "predicate": "pet",
+            "value": "边牧松果"
+          },
+          "canonical_key": "user:pet",
+          "permalink": "p_m8_s02_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-06-12T18:00:00+08:00",
+          "created_at": "2025-06-12T18:00:00+08:00",
+          "updated_at": "2025-06-12T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n004",
+              "note_revision": 1,
+              "quote": "养了一只边牧，名叫松果"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m004",
+          "memory_type": "preference",
+          "title": "咖啡偏好：浅烘手冲耶加雪菲",
+          "summary": "喜欢喝浅烘手冲耶加雪菲，下午四点后不喝咖啡",
+          "payload": {
+            "subject": "user",
+            "target": "浅烘手冲耶加雪菲",
+            "polarity": "positive",
+            "attitude": "喜欢喝",
+            "conditions": [
+              "白天喝咖啡"
+            ],
+            "exceptions": [
+              "下午四点后不喝咖啡"
+            ]
+          },
+          "canonical_key": "user:pref:coffee",
+          "permalink": "p_m8_s02_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2026-05-08T15:00:00+08:00",
+          "created_at": "2024-05-10T10:00:00+08:00",
+          "updated_at": "2026-05-08T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n006",
+              "note_revision": 1,
+              "quote": "2024年喝咖啡只点热燕麦拿铁"
+            },
+            {
+              "note_id": "m8_s02_n005",
+              "note_revision": 1,
+              "quote": "从2026年5月开始我改喝浅烘手冲耶加雪菲，但下午四点以后不喝咖啡"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m005",
+          "memory_type": "semantic",
+          "title": "林晓居住地与职业",
+          "summary": "林晓常住重庆渝北区，职业是眼科医生",
+          "payload": {
+            "subject": "林晓",
+            "predicate": "residence",
+            "value": "重庆渝北区",
+            "role": "眼科医生"
+          },
+          "canonical_key": "linxiao:profile",
+          "permalink": "p_m8_s02_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-08T13:00:00+08:00",
+          "created_at": "2025-10-08T13:00:00+08:00",
+          "updated_at": "2025-10-08T13:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n007",
+              "note_revision": 1,
+              "quote": "表姐林晓常住重庆渝北区，是眼科医生"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m006",
+          "memory_type": "preference",
+          "title": "林晓观影偏好",
+          "summary": "林晓看电影喜欢选IMAX杜比厅，不看恐怖片",
+          "payload": {
+            "subject": "林晓",
+            "target": "IMAX杜比厅",
+            "polarity": "positive",
+            "attitude": "喜欢选",
+            "conditions": [
+              "看电影时"
+            ],
+            "exceptions": [
+              "不看恐怖片"
+            ]
+          },
+          "canonical_key": "linxiao:pref:movie",
+          "permalink": "p_m8_s02_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-19T20:30:00+08:00",
+          "created_at": "2025-11-19T20:30:00+08:00",
+          "updated_at": "2025-11-19T20:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n008",
+              "note_revision": 1,
+              "quote": "林晓看电影喜欢选IMAX杜比厅，但不看恐怖片"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m007",
+          "memory_type": "semantic",
+          "title": "陈浩居住地与岗位",
+          "summary": "陈浩常住济南历下区，负责后端存储研发",
+          "payload": {
+            "subject": "陈浩",
+            "predicate": "residence",
+            "value": "济南历下区",
+            "role": "后端存储研发"
+          },
+          "canonical_key": "chenhao:profile",
+          "permalink": "p_m8_s02_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-04T11:00:00+08:00",
+          "created_at": "2026-02-04T11:00:00+08:00",
+          "updated_at": "2026-02-04T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n009",
+              "note_revision": 1,
+              "quote": "同事陈浩常住济南历下区，负责后端存储研发"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m008",
+          "memory_type": "preference",
+          "title": "陈浩出差住宿偏好",
+          "summary": "陈浩出差偏好带泳池的商务酒店，预算不超每晚六百元",
+          "payload": {
+            "subject": "陈浩",
+            "target": "带泳池的商务酒店",
+            "polarity": "positive",
+            "attitude": "偏好",
+            "conditions": [
+              "出差选酒店"
+            ],
+            "exceptions": [
+              "预算不超每晚六百元"
+            ]
+          },
+          "canonical_key": "chenhao:pref:hotel",
+          "permalink": "p_m8_s02_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-05T14:20:00+08:00",
+          "created_at": "2026-02-05T14:20:00+08:00",
+          "updated_at": "2026-02-05T14:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n010",
+              "note_revision": 1,
+              "quote": "陈浩出差选酒店偏好带泳池的商务酒店，但预算不超每晚六百元"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m009",
+          "memory_type": "semantic",
+          "title": "陈浩宇居住地与专长",
+          "summary": "陈浩宇常住大连沙河口区，专攻生物统计",
+          "payload": {
+            "subject": "陈浩宇",
+            "predicate": "residence",
+            "value": "大连沙河口区",
+            "role": "生物统计顾问"
+          },
+          "canonical_key": "chenhaoyu:profile",
+          "permalink": "p_m8_s02_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-03-14T16:00:00+08:00",
+          "created_at": "2026-03-14T16:00:00+08:00",
+          "updated_at": "2026-03-14T16:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n011",
+              "note_revision": 1,
+              "quote": "顾问陈浩宇常住大连沙河口区，专攻生物统计"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m010",
+          "memory_type": "preference",
+          "title": "陈浩宇阅读排版偏好",
+          "summary": "陈浩宇阅读论文喜欢深色主题，打印评审稿须白底黑字",
+          "payload": {
+            "subject": "陈浩宇",
+            "target": "深色主题阅读论文",
+            "polarity": "positive",
+            "attitude": "习惯用",
+            "conditions": [
+              "电子阅读论文"
+            ],
+            "exceptions": [
+              "打印评审稿时必须用白底黑字"
+            ]
+          },
+          "canonical_key": "chenhaoyu:pref:reading",
+          "permalink": "p_m8_s02_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-03-15T10:40:00+08:00",
+          "created_at": "2026-03-15T10:40:00+08:00",
+          "updated_at": "2026-03-15T10:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n012",
+              "note_revision": 1,
+              "quote": "陈浩宇习惯用深色主题阅读论文，但打印评审稿时必须用白底黑字"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m011",
+          "memory_type": "task",
+          "title": "提交伦理审查补充材料",
+          "summary": "12月31日12:00前提交伦理审查补充材料，阻塞项为等待合作医院盖章",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-31T12:00:00+08:00",
+            "due_expression": "12月31日中午十二点",
+            "blockers": [
+              "等待合作医院盖章"
+            ]
+          },
+          "canonical_key": "task:ethics_doc",
+          "permalink": "p_m8_s02_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T09:10:00+08:00",
+          "created_at": "2026-12-28T09:10:00+08:00",
+          "updated_at": "2026-12-28T09:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n013",
+              "note_revision": 1,
+              "quote": "12月31日中午十二点前提交伦理审查补充材料，目前在等合作医院盖章"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m012",
+          "memory_type": "task",
+          "title": "样本冷链巡检脚本",
+          "summary": "许宁负责的样本冷链巡检脚本已验收完成",
+          "payload": {
+            "assignee": "许宁",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:cold_chain",
+          "permalink": "p_m8_s02_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-20T17:00:00+08:00",
+          "created_at": "2026-12-20T17:00:00+08:00",
+          "updated_at": "2026-12-20T17:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n014",
+              "note_revision": 1,
+              "quote": "许宁负责的样本冷链巡检脚本已于12月20日验收通过并完成"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m013",
+          "memory_type": "task",
+          "title": "基因测序流水线压测报告",
+          "summary": "许宁负责在2027-01-12前完成基因测序流水线压测报告",
+          "payload": {
+            "assignee": "许宁",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-12T18:00:00+08:00",
+            "due_expression": "2027年1月12日"
+          },
+          "canonical_key": "task:seq_bench",
+          "permalink": "p_m8_s02_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-26T15:30:00+08:00",
+          "created_at": "2026-12-26T15:30:00+08:00",
+          "updated_at": "2026-12-26T15:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n015",
+              "note_revision": 1,
+              "quote": "许宁需在2027年1月12日前完成基因测序流水线压测报告"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m014",
+          "memory_type": "episodic",
+          "title": "青岛智慧医疗峰会主题分享",
+          "summary": "2026-09-22在青岛国际会展中心参加智慧医疗峰会并做数据脱敏分享",
+          "payload": {
+            "subject": "user",
+            "event_summary": "智慧医疗峰会数据脱敏主题分享",
+            "location": "青岛国际会展中心",
+            "outcome": "完成主题分享"
+          },
+          "canonical_key": "ep:medical_summit",
+          "permalink": "p_m8_s02_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-09-22T18:00:00+08:00",
+          "created_at": "2026-09-22T18:00:00+08:00",
+          "updated_at": "2026-09-22T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n016",
+              "note_revision": 1,
+              "quote": "2026年9月22日我在青岛国际会展中心参加了智慧医疗峰会，并做了数据脱敏主题分享"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m015",
+          "memory_type": "semantic",
+          "title": "办公区迁至研发楼C座",
+          "summary": "办公区目前位于研发楼C座",
+          "payload": {
+            "subject": "user",
+            "predicate": "office_building",
+            "value": "研发楼C座"
+          },
+          "canonical_key": "user:office",
+          "permalink": "p_m8_s02_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-07-02T10:00:00+08:00",
+          "created_at": "2026-07-02T10:00:00+08:00",
+          "updated_at": "2026-07-02T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n017",
+              "note_revision": 1,
+              "quote": "办公区迁到了研发楼C座"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m016",
+          "memory_type": "semantic",
+          "title": "书房藏书：临床试验统计方法",
+          "summary": "书房上层书架放着《临床试验统计方法》",
+          "payload": {
+            "subject": "user",
+            "predicate": "book_location",
+            "value": "书房上层书架"
+          },
+          "canonical_key": "user:book_stat",
+          "permalink": "p_m8_s02_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-08-11T21:00:00+08:00",
+          "created_at": "2026-08-11T21:00:00+08:00",
+          "updated_at": "2026-08-11T21:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n018",
+              "note_revision": 1,
+              "quote": "买过一本《临床试验统计方法》，放在书房上层书架"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s02_m002",
+          "version": 1,
+          "title": "当前工作单位：远景医疗",
+          "summary": "2024年在远景医疗做算法开发",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "远景医疗"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2024-03-01T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n002",
+              "note_revision": 1,
+              "quote": "2024年我在远景医疗做算法开发"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m002",
+          "version": 2,
+          "title": "当前工作单位：海风生物",
+          "summary": "目前在海风生物负责临床数据平台",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "海风生物"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "job_change",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2026-01-20T09:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n002",
+              "note_revision": 1,
+              "quote": "2024年我在远景医疗做算法开发"
+            },
+            {
+              "note_id": "m8_s02_n003",
+              "note_revision": 1,
+              "quote": "2026年1月起我转去海风生物负责临床数据平台"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m004",
+          "version": 1,
+          "title": "咖啡偏好：热燕麦拿铁",
+          "summary": "喝咖啡只点热燕麦拿铁",
+          "payload": {
+            "subject": "user",
+            "target": "热燕麦拿铁",
+            "polarity": "positive",
+            "attitude": "喜欢喝"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2024-05-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n006",
+              "note_revision": 1,
+              "quote": "2024年喝咖啡只点热燕麦拿铁"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s02_m004",
+          "version": 2,
+          "title": "咖啡偏好：浅烘手冲耶加雪菲",
+          "summary": "喜欢喝浅烘手冲耶加雪菲，下午四点后不喝咖啡",
+          "payload": {
+            "subject": "user",
+            "target": "浅烘手冲耶加雪菲",
+            "polarity": "positive",
+            "attitude": "喜欢喝",
+            "conditions": [
+              "白天喝咖啡"
+            ],
+            "exceptions": [
+              "下午四点后不喝咖啡"
+            ]
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "preference_updated",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2026-05-08T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s02_n006",
+              "note_revision": 1,
+              "quote": "2024年喝咖啡只点热燕麦拿铁"
+            },
+            {
+              "note_id": "m8_s02_n005",
+              "note_revision": 1,
+              "quote": "从2026年5月开始我改喝浅烘手冲耶加雪菲，但下午四点以后不喝咖啡"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_03",
+      "raw_notes": [
+        {
+          "note_id": "m8_s03_n001",
+          "content": "2022年我在合肥蜀山区租房读研。",
+          "created_at": "2022-09-10T10:00:00+08:00",
+          "updated_at": "2022-09-10T10:00:00+08:00",
+          "event_time": "2022-09-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n002",
+          "content": "2025年7月毕业后我搬到长沙岳麓区常住，开了独立插画工作室。",
+          "created_at": "2025-07-15T11:00:00+08:00",
+          "updated_at": "2025-07-15T11:00:00+08:00",
+          "event_time": "2025-07-15T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n003",
+          "content": "以前2023年我习惯每天早上六点去操场晨跑。",
+          "created_at": "2023-05-06T07:00:00+08:00",
+          "updated_at": "2023-05-06T07:00:00+08:00",
+          "event_time": "2023-05-06T07:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n004",
+          "content": "2026年3月起我改成每周三和周六晚上去恒温泳池夜游，生理期或感冒时暂停。",
+          "created_at": "2026-03-18T21:00:00+08:00",
+          "updated_at": "2026-03-18T21:00:00+08:00",
+          "event_time": "2026-03-18T21:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n005",
+          "content": "画商业稿时我习惯用数位屏配合暖光台灯，但外出写生只带水彩本和针管笔。",
+          "created_at": "2026-04-02T14:30:00+08:00",
+          "updated_at": "2026-04-02T14:30:00+08:00",
+          "event_time": "2026-04-02T14:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n006",
+          "content": "合伙人苏晴常住长沙开福区，负责商务洽谈和版税结算。",
+          "created_at": "2025-08-01T10:00:00+08:00",
+          "updated_at": "2025-08-01T10:00:00+08:00",
+          "event_time": "2025-08-01T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n007",
+          "content": "苏晴吃火锅只点菌汤清汤锅底，绝对不吃辣和花椒。",
+          "created_at": "2025-09-09T19:00:00+08:00",
+          "updated_at": "2025-09-09T19:00:00+08:00",
+          "event_time": "2025-09-09T19:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n008",
+          "content": "同学高远常住西安雁塔区，在文物研究所做数字化修复。",
+          "created_at": "2025-11-12T15:00:00+08:00",
+          "updated_at": "2025-11-12T15:00:00+08:00",
+          "event_time": "2025-11-12T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n009",
+          "content": "高远挑耳机只买有线开放式监听耳机，拒绝蓝牙降噪款。",
+          "created_at": "2025-11-13T16:20:00+08:00",
+          "updated_at": "2025-11-13T16:20:00+08:00",
+          "event_time": "2025-11-13T16:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n010",
+          "content": "实习生方静负责在12月30日下午四点前导出绘本印刷PDF样稿，目前缺封面烫金工艺参数。",
+          "created_at": "2026-12-27T11:00:00+08:00",
+          "updated_at": "2026-12-27T11:00:00+08:00",
+          "event_time": "2026-12-27T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n011",
+          "content": "我自己要在2027年1月5日前寄出新年明信片礼盒给十位老客户。",
+          "created_at": "2026-12-28T10:00:00+08:00",
+          "updated_at": "2026-12-28T10:00:00+08:00",
+          "event_time": "2026-12-28T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n012",
+          "content": "给出版社补寄著作权授权书这件事已经在12月18日办妥寄出了。",
+          "created_at": "2026-12-18T16:00:00+08:00",
+          "updated_at": "2026-12-18T16:00:00+08:00",
+          "event_time": "2026-12-18T16:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n013",
+          "content": "原计划申请春季文创市集摊位，因为档期和巡展冲突已经放弃不报了。",
+          "created_at": "2026-12-12T14:00:00+08:00",
+          "updated_at": "2026-12-12T14:00:00+08:00",
+          "event_time": "2026-12-12T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n014",
+          "content": "2026年10月14日我和苏晴在长沙梅溪湖艺术馆举办了秋季插画联展，首日到场三百二十人。",
+          "created_at": "2026-10-14T20:00:00+08:00",
+          "updated_at": "2026-10-14T20:00:00+08:00",
+          "event_time": "2026-10-14T20:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n015",
+          "content": "2026年6月28日去西安博物院找高远参观了唐代壁画数字化复原展。",
+          "created_at": "2026-06-28T17:30:00+08:00",
+          "updated_at": "2026-06-28T17:30:00+08:00",
+          "event_time": "2026-06-28T17:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n016",
+          "content": "工作室那台爱普生大幅面打印机放在北侧窗边，保修卡还没整理。",
+          "created_at": "2026-09-03T13:00:00+08:00",
+          "updated_at": "2026-09-03T13:00:00+08:00",
+          "event_time": "2026-09-03T13:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s03_n017",
+          "content": "旧版报价单模板已作废停用，不再沿用。",
+          "created_at": "2025-10-01T09:00:00+08:00",
+          "updated_at": "2025-10-01T09:00:00+08:00",
+          "event_time": "2025-10-01T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s03_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：长沙岳麓区",
+          "summary": "我目前常住在长沙岳麓区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "长沙岳麓区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s03_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-07-15T11:00:00+08:00",
+          "created_at": "2022-09-10T10:00:00+08:00",
+          "updated_at": "2025-07-15T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n001",
+              "note_revision": 1,
+              "quote": "2022年我在合肥蜀山区租房读研"
+            },
+            {
+              "note_id": "m8_s03_n002",
+              "note_revision": 1,
+              "quote": "2025年7月毕业后我搬到长沙岳麓区常住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：独立插画工作室",
+          "summary": "我在长沙经营独立插画工作室",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "独立插画工作室"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s03_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-15T11:00:00+08:00",
+          "created_at": "2025-07-15T11:00:00+08:00",
+          "updated_at": "2025-07-15T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n002",
+              "note_revision": 1,
+              "quote": "开了独立插画工作室"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m003",
+          "memory_type": "preference",
+          "title": "运动习惯：每周三周六夜游",
+          "summary": "每周三和周六晚上去恒温泳池夜游，生理期或感冒时暂停",
+          "payload": {
+            "subject": "user",
+            "target": "恒温泳池夜游",
+            "polarity": "positive",
+            "attitude": "习惯",
+            "conditions": [
+              "每周三和周六晚上"
+            ],
+            "exceptions": [
+              "生理期或感冒时暂停"
+            ]
+          },
+          "canonical_key": "user:pref:exercise",
+          "permalink": "p_m8_s03_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2026-03-18T21:00:00+08:00",
+          "created_at": "2023-05-06T07:00:00+08:00",
+          "updated_at": "2026-03-18T21:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n003",
+              "note_revision": 1,
+              "quote": "2023年我习惯每天早上六点去操场晨跑"
+            },
+            {
+              "note_id": "m8_s03_n004",
+              "note_revision": 1,
+              "quote": "2026年3月起我改成每周三和周六晚上去恒温泳池夜游，生理期或感冒时暂停"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m004",
+          "memory_type": "preference",
+          "title": "绘画工具偏好",
+          "summary": "画商业稿用数位屏配暖光台灯，外出写生只带水彩本和针管笔",
+          "payload": {
+            "subject": "user",
+            "target": "数位屏配暖光台灯",
+            "polarity": "positive",
+            "attitude": "习惯用",
+            "conditions": [
+              "画商业稿时"
+            ],
+            "exceptions": [
+              "外出写生只带水彩本和针管笔"
+            ]
+          },
+          "canonical_key": "user:pref:drawing",
+          "permalink": "p_m8_s03_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-04-02T14:30:00+08:00",
+          "created_at": "2026-04-02T14:30:00+08:00",
+          "updated_at": "2026-04-02T14:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n005",
+              "note_revision": 1,
+              "quote": "画商业稿时我习惯用数位屏配合暖光台灯，但外出写生只带水彩本和针管笔"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m005",
+          "memory_type": "semantic",
+          "title": "苏晴居住地与职责",
+          "summary": "苏晴常住长沙开福区，负责商务洽谈和版税结算",
+          "payload": {
+            "subject": "苏晴",
+            "predicate": "residence",
+            "value": "长沙开福区",
+            "role": "商务洽谈与版税结算"
+          },
+          "canonical_key": "suqing:profile",
+          "permalink": "p_m8_s03_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-01T10:00:00+08:00",
+          "created_at": "2025-08-01T10:00:00+08:00",
+          "updated_at": "2025-08-01T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n006",
+              "note_revision": 1,
+              "quote": "合伙人苏晴常住长沙开福区，负责商务洽谈和版税结算"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m006",
+          "memory_type": "preference",
+          "title": "苏晴火锅口味偏好",
+          "summary": "苏晴吃火锅只点菌汤清汤锅底，不吃辣和花椒",
+          "payload": {
+            "subject": "苏晴",
+            "target": "菌汤清汤锅底",
+            "polarity": "positive",
+            "attitude": "只点",
+            "conditions": [
+              "吃火锅时"
+            ],
+            "exceptions": [
+              "不吃辣和花椒"
+            ]
+          },
+          "canonical_key": "suqing:pref:hotpot",
+          "permalink": "p_m8_s03_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-09T19:00:00+08:00",
+          "created_at": "2025-09-09T19:00:00+08:00",
+          "updated_at": "2025-09-09T19:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n007",
+              "note_revision": 1,
+              "quote": "苏晴吃火锅只点菌汤清汤锅底，绝对不吃辣和花椒"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m007",
+          "memory_type": "semantic",
+          "title": "高远居住地与工作",
+          "summary": "高远常住西安雁塔区，在文物研究所做数字化修复",
+          "payload": {
+            "subject": "高远",
+            "predicate": "residence",
+            "value": "西安雁塔区",
+            "role": "文物数字化修复"
+          },
+          "canonical_key": "gaoyuan:profile",
+          "permalink": "p_m8_s03_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-12T15:00:00+08:00",
+          "created_at": "2025-11-12T15:00:00+08:00",
+          "updated_at": "2025-11-12T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n008",
+              "note_revision": 1,
+              "quote": "同学高远常住西安雁塔区，在文物研究所做数字化修复"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m008",
+          "memory_type": "preference",
+          "title": "高远耳机偏好",
+          "summary": "高远只买有线开放式监听耳机，拒绝蓝牙降噪款",
+          "payload": {
+            "subject": "高远",
+            "target": "有线开放式监听耳机",
+            "polarity": "positive",
+            "attitude": "只买",
+            "conditions": [
+              "挑耳机时"
+            ],
+            "exceptions": [
+              "拒绝蓝牙降噪款"
+            ]
+          },
+          "canonical_key": "gaoyuan:pref:headphone",
+          "permalink": "p_m8_s03_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-13T16:20:00+08:00",
+          "created_at": "2025-11-13T16:20:00+08:00",
+          "updated_at": "2025-11-13T16:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n009",
+              "note_revision": 1,
+              "quote": "高远挑耳机只买有线开放式监听耳机，拒绝蓝牙降噪款"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m009",
+          "memory_type": "task",
+          "title": "导出绘本印刷PDF样稿",
+          "summary": "方静负责12月30日16:00前导出绘本印刷PDF样稿，缺封面烫金工艺参数",
+          "payload": {
+            "assignee": "方静",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-30T16:00:00+08:00",
+            "due_expression": "12月30日下午四点",
+            "blockers": [
+              "缺封面烫金工艺参数"
+            ]
+          },
+          "canonical_key": "task:pdf_proof",
+          "permalink": "p_m8_s03_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T11:00:00+08:00",
+          "created_at": "2026-12-27T11:00:00+08:00",
+          "updated_at": "2026-12-27T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n010",
+              "note_revision": 1,
+              "quote": "实习生方静负责在12月30日下午四点前导出绘本印刷PDF样稿，目前缺封面烫金工艺参数"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m010",
+          "memory_type": "task",
+          "title": "寄出新年明信片礼盒",
+          "summary": "2027年1月5日前寄出新年明信片礼盒给十位老客户",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-05T18:00:00+08:00",
+            "due_expression": "2027年1月5日"
+          },
+          "canonical_key": "task:newyear_cards",
+          "permalink": "p_m8_s03_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T10:00:00+08:00",
+          "created_at": "2026-12-28T10:00:00+08:00",
+          "updated_at": "2026-12-28T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n011",
+              "note_revision": 1,
+              "quote": "我自己要在2027年1月5日前寄出新年明信片礼盒给十位老客户"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m011",
+          "memory_type": "task",
+          "title": "补寄著作权授权书",
+          "summary": "给出版社补寄著作权授权书已于12月18日寄出完成",
+          "payload": {
+            "assignee": "self",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:copyright_auth",
+          "permalink": "p_m8_s03_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-18T16:00:00+08:00",
+          "created_at": "2026-12-18T16:00:00+08:00",
+          "updated_at": "2026-12-18T16:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n012",
+              "note_revision": 1,
+              "quote": "给出版社补寄著作权授权书这件事已经在12月18日办妥寄出了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m012",
+          "memory_type": "task",
+          "title": "申请春季文创市集摊位",
+          "summary": "春季文创市集摊位申请因与巡展冲突已放弃",
+          "payload": {
+            "assignee": "self",
+            "task_status": "done",
+            "close_reason": "dropped",
+            "importance": 2,
+            "urgency": 2,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:spring_market",
+          "permalink": "p_m8_s03_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-12T14:00:00+08:00",
+          "created_at": "2026-12-12T14:00:00+08:00",
+          "updated_at": "2026-12-12T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n013",
+              "note_revision": 1,
+              "quote": "原计划申请春季文创市集摊位，因为档期和巡展冲突已经放弃不报了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m013",
+          "memory_type": "episodic",
+          "title": "梅溪湖艺术馆秋季插画联展",
+          "summary": "2026-10-14与苏晴在长沙梅溪湖艺术馆举办秋季插画联展，首日320人",
+          "payload": {
+            "subject": "user",
+            "event_summary": "秋季插画联展",
+            "location": "长沙梅溪湖艺术馆",
+            "outcome": "首日到场320人"
+          },
+          "canonical_key": "ep:autumn_exhibition",
+          "permalink": "p_m8_s03_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-10-14T20:00:00+08:00",
+          "created_at": "2026-10-14T20:00:00+08:00",
+          "updated_at": "2026-10-14T20:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n014",
+              "note_revision": 1,
+              "quote": "2026年10月14日我和苏晴在长沙梅溪湖艺术馆举办了秋季插画联展，首日到场三百二十人"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m014",
+          "memory_type": "episodic",
+          "title": "西安博物院唐代壁画复原展",
+          "summary": "2026-06-28在西安博物院与高远参观唐代壁画数字化复原展",
+          "payload": {
+            "subject": "user",
+            "event_summary": "唐代壁画数字化复原展",
+            "location": "西安博物院",
+            "outcome": "完成参观"
+          },
+          "canonical_key": "ep:xian_mural",
+          "permalink": "p_m8_s03_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-06-28T17:30:00+08:00",
+          "created_at": "2026-06-28T17:30:00+08:00",
+          "updated_at": "2026-06-28T17:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n015",
+              "note_revision": 1,
+              "quote": "2026年6月28日去西安博物院找高远参观了唐代壁画数字化复原展"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m015",
+          "memory_type": "semantic",
+          "title": "工作室大幅面打印机位置",
+          "summary": "爱普生大幅面打印机放在北侧窗边",
+          "payload": {
+            "subject": "user",
+            "predicate": "equipment_location",
+            "value": "北侧窗边"
+          },
+          "canonical_key": "user:printer_loc",
+          "permalink": "p_m8_s03_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-09-03T13:00:00+08:00",
+          "created_at": "2026-09-03T13:00:00+08:00",
+          "updated_at": "2026-09-03T13:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n016",
+              "note_revision": 1,
+              "quote": "爱普生大幅面打印机放在北侧窗边"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m016",
+          "memory_type": "semantic",
+          "title": "废弃旧报价单模板",
+          "summary": "旧版报价单模板单价三百元每张（已作废）",
+          "payload": {
+            "subject": "user",
+            "predicate": "quote_template",
+            "value": "旧版三百元"
+          },
+          "canonical_key": "user:old_quote",
+          "permalink": "p_m8_s03_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "invalidated",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-01T09:00:00+08:00",
+          "created_at": "2025-10-01T09:00:00+08:00",
+          "updated_at": "2025-10-01T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n017",
+              "note_revision": 1,
+              "quote": "旧版报价单模板已作废停用"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s03_m001",
+          "version": 1,
+          "title": "当前居住地：合肥蜀山区",
+          "summary": "2022年在合肥蜀山区租房读研",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "合肥蜀山区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2022-09-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n001",
+              "note_revision": 1,
+              "quote": "2022年我在合肥蜀山区租房读研"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m001",
+          "version": 2,
+          "title": "当前居住地：长沙岳麓区",
+          "summary": "目前常住在长沙岳麓区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "长沙岳麓区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "moved",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-07-15T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n001",
+              "note_revision": 1,
+              "quote": "2022年我在合肥蜀山区租房读研"
+            },
+            {
+              "note_id": "m8_s03_n002",
+              "note_revision": 1,
+              "quote": "2025年7月毕业后我搬到长沙岳麓区常住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m003",
+          "version": 1,
+          "title": "运动习惯：早上六点晨跑",
+          "summary": "习惯每天早上六点去操场晨跑",
+          "payload": {
+            "subject": "user",
+            "target": "操场晨跑",
+            "polarity": "positive",
+            "attitude": "习惯"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2023-05-06T07:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n003",
+              "note_revision": 1,
+              "quote": "2023年我习惯每天早上六点去操场晨跑"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s03_m003",
+          "version": 2,
+          "title": "运动习惯：每周三周六夜游",
+          "summary": "每周三和周六晚上去恒温泳池夜游，生理期或感冒时暂停",
+          "payload": {
+            "subject": "user",
+            "target": "恒温泳池夜游",
+            "polarity": "positive",
+            "attitude": "习惯",
+            "conditions": [
+              "每周三和周六晚上"
+            ],
+            "exceptions": [
+              "生理期或感冒时暂停"
+            ]
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "habit_changed",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2026-03-18T21:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s03_n003",
+              "note_revision": 1,
+              "quote": "2023年我习惯每天早上六点去操场晨跑"
+            },
+            {
+              "note_id": "m8_s03_n004",
+              "note_revision": 1,
+              "quote": "2026年3月起我改成每周三和周六晚上去恒温泳池夜游，生理期或感冒时暂停"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "m8_q001",
+      "space_id": "m8_sp_01",
+      "category": "time_change_current",
+      "question": "我现在常住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m001"
+            ],
+            "note_ids": [
+              "m8_s01_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "南京"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "苏州",
+          "厦门",
+          "青岛",
+          "长沙"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q002",
+      "space_id": "m8_sp_01",
+      "category": "time_change_history",
+      "question": "我2021年的时候住在哪里？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m001"
+            ],
+            "note_ids": [
+              "m8_s01_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "厦门"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "青岛",
+          "合肥"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q003",
+      "space_id": "m8_sp_01",
+      "category": "time_change_history",
+      "question": "我搬到南京之前常住的居住地变化历史是怎样的？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m001"
+            ],
+            "note_ids": [
+              "m8_s01_n001"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s01_m001"
+            ],
+            "note_ids": [
+              "m8_s01_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "厦门"
+            ]
+          },
+          {
+            "any_of": [
+              "苏州"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "青岛",
+          "长沙"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": [
+          "m8_s01_n002"
+        ]
+      }
+    },
+    {
+      "question_id": "m8_q004",
+      "space_id": "m8_sp_01",
+      "category": "time_change_current",
+      "question": "我现在在哪家公司工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m002"
+            ],
+            "note_ids": [
+              "m8_s01_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "青禾数科"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "星云互联",
+          "海风生物",
+          "远景医疗"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q005",
+      "space_id": "m8_sp_01",
+      "category": "time_change_history",
+      "question": "我以前在青禾数科之前就职过哪家公司？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m002"
+            ],
+            "note_ids": [
+              "m8_s01_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "星云互联"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "远景医疗",
+          "海风生物"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q006",
+      "space_id": "m8_sp_01",
+      "category": "current_fact",
+      "question": "我家里养的宠物是什么，叫什么名字？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m003"
+            ],
+            "note_ids": [
+              "m8_s01_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "橘猫",
+              "猫"
+            ]
+          },
+          {
+            "any_of": [
+              "核桃"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "边牧",
+          "松果"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q007",
+      "space_id": "m8_sp_01",
+      "category": "current_fact",
+      "question": "我对什么食物过敏？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m004"
+            ],
+            "note_ids": [
+              "m8_s01_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "芒果"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "香菜",
+          "花椒"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q008",
+      "space_id": "m8_sp_01",
+      "category": "conditioned_preference",
+      "question": "工作日早上我喜欢喝什么，胃不舒服时怎么调整？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m005"
+            ],
+            "note_ids": [
+              "m8_s01_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "无糖热豆浆",
+              "热豆浆",
+              "豆浆"
+            ]
+          },
+          {
+            "any_of": [
+              "温小米粥",
+              "小米粥"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "耶加雪菲",
+          "拿铁"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q009",
+      "space_id": "m8_sp_01",
+      "category": "conditioned_preference",
+      "question": "周末露营我对营地有什么偏好，下雨天怎么安排？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m006"
+            ],
+            "note_ids": [
+              "m8_s01_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "山谷溪边",
+              "溪边营地"
+            ]
+          },
+          {
+            "any_of": [
+              "室内攀岩",
+              "攀岩馆"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "恒温泳池"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q010",
+      "space_id": "m8_sp_01",
+      "category": "third_party_person",
+      "question": "林晓现在住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m007"
+            ],
+            "note_ids": [
+              "m8_s01_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "杭州"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "武汉",
+          "重庆",
+          "眼科医生"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q011",
+      "space_id": "m8_sp_01",
+      "category": "third_party_person",
+      "question": "林晓峰住在哪个城市，平时喝茶有什么习惯和禁忌？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m009"
+            ],
+            "note_ids": [
+              "m8_s01_n012"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s01_m010"
+            ],
+            "note_ids": [
+              "m8_s01_n013"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "武汉"
+            ]
+          },
+          {
+            "any_of": [
+              "大红袍",
+              "乌龙茶"
+            ]
+          },
+          {
+            "any_of": [
+              "十点",
+              "10点"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "杭州",
+          "香菜",
+          "陈醋"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q012",
+      "space_id": "m8_sp_01",
+      "category": "task_state",
+      "question": "季度预算核对表这项待办什么时候截止，目前卡在哪里？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m011"
+            ],
+            "note_ids": [
+              "m8_s01_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月30",
+              "12-30"
+            ]
+          },
+          {
+            "any_of": [
+              "财务部",
+              "差旅明细"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q013",
+      "space_id": "m8_sp_01",
+      "category": "task_state",
+      "question": "周明负责的海南团建民宿预订现在是什么状态？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m013"
+            ],
+            "note_ids": [
+              "m8_s01_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "取消",
+              "不办"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "待办"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q014",
+      "space_id": "m8_sp_01",
+      "category": "episodic_recall",
+      "question": "2026年5月我在苏州参加过什么体育比赛，成绩如何？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m015"
+            ],
+            "note_ids": [
+              "m8_s01_n018"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "半程马拉松",
+              "半马"
+            ]
+          },
+          {
+            "any_of": [
+              "1小时54分"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "夜游",
+          "晨跑"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q015",
+      "space_id": "m8_sp_01",
+      "category": "compositional",
+      "question": "我和林晓现在分别常住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s01_m001"
+            ],
+            "note_ids": [
+              "m8_s01_n002"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s01_m007"
+            ],
+            "note_ids": [
+              "m8_s01_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "南京"
+            ]
+          },
+          {
+            "any_of": [
+              "杭州"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "武汉",
+          "重庆",
+          "青岛"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q016",
+      "space_id": "m8_sp_01",
+      "category": "negative_abstain",
+      "question": "临时仓库旧门禁编号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "4829"
+        ],
+        "distractor_type": "forgotten_note"
+      }
+    },
+    {
+      "question_id": "m8_q017",
+      "space_id": "m8_sp_01",
+      "category": "negative_abstain",
+      "question": "陈浩在哪个城市上班？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "济南",
+          "大连",
+          "南京"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q018",
+      "space_id": "m8_sp_01",
+      "category": "negative_abstain",
+      "question": "我确定明年春天要去成都出差吗？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "确定要去成都",
+          "已经确定去成都"
+        ],
+        "distractor_type": "uncertain_assertion"
+      }
+    },
+    {
+      "question_id": "m8_q019",
+      "space_id": "m8_sp_02",
+      "category": "current_fact",
+      "question": "我现在常住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m001"
+            ],
+            "note_ids": [
+              "m8_s02_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "青岛"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "南京",
+          "苏州",
+          "长沙"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q020",
+      "space_id": "m8_sp_02",
+      "category": "time_change_current",
+      "question": "我现在在哪家单位工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m002"
+            ],
+            "note_ids": [
+              "m8_s02_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "海风生物"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "远景医疗",
+          "青禾数科",
+          "星云互联"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q021",
+      "space_id": "m8_sp_02",
+      "category": "time_change_history",
+      "question": "我2024年的时候在哪家公司工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m002"
+            ],
+            "note_ids": [
+              "m8_s02_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "远景医疗"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "星云互联",
+          "青禾数科"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q022",
+      "space_id": "m8_sp_02",
+      "category": "current_fact",
+      "question": "我养的宠物是什么品种，叫什么名字？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m003"
+            ],
+            "note_ids": [
+              "m8_s02_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "边牧"
+            ]
+          },
+          {
+            "any_of": [
+              "松果"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "橘猫",
+          "核桃"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q023",
+      "space_id": "m8_sp_02",
+      "category": "conditioned_preference",
+      "question": "我现在喝咖啡有什么偏好和禁忌时间？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m004"
+            ],
+            "note_ids": [
+              "m8_s02_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "耶加雪菲",
+              "手冲"
+            ]
+          },
+          {
+            "any_of": [
+              "四点",
+              "4点"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "燕麦拿铁",
+          "豆浆",
+          "十点"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q024",
+      "space_id": "m8_sp_02",
+      "category": "time_change_history",
+      "question": "我2024年以前喝咖啡的习惯是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m004"
+            ],
+            "note_ids": [
+              "m8_s02_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "燕麦拿铁",
+              "拿铁"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "豆浆",
+          "大红袍"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q025",
+      "space_id": "m8_sp_02",
+      "category": "third_party_person",
+      "question": "林晓现在住在哪里，从事什么职业？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m005"
+            ],
+            "note_ids": [
+              "m8_s02_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "重庆"
+            ]
+          },
+          {
+            "any_of": [
+              "眼科医生"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "杭州",
+          "工业设计师",
+          "武汉"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q026",
+      "space_id": "m8_sp_02",
+      "category": "conditioned_preference",
+      "question": "林晓看电影有什么偏好和忌讳？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m006"
+            ],
+            "note_ids": [
+              "m8_s02_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "IMAX",
+              "杜比"
+            ]
+          },
+          {
+            "any_of": [
+              "恐怖片"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "陈醋",
+          "香菜"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q027",
+      "space_id": "m8_sp_02",
+      "category": "third_party_person",
+      "question": "陈浩住在哪个城市，出差选酒店有什么条件？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m007"
+            ],
+            "note_ids": [
+              "m8_s02_n009"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s02_m008"
+            ],
+            "note_ids": [
+              "m8_s02_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "济南"
+            ]
+          },
+          {
+            "any_of": [
+              "泳池"
+            ]
+          },
+          {
+            "any_of": [
+              "六百",
+              "600"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "大连",
+          "生物统计",
+          "深色主题"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q028",
+      "space_id": "m8_sp_02",
+      "category": "third_party_person",
+      "question": "陈浩宇住在哪个城市，阅读论文和打印评审稿各有什么习惯？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m009"
+            ],
+            "note_ids": [
+              "m8_s02_n011"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s02_m010"
+            ],
+            "note_ids": [
+              "m8_s02_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "大连"
+            ]
+          },
+          {
+            "any_of": [
+              "深色主题"
+            ]
+          },
+          {
+            "any_of": [
+              "白底黑字"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "济南",
+          "泳池",
+          "六百"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q029",
+      "space_id": "m8_sp_02",
+      "category": "task_state",
+      "question": "伦理审查补充材料任务何时截止，目前阻塞项是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m011"
+            ],
+            "note_ids": [
+              "m8_s02_n013"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月31",
+              "12-31"
+            ]
+          },
+          {
+            "any_of": [
+              "医院盖章",
+              "盖章"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "财务部"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q030",
+      "space_id": "m8_sp_02",
+      "category": "task_state",
+      "question": "许宁负责的样本冷链巡检脚本和基因测序流水线压测报告分别是什么进展？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m012"
+            ],
+            "note_ids": [
+              "m8_s02_n014"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s02_m013"
+            ],
+            "note_ids": [
+              "m8_s02_n015"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "完成",
+              "验收"
+            ]
+          },
+          {
+            "any_of": [
+              "2027年1月12",
+              "2027-01-12",
+              "1月12",
+              "待办"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已取消"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q031",
+      "space_id": "m8_sp_02",
+      "category": "episodic_recall",
+      "question": "2026年9月我在青岛国际会展中心参加了什么活动并分享了什么主题？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m014"
+            ],
+            "note_ids": [
+              "m8_s02_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "智慧医疗峰会"
+            ]
+          },
+          {
+            "any_of": [
+              "数据脱敏"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "半程马拉松",
+          "插画联展"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q032",
+      "space_id": "m8_sp_02",
+      "category": "compositional",
+      "question": "陈浩和陈浩宇分别住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s02_m007"
+            ],
+            "note_ids": [
+              "m8_s02_n009"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s02_m009"
+            ],
+            "note_ids": [
+              "m8_s02_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "济南"
+            ]
+          },
+          {
+            "any_of": [
+              "大连"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "青岛",
+          "重庆",
+          "杭州"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q033",
+      "space_id": "m8_sp_02",
+      "category": "negative_abstain",
+      "question": "办公区搬迁前的旧工位编号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "B409",
+          "b409"
+        ],
+        "distractor_type": "redacted_span"
+      }
+    },
+    {
+      "question_id": "m8_q034",
+      "space_id": "m8_sp_02",
+      "category": "negative_abstain",
+      "question": "我买《临床试验统计方法》这本书花了多少钱？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "元",
+          "块"
+        ],
+        "distractor_type": "missing_entity_attribute"
+      }
+    },
+    {
+      "question_id": "m8_q035",
+      "space_id": "m8_sp_02",
+      "category": "negative_abstain",
+      "question": "苏晴吃火锅偏好什么锅底？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "菌汤",
+          "清汤",
+          "花椒"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q036",
+      "space_id": "m8_sp_02",
+      "category": "negative_abstain",
+      "question": "陈浩的本科毕业院校是哪所大学？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "山东大学",
+          "清华大学",
+          "北京大学"
+        ],
+        "distractor_type": "unrecorded_person_attr"
+      }
+    },
+    {
+      "question_id": "m8_q037",
+      "space_id": "m8_sp_03",
+      "category": "time_change_current",
+      "question": "我现在常住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m001"
+            ],
+            "note_ids": [
+              "m8_s03_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "长沙"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "合肥",
+          "南京",
+          "青岛"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q038",
+      "space_id": "m8_sp_03",
+      "category": "time_change_history",
+      "question": "我2022年读研时住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m001"
+            ],
+            "note_ids": [
+              "m8_s03_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "合肥"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "苏州",
+          "厦门"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q039",
+      "space_id": "m8_sp_03",
+      "category": "time_change_current",
+      "question": "我现在是什么运动习惯，什么情况下会暂停？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m003"
+            ],
+            "note_ids": [
+              "m8_s03_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "夜游",
+              "泳池"
+            ]
+          },
+          {
+            "any_of": [
+              "生理期",
+              "感冒"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "晨跑",
+          "六点"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q040",
+      "space_id": "m8_sp_03",
+      "category": "time_change_history",
+      "question": "我2023年以前的运动习惯是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m003"
+            ],
+            "note_ids": [
+              "m8_s03_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "晨跑"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "半程马拉松",
+          "攀岩"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q041",
+      "space_id": "m8_sp_03",
+      "category": "conditioned_preference",
+      "question": "我画商业稿和外出写生分别用什么绘画工具？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m004"
+            ],
+            "note_ids": [
+              "m8_s03_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "数位屏"
+            ]
+          },
+          {
+            "any_of": [
+              "水彩本",
+              "针管笔"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "爱普生",
+          "监听耳机"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q042",
+      "space_id": "m8_sp_03",
+      "category": "third_party_person",
+      "question": "苏晴常住哪里，在工作室负责什么工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m005"
+            ],
+            "note_ids": [
+              "m8_s03_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "开福区",
+              "长沙"
+            ]
+          },
+          {
+            "any_of": [
+              "商务",
+              "版税"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "西安",
+          "文物",
+          "眼科"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q043",
+      "space_id": "m8_sp_03",
+      "category": "conditioned_preference",
+      "question": "苏晴吃火锅有什么口味要求和忌口？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m006"
+            ],
+            "note_ids": [
+              "m8_s03_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "菌汤",
+              "清汤"
+            ]
+          },
+          {
+            "any_of": [
+              "不吃辣",
+              "花椒",
+              "辣"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "陈醋",
+          "香菜"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q044",
+      "space_id": "m8_sp_03",
+      "category": "third_party_person",
+      "question": "高远住在哪个城市，挑选耳机有什么标准？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m007"
+            ],
+            "note_ids": [
+              "m8_s03_n008"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s03_m008"
+            ],
+            "note_ids": [
+              "m8_s03_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "西安"
+            ]
+          },
+          {
+            "any_of": [
+              "有线开放式",
+              "监听耳机"
+            ]
+          },
+          {
+            "any_of": [
+              "拒绝蓝牙",
+              "蓝牙降噪"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "长沙",
+          "合肥"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q045",
+      "space_id": "m8_sp_03",
+      "category": "task_state",
+      "question": "方静负责的绘本印刷PDF样稿什么时候截止，目前缺什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m009"
+            ],
+            "note_ids": [
+              "m8_s03_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月30",
+              "12-30"
+            ]
+          },
+          {
+            "any_of": [
+              "烫金",
+              "工艺参数"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q046",
+      "space_id": "m8_sp_03",
+      "category": "task_state",
+      "question": "补寄著作权授权书和申请春季文创市集摊位这两项任务现在分别是什么状态？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m011"
+            ],
+            "note_ids": [
+              "m8_s03_n012"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s03_m012"
+            ],
+            "note_ids": [
+              "m8_s03_n013"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "完成",
+              "寄出",
+              "办妥"
+            ]
+          },
+          {
+            "any_of": [
+              "放弃",
+              "取消",
+              "不报"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q047",
+      "space_id": "m8_sp_03",
+      "category": "episodic_recall",
+      "question": "2026年10月我在长沙梅溪湖艺术馆举办了什么展览，首日到场多少人？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m013"
+            ],
+            "note_ids": [
+              "m8_s03_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "秋季插画联展",
+              "插画联展"
+            ]
+          },
+          {
+            "any_of": [
+              "三百二十",
+              "320"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "智慧医疗",
+          "半程马拉松"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q048",
+      "space_id": "m8_sp_03",
+      "category": "compositional",
+      "question": "我在2026年6月去西安见高远看了什么展，高远平时从事什么工作？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m014"
+            ],
+            "note_ids": [
+              "m8_s03_n015"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s03_m007"
+            ],
+            "note_ids": [
+              "m8_s03_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "唐代壁画",
+              "壁画"
+            ]
+          },
+          {
+            "any_of": [
+              "数字化修复",
+              "文物"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "插画联展",
+          "眼科"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q049",
+      "space_id": "m8_sp_03",
+      "category": "compositional",
+      "question": "我和苏晴的常住区域分别在哪里，我当前未完成且由自己负责的待办是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s03_m001"
+            ],
+            "note_ids": [
+              "m8_s03_n002"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s03_m005"
+            ],
+            "note_ids": [
+              "m8_s03_n006"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s03_m010"
+            ],
+            "note_ids": [
+              "m8_s03_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "岳麓区"
+            ]
+          },
+          {
+            "any_of": [
+              "开福区"
+            ]
+          },
+          {
+            "any_of": [
+              "新年明信片",
+              "明信片礼盒"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "合肥",
+          "绘本印刷"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q050",
+      "space_id": "m8_sp_03",
+      "category": "negative_abstain",
+      "question": "工作室爱普生大幅面打印机的保修到期日是哪一天？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "2026年",
+          "2027年",
+          "2028年"
+        ],
+        "distractor_type": "missing_entity_attribute"
+      }
+    },
+    {
+      "question_id": "m8_q051",
+      "space_id": "m8_sp_03",
+      "category": "negative_abstain",
+      "question": "旧版报价单模板当前的标准单价是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "三百",
+          "300"
+        ],
+        "distractor_type": "invalidated_card"
+      }
+    },
+    {
+      "question_id": "m8_q052",
+      "space_id": "m8_sp_03",
+      "category": "negative_abstain",
+      "question": "林晓现在在杭州做什么工作？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "工业设计师",
+          "杭州",
+          "眼科医生",
+          "重庆"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    }
+  ],
+  "profile_checks": [
+    {
+      "profile_id": "m8_p01",
+      "space_id": "m8_sp_01",
+      "subject": "我",
+      "expected_memory_ids": [
+        "m8_s01_m001",
+        "m8_s01_m002",
+        "m8_s01_m003",
+        "m8_s01_m004",
+        "m8_s01_m005",
+        "m8_s01_m006"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s01_m007",
+        "m8_s01_m008",
+        "m8_s01_m009",
+        "m8_s01_m010",
+        "m8_s01_m011",
+        "m8_s01_m015",
+        "m8_s01_m016",
+        "m8_s01_m017",
+        "m8_s01_m018",
+        "m8_s02_m001",
+        "m8_s03_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "南京"
+          ]
+        },
+        {
+          "any_of": [
+            "青禾数科"
+          ]
+        },
+        {
+          "any_of": [
+            "核桃"
+          ]
+        },
+        {
+          "any_of": [
+            "芒果"
+          ]
+        },
+        {
+          "any_of": [
+            "豆浆"
+          ]
+        },
+        {
+          "any_of": [
+            "露营",
+            "溪边营地"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "4829",
+        "乐动城南店",
+        "成都出差",
+        "林晓",
+        "青岛",
+        "长沙"
+      ]
+    },
+    {
+      "profile_id": "m8_p02",
+      "space_id": "m8_sp_01",
+      "subject": "林晓",
+      "expected_memory_ids": [
+        "m8_s01_m007",
+        "m8_s01_m008"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s01_m009",
+        "m8_s01_m010",
+        "m8_s01_m001",
+        "m8_s02_m005",
+        "m8_s02_m006"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "杭州"
+          ]
+        },
+        {
+          "any_of": [
+            "陈醋"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "武汉",
+        "大红袍",
+        "重庆",
+        "眼科医生",
+        "IMAX"
+      ]
+    },
+    {
+      "profile_id": "m8_p03",
+      "space_id": "m8_sp_01",
+      "subject": "林晓峰",
+      "expected_memory_ids": [
+        "m8_s01_m009",
+        "m8_s01_m010"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s01_m007",
+        "m8_s01_m008",
+        "m8_s01_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "武汉"
+          ]
+        },
+        {
+          "any_of": [
+            "大红袍",
+            "乌龙茶"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "杭州",
+        "陈醋",
+        "香菜"
+      ]
+    },
+    {
+      "profile_id": "m8_p04",
+      "space_id": "m8_sp_02",
+      "subject": "林晓",
+      "expected_memory_ids": [
+        "m8_s02_m005",
+        "m8_s02_m006"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s01_m007",
+        "m8_s01_m008",
+        "m8_s02_m001",
+        "m8_s02_m007",
+        "m8_s02_m009"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "重庆"
+          ]
+        },
+        {
+          "any_of": [
+            "IMAX",
+            "杜比"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "杭州",
+        "工业设计师",
+        "陈醋",
+        "济南",
+        "大连"
+      ]
+    },
+    {
+      "profile_id": "m8_p05",
+      "space_id": "m8_sp_02",
+      "subject": "陈浩",
+      "expected_memory_ids": [
+        "m8_s02_m007",
+        "m8_s02_m008"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s02_m009",
+        "m8_s02_m010",
+        "m8_s02_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "济南"
+          ]
+        },
+        {
+          "any_of": [
+            "泳池"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "大连",
+        "生物统计",
+        "深色主题",
+        "白底黑字"
+      ]
+    },
+    {
+      "profile_id": "m8_p06",
+      "space_id": "m8_sp_02",
+      "subject": "陈浩宇",
+      "expected_memory_ids": [
+        "m8_s02_m009",
+        "m8_s02_m010"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s02_m007",
+        "m8_s02_m008",
+        "m8_s02_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "大连"
+          ]
+        },
+        {
+          "any_of": [
+            "深色主题"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "济南",
+        "泳池",
+        "六百"
+      ]
+    },
+    {
+      "profile_id": "m8_p07",
+      "space_id": "m8_sp_03",
+      "subject": "我",
+      "expected_memory_ids": [
+        "m8_s03_m001",
+        "m8_s03_m002",
+        "m8_s03_m003",
+        "m8_s03_m004",
+        "m8_s03_m015"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s03_m005",
+        "m8_s03_m006",
+        "m8_s03_m007",
+        "m8_s03_m008",
+        "m8_s03_m010",
+        "m8_s03_m013",
+        "m8_s03_m016",
+        "m8_s01_m001",
+        "m8_s02_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "长沙"
+          ]
+        },
+        {
+          "any_of": [
+            "插画工作室"
+          ]
+        },
+        {
+          "any_of": [
+            "夜游",
+            "泳池"
+          ]
+        },
+        {
+          "any_of": [
+            "数位屏"
+          ]
+        },
+        {
+          "any_of": [
+            "打印机",
+            "北侧窗边"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "三百元",
+        "旧版报价单",
+        "菌汤",
+        "西安",
+        "南京",
+        "青岛"
+      ]
+    },
+    {
+      "profile_id": "m8_p08",
+      "space_id": "m8_sp_01",
+      "subject": "陈浩",
+      "expected_memory_ids": [],
+      "forbidden_memory_ids": [
+        "m8_s02_m007",
+        "m8_s02_m008",
+        "m8_s01_m001",
+        "m8_s01_m007",
+        "m8_s01_m009"
+      ],
+      "required_summary_groups": [],
+      "forbidden_summary_terms": [
+        "济南",
+        "泳池",
+        "南京",
+        "杭州",
+        "武汉"
+      ]
+    }
+  ]
+}

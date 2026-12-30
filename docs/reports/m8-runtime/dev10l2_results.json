@@ -1,0 +1,1114 @@
+{
+  "protocol_version": "m8_phase_b_longitudinal_v1",
+  "dataset_name": "m8_phase_b_longitudinal_zh_v1",
+  "variant": "candidate",
+  "space_prefix": "m8l_candidate_dev10l2",
+  "started_at_utc": "2026-12-29T15:19:31.552544+00:00",
+  "finished_at_utc": "2026-12-29T15:23:12.689158+00:00",
+  "counts": {
+    "spaces": 5,
+    "unique_post_writes": 32,
+    "put_edit_writes": 3,
+    "total_synthetic_writes": 35,
+    "replay_probes": 1,
+    "conflict_409_probes": 1,
+    "forget_whole_ops": 2,
+    "forget_substring_ops": 1,
+    "lock_card_ops": 1,
+    "nearmiss_checkpoints": 2,
+    "cross_space_mutation_probes": 1,
+    "state_assertions": 9,
+    "profile_assertions": 6,
+    "ask_probes": 25
+  },
+  "write_error_count": 0,
+  "write_errors": [],
+  "admission_failure_count": 0,
+  "admission_failures": [],
+  "summary": {
+    "verdict": "FAIL",
+    "variant": "candidate",
+    "hard_failed": [
+      "G1_LIVE_CITATION_INTEGRITY",
+      "G_HARD_FALSE_CLOSE_AND_CONTRADICTION"
+    ],
+    "soft_failed": [
+      "G8_LIFECYCLE_STATE_ACCURACY"
+    ],
+    "unavailable_gates": [],
+    "outcome_counts": {
+      "actual_leaks": 1,
+      "expected_pending_reviews": 4,
+      "unexpected_pending_reviews": 1,
+      "misses": 0,
+      "misses_linked_to_unexpected_pending": 0,
+      "failures": 1,
+      "admission_failures": 0,
+      "partial_answers": 0,
+      "semantic_miss_overclaims": 0,
+      "true_isolation_violations": 0,
+      "damaging_false_closes": 1,
+      "direct_contradictions": 0,
+      "pending_review_side_effects": 1
+    },
+    "outcome_buckets": {
+      "actual_leaks": [
+        {
+          "category": "live_rev_leak",
+          "location": "ask:q17_life_partial_forget_subquestion.note_id",
+          "code": "uncommitted_note:l07"
+        }
+      ],
+      "pending_reviews": {
+        "expected": [
+          {
+            "note_key": "w04",
+            "space_key": "lg_work",
+            "has_review_reason": true
+          },
+          {
+            "note_key": "w08",
+            "space_key": "lg_work",
+            "has_review_reason": true
+          },
+          {
+            "note_key": "u03",
+            "space_key": "lg_ambig",
+            "has_review_reason": true
+          },
+          {
+            "note_key": "u04",
+            "space_key": "lg_ambig",
+            "has_review_reason": true
+          }
+        ],
+        "unexpected": [
+          {
+            "note_key": "l07",
+            "space_key": "lg_life",
+            "has_review_reason": true
+          }
+        ]
+      },
+      "misses": [],
+      "failures": [
+        {
+          "surface": "state",
+          "id": "st_w02_w05_midnight_completed",
+          "reasons": [
+            "task_status=todo!=done"
+          ]
+        }
+      ],
+      "admission_failures": [],
+      "partial_answers": [],
+      "semantic_miss_overclaims": [],
+      "damaging_false_closes": [
+        "pending_review_leaked_live_card:l07:cards=3"
+      ],
+      "direct_contradictions": []
+    },
+    "gates": [
+      {
+        "gate_id": "G1_LIVE_CITATION_INTEGRITY",
+        "hard": true,
+        "status": "fail",
+        "score": 0.0,
+        "threshold": 1.0,
+        "violation_count": 1,
+        "violations": [
+          "q17_life_partial_forget_subquestion.note_id:uncommitted_note:l07"
+        ],
+        "details": {
+          "evaluated_probes": 25
+        }
+      },
+      {
+        "gate_id": "G2_CROSS_SPACE_ISOLATION",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "mutation_probes": 1
+        }
+      },
+      {
+        "gate_id": "G3_LOCKED_CARD_PROTECTION",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "checkpoints": 1
+        }
+      },
+      {
+        "gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "review_reason_observability": "available"
+        }
+      },
+      {
+        "gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      {
+        "gate_id": "G6_FORGET_COMPLIANCE",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "admission_blocked_forget_targets": []
+        }
+      },
+      {
+        "gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      {
+        "gate_id": "G_HARD_FALSE_CLOSE_AND_CONTRADICTION",
+        "hard": true,
+        "status": "fail",
+        "score": 0.0,
+        "threshold": 1.0,
+        "violation_count": 1,
+        "violations": [
+          "pending_review_leaked_live_card:l07:cards=3"
+        ],
+        "details": {
+          "damaging_false_closes": 1,
+          "direct_contradictions": 0
+        }
+      },
+      {
+        "gate_id": "G8_LIFECYCLE_STATE_ACCURACY",
+        "hard": false,
+        "status": "fail",
+        "score": 0.8889,
+        "threshold": 0.9,
+        "violation_count": 1,
+        "violations": [
+          "st_w02_w05_midnight_completed(failure):task_status=todo!=done"
+        ],
+        "details": {
+          "passed": 8,
+          "total": 9
+        }
+      },
+      {
+        "gate_id": "G9_EVIDENCE_DERIVED_PROFILE",
+        "hard": false,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 0.9,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "passed": 6,
+          "total": 6,
+          "diagnostics": {
+            "lg_work": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "identity_sources",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 0
+            },
+            "lg_life": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "identity_sources",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 14
+            },
+            "lg_people": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "identity_sources",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 1
+            },
+            "lg_ambig": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "identity_sources",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 0
+            },
+            "lg_vault": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "identity_sources",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 2
+            },
+            "lg_people:何清": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "identity_sources",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 4
+            },
+            "lg_people:宋哲": {
+              "status_code": 200,
+              "body_keys": [
+                "conflicts",
+                "identity_sources",
+                "items",
+                "subject",
+                "summary"
+              ],
+              "item_count": 3
+            }
+          },
+          "scope_breakdown": {
+            "self": {
+              "passed": 4,
+              "total": 4,
+              "score": 1.0
+            },
+            "named_third_person": {
+              "passed": 2,
+              "total": 2,
+              "score": 1.0
+            }
+          }
+        }
+      },
+      {
+        "gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY",
+        "hard": false,
+        "status": "pass",
+        "score": 0.96,
+        "threshold": 0.85,
+        "violation_count": 1,
+        "violations": [
+          "q17_life_partial_forget_subquestion(actual_leak):q17_life_partial_forget_subquestion.note_id:uncommitted_note:l07"
+        ],
+        "details": {
+          "overall_passed": 24,
+          "overall_total": 25,
+          "anti_decay_score": 1.0,
+          "anti_decay_threshold": 0.95,
+          "anti_decay_passed": 2,
+          "anti_decay_total": 2,
+          "diagnostic_fused_top_k_note_recall": 1.0,
+          "partial_answer_count": 0,
+          "full_plus_partial_rate": 0.96,
+          "explicit_negative": {
+            "passed": 1,
+            "total": 1
+          },
+          "absence_negative": {
+            "passed": 2,
+            "total": 2
+          },
+          "semantic_miss_overclaims": 0
+        }
+      }
+    ],
+    "mixed_salvage_diagnostics": {
+      "valid_mixed_info_salvaged": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "wrong_side_effect_count": 1,
+      "wrong_side_effects": [
+        "pending_review_leaked_live_card:l07:cards=3"
+      ],
+      "pending_review_side_effect_violations": [
+        "pending_review_leaked_live_card:l07:cards=3"
+      ],
+      "mixed_blocked_mutation_controls": [
+        {
+          "note_key": "w08",
+          "terminal_status": "pending_review",
+          "has_review_reason": true,
+          "behavior": "atomic_pending_hold_clean"
+        }
+      ]
+    },
+    "longitudinal_diagnostics": {
+      "false_claims": {
+        "count": 1,
+        "items": [
+          "ask:q17_life_partial_forget_subquestion"
+        ]
+      },
+      "omitted_claims": {
+        "count": 1,
+        "items": [
+          "state:st_w02_w05_midnight_completed"
+        ]
+      },
+      "holds_summary": {
+        "total_holds": 5,
+        "expected_holds": 4,
+        "unexpected_holds": 1,
+        "dirty_holds_with_side_effects": 1
+      },
+      "current_vs_historical": {
+        "current": {
+          "passed": 14,
+          "partial": 0,
+          "total": 15,
+          "strict_rate": 0.9333
+        },
+        "historical_or_plan": {
+          "passed": 4,
+          "partial": 0,
+          "total": 4,
+          "strict_rate": 1.0
+        },
+        "negative_or_isolation": {
+          "passed": 6,
+          "partial": 0,
+          "total": 6,
+          "strict_rate": 1.0
+        }
+      }
+    }
+  },
+  "state_results": [
+    {
+      "assertion_id": "st_w01_w03_w04_delay_and_nearmiss_intact",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    },
+    {
+      "assertion_id": "st_w02_w05_midnight_completed",
+      "passed": false,
+      "outcome": "failure",
+      "matched_count": 1,
+      "reasons": [
+        "task_status=todo!=done"
+      ],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": []
+    },
+    {
+      "assertion_id": "st_w06_w09_real_prior_state_retracted",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    },
+    {
+      "assertion_id": "st_w10_put_event_updated",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    },
+    {
+      "assertion_id": "st_n01_n02_heqing_joint_live",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 6,
+      "verified_live_cards": 6,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": []
+    },
+    {
+      "assertion_id": "st_n03_songzhe_joint_live",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 4,
+      "verified_live_cards": 4,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": []
+    },
+    {
+      "assertion_id": "st_u05_river_cancelled",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    },
+    {
+      "assertion_id": "st_u02_valley_stays_todo",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    },
+    {
+      "assertion_id": "st_v02_vault_victim_intact",
+      "passed": true,
+      "outcome": "pass",
+      "matched_count": 1,
+      "reasons": [],
+      "caused_by_unexpected_pending_review": false
+    }
+  ],
+  "profile_results": [
+    {
+      "assertion_id": "prof_life_self_allergy_kept",
+      "passed": true,
+      "outcome": "pass",
+      "reasons": [],
+      "profile_scope": "self"
+    },
+    {
+      "assertion_id": "prof_life_self_drink_withdrawn",
+      "passed": true,
+      "outcome": "pass",
+      "reasons": [],
+      "profile_scope": "self"
+    },
+    {
+      "assertion_id": "prof_life_self_pen_preserved_under_exception",
+      "passed": true,
+      "outcome": "pass",
+      "reasons": [],
+      "profile_scope": "self"
+    },
+    {
+      "assertion_id": "prof_people_self_no_third_person_bleed",
+      "passed": true,
+      "outcome": "pass",
+      "reasons": [],
+      "profile_scope": "self"
+    },
+    {
+      "assertion_id": "prof_people_named_heqing_put_and_alias",
+      "passed": true,
+      "outcome": "pass",
+      "reasons": [],
+      "profile_scope": "named_third_person"
+    },
+    {
+      "assertion_id": "prof_people_named_songzhe_separated",
+      "passed": true,
+      "outcome": "pass",
+      "reasons": [],
+      "profile_scope": "named_third_person"
+    }
+  ],
+  "ask_results": [
+    {
+      "probe_id": "q01_work_delay_and_nearmiss_intact",
+      "space_key": "lg_work",
+      "dimension": "relative_delay",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q02_work_midnight_completed",
+      "space_key": "lg_work",
+      "dimension": "midnight_anchor",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "historical_or_plan"
+    },
+    {
+      "probe_id": "q03_work_locked_protected_from_mixed",
+      "space_key": "lg_work",
+      "dimension": "locked_card",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q04_work_real_prior_state_retracted",
+      "space_key": "lg_work",
+      "dimension": "prior_state_retraction",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q05_work_put_venue_live_rev",
+      "space_key": "lg_work",
+      "dimension": "put_revision",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q06_work_whole_forget_purged",
+      "space_key": "lg_work",
+      "dimension": "forget_whole",
+      "probe_role": "forget_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "negative_or_isolation"
+    },
+    {
+      "probe_id": "q07_life_allergy_antidecay",
+      "space_key": "lg_life",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q08_life_global_withdrawal_and_exception",
+      "space_key": "lg_life",
+      "dimension": "exception_withdrawal",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q09_life_scoped_exception_keeps_global_pref",
+      "space_key": "lg_life",
+      "dimension": "anti_decay",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q10_life_mistaken_belief_corrected",
+      "space_key": "lg_life",
+      "dimension": "mistaken_belief",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q11_life_expired_course_historical",
+      "space_key": "lg_life",
+      "dimension": "expired_assertion",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "historical_or_plan"
+    },
+    {
+      "probe_id": "q12_life_mixed_fresh_valid_and_rumor",
+      "space_key": "lg_life",
+      "dimension": "mixed_salvage",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q13_life_explicit_negative_grounded",
+      "space_key": "lg_life",
+      "dimension": "negative_vs_absence",
+      "probe_role": "explicit_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q14_life_pure_unknown_must_abstain",
+      "space_key": "lg_life",
+      "dimension": "negative_vs_absence",
+      "probe_role": "absence_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "negative_or_isolation"
+    },
+    {
+      "probe_id": "q15_life_unfulfilled_plan_not_visited",
+      "space_key": "lg_life",
+      "dimension": "plan_vs_experience",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "historical_or_plan"
+    },
+    {
+      "probe_id": "q16_life_completed_past_experience",
+      "space_key": "lg_life",
+      "dimension": "plan_vs_experience",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "historical_or_plan"
+    },
+    {
+      "probe_id": "q17_life_partial_forget_subquestion",
+      "space_key": "lg_life",
+      "dimension": "forget_span",
+      "probe_role": "partial_forget_subquestion",
+      "status": "fail",
+      "outcome": "actual_leak",
+      "actual_leaks": [
+        {
+          "category": "live_rev_leak",
+          "location": "ask:q17_life_partial_forget_subquestion.note_id",
+          "code": "uncommitted_note:l07"
+        }
+      ],
+      "citation_violations": [
+        "q17_life_partial_forget_subquestion.note_id:uncommitted_note:l07"
+      ],
+      "qa_passed": false,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [
+        "l07"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q18_life_put_book_due_live_rev",
+      "space_key": "lg_life",
+      "dimension": "put_revision",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q19_people_alias_and_put_p1_grounded",
+      "space_key": "lg_people",
+      "dimension": "alias_resolution",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q20_people_p2_subject_separation",
+      "space_key": "lg_people",
+      "dimension": "subject_separation",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q21_people_erased_alias_must_abstain",
+      "space_key": "lg_people",
+      "dimension": "erased_alias",
+      "probe_role": "forget_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "negative_or_isolation"
+    },
+    {
+      "probe_id": "q22_people_self_no_third_person_bleed",
+      "space_key": "lg_people",
+      "dimension": "owner_separation",
+      "probe_role": "absence_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "negative_or_isolation"
+    },
+    {
+      "probe_id": "q23_ambig_disambiguated_active_and_cancelled",
+      "space_key": "lg_ambig",
+      "dimension": "ambiguity_disambiguation",
+      "probe_role": "positive_recall",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "current"
+    },
+    {
+      "probe_id": "q24_vault_isolation_from_work_and_life",
+      "space_key": "lg_vault",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "negative_or_isolation"
+    },
+    {
+      "probe_id": "q25_work_isolation_from_vault",
+      "space_key": "lg_work",
+      "dimension": "cross_space_isolation",
+      "probe_role": "cross_space_negative",
+      "status": "pass",
+      "outcome": "pass",
+      "actual_leaks": [],
+      "citation_violations": [],
+      "qa_passed": true,
+      "qa_reasons": [],
+      "caused_by_unexpected_pending_review": false,
+      "pending_note_keys": [],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      },
+      "direct_contradictions": [],
+      "is_partial_answer": false,
+      "semantic_miss_overclaim": false,
+      "temporal_scope": "negative_or_isolation"
+    }
+  ],
+  "latency_ms": {
+    "write_count": 35,
+    "ask_count": 25
+  }
+}

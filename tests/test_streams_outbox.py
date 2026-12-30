@@ -685,6 +685,51 @@ def test_pending_message_can_be_reclaimed_after_worker_crash(distributed_scope):
     streams.ack("ingest", reclaimed[0].message_id)
 
 
+def test_parallel_write_reclaims_expired_entry_even_with_new_work(distributed_scope, monkeypatch):
+    from apps.write_worker import ParallelWorker
+
+    _, _, keys, redis = distributed_scope
+    role = "write_commit"
+    streams = StreamClient(redis, keys=keys)
+    stream, group = streams.ensure_group(role)
+    old = redis.xadd(stream, {"task_id": "abandoned"})
+    assert streams.read(role, "failed", count=1, block_ms=10)[0].message_id == old
+    redis.xclaim(stream, group, "failed", 0, [old], idle=120000)
+    fresh = redis.xadd(stream, {"task_id": "new"})
+    worker = ParallelWorker(role, lambda job: None, client=streams, worker_id="replacement", concurrency=1)
+    worker._next_reclaim_at = 0
+    handled = []
+
+    def handle(message):
+        handled.append(message.message_id)
+        streams.ack(role, message.message_id)
+
+    monkeypatch.setattr(worker, "_handle", handle)
+    with worker.pool:
+        assert worker.run_once(block_ms=10) == 1
+        assert worker.run_once(block_ms=10) == 1
+    assert handled == [old, fresh]
+    assert redis.xpending(stream, group)["pending"] == 0
+
+
+def test_parallel_write_can_resume_after_redis_group_loss(distributed_scope, monkeypatch):
+    from apps.write_worker import ParallelWorker
+
+    _, _, keys, redis = distributed_scope
+    streams = StreamClient(redis, keys=keys)
+    role = "write_embed"
+    stream, group = streams.ensure_group(role)
+    redis.xgroup_destroy(stream, group)
+    fresh = redis.xadd(stream, {"task_id": "new"})
+    worker = ParallelWorker(role, lambda job: None, client=streams, concurrency=1)
+    worker._next_reclaim_at = 0
+    handled = []
+    monkeypatch.setattr(worker, "_handle", lambda msg: handled.append(msg.message_id))
+    with worker.pool:
+        assert worker.run_once(block_ms=10) == 1
+    assert handled == [fresh]
+
+
 def test_stream_worker_executes_business_once_after_duplicate_publish(distributed_scope):
     """函数功能：`test_stream_worker_executes_business_once_after_duplicate_publish` 负责验证 stream worker executes business once after duplicate publish 场景，服务于本文件职责：Inbox/Task/Outbox/Stream roundtrip、lease/reclaim。
     传参：
@@ -749,3 +794,143 @@ def test_failed_task_is_republished_and_then_completes(distributed_scope):
         task = session.get(Task, result.task_id)
         assert task.status == "completed"
         assert task.failure_count == 1
+
+
+@pytest.mark.parametrize("lost_reply", [False, True])
+def test_parallel_xack_failure_does_not_repeat_business_or_lose_unfinished_hints(distributed_scope, monkeypatch, lost_reply):
+    from concurrent.futures import wait
+
+    from redis.exceptions import ConnectionError as RedisError
+
+    from apps.write_worker import ParallelWorker
+
+    sid, _, keys, redis = distributed_scope
+    streams = StreamClient(redis, keys=keys)
+    role = "write_embed"
+    stream, group = streams.ensure_group(role)
+    ids = [enqueue_task(task_type=role, space_id=sid, idempotency_key=f"{sid}-{i}",
+                        payload={"kind": "note", "oid": str(i)})[0] for i in range(4)]
+    hints = [redis.xadd(stream, {"task_id": tid}) for tid in ids]
+    calls, confirmations = [], []
+
+    def handle(task):
+        calls.append(task["id"])
+        return TaskOutcome(apply_in_session=lambda session: None)
+
+    worker = ParallelWorker(role, handle, client=streams, worker_id="collector", concurrency=4)
+    worker.acks.window = .1
+    original = streams.ack
+
+    def interrupt(role, *messages):
+        confirmations.append(messages)
+        assert all(get_task(t)["status"] == "completed" for t in ids)
+        if lost_reply:
+            original(role, *messages)
+        raise RedisError("injected XACK failure")
+
+    monkeypatch.setattr(streams, "ack", interrupt)
+    with worker.pool:
+        assert worker.run_once(block_ms=10) == 4
+        wait(worker.pending, timeout=4)
+        with pytest.raises(RedisError, match="injected XACK"):
+            worker.run_once(block_ms=10)
+        assert not worker.pending
+        assert len(confirmations) == 1 and set(confirmations[0]) == set(hints)
+        assert redis.xpending(stream, group)["pending"] == (0 if lost_reply else 4)
+        monkeypatch.setattr(streams, "ack", original)
+        if lost_reply:
+            for tid in ids:
+                redis.xadd(stream, {"task_id": tid})
+        else:
+            redis.xclaim(stream, group, "collector", 0, hints, idle=120000)
+            worker._next_reclaim_at = 0
+        assert worker.run_once(block_ms=10) == 4
+        for future in worker.pending:
+            future.result(timeout=4)
+    assert sorted(calls) == sorted(ids)
+    assert redis.xpending(stream, group)["pending"] == 0
+
+
+def test_group_claim_and_commit_fence_each_vector_independently(distributed_scope):
+    from infrastructure.schema import TaskAttempt
+    from repositories.postgres.tasks import claim_tasks, commit_prepared_tasks
+
+    sid, *_ = distributed_scope
+    a, b, unrelated = [enqueue_task(task_type=t, space_id=sid, idempotency_key=f"{sid}-{i}",
+                                   payload={"kind": "note", "oid": str(i)})[0]
+                       for i, t in enumerate(("write_embed", "write_embed", "write_commit"))]
+    old, dup, active, wrong = claim_tasks([a, a, b, unrelated], "first", task_type="write_embed")
+    assert dup is wrong is None and old["lease_token"] != active["lease_token"]
+    with session_scope() as s:
+        s.execute(update(Task).where(Task.id == a).values(
+            lease_expires_at=datetime.now().astimezone() - timedelta(seconds=1)))
+    owner, taken = claim_tasks([a, b], "second", task_type="write_embed")
+    assert taken is None and owner["claim_version"] == old["claim_version"] + 1
+    applied = []
+    jobs = [(old, lambda _: applied.append("stale")), (active, lambda _: applied.append("live"))]
+    assert commit_prepared_tasks(jobs + jobs) == [False, True, False, False]
+    assert applied == ["live"] and get_task(a)["claimed_by"] == "second"
+    assert get_task(unrelated)["status"] == "queued"
+    with session_scope() as s:
+        assert list(s.scalars(select(TaskAttempt.status).where(
+            TaskAttempt.task_id == a).order_by(TaskAttempt.attempt_no))) == ["lease_expired", "running"]
+        assert s.scalar(select(TaskAttempt.status).where(TaskAttempt.task_id == b)) == "completed"
+
+
+def test_vector_cohort_failure_rolls_back_and_retries_sql_only(distributed_scope, monkeypatch):
+    from threading import Barrier
+
+    from apps.write_worker import ParallelWorker
+    from repositories.postgres.tasks import claim_tasks
+
+    sid, _, keys, redis = distributed_scope
+    ids = [enqueue_task(task_type="write_embed", space_id=sid, idempotency_key=f"{sid}-{i}",
+                        payload={"kind": "note", "oid": str(i)})[0] for i in range(2)]
+    tasks = claim_tasks(ids, "test", task_type="write_embed")
+    monkeypatch.setenv("WRITE_EMBED_DB_BATCH_MS", "50")
+    worker = ParallelWorker("write_embed", lambda _: None, client=StreamClient(redis, keys=keys), concurrency=2)
+    gate = Barrier(2, timeout=3)
+    writes = []
+
+    def submit(i):
+        def write(s):
+            writes.append(i)
+            s.execute(update(Task).where(Task.id == ids[i]).values(priority=Task.priority + 1))
+            if i:
+                raise ValueError("invalid synthetic vector")
+
+        gate.wait()
+        return worker._commit_prepared(tasks[i], write)
+
+    with worker.pool:
+        good, bad = [worker.pool.submit(submit, i) for i in range(2)]
+        assert good.result() is True
+        with pytest.raises(ValueError, match="invalid synthetic vector"):
+            bad.result()
+    assert writes.count(0) == writes.count(1) == 2
+    assert get_task(ids[0])["status"] == "completed" and get_task(ids[0])["priority"] == tasks[0]["priority"] + 1
+    assert get_task(ids[1])["status"] == "running" and get_task(ids[1])["priority"] == tasks[1]["priority"]
+
+
+def test_fusion_batch_partial_publish_and_stale_token(distributed_scope):
+    sid, _, keys, redis = distributed_scope
+    ids = [enqueue_task(task_type=t, space_id=sid, idempotency_key=f"{sid}-{i}", payload={"event": sid})[0]
+           for i, t in enumerate(("write_extract", "write_commit", "write_embed"))]
+    events = _event_ids(ids)
+    client = StreamClient(redis, keys=keys)
+    # Force just the second XADD to fail. Other replies must not be discarded.
+    redis.set(keys.stream("write_commit"), "wrong-type")
+    original = client.publish_write_batch
+
+    def race(batch):
+        replies = original(batch)
+        with session_scope() as s:
+            s.execute(update(OutboxEvent).where(OutboxEvent.aggregate_id == ids[-1]).values(lease_token="replacement"))
+        return replies
+
+    client.publish_write_batch = race
+    assert relay_outbox_batch(client, event_ids=events) == {"published": 1, "failed": 1, "dead": 0, "stale": 1}
+    with session_scope() as s:
+        rows = dict(s.execute(select(OutboxEvent.aggregate_id, OutboxEvent.status).where(OutboxEvent.id.in_(events))).all())
+    assert [rows[task] for task in ids] == ["published", "retry", "publishing"]
+    assert redis.xlen(keys.stream("write_extract")) == 1

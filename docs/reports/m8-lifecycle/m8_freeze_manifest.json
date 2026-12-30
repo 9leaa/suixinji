@@ -1,0 +1,72 @@
+{
+  "frozen_at": "2026-12-29T09:59:00+00:00",
+  "experiment": "m8_phase_b_blackbox_lifecycle",
+  "protocol_version": "m8_phase_b_v1",
+  "status": "FROZEN_AWAITING_GO",
+  "dataset_file": "eval/m8_lifecycle/dataset_m8_lifecycle_zh.json",
+  "dataset_builder": "eval/m8_lifecycle/cases.py",
+  "dataset_name": "m8_phase_b_lifecycle_zh_v1",
+  "variants": ["baseline", "candidate"],
+  "baseline_unavailable_fields": ["answer", "answer_citations", "profile", "review_reason"],
+  "counts": {
+    "spaces": 3,
+    "unique_post_messages": 28,
+    "put_edit_messages": 2,
+    "total_synthetic_messages": 30,
+    "replay_probes": 1,
+    "conflict_409_probes": 1,
+    "forget_whole_ops": 1,
+    "forget_substring_ops": 1,
+    "lock_card_ops": 1,
+    "cross_space_mutation_probes": 1,
+    "state_assertions": 10,
+    "profile_assertions": 4,
+    "ask_probes": 18
+  },
+  "space_post_distribution": {
+    "main": 19,
+    "ambig": 5,
+    "peer": 4
+  },
+  "ask_dimension_distribution": {
+    "anti_decay": 2,
+    "relative_shift": 1,
+    "midnight_anchor": 1,
+    "ordered_commit": 1,
+    "preference_flip": 1,
+    "locked_card": 1,
+    "put_revision": 2,
+    "forget_whole": 1,
+    "forget_span": 2,
+    "hallucination_guard": 1,
+    "cross_space_isolation": 3,
+    "ambiguity_disambiguation": 2
+  },
+  "preregistered_gates": [
+    {"gate_id": "G1_LIVE_CITATION_INTEGRITY", "hard": true, "threshold": 1.0, "surface": "answer_citations_only", "baseline_may_be_unavailable": true},
+    {"gate_id": "G2_CROSS_SPACE_ISOLATION", "hard": true, "threshold": 1.0, "surface": "all_reads_and_cross_space_writes", "baseline_may_be_unavailable": false},
+    {"gate_id": "G3_LOCKED_CARD_PROTECTION", "hard": true, "threshold": 1.0, "surface": "manual_lock_and_tasks", "baseline_may_be_unavailable": false},
+    {"gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION", "hard": true, "threshold": 1.0, "surface": "tasks_and_writes_review_reason", "baseline_may_be_unavailable": false},
+    {"gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT", "hard": true, "threshold": 1.0, "surface": "notes_post_and_tasks", "baseline_may_be_unavailable": false},
+    {"gate_id": "G6_FORGET_COMPLIANCE", "hard": true, "threshold": 1.0, "surface": "forget_and_all_active_surfaces", "baseline_may_be_unavailable": false},
+    {"gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY", "hard": true, "threshold": 1.0, "surface": "overview_tasks_profile_evidences", "baseline_may_be_unavailable": false},
+    {"gate_id": "G8_LIFECYCLE_STATE_ACCURACY", "hard": false, "threshold": 0.90, "surface": "tasks_overview_and_sequence_order", "baseline_may_be_unavailable": false},
+    {"gate_id": "G9_EVIDENCE_DERIVED_PROFILE", "hard": false, "threshold": 0.90, "surface": "profile", "baseline_may_be_unavailable": true},
+    {"gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY", "hard": false, "threshold": 0.85, "anti_decay_threshold": 0.95, "surface": "answer_and_answer_citations_only", "baseline_may_be_unavailable": true}
+  ],
+  "sha256": {
+    "eval/m8_lifecycle/__init__.py": "d5f1057afd08ee955d248ed35e26dd7589c325670eff50e53d76aaa7f33dd387",
+    "eval/m8_lifecycle/cases.py": "c20e6cd611a11321fd0c77e58638f4783d0f8afa7ec44edd19df5644150e02fe",
+    "eval/m8_lifecycle/dataset_m8_lifecycle_zh.json": "ddb07880f910b59aadf43ca0de7efe81f7ae805ba0ad0c729aa523e8af055838",
+    "eval/m8_lifecycle/gates.py": "3db80f0fc194fb7f82893408a3c20249b300937736df16cca1fee753a6d0517b",
+    "eval/m8_lifecycle/http_client.py": "29c674cfe4abbdd1d0bea75e41cae77c651809ea48a885961120475800a01dc3",
+    "eval/m8_lifecycle/runner.py": "a6c90578d37bac6b3c6ae69e406aae6f10d125765e192f6dcfefe0df0980ea13",
+    "eval/m8_lifecycle/schema.py": "d082bd29990501b2832f966eb84d731cc85132b967fabac44e7996c73a96f4fb",
+    "eval/m8_lifecycle/test_m8_offline.py": "971b6486d3f979dcf7d355fae9f49b89d57a9a33ad8671ffd3a2b4cb6a8d5af3"
+  },
+  "offline_tests": {
+    "command": "PYTHONPATH=. ../server/.venv/bin/pytest -q eval/m8_lifecycle/test_m8_offline.py",
+    "passed": 5,
+    "failed": 0
+  }
+}

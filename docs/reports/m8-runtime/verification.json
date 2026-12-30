@@ -1,0 +1,101 @@
+{
+  "branch": "feat/tracetodo-memory-eval",
+  "base_head_not_including_worktree": "bfbebd145e2a057feedd11b6097f7fbdabf5eb92",
+  "snapshot": "candidate17",
+  "product_sha256": "83c2f4383ca77d74c9b7f7dbb32a97fc7ad73c2e5f7eba3df39ca039cfd48f82",
+  "matching_product_files_per_host": 229,
+  "hosts": [
+    "Mac",
+    "406"
+  ],
+  "source_set": {
+    "directories": [
+      "apps",
+      "alembic",
+      "core",
+      "memory",
+      "runtime",
+      "storage",
+      "repositories",
+      "agent",
+      "infrastructure",
+      "bot",
+      "summary"
+    ],
+    "regular_file_suffixes": [
+      ".py",
+      ".mako",
+      ".html",
+      ".js",
+      ".css"
+    ],
+    "extra": [
+      "alembic.ini"
+    ],
+    "exclude": [
+      "__pycache__",
+      "symlinks"
+    ],
+    "digest_input": "Each sorted, relative POSIX path in UTF-8, followed by a NUL byte then file SHA-256 digest in binary."
+  },
+  "integration": "Disposable PostgreSQL + pgvector and Redis; test data only",
+  "tests": {
+    "python -m pytest -p no:cacheprovider -q tests --tb=short -rs": "1205 passed, 5 warnings in 38.07s",
+    "python -m pytest -p no:cacheprovider -q eval/m5_extraction eval/m8_* --tb=short": "107 passed, 1 warning in 2.10s",
+    "node --test tests/console_writes.test.cjs": "4 passed, 0 failed, 0 skipped"
+  },
+  "frozen_suites": {
+    "crosscheck": 20,
+    "field": 28,
+    "mismatches": []
+  },
+  "gateway_cumulative_counters": {
+    "paced22.before.19703": {
+      "distributed": true,
+      "shards": 2,
+      "transport_errors": {},
+      "transport_retries": {}
+    },
+    "paced22.after.19703": {
+      "distributed": true,
+      "shards": 2,
+      "transport_errors": {
+        "RemoteProtocolError": 14
+      },
+      "transport_retries": {
+        "POST": 14
+      }
+    },
+    "paced23.before.19703": {
+      "distributed": true,
+      "shards": 2,
+      "transport_errors": {
+        "RemoteProtocolError": 14
+      },
+      "transport_retries": {
+        "POST": 14
+      }
+    },
+    "paced23.drain.19703": {
+      "distributed": true,
+      "shards": 2,
+      "transport_errors": {
+        "RemoteProtocolError": 24
+      },
+      "transport_retries": {
+        "POST": 24
+      }
+    },
+    "paced23.postpoll.19703": {
+      "distributed": true,
+      "shards": 2,
+      "transport_errors": {
+        "RemoteProtocolError": 41
+      },
+      "transport_retries": {
+        "POST": 24,
+        "GET": 17
+      }
+    }
+  }
+}

@@ -2,16 +2,21 @@
 
 from __future__ import annotations
 
-from collections import OrderedDict
 import json
 import os
-import threading
 from typing import Any
 from urllib import request as urllib_request
 
+from core.inference_cache import InferenceCache
 from memory.fts_tokenizer import SemanticHashEmbedder
 
 DEFAULT_EMBED_DIM = 1024
+POOL_MODELS = {"embed": "BAAI/bge-m3", "rerank": "BAAI/bge-reranker-v2-m3"}
+
+
+class NeuralUnavailable(RuntimeError):
+    """A distributed request cannot silently switch model families."""
+
 
 
 def _load_provider_json(path: str | None = None) -> dict[str, Any]:
@@ -64,12 +69,16 @@ class PluggableEmbedder:
         self.timeout_seconds = float(timeout_seconds)
         self.lang = lang
         self._fallback = SemanticHashEmbedder(dimension=self.dimension)
-        self._cache: OrderedDict[tuple[bool, str], list[float]] = OrderedDict()
-        self._lock = threading.Lock()
-        self._max_cache = 80_000
+        # 32 MiB of numeric payload per embedder at the configured dimension.
+        self._cache = InferenceCache((32 << 20) // (8 * self.dimension))
         self.active_backend = "offline_hash"
         self.active_model = "offline-semantic-hash-1024"
-        if self.embed_url:
+        if self.embed_url and os.getenv("TRACETODO_DISTRIBUTED") == "1":
+            # Enqueuing work only requires the model identity. Validate the
+            # configured service on each response, including the first one.
+            self.active_backend = "pending"
+            self.active_model = POOL_MODELS["embed"]
+        elif self.embed_url:
             self._probe()
         elif self.api_base and self.api_key:
             self.active_backend = "api_neural"
@@ -112,6 +121,11 @@ class PluggableEmbedder:
             )
             with urllib_request.urlopen(req, timeout=self.timeout_seconds) as resp:
                 data: dict[str, Any] = json.loads(resp.read().decode("utf-8"))
+            if os.getenv("TRACETODO_DISTRIBUTED") == "1" and (
+                data.get("model") != self.active_model or len(data["vectors"]) != len(chunk)
+                or any(len(v) != self.dimension for v in data["vectors"])
+            ):
+                raise NeuralUnavailable("embedding model or shape mismatch")
             self.active_backend = "gpu_neural"
             self.active_model = str(data.get("model") or self.active_model)
             out.extend(data["vectors"])
@@ -149,45 +163,30 @@ class PluggableEmbedder:
         if not self.embed_url and not (self.api_base and self.api_key):
             return [self._fallback.embed(t) for t in texts]
 
-        results: list[list[float] | None] = [None] * len(texts)
-        missing_idx: list[int] = []
-        missing_txt: list[str] = []
-        with self._lock:
-            for i, t in enumerate(texts):
-                key = (is_query, t)
-                hit = self._cache.get(key)
-                if hit is not None:
-                    self._cache.move_to_end(key)
-                    results[i] = hit
-                else:
-                    missing_idx.append(i)
-                    missing_txt.append(t)
-
-        if missing_txt:
-            vecs: list[list[float]] | None = None
+        def predict(missing):
             if self.embed_url:
                 try:
-                    vecs = self._call_http_embed(missing_txt, is_query=is_query)
-                except Exception:
-                    vecs = None
-            if vecs is None and self.api_base and self.api_key:
+                    return self._call_http_embed(missing, is_query=is_query)
+                except Exception as exc:
+                    if os.getenv("TRACETODO_DISTRIBUTED") == "1":
+                        raise NeuralUnavailable("embedding unavailable") from exc
+            if self.api_base and self.api_key:
                 try:
-                    vecs = self._call_api_embed(missing_txt)
+                    return self._call_api_embed(missing)
                 except Exception:
-                    vecs = None
-            if vecs is not None:
-                with self._lock:
-                    for i, t, v in zip(missing_idx, missing_txt, vecs):
-                        self._cache[(is_query, t)] = v
-                        results[i] = v
-                        if len(self._cache) > self._max_cache:
-                            self._cache.popitem(last=False)
-            else:
-                self.active_backend = "offline_hash"
-                for i, t in zip(missing_idx, missing_txt):
-                    results[i] = self._fallback.embed(t)
+                    return None
+            return None
 
-        return [v if v is not None else self._fallback.embed(t) for v, t in zip(results, texts)]
+        try:
+            result = self._cache.fetch(texts, predict, setting=is_query)
+        except (TypeError, ValueError, OverflowError) as exc:
+            if os.getenv("TRACETODO_DISTRIBUTED") == "1":
+                raise NeuralUnavailable("invalid embedding output") from exc
+            result = None
+        if result is None:
+            self.active_backend = "offline_hash"
+            return [self._fallback.embed(t) for t in texts]
+        return result
 
 
 class PluggableReranker:
@@ -204,10 +203,10 @@ class PluggableReranker:
         self.timeout_seconds = float(timeout_seconds)
         self.active = False
         self.active_model = "none"
-        self._cache: OrderedDict[tuple[str, str], tuple[float, float]] = OrderedDict()
-        self._lock = threading.Lock()
-        self._max_cache = 80_000
-        if self.rerank_url:
+        self._cache = InferenceCache(80_000)
+        if self.rerank_url and os.getenv("TRACETODO_DISTRIBUTED") == "1":
+            self.active_model = POOL_MODELS["rerank"]
+        elif self.rerank_url:
             self._probe()
 
     def _probe(self) -> None:
@@ -226,46 +225,29 @@ class PluggableReranker:
         """Returns `(sigmoid_probs, raw_logits)` aligned with `documents`, or `None` if disabled/unavailable."""
         if not self.rerank_url or not documents:
             return None
-        probs: list[float | None] = [None] * len(documents)
-        logits: list[float | None] = [None] * len(documents)
-        missing_idx: list[int] = []
-        missing_docs: list[str] = []
 
-        with self._lock:
-            for i, doc in enumerate(documents):
-                key = (query, doc)
-                hit = self._cache.get(key)
-                if hit is not None:
-                    self._cache.move_to_end(key)
-                    probs[i], logits[i] = hit
-                else:
-                    missing_idx.append(i)
-                    missing_docs.append(doc)
+        def predict(missing):
+            req = urllib_request.Request(
+                f"{self.rerank_url}/rerank",
+                data=json.dumps({"query": query, "documents": missing}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib_request.urlopen(req, timeout=self.timeout_seconds) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            if os.getenv("TRACETODO_DISTRIBUTED") == "1" and (
+                data.get("model") != self.active_model or len(data["scores"]) != len(missing)
+                or len(data["logits"]) != len(missing)
+            ):
+                raise NeuralUnavailable("reranker model or shape mismatch")
+            self.active = True
+            self.active_model = str(data.get("model") or self.active_model)
+            return list(zip(data["scores"], data.get("logits") or data["scores"], strict=True))
 
-        if missing_docs:
-            try:
-                payload = json.dumps({"query": query, "documents": missing_docs}).encode("utf-8")
-                req = urllib_request.Request(
-                    f"{self.rerank_url}/rerank",
-                    data=payload,
-                    headers={"Content-Type": "application/json"},
-                    method="POST",
-                )
-                with urllib_request.urlopen(req, timeout=self.timeout_seconds) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                self.active = True
-                self.active_model = str(data.get("model") or self.active_model)
-                with self._lock:
-                    for i, doc, p, lg in zip(missing_idx, missing_docs, data["scores"], data.get("logits") or data["scores"]):
-                        probs[i] = float(p)
-                        logits[i] = float(lg)
-                        self._cache[(query, doc)] = (float(p), float(lg))
-                        if len(self._cache) > self._max_cache:
-                            self._cache.popitem(last=False)
-            except Exception:
-                return None
-
-        return (
-            [float(p or 0.0) for p in probs],
-            [float(lg or 0.0) for lg in logits],
-        )
+        try:
+            rows = self._cache.fetch(documents, predict, setting=None, query=query)
+        except Exception as exc:
+            if os.getenv("TRACETODO_DISTRIBUTED") == "1":
+                raise NeuralUnavailable("reranker unavailable") from exc
+            return None
+        return [p for p, _ in rows], [lg for _, lg in rows]

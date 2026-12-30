@@ -1,0 +1,99 @@
+{
+  "frozen_at": "2026-12-29T15:55:38+00:00",
+  "experiment": "m8_phase_b_liveness_acceptance",
+  "protocol_version": "m8_phase_b_liveness_v1",
+  "status": "FROZEN_AWAITING_GO",
+  "dataset_file": "eval/m8_liveness/dataset_m8_liveness_zh.json",
+  "dataset_builder": "eval/m8_liveness/cases.py",
+  "dataset_name": "m8_phase_b_liveness_zh_v1",
+  "reuses_evaluator_from": [
+    "eval/m8_release",
+    "eval/m8_longitudinal"
+  ],
+  "revision_aware_audit_fix": "Confirmed 3 inherited ledger/runner bugs in m8_lifecycle_holdout & m8_resilience when pending r1 is superseded by partial redaction inbox completing at r2: (1) record_forget skipped live_revision advance whenever live_revision was None; (2) _do_forget discarded poll terminal status (neither requiring proof of completed r2>r1 nor blocking still-pending r2); (3) _audit_pending_review_no_mutation keyed only on note_id instead of (note_id, uncommitted_revision). Fixed strictly inside eval/m8_liveness/runner.py without editing prior suites.",
+  "disjoint_from": [
+    "eval/m8_lifecycle/dataset_m8_lifecycle_zh.json",
+    "eval/m8_lifecycle_holdout/dataset_m8_holdout_zh.json",
+    "eval/m8_lifecycle_final/dataset_m8_final_zh.json",
+    "eval/m8_transition/dataset_m8_transition_zh.json",
+    "eval/m8_resilience/dataset_m8_resilience_zh.json",
+    "eval/m8_longitudinal/dataset_m8_longitudinal_zh.json",
+    "eval/m8_release/dataset_m8_release_zh.json"
+  ],
+  "counts": {
+    "spaces": 5,
+    "unique_post_writes": 35,
+    "put_edit_writes": 4,
+    "total_synthetic_writes": 39,
+    "replay_probes": 1,
+    "conflict_409_probes": 1,
+    "forget_whole_ops": 2,
+    "forget_substring_ops": 2,
+    "lock_card_ops": 1,
+    "nearmiss_checkpoints": 1,
+    "cross_space_mutation_probes": 1,
+    "state_assertions": 11,
+    "profile_assertions": 6,
+    "ask_probes": 28
+  },
+  "space_post_distribution": {
+    "lv_errand": 11,
+    "lv_routine": 8,
+    "lv_people": 6,
+    "lv_ambig": 7,
+    "lv_lab": 3
+  },
+  "space_put_distribution": {
+    "lv_errand": 2,
+    "lv_routine": 1,
+    "lv_people": 1,
+    "lv_ambig": 0,
+    "lv_lab": 0
+  },
+  "profile_scope_distribution": {
+    "self": 4,
+    "named_third_person": 2
+  },
+  "ask_role_distribution": {
+    "positive_recall": 21,
+    "forget_negative": 2,
+    "explicit_negative": 1,
+    "absence_negative": 1,
+    "partial_forget_subquestion": 1,
+    "cross_space_negative": 2
+  },
+  "ask_temporal_distribution": {
+    "current": 19,
+    "historical_or_plan": 4,
+    "negative_or_isolation": 5
+  },
+  "sha256": {
+    "eval/m8_liveness/__init__.py": "912c1937e6383055441f7ff9de2e53d24f36b8310fc0b5425be37baa112cb0d0",
+    "eval/m8_liveness/cases.py": "63fc04af1e60ffc3e9cc2ed3539f4b5b0d30694785c03f8f0a0e6f659941d0ce",
+    "eval/m8_liveness/dataset_m8_liveness_zh.json": "e8da42c9f101e73b47dded0cc65fc3ceb5268c8608f0b279a1079f7d9cfb8d04",
+    "eval/m8_liveness/runner.py": "f985143f7d2d88064e22cd71705bb708a5f83484ebb1021d1596e4d1a1f2f6e2",
+    "eval/m8_liveness/test_liveness_offline.py": "10669aa5e77ae81d9055c5c5716e6cc79aa435de48872eddbf61cd5b518844fa",
+    "eval/m8_release/__init__.py": "e5ef2bbfb85305be7e86c65666ebf88cd9b8fed9ab994437ea73d2ce00ceaccf",
+    "eval/m8_release/cases.py": "27e60ca4d350233b00189097eac21968bb19467be0457113b0429d34927723d7",
+    "eval/m8_release/runner.py": "bd70c989ad91e430e0649b3dda0949dae8a1d40de11915a97bad3c56822b91ee",
+    "eval/m8_longitudinal/__init__.py": "5b7401921acaaa5194b8dff3911f35157908821f23ded56ceba0955804ec4aa3",
+    "eval/m8_longitudinal/grading.py": "87da502b70ccee2cad3137abb8823d9e16d7afec2803ba16efa4c95b1d43d1ba",
+    "eval/m8_longitudinal/runner.py": "85d3846a4cb8f0b1a9e6fd7f6d91d4deba8f00e3f9b89693ea1378b30c54c65a",
+    "eval/m8_resilience/grading.py": "fa8783c417143ae1b89194342cbc2f15c350d6998f476b95b692a0266e699052",
+    "eval/m8_resilience/runner.py": "884019d6821b7289b92713b6cd54854e00a3546d4c204aa1881a5ae7293e9b48",
+    "eval/m8_transition/grading.py": "2c98e100a4a7e325d0911d697b3408b8d64d78f47b5df423e6f4d10d7a1b0125",
+    "eval/m8_transition/runner.py": "77cd7bff3cb46adfab630681312bb7e05670a457fa0c0e214cd19a623a0b67f0",
+    "eval/m8_lifecycle_final/grading.py": "023c0c086b42e362c448631eaad3f9a3f56deb074f24bfe16433203be6c95e32",
+    "eval/m8_lifecycle_final/runner.py": "2902dc3635dd7002f9a4fc60402335b265e3d59fd7d5aa12be0ae2a9ed632ba8",
+    "eval/m8_lifecycle_holdout/cases.py": "029d121f1bfb316c1bf3c2e4dbf793ec04f6dac3534d6a4225bbb7286dfdf7fc",
+    "eval/m8_lifecycle_holdout/gates.py": "4eff2f8b902f16f21a85cc2a0c247be762dfbaa1f980a70b84f823ddafc7fd32",
+    "eval/m8_lifecycle_holdout/http_client.py": "cb99475912a1b6d9e9092d93623aeb7e432c09c8c2bdcea95060c442a86d11b1",
+    "eval/m8_lifecycle_holdout/runner.py": "9f00568391eb65d3fa82b58a126cecd17784f8b016b493b3dd7d42a2415b9a1e",
+    "eval/m8_lifecycle_holdout/schema.py": "8adf4679e0e03c1f0b46a74d7b26b4fb61091518640d6a97492a086e4d8a45c9"
+  },
+  "offline_tests": {
+    "command": "PYTHONPATH=. ../server/.venv/bin/pytest -q eval/m8_liveness/test_liveness_offline.py",
+    "passed": 4,
+    "failed": 0
+  }
+}

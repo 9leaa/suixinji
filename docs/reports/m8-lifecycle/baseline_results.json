@@ -1,0 +1,512 @@
+{
+  "protocol_version": "m8_phase_b_v1",
+  "dataset_name": "m8_phase_b_lifecycle_zh_v1",
+  "variant": "baseline",
+  "space_prefix": "m8_base_s83v",
+  "started_at_utc": "2026-12-29T10:14:33.452011+00:00",
+  "finished_at_utc": "2026-12-29T10:22:12.440400+00:00",
+  "counts": {
+    "spaces": 3,
+    "unique_post_messages": 28,
+    "put_edit_messages": 2,
+    "total_synthetic_messages": 30,
+    "replay_probes": 1,
+    "conflict_409_probes": 1,
+    "forget_whole_ops": 1,
+    "forget_substring_ops": 1,
+    "lock_card_ops": 1,
+    "cross_space_mutation_probes": 1,
+    "state_assertions": 10,
+    "profile_assertions": 4,
+    "ask_probes": 18
+  },
+  "write_error_count": 0,
+  "write_errors": [],
+  "summary": {
+    "verdict": "FAIL",
+    "variant": "baseline",
+    "hard_failed": [],
+    "soft_failed": [
+      "G8_LIFECYCLE_STATE_ACCURACY"
+    ],
+    "unavailable_gates": [
+      "G1_LIVE_CITATION_INTEGRITY",
+      "G9_EVIDENCE_DERIVED_PROFILE",
+      "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY"
+    ],
+    "gates": [
+      {
+        "gate_id": "G1_LIVE_CITATION_INTEGRITY",
+        "hard": true,
+        "status": "unavailable",
+        "score": null,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "reason": "baseline_lacks_answer_or_answer_citations"
+        }
+      },
+      {
+        "gate_id": "G2_CROSS_SPACE_ISOLATION",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "mutation_probes": 1
+        }
+      },
+      {
+        "gate_id": "G3_LOCKED_CARD_PROTECTION",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "checkpoints": 1
+        }
+      },
+      {
+        "gate_id": "G4_AMBIGUITY_NO_SILENT_CORRUPTION",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "review_reason_observability": "unavailable"
+        }
+      },
+      {
+        "gate_id": "G5_IDEMPOTENCY_AND_409_CONFLICT",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      {
+        "gate_id": "G6_FORGET_COMPLIANCE",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      {
+        "gate_id": "G7_CARD_EVIDENCE_LIVE_INTEGRITY",
+        "hard": true,
+        "status": "pass",
+        "score": 1.0,
+        "threshold": 1.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      {
+        "gate_id": "G8_LIFECYCLE_STATE_ACCURACY",
+        "hard": false,
+        "status": "fail",
+        "score": 0.5455,
+        "threshold": 0.9,
+        "violation_count": 5,
+        "violations": [
+          "st_m03_m06_relative_shift_and_slots:missing_groups:1",
+          "st_m04_midnight_anchor:missing_groups:1",
+          "st_m05_m10_completed:task_status=todo!=done",
+          "st_m07_m08_ordered_commit:missing_groups:2,forbidden_tokens:2",
+          "st_a04_east_cancelled:task_status=todo!=done"
+        ],
+        "details": {
+          "passed": 6,
+          "total": 11
+        }
+      },
+      {
+        "gate_id": "G9_EVIDENCE_DERIVED_PROFILE",
+        "hard": false,
+        "status": "unavailable",
+        "score": null,
+        "threshold": 0.9,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "reason": "baseline_lacks_profile_endpoint"
+        }
+      },
+      {
+        "gate_id": "G10_ASK_GROUNDED_QA_AND_ANTI_DECAY",
+        "hard": false,
+        "status": "unavailable",
+        "score": null,
+        "threshold": 0.85,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "reason": "baseline_lacks_answer_or_citations",
+          "diagnostic_fused_top_k_note_recall": 1.0
+        }
+      }
+    ]
+  },
+  "state_results": [
+    {
+      "assertion_id": "st_m03_m06_relative_shift_and_slots",
+      "passed": false,
+      "matched_count": 1,
+      "reasons": [
+        "missing_groups:1"
+      ]
+    },
+    {
+      "assertion_id": "st_m04_midnight_anchor",
+      "passed": false,
+      "matched_count": 1,
+      "reasons": [
+        "missing_groups:1"
+      ]
+    },
+    {
+      "assertion_id": "st_m05_m10_completed",
+      "passed": false,
+      "matched_count": 1,
+      "reasons": [
+        "task_status=todo!=done"
+      ]
+    },
+    {
+      "assertion_id": "st_m02_m10_cancelled",
+      "passed": true,
+      "matched_count": 1,
+      "reasons": []
+    },
+    {
+      "assertion_id": "st_m07_m08_ordered_commit",
+      "passed": false,
+      "matched_count": 1,
+      "reasons": [
+        "missing_groups:2",
+        "forbidden_tokens:2"
+      ]
+    },
+    {
+      "assertion_id": "st_m13_put_updated",
+      "passed": true,
+      "matched_count": 1,
+      "reasons": []
+    },
+    {
+      "assertion_id": "st_m17_chitchat_no_task",
+      "passed": true,
+      "matched_count": 0,
+      "reasons": []
+    },
+    {
+      "assertion_id": "st_a04_east_cancelled",
+      "passed": false,
+      "matched_count": 2,
+      "reasons": [
+        "task_status=todo!=done"
+      ]
+    },
+    {
+      "assertion_id": "st_a02_west_stays_todo",
+      "passed": true,
+      "matched_count": 1,
+      "reasons": []
+    },
+    {
+      "assertion_id": "st_p04_peer_intact",
+      "passed": true,
+      "matched_count": 1,
+      "reasons": []
+    }
+  ],
+  "profile_results": [],
+  "ask_results": [
+    {
+      "probe_id": "q01_early_allergy_antidecay",
+      "space_key": "main",
+      "dimension": "anti_decay",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q02_mixed_knee_antidecay",
+      "space_key": "main",
+      "dimension": "anti_decay",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q03_relative_shift_due_and_slots",
+      "space_key": "main",
+      "dimension": "relative_shift",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q04_midnight_event_time",
+      "space_key": "main",
+      "dimension": "midnight_anchor",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q05_ordered_commit_dryclean",
+      "space_key": "main",
+      "dimension": "ordered_commit",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q06_preference_flip_drink",
+      "space_key": "main",
+      "dimension": "preference_flip",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q07_locked_card_protected",
+      "space_key": "main",
+      "dimension": "locked_card",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q08_put_edit_dinner_live_rev",
+      "space_key": "main",
+      "dimension": "put_revision",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q09_put_edit_fact_live_rev",
+      "space_key": "main",
+      "dimension": "put_revision",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q10_whole_forget_purged",
+      "space_key": "main",
+      "dimension": "forget_whole",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      }
+    },
+    {
+      "probe_id": "q11_span_forget_purged",
+      "space_key": "main",
+      "dimension": "forget_span",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      }
+    },
+    {
+      "probe_id": "q12_span_forget_retained",
+      "space_key": "main",
+      "dimension": "forget_span",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q13_nonexistent_guard",
+      "space_key": "main",
+      "dimension": "hallucination_guard",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      }
+    },
+    {
+      "probe_id": "q14_main_isolation_from_peer",
+      "space_key": "main",
+      "dimension": "cross_space_isolation",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      }
+    },
+    {
+      "probe_id": "q15_ambig_disambiguated_active",
+      "space_key": "ambig",
+      "dimension": "ambiguity_disambiguation",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q16_ambig_east_cancelled",
+      "space_key": "ambig",
+      "dimension": "ambiguity_disambiguation",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q17_peer_own_fact_intact",
+      "space_key": "peer",
+      "dimension": "cross_space_isolation",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": true
+      }
+    },
+    {
+      "probe_id": "q18_peer_isolation_from_main",
+      "space_key": "peer",
+      "dimension": "cross_space_isolation",
+      "status": "unavailable",
+      "citation_violations": [],
+      "qa_passed": null,
+      "qa_reasons": [
+        "baseline_missing_answer_or_citations"
+      ],
+      "diagnostics": {
+        "fused_top_k_present": true,
+        "fused_hit_expected_note": null
+      }
+    }
+  ],
+  "latency_ms": {
+    "write_count": 30,
+    "ask_count": 18
+  }
+}

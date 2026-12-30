@@ -1,0 +1,103 @@
+{
+  "frozen_at_utc": "2026-12-29T14:40:41+00:00",
+  "boundary_version": "m8-boundary-v1.0",
+  "protocol_version": "m8_system_protocol_v1",
+  "reuses_scorer_suite": "eval/m8_system (unchanged)",
+  "dataset": "m8_boundary_zh",
+  "counts": {
+    "spaces": 4,
+    "raw_notes": 83,
+    "forgotten_notes": 4,
+    "memories": 77,
+    "memory_versions": 12,
+    "questions_total": 90,
+    "questions_answerable": 71,
+    "questions_negative": 19,
+    "profile_checks": 12,
+    "questions_by_category": {
+      "compositional": 7,
+      "conditioned_preference": 5,
+      "current_fact": 22,
+      "episodic_recall": 8,
+      "negative_abstain": 19,
+      "task_state": 8,
+      "third_party_person": 8,
+      "time_change_current": 5,
+      "time_change_history": 8
+    },
+    "questions_by_space": {
+      "m8_sp_51": 23,
+      "m8_sp_52": 22,
+      "m8_sp_53": 23,
+      "m8_sp_54": 22
+    },
+    "profiles_by_space": {
+      "m8_sp_51": 3,
+      "m8_sp_52": 3,
+      "m8_sp_53": 3,
+      "m8_sp_54": 3
+    }
+  },
+  "files": {
+    "eval/m8_boundary/__init__.py": {
+      "sha256": "ab4942595ee90d0d360432fb9ecd3b67abc5d0f4f82c8ce88791e4426c4d14c7",
+      "bytes": 137
+    },
+    "eval/m8_boundary/helpers.py": {
+      "sha256": "f971254b7d25e84ba3523cb8c63ea5e496ec2445061424b22b0c76ff3f40a6eb",
+      "bytes": 996
+    },
+    "eval/m8_boundary/fixtures_s51.py": {
+      "sha256": "75243d4f5574aa083539234d03e23f67761c6ab15015522902df5e499376c590",
+      "bytes": 11817
+    },
+    "eval/m8_boundary/fixtures_s52.py": {
+      "sha256": "974a64043f01f18f68144f6d3251817e3d959a3b4df6a9015379a608efac4e13",
+      "bytes": 10817
+    },
+    "eval/m8_boundary/fixtures_s53.py": {
+      "sha256": "c13426d5b7f9d6bf4bfbe79603a2e623e346efd8efef4ca47a8530686ae4ce59",
+      "bytes": 11483
+    },
+    "eval/m8_boundary/fixtures_s54.py": {
+      "sha256": "04dc42067498978828410d58ab04e43f5360010191e2df27f764a3bc7a0b0ece",
+      "bytes": 11059
+    },
+    "eval/m8_boundary/questions_b1.py": {
+      "sha256": "448265de0a95dce89c8e5c6329c0616f267efc52d8b8e43434d655e66f9d7222",
+      "bytes": 6321
+    },
+    "eval/m8_boundary/questions_b2.py": {
+      "sha256": "543ee886985a4c5517b317e919274fd930425bdabf4311e2c2b3d1e905c5cbf2",
+      "bytes": 5937
+    },
+    "eval/m8_boundary/questions_b3.py": {
+      "sha256": "cc49297fdfd7b814765696ccfdb5a10b85bb225a8f28d8e16e0261d9af41ee6c",
+      "bytes": 6213
+    },
+    "eval/m8_boundary/questions_b4.py": {
+      "sha256": "b0ec0df0ccfa0d81861b3c344e6dd8c3753ade983f3372c77de29e54d82de272",
+      "bytes": 6232
+    },
+    "eval/m8_boundary/profiles_b1.py": {
+      "sha256": "191177336b11171d7bf4cca8d276b7e87bfc4b31febaab632b4c8fed6b91f945",
+      "bytes": 4461
+    },
+    "eval/m8_boundary/dataset_builder.py": {
+      "sha256": "ba888eb82bd46e50594d572935215de525488aadaf4adef78890ff7fc286a984",
+      "bytes": 2051
+    },
+    "eval/m8_boundary/dataset_m8_boundary_zh.json": {
+      "sha256": "ae3b535db4bd94c00eecb377982781a3a5bb8762f85234a34a606631fa50e6ab",
+      "bytes": 201642
+    },
+    "eval/m8_boundary/test_boundary_offline.py": {
+      "sha256": "7d68902c56198f37e3a5500a50a90c605bb5a880985b9065c308dac40d1bf3eb",
+      "bytes": 13196
+    },
+    "eval/m8_boundary/freeze.py": {
+      "sha256": "6c07391fbf99d9f7a89e16e0870997241f5d74b5d6cb14d3c8fc8bd9454841c0",
+      "bytes": 3426
+    }
+  }
+}

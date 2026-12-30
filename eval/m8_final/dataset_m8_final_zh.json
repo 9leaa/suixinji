@@ -1,0 +1,4854 @@
+{
+  "dataset": "m8_final_unseen_zh_v1",
+  "version": "m8_final_v1",
+  "language": "zh-CN",
+  "synthetic": true,
+  "as_of_reference": "2026-12-29T12:00:00+08:00",
+  "spaces": [
+    {
+      "space_id": "m8_sp_21",
+      "raw_notes": [
+        {
+          "note_id": "m8_s21_n001",
+          "content": "2022年9月我在哈尔滨南岗区常住，在农研所跟进抗寒育种。",
+          "created_at": "2022-09-12T09:00:00+08:00",
+          "updated_at": "2022-09-12T09:00:00+08:00",
+          "event_time": "2022-09-12T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n002",
+          "content": "2025年5月我搬到长春净月区定居，现在常住长春。",
+          "created_at": "2025-05-16T10:00:00+08:00",
+          "updated_at": "2025-05-16T10:00:00+08:00",
+          "event_time": "2025-05-16T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n003",
+          "content": "补录旧住址：2020年4月我在沈阳和平区住了整整一年。",
+          "created_at": "2026-05-20T09:00:00+08:00",
+          "updated_at": "2026-05-20T09:00:00+08:00",
+          "event_time": "2020-04-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n004",
+          "content": "2022年10月我进入松花农研所担任田间试验员。",
+          "created_at": "2022-10-08T09:30:00+08:00",
+          "updated_at": "2022-10-08T09:30:00+08:00",
+          "event_time": "2022-10-08T09:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n005",
+          "content": "2025年6月起我调入北林种质库担任寒地作物保藏员。",
+          "created_at": "2025-06-05T14:00:00+08:00",
+          "updated_at": "2025-06-05T14:00:00+08:00",
+          "event_time": "2025-06-05T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n006",
+          "content": "家里养了两只陆龟，大的叫青苔，小的叫砾石。",
+          "created_at": "2025-11-12T18:00:00+08:00",
+          "updated_at": "2025-11-12T18:00:00+08:00",
+          "event_time": "2025-11-12T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n007",
+          "content": "冬季滑雪我习惯去长白山北坡中级道，但遇零下二十五度以下寒潮改在室内恒温跑道慢跑。",
+          "created_at": "2026-01-14T15:00:00+08:00",
+          "updated_at": "2026-01-14T15:00:00+08:00",
+          "event_time": "2026-01-14T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n008",
+          "content": "整理实验样本台账我偏好用双栏纸质手账，不过跨所联审必须同步电子表格。",
+          "created_at": "2026-02-09T11:20:00+08:00",
+          "updated_at": "2026-02-09T11:20:00+08:00",
+          "event_time": "2026-02-09T11:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n009",
+          "content": "低温保藏专家宋宁常住吉林市船营区，负责种子液氮冻存。",
+          "created_at": "2026-01-20T10:00:00+08:00",
+          "updated_at": "2026-01-20T10:00:00+08:00",
+          "event_time": "2026-01-20T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n010",
+          "content": "宋宁冬季野外采样偏好穿羊毛抓绒内胆，但进入液氮库严禁穿普通化纤衣物。",
+          "created_at": "2026-01-21T16:00:00+08:00",
+          "updated_at": "2026-01-21T16:00:00+08:00",
+          "event_time": "2026-01-21T16:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n011",
+          "content": "土壤化学师宋宁远常住呼和浩特赛罕区，主攻盐碱地改良。",
+          "created_at": "2026-02-14T13:30:00+08:00",
+          "updated_at": "2026-02-14T13:30:00+08:00",
+          "event_time": "2026-02-14T13:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n012",
+          "content": "宋宁远喝热饮偏爱咸味蒙古奶茶，但早晨空腹时绝不喝浓砖茶。",
+          "created_at": "2026-02-15T09:40:00+08:00",
+          "updated_at": "2026-02-15T09:40:00+08:00",
+          "event_time": "2026-02-15T09:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n013",
+          "content": "12月31日下午四点半前我必须核验低温种质库液氮液位年报，目前卡在三号冷罐压力表尚未复校。",
+          "created_at": "2026-12-27T10:15:00+08:00",
+          "updated_at": "2026-12-27T10:15:00+08:00",
+          "event_time": "2026-12-27T10:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n014",
+          "content": "黑土样方水分标定归档已经在12月16日完成入库。",
+          "created_at": "2026-12-16T17:00:00+08:00",
+          "updated_at": "2026-12-16T17:00:00+08:00",
+          "event_time": "2026-12-16T17:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n015",
+          "content": "严明原定安排的松原湿地冬季候鸟联测因暴雪封道已正式取消不去了。",
+          "created_at": "2026-12-22T11:00:00+08:00",
+          "updated_at": "2026-12-22T11:00:00+08:00",
+          "event_time": "2026-12-22T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n016",
+          "content": "严明需在2027年1月10日下午五点前编印东北大豆种质目录修订稿，现在等育种组补齐抗倒伏评级表。",
+          "created_at": "2026-12-28T14:00:00+08:00",
+          "updated_at": "2026-12-28T14:00:00+08:00",
+          "event_time": "2026-12-28T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n017",
+          "content": "2026年9月12日我在长白山自然保护区采集到十二份野生红松球果样本并全部入库编号。",
+          "created_at": "2026-09-12T18:30:00+08:00",
+          "updated_at": "2026-09-12T18:30:00+08:00",
+          "event_time": "2026-09-12T18:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n018",
+          "content": "或许明年夏天去延吉做林下参调研，目前申报还没批下来。",
+          "created_at": "2026-12-18T15:00:00+08:00",
+          "updated_at": "2026-12-18T15:00:00+08:00",
+          "event_time": "2026-12-18T15:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n019",
+          "content": "旧冷库机械挂锁编号9642，已经拆除停用。",
+          "created_at": "2025-04-01T10:00:00+08:00",
+          "updated_at": "2025-04-01T10:00:00+08:00",
+          "event_time": "2025-04-01T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": true,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s21_n020",
+          "content": "野外采样换了新款四驱越野车停在西门车棚，旧采样车牌黑A804已报废注销。",
+          "created_at": "2026-07-08T12:00:00+08:00",
+          "updated_at": "2026-07-08T12:00:00+08:00",
+          "event_time": "2026-07-08T12:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": [
+            "旧采样车牌黑A804"
+          ]
+        },
+        {
+          "note_id": "m8_s21_n021",
+          "content": "2025年林区秋季临时科考证已于2025年10月31日到期失效。",
+          "created_at": "2025-08-01T09:00:00+08:00",
+          "updated_at": "2025-08-01T09:00:00+08:00",
+          "event_time": "2025-08-01T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s21_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：长春净月区",
+          "summary": "我目前常住在长春净月区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "长春净月区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s21_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 3,
+          "user_locked": false,
+          "event_time": "2025-05-16T10:00:00+08:00",
+          "created_at": "2022-09-12T09:00:00+08:00",
+          "updated_at": "2025-05-16T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n003",
+              "note_revision": 1,
+              "quote": "2020年4月我在沈阳和平区住了整整一年"
+            },
+            {
+              "note_id": "m8_s21_n001",
+              "note_revision": 1,
+              "quote": "2022年9月我在哈尔滨南岗区常住"
+            },
+            {
+              "note_id": "m8_s21_n002",
+              "note_revision": 1,
+              "quote": "2025年5月我搬到长春净月区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：北林种质库",
+          "summary": "我目前在北林种质库担任寒地作物保藏员",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "北林种质库",
+            "role": "寒地作物保藏员"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s21_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-06-05T14:00:00+08:00",
+          "created_at": "2022-10-08T09:30:00+08:00",
+          "updated_at": "2025-06-05T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n004",
+              "note_revision": 1,
+              "quote": "2022年10月我进入松花农研所担任田间试验员"
+            },
+            {
+              "note_id": "m8_s21_n005",
+              "note_revision": 1,
+              "quote": "2025年6月起我调入北林种质库担任寒地作物保藏员"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m003",
+          "memory_type": "semantic",
+          "title": "宠物陆龟青苔与砾石",
+          "summary": "家里养了两只陆龟，大的叫青苔，小的叫砾石",
+          "payload": {
+            "subject": "user",
+            "predicate": "pet",
+            "value": "陆龟青苔和砾石"
+          },
+          "canonical_key": "user:pet",
+          "permalink": "p_m8_s21_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-12T18:00:00+08:00",
+          "created_at": "2025-11-12T18:00:00+08:00",
+          "updated_at": "2025-11-12T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n006",
+              "note_revision": 1,
+              "quote": "家里养了两只陆龟，大的叫青苔，小的叫砾石"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m004",
+          "memory_type": "preference",
+          "title": "冬季滑雪运动偏好",
+          "summary": "冬季滑雪习惯去长白山北坡中级道，零下二十五度以下寒潮改在室内恒温跑道慢跑",
+          "payload": {
+            "subject": "user",
+            "target": "长白山北坡中级道滑雪",
+            "polarity": "positive",
+            "attitude": "习惯去",
+            "conditions": [
+              "冬季滑雪时"
+            ],
+            "exceptions": [
+              "零下二十五度以下寒潮改在室内恒温跑道慢跑"
+            ]
+          },
+          "canonical_key": "user:pref:ski",
+          "permalink": "p_m8_s21_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-14T15:00:00+08:00",
+          "created_at": "2026-01-14T15:00:00+08:00",
+          "updated_at": "2026-01-14T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n007",
+              "note_revision": 1,
+              "quote": "冬季滑雪我习惯去长白山北坡中级道，但遇零下二十五度以下寒潮改在室内恒温跑道慢跑"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m005",
+          "memory_type": "preference",
+          "title": "样本台账记录习惯",
+          "summary": "整理实验样本台账偏好用双栏纸质手账，跨所联审必须同步电子表格",
+          "payload": {
+            "subject": "user",
+            "target": "双栏纸质手账",
+            "polarity": "positive",
+            "attitude": "偏好用",
+            "conditions": [
+              "整理实验样本台账时"
+            ],
+            "exceptions": [
+              "跨所联审必须同步电子表格"
+            ]
+          },
+          "canonical_key": "user:pref:ledger",
+          "permalink": "p_m8_s21_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-09T11:20:00+08:00",
+          "created_at": "2026-02-09T11:20:00+08:00",
+          "updated_at": "2026-02-09T11:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n008",
+              "note_revision": 1,
+              "quote": "整理实验样本台账我偏好用双栏纸质手账，不过跨所联审必须同步电子表格"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m006",
+          "memory_type": "semantic",
+          "title": "宋宁居住地与职务",
+          "summary": "宋宁常住吉林市船营区，是负责种子液氮冻存的低温保藏专家",
+          "payload": {
+            "subject": "宋宁",
+            "predicate": "residence",
+            "value": "吉林市船营区",
+            "role": "低温保藏专家（种子液氮冻存）"
+          },
+          "canonical_key": "songning:profile",
+          "permalink": "p_m8_s21_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-20T10:00:00+08:00",
+          "created_at": "2026-01-20T10:00:00+08:00",
+          "updated_at": "2026-01-20T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n009",
+              "note_revision": 1,
+              "quote": "低温保藏专家宋宁常住吉林市船营区，负责种子液氮冻存"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m007",
+          "memory_type": "preference",
+          "title": "宋宁冬季着装偏好",
+          "summary": "宋宁冬季野外采样偏好穿羊毛抓绒内胆，进液氮库严禁穿普通化纤衣物",
+          "payload": {
+            "subject": "宋宁",
+            "target": "羊毛抓绒内胆",
+            "polarity": "positive",
+            "attitude": "偏好穿",
+            "conditions": [
+              "冬季野外采样时"
+            ],
+            "exceptions": [
+              "进入液氮库严禁穿普通化纤衣物"
+            ]
+          },
+          "canonical_key": "songning:pref:wear",
+          "permalink": "p_m8_s21_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-21T16:00:00+08:00",
+          "created_at": "2026-01-21T16:00:00+08:00",
+          "updated_at": "2026-01-21T16:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n010",
+              "note_revision": 1,
+              "quote": "宋宁冬季野外采样偏好穿羊毛抓绒内胆，但进入液氮库严禁穿普通化纤衣物"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m008",
+          "memory_type": "semantic",
+          "title": "宋宁远居住地与职务",
+          "summary": "宋宁远常住呼和浩特赛罕区，是主攻盐碱地改良的土壤化学师",
+          "payload": {
+            "subject": "宋宁远",
+            "predicate": "residence",
+            "value": "呼和浩特赛罕区",
+            "role": "土壤化学师（盐碱地改良）"
+          },
+          "canonical_key": "songningyuan:profile",
+          "permalink": "p_m8_s21_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-14T13:30:00+08:00",
+          "created_at": "2026-02-14T13:30:00+08:00",
+          "updated_at": "2026-02-14T13:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n011",
+              "note_revision": 1,
+              "quote": "土壤化学师宋宁远常住呼和浩特赛罕区，主攻盐碱地改良"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m009",
+          "memory_type": "preference",
+          "title": "宋宁远热饮偏好",
+          "summary": "宋宁远喝热饮偏爱咸味蒙古奶茶，早晨空腹时不喝浓砖茶",
+          "payload": {
+            "subject": "宋宁远",
+            "target": "咸味蒙古奶茶",
+            "polarity": "positive",
+            "attitude": "偏爱",
+            "conditions": [
+              "喝热饮时"
+            ],
+            "exceptions": [
+              "早晨空腹时绝不喝浓砖茶"
+            ]
+          },
+          "canonical_key": "songningyuan:pref:drink",
+          "permalink": "p_m8_s21_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-15T09:40:00+08:00",
+          "created_at": "2026-02-15T09:40:00+08:00",
+          "updated_at": "2026-02-15T09:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n012",
+              "note_revision": 1,
+              "quote": "宋宁远喝热饮偏爱咸味蒙古奶茶，但早晨空腹时绝不喝浓砖茶"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m010",
+          "memory_type": "task",
+          "title": "核验种质库液氮液位年报",
+          "summary": "12月31日16:30前核验低温种质库液氮液位年报，阻塞项为三号冷罐压力表尚未复校",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-31T16:30:00+08:00",
+            "due_expression": "12月31日下午四点半",
+            "blockers": [
+              "三号冷罐压力表尚未复校"
+            ]
+          },
+          "canonical_key": "task:ln2_report",
+          "permalink": "p_m8_s21_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T10:15:00+08:00",
+          "created_at": "2026-12-27T10:15:00+08:00",
+          "updated_at": "2026-12-27T10:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n013",
+              "note_revision": 1,
+              "quote": "12月31日下午四点半前我必须核验低温种质库液氮液位年报，目前卡在三号冷罐压力表尚未复校"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m011",
+          "memory_type": "task",
+          "title": "黑土样方水分标定归档",
+          "summary": "黑土样方水分标定归档已完成入库",
+          "payload": {
+            "assignee": "self",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:soil_moisture",
+          "permalink": "p_m8_s21_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-16T17:00:00+08:00",
+          "created_at": "2026-12-16T17:00:00+08:00",
+          "updated_at": "2026-12-16T17:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n014",
+              "note_revision": 1,
+              "quote": "黑土样方水分标定归档已经在12月16日完成入库"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m012",
+          "memory_type": "task",
+          "title": "松原湿地冬季候鸟联测",
+          "summary": "严明负责的松原湿地冬季候鸟联测因暴雪封道已取消",
+          "payload": {
+            "assignee": "严明",
+            "task_status": "done",
+            "close_reason": "cancelled",
+            "importance": 3,
+            "urgency": 3,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:bird_survey",
+          "permalink": "p_m8_s21_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-22T11:00:00+08:00",
+          "created_at": "2026-12-22T11:00:00+08:00",
+          "updated_at": "2026-12-22T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n015",
+              "note_revision": 1,
+              "quote": "严明原定安排的松原湿地冬季候鸟联测因暴雪封道已正式取消不去了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m013",
+          "memory_type": "task",
+          "title": "编印东北大豆种质目录修订稿",
+          "summary": "严明需在2027-01-10 17:00前编印东北大豆种质目录修订稿，等育种组补齐抗倒伏评级表",
+          "payload": {
+            "assignee": "严明",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-10T17:00:00+08:00",
+            "due_expression": "2027年1月10日下午五点",
+            "blockers": [
+              "等育种组补齐抗倒伏评级表"
+            ]
+          },
+          "canonical_key": "task:soy_catalog",
+          "permalink": "p_m8_s21_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T14:00:00+08:00",
+          "created_at": "2026-12-28T14:00:00+08:00",
+          "updated_at": "2026-12-28T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n016",
+              "note_revision": 1,
+              "quote": "严明需在2027年1月10日下午五点前编印东北大豆种质目录修订稿，现在等育种组补齐抗倒伏评级表"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m014",
+          "memory_type": "episodic",
+          "title": "长白山野生红松球果采样入库",
+          "summary": "2026-09-12在长白山自然保护区采集十二份野生红松球果样本并入库编号",
+          "payload": {
+            "subject": "user",
+            "event_summary": "采集野生红松球果样本",
+            "location": "长白山自然保护区",
+            "outcome": "采集十二份并入库编号"
+          },
+          "canonical_key": "ep:pine_cones",
+          "permalink": "p_m8_s21_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-09-12T18:30:00+08:00",
+          "created_at": "2026-09-12T18:30:00+08:00",
+          "updated_at": "2026-09-12T18:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n017",
+              "note_revision": 1,
+              "quote": "2026年9月12日我在长白山自然保护区采集到十二份野生红松球果样本并全部入库编号"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m015",
+          "memory_type": "semantic",
+          "title": "待定延吉林下参调研",
+          "summary": "或许明年夏天去延吉做林下参调研（未批复）",
+          "payload": {
+            "subject": "user",
+            "predicate": "field_plan",
+            "value": "延吉林下参调研"
+          },
+          "canonical_key": "user:yanji_tentative",
+          "permalink": "p_m8_s21_m015",
+          "tags": [],
+          "assertion_kind": "uncertain",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-18T15:00:00+08:00",
+          "created_at": "2026-12-18T15:00:00+08:00",
+          "updated_at": "2026-12-18T15:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n018",
+              "note_revision": 1,
+              "quote": "或许明年夏天去延吉做林下参调研，目前申报还没批下来"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m016",
+          "memory_type": "semantic",
+          "title": "旧冷库机械挂锁编号",
+          "summary": "旧冷库机械挂锁编号9642",
+          "payload": {
+            "subject": "user",
+            "predicate": "padlock_code",
+            "value": "9642"
+          },
+          "canonical_key": "user:old_padlock",
+          "permalink": "p_m8_s21_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-04-01T10:00:00+08:00",
+          "created_at": "2025-04-01T10:00:00+08:00",
+          "updated_at": "2025-04-01T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n019",
+              "note_revision": 1,
+              "quote": "旧冷库机械挂锁编号9642"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m017",
+          "memory_type": "semantic",
+          "title": "野外采样越野车停放位置",
+          "summary": "新款四驱越野车停在西门车棚",
+          "payload": {
+            "subject": "user",
+            "predicate": "vehicle_parking",
+            "value": "西门车棚"
+          },
+          "canonical_key": "user:sampling_suv",
+          "permalink": "p_m8_s21_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-07-08T12:00:00+08:00",
+          "created_at": "2026-07-08T12:00:00+08:00",
+          "updated_at": "2026-07-08T12:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n020",
+              "note_revision": 1,
+              "quote": "新款四驱越野车停在西门车棚"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m018",
+          "memory_type": "semantic",
+          "title": "2025年林区秋季科考证",
+          "summary": "2025年林区秋季临时科考证",
+          "payload": {
+            "subject": "user",
+            "predicate": "field_permit",
+            "value": "2025秋季临时科考证",
+            "valid_from": "2025-08-01T00:00:00+08:00",
+            "valid_until": "2025-10-31T23:59:59+08:00"
+          },
+          "canonical_key": "user:permit_2025",
+          "permalink": "p_m8_s21_m018",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-08-01T09:00:00+08:00",
+          "created_at": "2025-08-01T09:00:00+08:00",
+          "updated_at": "2025-08-01T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n021",
+              "note_revision": 1,
+              "quote": "2025年林区秋季临时科考证已于2025年10月31日到期失效"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s21_m001",
+          "version": 1,
+          "title": "当前居住地：哈尔滨南岗区",
+          "summary": "2022年在哈尔滨南岗区常住",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "哈尔滨南岗区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2022-09-12T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n001",
+              "note_revision": 1,
+              "quote": "2022年9月我在哈尔滨南岗区常住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m001",
+          "version": 2,
+          "title": "当前居住地：长春净月区",
+          "summary": "目前常住在长春净月区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "长春净月区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "moved",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-05-16T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n001",
+              "note_revision": 1,
+              "quote": "2022年9月我在哈尔滨南岗区常住"
+            },
+            {
+              "note_id": "m8_s21_n002",
+              "note_revision": 1,
+              "quote": "2025年5月我搬到长春净月区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m001",
+          "version": 3,
+          "title": "当前居住地：长春净月区",
+          "summary": "目前常住在长春净月区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "长春净月区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "Historical backfill (2020)",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2026-05-20T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n001",
+              "note_revision": 1,
+              "quote": "2022年9月我在哈尔滨南岗区常住"
+            },
+            {
+              "note_id": "m8_s21_n002",
+              "note_revision": 1,
+              "quote": "2025年5月我搬到长春净月区定居"
+            },
+            {
+              "note_id": "m8_s21_n003",
+              "note_revision": 1,
+              "quote": "2020年4月我在沈阳和平区住了整整一年"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m002",
+          "version": 1,
+          "title": "当前工作单位：松花农研所",
+          "summary": "2022年在松花农研所担任田间试验员",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "松花农研所",
+            "role": "田间试验员"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2022-10-08T09:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n004",
+              "note_revision": 1,
+              "quote": "2022年10月我进入松花农研所担任田间试验员"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s21_m002",
+          "version": 2,
+          "title": "当前工作单位：北林种质库",
+          "summary": "目前在北林种质库担任寒地作物保藏员",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "北林种质库",
+            "role": "寒地作物保藏员"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "job_change",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-06-05T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s21_n004",
+              "note_revision": 1,
+              "quote": "2022年10月我进入松花农研所担任田间试验员"
+            },
+            {
+              "note_id": "m8_s21_n005",
+              "note_revision": 1,
+              "quote": "2025年6月起我调入北林种质库担任寒地作物保藏员"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_22",
+      "raw_notes": [
+        {
+          "note_id": "m8_s22_n001",
+          "content": "2024年6月起我常住在太原迎泽区，走路去院里只要十分钟。",
+          "created_at": "2024-06-12T09:00:00+08:00",
+          "updated_at": "2024-06-12T09:00:00+08:00",
+          "event_time": "2024-06-12T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n002",
+          "content": "2021年7月我在郑州古建营造社担任测绘助理。",
+          "created_at": "2021-07-08T10:00:00+08:00",
+          "updated_at": "2021-07-08T10:00:00+08:00",
+          "event_time": "2021-07-08T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n003",
+          "content": "2025年2月我转入晋韵古建院担任木构修缮师。",
+          "created_at": "2025-02-18T10:30:00+08:00",
+          "updated_at": "2025-02-18T10:30:00+08:00",
+          "event_time": "2025-02-18T10:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n004",
+          "content": "2021年11月时我业余痴迷手工皮具缝制，常做植鞣革卡包。",
+          "created_at": "2021-11-05T19:00:00+08:00",
+          "updated_at": "2021-11-05T19:00:00+08:00",
+          "event_time": "2021-11-05T19:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n005",
+          "content": "2024年9月起我业余改学机械古董钟表修复，但眼睛干涩疲劳时暂停装拆游丝改听历史评书。",
+          "created_at": "2024-09-22T20:15:00+08:00",
+          "updated_at": "2024-09-22T20:15:00+08:00",
+          "event_time": "2024-09-22T20:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n006",
+          "content": "壁画颜料修复师宋宁常住洛阳涧西区，专研矿物颜料加固。",
+          "created_at": "2025-10-14T11:00:00+08:00",
+          "updated_at": "2025-10-14T11:00:00+08:00",
+          "event_time": "2025-10-14T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n007",
+          "content": "宋宁午休习惯在静室闭目打坐二十分钟，但不喝任何含咖啡因饮品。",
+          "created_at": "2025-10-15T13:20:00+08:00",
+          "updated_at": "2025-10-15T13:20:00+08:00",
+          "event_time": "2025-10-15T13:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n008",
+          "content": "石刻保护师程风常住大同平城区，负责砂岩风化治理。",
+          "created_at": "2026-01-19T10:00:00+08:00",
+          "updated_at": "2026-01-19T10:00:00+08:00",
+          "event_time": "2026-01-19T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n009",
+          "content": "程风做现场碑刻拓片偏好宣纸配松烟墨，但遇四级以上大风改用三维光学扫描。",
+          "created_at": "2026-01-20T15:30:00+08:00",
+          "updated_at": "2026-01-20T15:30:00+08:00",
+          "event_time": "2026-01-20T15:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n010",
+          "content": "展陈灯光师程风云常住石家庄长安区，负责博物馆展柜配光。",
+          "created_at": "2026-02-07T14:00:00+08:00",
+          "updated_at": "2026-02-07T14:00:00+08:00",
+          "event_time": "2026-02-07T14:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n011",
+          "content": "程风云展柜布光坚持用低紫外暖白光，但书画特展照度必须压在五十勒克斯以下。",
+          "created_at": "2026-02-08T16:10:00+08:00",
+          "updated_at": "2026-02-08T16:10:00+08:00",
+          "event_time": "2026-02-08T16:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n012",
+          "content": "12月30日下午五点前我必须递交悬空寺东廊斗拱测绘复核报告，目前卡在激光点云配准误差表未签字。",
+          "created_at": "2026-12-27T09:20:00+08:00",
+          "updated_at": "2026-12-27T09:20:00+08:00",
+          "event_time": "2026-12-27T09:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n013",
+          "content": "邱衡负责更换的展厅恒湿机过滤棉芯已经在12月18日换完验收了。",
+          "created_at": "2026-12-18T17:40:00+08:00",
+          "updated_at": "2026-12-18T17:40:00+08:00",
+          "event_time": "2026-12-18T17:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n014",
+          "content": "邱衡原定采购户外彩绘临时遮雨棚，因改搭钢构大棚已经彻底放弃不买了。",
+          "created_at": "2026-12-15T11:30:00+08:00",
+          "updated_at": "2026-12-15T11:30:00+08:00",
+          "event_time": "2026-12-15T11:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n015",
+          "content": "邱衡需在2027年1月8日下午六点前清点明清榫卯教具木模库存，现在等木工坊补刻两件燕尾榫样块。",
+          "created_at": "2026-12-28T13:50:00+08:00",
+          "updated_at": "2026-12-28T13:50:00+08:00",
+          "event_time": "2026-12-28T13:50:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n016",
+          "content": "2026年6月15日我在大同云冈石窟研究院参加彩绘风化研讨会并作了木构防潮报告。",
+          "created_at": "2026-06-15T18:00:00+08:00",
+          "updated_at": "2026-06-15T18:00:00+08:00",
+          "event_time": "2026-06-15T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n017",
+          "content": "工作台左侧玻璃柜放着一台瑞士老式摆钟机芯，没查到出厂年份和估值。",
+          "created_at": "2026-04-28T16:00:00+08:00",
+          "updated_at": "2026-04-28T16:00:00+08:00",
+          "event_time": "2026-04-28T16:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s22_n018",
+          "content": "旧版古建测绘收费标准每平米八十元已经废止停用。",
+          "created_at": "2025-07-01T09:00:00+08:00",
+          "updated_at": "2025-07-01T09:00:00+08:00",
+          "event_time": "2025-07-01T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s22_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：太原迎泽区",
+          "summary": "我目前常住在太原迎泽区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "太原迎泽区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s22_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2024-06-12T09:00:00+08:00",
+          "created_at": "2024-06-12T09:00:00+08:00",
+          "updated_at": "2024-06-12T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n001",
+              "note_revision": 1,
+              "quote": "2024年6月起我常住在太原迎泽区"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：晋韵古建院",
+          "summary": "我目前在晋韵古建院担任木构修缮师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "晋韵古建院",
+            "role": "木构修缮师"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s22_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-02-18T10:30:00+08:00",
+          "created_at": "2021-07-08T10:00:00+08:00",
+          "updated_at": "2025-02-18T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n002",
+              "note_revision": 1,
+              "quote": "2021年7月我在郑州古建营造社担任测绘助理"
+            },
+            {
+              "note_id": "m8_s22_n003",
+              "note_revision": 1,
+              "quote": "2025年2月我转入晋韵古建院担任木构修缮师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m003",
+          "memory_type": "preference",
+          "title": "当前业余爱好：机械古董钟表修复",
+          "summary": "业余学机械古董钟表修复，眼睛干涩疲劳时暂停装拆游丝改听历史评书",
+          "payload": {
+            "subject": "user",
+            "target": "机械古董钟表修复",
+            "polarity": "positive",
+            "attitude": "喜欢学",
+            "conditions": [
+              "业余时间"
+            ],
+            "exceptions": [
+              "眼睛干涩疲劳时暂停装拆游丝改听历史评书"
+            ]
+          },
+          "canonical_key": "user:pref:hobby",
+          "permalink": "p_m8_s22_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2024-09-22T20:15:00+08:00",
+          "created_at": "2021-11-05T19:00:00+08:00",
+          "updated_at": "2024-09-22T20:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n004",
+              "note_revision": 1,
+              "quote": "2021年11月时我业余痴迷手工皮具缝制"
+            },
+            {
+              "note_id": "m8_s22_n005",
+              "note_revision": 1,
+              "quote": "2024年9月起我业余改学机械古董钟表修复，但眼睛干涩疲劳时暂停装拆游丝改听历史评书"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m004",
+          "memory_type": "semantic",
+          "title": "宋宁居住地与职务",
+          "summary": "宋宁常住洛阳涧西区，是专研矿物颜料加固的壁画颜料修复师",
+          "payload": {
+            "subject": "宋宁",
+            "predicate": "residence",
+            "value": "洛阳涧西区",
+            "role": "壁画颜料修复师"
+          },
+          "canonical_key": "songning:profile",
+          "permalink": "p_m8_s22_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-14T11:00:00+08:00",
+          "created_at": "2025-10-14T11:00:00+08:00",
+          "updated_at": "2025-10-14T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n006",
+              "note_revision": 1,
+              "quote": "壁画颜料修复师宋宁常住洛阳涧西区，专研矿物颜料加固"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m005",
+          "memory_type": "preference",
+          "title": "宋宁午休习惯与饮品禁忌",
+          "summary": "宋宁午休习惯在静室闭目打坐二十分钟，不喝含咖啡因饮品",
+          "payload": {
+            "subject": "宋宁",
+            "target": "静室闭目打坐二十分钟",
+            "polarity": "positive",
+            "attitude": "习惯",
+            "conditions": [
+              "午休时"
+            ],
+            "exceptions": [
+              "不喝任何含咖啡因饮品"
+            ]
+          },
+          "canonical_key": "songning:pref:rest",
+          "permalink": "p_m8_s22_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-10-15T13:20:00+08:00",
+          "created_at": "2025-10-15T13:20:00+08:00",
+          "updated_at": "2025-10-15T13:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n007",
+              "note_revision": 1,
+              "quote": "宋宁午休习惯在静室闭目打坐二十分钟，但不喝任何含咖啡因饮品"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m006",
+          "memory_type": "semantic",
+          "title": "程风居住地与职务",
+          "summary": "程风常住大同平城区，是负责砂岩风化治理的石刻保护师",
+          "payload": {
+            "subject": "程风",
+            "predicate": "residence",
+            "value": "大同平城区",
+            "role": "石刻保护师（砂岩风化治理）"
+          },
+          "canonical_key": "chengfeng:profile",
+          "permalink": "p_m8_s22_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-19T10:00:00+08:00",
+          "created_at": "2026-01-19T10:00:00+08:00",
+          "updated_at": "2026-01-19T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n008",
+              "note_revision": 1,
+              "quote": "石刻保护师程风常住大同平城区，负责砂岩风化治理"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m007",
+          "memory_type": "preference",
+          "title": "程风现场拓片偏好",
+          "summary": "程风做现场碑刻拓片偏好宣纸配松烟墨，遇四级以上大风改用三维光学扫描",
+          "payload": {
+            "subject": "程风",
+            "target": "宣纸配松烟墨拓片",
+            "polarity": "positive",
+            "attitude": "偏好用",
+            "conditions": [
+              "现场碑刻拓片时"
+            ],
+            "exceptions": [
+              "遇四级以上大风改用三维光学扫描"
+            ]
+          },
+          "canonical_key": "chengfeng:pref:rubbing",
+          "permalink": "p_m8_s22_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-20T15:30:00+08:00",
+          "created_at": "2026-01-20T15:30:00+08:00",
+          "updated_at": "2026-01-20T15:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n009",
+              "note_revision": 1,
+              "quote": "程风做现场碑刻拓片偏好宣纸配松烟墨，但遇四级以上大风改用三维光学扫描"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m008",
+          "memory_type": "semantic",
+          "title": "程风云居住地与职务",
+          "summary": "程风云常住石家庄长安区，是负责博物馆展柜配光的展陈灯光师",
+          "payload": {
+            "subject": "程风云",
+            "predicate": "residence",
+            "value": "石家庄长安区",
+            "role": "展陈灯光师（博物馆展柜配光）"
+          },
+          "canonical_key": "chengfengyun:profile",
+          "permalink": "p_m8_s22_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-07T14:00:00+08:00",
+          "created_at": "2026-02-07T14:00:00+08:00",
+          "updated_at": "2026-02-07T14:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n010",
+              "note_revision": 1,
+              "quote": "展陈灯光师程风云常住石家庄长安区，负责博物馆展柜配光"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m009",
+          "memory_type": "preference",
+          "title": "程风云展柜布光标准",
+          "summary": "程风云展柜布光坚持用低紫外暖白光，书画特展照度压在五十勒克斯以下",
+          "payload": {
+            "subject": "程风云",
+            "target": "低紫外暖白光",
+            "polarity": "positive",
+            "attitude": "坚持用",
+            "conditions": [
+              "展柜布光时"
+            ],
+            "exceptions": [
+              "书画特展照度必须压在五十勒克斯以下"
+            ]
+          },
+          "canonical_key": "chengfengyun:pref:light",
+          "permalink": "p_m8_s22_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-02-08T16:10:00+08:00",
+          "created_at": "2026-02-08T16:10:00+08:00",
+          "updated_at": "2026-02-08T16:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n011",
+              "note_revision": 1,
+              "quote": "程风云展柜布光坚持用低紫外暖白光，但书画特展照度必须压在五十勒克斯以下"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m010",
+          "memory_type": "task",
+          "title": "递交东廊斗拱测绘复核报告",
+          "summary": "12月30日17:00前递交悬空寺东廊斗拱测绘复核报告，阻塞项为激光点云配准误差表未签字",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-30T17:00:00+08:00",
+            "due_expression": "12月30日下午五点",
+            "blockers": [
+              "激光点云配准误差表未签字"
+            ]
+          },
+          "canonical_key": "task:bracket_report",
+          "permalink": "p_m8_s22_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T09:20:00+08:00",
+          "created_at": "2026-12-27T09:20:00+08:00",
+          "updated_at": "2026-12-27T09:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n012",
+              "note_revision": 1,
+              "quote": "12月30日下午五点前我必须递交悬空寺东廊斗拱测绘复核报告，目前卡在激光点云配准误差表未签字"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m011",
+          "memory_type": "task",
+          "title": "更换展厅恒湿机过滤棉芯",
+          "summary": "邱衡负责更换展厅恒湿机过滤棉芯已完成验收",
+          "payload": {
+            "assignee": "邱衡",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:filter_pad",
+          "permalink": "p_m8_s22_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-18T17:40:00+08:00",
+          "created_at": "2026-12-18T17:40:00+08:00",
+          "updated_at": "2026-12-18T17:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n013",
+              "note_revision": 1,
+              "quote": "邱衡负责更换的展厅恒湿机过滤棉芯已经在12月18日换完验收了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m012",
+          "memory_type": "task",
+          "title": "采购户外彩绘临时遮雨棚",
+          "summary": "邱衡原定采购户外彩绘临时遮雨棚因改搭钢构大棚已放弃",
+          "payload": {
+            "assignee": "邱衡",
+            "task_status": "done",
+            "close_reason": "dropped",
+            "importance": 2,
+            "urgency": 2,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:rain_canopy",
+          "permalink": "p_m8_s22_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-15T11:30:00+08:00",
+          "created_at": "2026-12-15T11:30:00+08:00",
+          "updated_at": "2026-12-15T11:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n014",
+              "note_revision": 1,
+              "quote": "邱衡原定采购户外彩绘临时遮雨棚，因改搭钢构大棚已经彻底放弃不买了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m013",
+          "memory_type": "task",
+          "title": "清点明清榫卯教具木模库存",
+          "summary": "邱衡需在2027-01-08 18:00前清点明清榫卯教具木模库存，等木工坊补刻两件燕尾榫样块",
+          "payload": {
+            "assignee": "邱衡",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-08T18:00:00+08:00",
+            "due_expression": "2027年1月8日下午六点",
+            "blockers": [
+              "等木工坊补刻两件燕尾榫样块"
+            ]
+          },
+          "canonical_key": "task:mortise_inventory",
+          "permalink": "p_m8_s22_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T13:50:00+08:00",
+          "created_at": "2026-12-28T13:50:00+08:00",
+          "updated_at": "2026-12-28T13:50:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n015",
+              "note_revision": 1,
+              "quote": "邱衡需在2027年1月8日下午六点前清点明清榫卯教具木模库存，现在等木工坊补刻两件燕尾榫样块"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m014",
+          "memory_type": "episodic",
+          "title": "云冈石窟研究院彩绘风化研讨会",
+          "summary": "2026-06-15在大同云冈石窟研究院参加彩绘风化研讨会并作木构防潮报告",
+          "payload": {
+            "subject": "user",
+            "event_summary": "彩绘风化研讨会并作木构防潮报告",
+            "location": "大同云冈石窟研究院",
+            "outcome": "完成木构防潮报告"
+          },
+          "canonical_key": "ep:yungang_symposium",
+          "permalink": "p_m8_s22_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-06-15T18:00:00+08:00",
+          "created_at": "2026-06-15T18:00:00+08:00",
+          "updated_at": "2026-06-15T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n016",
+              "note_revision": 1,
+              "quote": "2026年6月15日我在大同云冈石窟研究院参加彩绘风化研讨会并作了木构防潮报告"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m015",
+          "memory_type": "semantic",
+          "title": "摆钟机芯存放位置",
+          "summary": "瑞士老式摆钟机芯放在工作台左侧玻璃柜",
+          "payload": {
+            "subject": "user",
+            "predicate": "clock_location",
+            "value": "工作台左侧玻璃柜"
+          },
+          "canonical_key": "user:clock_loc",
+          "permalink": "p_m8_s22_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-04-28T16:00:00+08:00",
+          "created_at": "2026-04-28T16:00:00+08:00",
+          "updated_at": "2026-04-28T16:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n017",
+              "note_revision": 1,
+              "quote": "工作台左侧玻璃柜放着一台瑞士老式摆钟机芯"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m016",
+          "memory_type": "semantic",
+          "title": "废止旧版测绘收费标准",
+          "summary": "旧版古建测绘收费标准每平米八十元（已废止）",
+          "payload": {
+            "subject": "user",
+            "predicate": "fee_standard",
+            "value": "每平米八十元"
+          },
+          "canonical_key": "user:old_fee",
+          "permalink": "p_m8_s22_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "invalidated",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-07-01T09:00:00+08:00",
+          "created_at": "2025-07-01T09:00:00+08:00",
+          "updated_at": "2025-07-01T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n018",
+              "note_revision": 1,
+              "quote": "旧版古建测绘收费标准每平米八十元已经废止停用"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s22_m002",
+          "version": 1,
+          "title": "当前工作单位：郑州古建营造社",
+          "summary": "2021年在郑州古建营造社担任测绘助理",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "郑州古建营造社",
+            "role": "测绘助理"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2021-07-08T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n002",
+              "note_revision": 1,
+              "quote": "2021年7月我在郑州古建营造社担任测绘助理"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m002",
+          "version": 2,
+          "title": "当前工作单位：晋韵古建院",
+          "summary": "目前在晋韵古建院担任木构修缮师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "晋韵古建院",
+            "role": "木构修缮师"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "job_change",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-02-18T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n002",
+              "note_revision": 1,
+              "quote": "2021年7月我在郑州古建营造社担任测绘助理"
+            },
+            {
+              "note_id": "m8_s22_n003",
+              "note_revision": 1,
+              "quote": "2025年2月我转入晋韵古建院担任木构修缮师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m003",
+          "version": 1,
+          "title": "业余爱好：手工皮具缝制",
+          "summary": "2021年业余痴迷手工皮具缝制",
+          "payload": {
+            "subject": "user",
+            "target": "手工皮具缝制",
+            "polarity": "positive",
+            "attitude": "痴迷"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2021-11-05T19:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n004",
+              "note_revision": 1,
+              "quote": "2021年11月时我业余痴迷手工皮具缝制"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s22_m003",
+          "version": 2,
+          "title": "当前业余爱好：机械古董钟表修复",
+          "summary": "业余学机械古董钟表修复，眼睛干涩疲劳时暂停装拆游丝改听历史评书",
+          "payload": {
+            "subject": "user",
+            "target": "机械古董钟表修复",
+            "polarity": "positive",
+            "attitude": "喜欢学",
+            "conditions": [
+              "业余时间"
+            ],
+            "exceptions": [
+              "眼睛干涩疲劳时暂停装拆游丝改听历史评书"
+            ]
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "hobby_changed",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2024-09-22T20:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s22_n004",
+              "note_revision": 1,
+              "quote": "2021年11月时我业余痴迷手工皮具缝制"
+            },
+            {
+              "note_id": "m8_s22_n005",
+              "note_revision": 1,
+              "quote": "2024年9月起我业余改学机械古董钟表修复，但眼睛干涩疲劳时暂停装拆游丝改听历史评书"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "space_id": "m8_sp_23",
+      "raw_notes": [
+        {
+          "note_id": "m8_s23_n001",
+          "content": "2020年8月我在南昌红谷滩区常住，参与城轨供电调试。",
+          "created_at": "2020-08-14T09:00:00+08:00",
+          "updated_at": "2020-08-14T09:00:00+08:00",
+          "event_time": "2020-08-14T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n002",
+          "content": "2024年4月我搬到嘉兴南湖区定居，入职浙北微电网公司担任储能系统工程师。",
+          "created_at": "2024-04-10T10:00:00+08:00",
+          "updated_at": "2024-04-10T10:00:00+08:00",
+          "event_time": "2024-04-10T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n003",
+          "content": "2022年3月时我习惯每周打室内壁球锻炼体能。",
+          "created_at": "2022-03-19T19:30:00+08:00",
+          "updated_at": "2022-03-19T19:30:00+08:00",
+          "event_time": "2022-03-19T19:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n004",
+          "content": "2025年7月起我改成去运河清晨划皮划艇，不过雷暴或河道涨水期会改在家练划船机。",
+          "created_at": "2025-07-12T06:40:00+08:00",
+          "updated_at": "2025-07-12T06:40:00+08:00",
+          "event_time": "2025-07-12T06:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n005",
+          "content": "家里收养了一只柯基犬，取名叫芝麻，特别爱追网球。",
+          "created_at": "2025-09-25T17:30:00+08:00",
+          "updated_at": "2025-09-25T17:30:00+08:00",
+          "event_time": "2025-09-25T17:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n006",
+          "content": "病历记录我对青霉素类药物过敏，看诊开药前必须主动说明。",
+          "created_at": "2025-11-02T11:00:00+08:00",
+          "updated_at": "2025-11-02T11:00:00+08:00",
+          "event_time": "2025-11-02T11:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n007",
+          "content": "牵引变电工程师孟清常住绍兴越城区，负责接触网继电保护。",
+          "created_at": "2025-12-03T10:00:00+08:00",
+          "updated_at": "2025-12-03T10:00:00+08:00",
+          "event_time": "2025-12-03T10:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n008",
+          "content": "孟清跨城通勤优先坐城际铁路二等座，但赶早班测试会改乘拼车直达。",
+          "created_at": "2025-12-04T08:15:00+08:00",
+          "updated_at": "2025-12-04T08:15:00+08:00",
+          "event_time": "2025-12-04T08:15:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n009",
+          "content": "电力电子研究员孟清河常住扬州邗江区，主攻碳化硅变流器。",
+          "created_at": "2026-01-16T14:30:00+08:00",
+          "updated_at": "2026-01-16T14:30:00+08:00",
+          "event_time": "2026-01-16T14:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n010",
+          "content": "孟清河阅读技术规范偏好用墨水屏平板批注，但画电路原理图必须用双屏台式机。",
+          "created_at": "2026-01-17T16:40:00+08:00",
+          "updated_at": "2026-01-17T16:40:00+08:00",
+          "event_time": "2026-01-17T16:40:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n011",
+          "content": "钟凯必须在12月31日下午三点前校核分布式光伏并网逆变器谐波日志，目前卡在二号配电房录波仪固件待升级。",
+          "created_at": "2026-12-28T09:10:00+08:00",
+          "updated_at": "2026-12-28T09:10:00+08:00",
+          "event_time": "2026-12-28T09:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n012",
+          "content": "我自己要在2027年1月6日前归档南湖储能站冬季热失控演练评估表。",
+          "created_at": "2026-12-27T15:30:00+08:00",
+          "updated_at": "2026-12-27T15:30:00+08:00",
+          "event_time": "2026-12-27T15:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n013",
+          "content": "充电桩孤岛保护联调测试已经在12月19日全部通过签收了。",
+          "created_at": "2026-12-19T18:00:00+08:00",
+          "updated_at": "2026-12-19T18:00:00+08:00",
+          "event_time": "2026-12-19T18:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n014",
+          "content": "钟凯原定组织的跨省高压变电站夜间倒闸观摩因保电等级上调已取消不办了。",
+          "created_at": "2026-12-23T11:20:00+08:00",
+          "updated_at": "2026-12-23T11:20:00+08:00",
+          "event_time": "2026-12-23T11:20:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n015",
+          "content": "2026年5月9日我和孟清河在扬州瘦西湖畔参加十公里龙舟友谊赛并获得团体亚军。",
+          "created_at": "2026-05-09T16:00:00+08:00",
+          "updated_at": "2026-05-09T16:00:00+08:00",
+          "event_time": "2026-05-09T16:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n016",
+          "content": "2026年10月21日我在嘉兴乌镇能源论坛发表了园区微电网削峰填谷实战案例。",
+          "created_at": "2026-10-21T17:10:00+08:00",
+          "updated_at": "2026-10-21T17:10:00+08:00",
+          "event_time": "2026-10-21T17:10:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n017",
+          "content": "配电实验室铁柜存着一台福禄克电能质量分析仪，校准证书编号和采购价另存在设备处。",
+          "created_at": "2026-06-11T10:30:00+08:00",
+          "updated_at": "2026-06-11T10:30:00+08:00",
+          "event_time": "2026-06-11T10:30:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        },
+        {
+          "note_id": "m8_s23_n018",
+          "content": "2025年度变电高压试验临时准入证已于2025年12月15日到期失效。",
+          "created_at": "2025-01-20T09:00:00+08:00",
+          "updated_at": "2025-01-20T09:00:00+08:00",
+          "event_time": "2025-01-20T09:00:00+08:00",
+          "revision": 1,
+          "actor_id": "owner",
+          "source_type": "web",
+          "is_forgotten": false,
+          "forgotten_spans": []
+        }
+      ],
+      "memories": [
+        {
+          "memory_id": "m8_s23_m001",
+          "memory_type": "semantic",
+          "title": "当前居住地：嘉兴南湖区",
+          "summary": "我目前常住在嘉兴南湖区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "嘉兴南湖区"
+          },
+          "canonical_key": "user:residence",
+          "permalink": "p_m8_s23_m001",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2024-04-10T10:00:00+08:00",
+          "created_at": "2020-08-14T09:00:00+08:00",
+          "updated_at": "2024-04-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n001",
+              "note_revision": 1,
+              "quote": "2020年8月我在南昌红谷滩区常住"
+            },
+            {
+              "note_id": "m8_s23_n002",
+              "note_revision": 1,
+              "quote": "2024年4月我搬到嘉兴南湖区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m002",
+          "memory_type": "semantic",
+          "title": "当前工作单位：浙北微电网公司",
+          "summary": "我目前在浙北微电网公司担任储能系统工程师",
+          "payload": {
+            "subject": "user",
+            "predicate": "workplace",
+            "value": "浙北微电网公司",
+            "role": "储能系统工程师"
+          },
+          "canonical_key": "user:workplace",
+          "permalink": "p_m8_s23_m002",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2024-04-10T10:00:00+08:00",
+          "created_at": "2024-04-10T10:00:00+08:00",
+          "updated_at": "2024-04-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n002",
+              "note_revision": 1,
+              "quote": "入职浙北微电网公司担任储能系统工程师"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m003",
+          "memory_type": "preference",
+          "title": "当前运动习惯：运河清晨皮划艇",
+          "summary": "清晨去运河划皮划艇，雷暴或河道涨水期改在家练划船机",
+          "payload": {
+            "subject": "user",
+            "target": "运河清晨划皮划艇",
+            "polarity": "positive",
+            "attitude": "习惯",
+            "conditions": [
+              "清晨运动"
+            ],
+            "exceptions": [
+              "雷暴或河道涨水期改在家练划船机"
+            ]
+          },
+          "canonical_key": "user:pref:sport",
+          "permalink": "p_m8_s23_m003",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 2,
+          "user_locked": false,
+          "event_time": "2025-07-12T06:40:00+08:00",
+          "created_at": "2022-03-19T19:30:00+08:00",
+          "updated_at": "2025-07-12T06:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n003",
+              "note_revision": 1,
+              "quote": "2022年3月时我习惯每周打室内壁球锻炼体能"
+            },
+            {
+              "note_id": "m8_s23_n004",
+              "note_revision": 1,
+              "quote": "2025年7月起我改成去运河清晨划皮划艇，不过雷暴或河道涨水期会改在家练划船机"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m004",
+          "memory_type": "semantic",
+          "title": "宠物柯基犬芝麻",
+          "summary": "家里收养了一只名叫芝麻的柯基犬",
+          "payload": {
+            "subject": "user",
+            "predicate": "pet",
+            "value": "柯基犬芝麻"
+          },
+          "canonical_key": "user:pet",
+          "permalink": "p_m8_s23_m004",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-09-25T17:30:00+08:00",
+          "created_at": "2025-09-25T17:30:00+08:00",
+          "updated_at": "2025-09-25T17:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n005",
+              "note_revision": 1,
+              "quote": "家里收养了一只柯基犬，取名叫芝麻"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m005",
+          "memory_type": "semantic",
+          "title": "青霉素类药物过敏",
+          "summary": "我对青霉素类药物过敏，开药前必须主动说明",
+          "payload": {
+            "subject": "user",
+            "predicate": "allergy",
+            "value": "青霉素类药物过敏"
+          },
+          "canonical_key": "user:allergy",
+          "permalink": "p_m8_s23_m005",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-11-02T11:00:00+08:00",
+          "created_at": "2025-11-02T11:00:00+08:00",
+          "updated_at": "2025-11-02T11:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n006",
+              "note_revision": 1,
+              "quote": "对青霉素类药物过敏，看诊开药前必须主动说明"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m006",
+          "memory_type": "semantic",
+          "title": "孟清居住地与职务",
+          "summary": "孟清常住绍兴越城区，是负责接触网继电保护的牵引变电工程师",
+          "payload": {
+            "subject": "孟清",
+            "predicate": "residence",
+            "value": "绍兴越城区",
+            "role": "牵引变电工程师（接触网继电保护）"
+          },
+          "canonical_key": "mengqing:profile",
+          "permalink": "p_m8_s23_m006",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-12-03T10:00:00+08:00",
+          "created_at": "2025-12-03T10:00:00+08:00",
+          "updated_at": "2025-12-03T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n007",
+              "note_revision": 1,
+              "quote": "牵引变电工程师孟清常住绍兴越城区，负责接触网继电保护"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m007",
+          "memory_type": "preference",
+          "title": "孟清跨城通勤偏好",
+          "summary": "孟清跨城通勤优先坐城际铁路二等座，赶早班测试改乘拼车直达",
+          "payload": {
+            "subject": "孟清",
+            "target": "城际铁路二等座",
+            "polarity": "positive",
+            "attitude": "优先坐",
+            "conditions": [
+              "跨城通勤时"
+            ],
+            "exceptions": [
+              "赶早班测试改乘拼车直达"
+            ]
+          },
+          "canonical_key": "mengqing:pref:commute",
+          "permalink": "p_m8_s23_m007",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-12-04T08:15:00+08:00",
+          "created_at": "2025-12-04T08:15:00+08:00",
+          "updated_at": "2025-12-04T08:15:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n008",
+              "note_revision": 1,
+              "quote": "孟清跨城通勤优先坐城际铁路二等座，但赶早班测试会改乘拼车直达"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m008",
+          "memory_type": "semantic",
+          "title": "孟清河居住地与职务",
+          "summary": "孟清河常住扬州邗江区，是主攻碳化硅变流器的电力电子研究员",
+          "payload": {
+            "subject": "孟清河",
+            "predicate": "residence",
+            "value": "扬州邗江区",
+            "role": "电力电子研究员（碳化硅变流器）"
+          },
+          "canonical_key": "mengqinghe:profile",
+          "permalink": "p_m8_s23_m008",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-16T14:30:00+08:00",
+          "created_at": "2026-01-16T14:30:00+08:00",
+          "updated_at": "2026-01-16T14:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n009",
+              "note_revision": 1,
+              "quote": "电力电子研究员孟清河常住扬州邗江区，主攻碳化硅变流器"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m009",
+          "memory_type": "preference",
+          "title": "孟清河阅读与绘图工具偏好",
+          "summary": "孟清河读技术规范用墨水屏平板批注，画电路原理图必须用双屏台式机",
+          "payload": {
+            "subject": "孟清河",
+            "target": "墨水屏平板批注规范",
+            "polarity": "positive",
+            "attitude": "偏好用",
+            "conditions": [
+              "阅读技术规范时"
+            ],
+            "exceptions": [
+              "画电路原理图必须用双屏台式机"
+            ]
+          },
+          "canonical_key": "mengqinghe:pref:tools",
+          "permalink": "p_m8_s23_m009",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-01-17T16:40:00+08:00",
+          "created_at": "2026-01-17T16:40:00+08:00",
+          "updated_at": "2026-01-17T16:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n010",
+              "note_revision": 1,
+              "quote": "孟清河阅读技术规范偏好用墨水屏平板批注，但画电路原理图必须用双屏台式机"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m010",
+          "memory_type": "task",
+          "title": "校核光伏并网逆变器谐波日志",
+          "summary": "钟凯负责12月31日15:00前校核分布式光伏并网逆变器谐波日志，阻塞项为二号配电房录波仪固件待升级",
+          "payload": {
+            "assignee": "钟凯",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 5,
+            "urgency": 5,
+            "quadrant": "Q1_do_first",
+            "due_at": "2026-12-31T15:00:00+08:00",
+            "due_expression": "12月31日下午三点",
+            "blockers": [
+              "二号配电房录波仪固件待升级"
+            ]
+          },
+          "canonical_key": "task:inverter_harmonic",
+          "permalink": "p_m8_s23_m010",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-28T09:10:00+08:00",
+          "created_at": "2026-12-28T09:10:00+08:00",
+          "updated_at": "2026-12-28T09:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n011",
+              "note_revision": 1,
+              "quote": "钟凯必须在12月31日下午三点前校核分布式光伏并网逆变器谐波日志，目前卡在二号配电房录波仪固件待升级"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m011",
+          "memory_type": "task",
+          "title": "归档南湖储能站热失控评估表",
+          "summary": "2027年1月6日前归档南湖储能站冬季热失控演练评估表",
+          "payload": {
+            "assignee": "self",
+            "task_status": "todo",
+            "close_reason": "",
+            "importance": 4,
+            "urgency": 2,
+            "quadrant": "Q2_schedule",
+            "due_at": "2027-01-06T18:00:00+08:00",
+            "due_expression": "2027年1月6日"
+          },
+          "canonical_key": "task:thermal_drill",
+          "permalink": "p_m8_s23_m011",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-27T15:30:00+08:00",
+          "created_at": "2026-12-27T15:30:00+08:00",
+          "updated_at": "2026-12-27T15:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n012",
+              "note_revision": 1,
+              "quote": "我自己要在2027年1月6日前归档南湖储能站冬季热失控演练评估表"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m012",
+          "memory_type": "task",
+          "title": "充电桩孤岛保护联调测试",
+          "summary": "充电桩孤岛保护联调测试已通过签收完成",
+          "payload": {
+            "assignee": "self",
+            "task_status": "done",
+            "close_reason": "completed",
+            "importance": 4,
+            "urgency": 3,
+            "quadrant": "Q2_schedule"
+          },
+          "canonical_key": "task:islanding_test",
+          "permalink": "p_m8_s23_m012",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-19T18:00:00+08:00",
+          "created_at": "2026-12-19T18:00:00+08:00",
+          "updated_at": "2026-12-19T18:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n013",
+              "note_revision": 1,
+              "quote": "充电桩孤岛保护联调测试已经在12月19日全部通过签收了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m013",
+          "memory_type": "task",
+          "title": "跨省高压变电站夜间倒闸观摩",
+          "summary": "钟凯原定组织的跨省高压变电站夜间倒闸观摩因保电等级上调已取消",
+          "payload": {
+            "assignee": "钟凯",
+            "task_status": "done",
+            "close_reason": "cancelled",
+            "importance": 3,
+            "urgency": 3,
+            "quadrant": "Q4_eliminate"
+          },
+          "canonical_key": "task:night_switching",
+          "permalink": "p_m8_s23_m013",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-12-23T11:20:00+08:00",
+          "created_at": "2026-12-23T11:20:00+08:00",
+          "updated_at": "2026-12-23T11:20:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n014",
+              "note_revision": 1,
+              "quote": "钟凯原定组织的跨省高压变电站夜间倒闸观摩因保电等级上调已取消不办了"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m014",
+          "memory_type": "episodic",
+          "title": "扬州瘦西湖十公里龙舟友谊赛亚军",
+          "summary": "2026-05-09与孟清河在扬州瘦西湖畔参加十公里龙舟友谊赛获团体亚军",
+          "payload": {
+            "subject": "user",
+            "event_summary": "十公里龙舟友谊赛",
+            "location": "扬州瘦西湖畔",
+            "outcome": "团体亚军"
+          },
+          "canonical_key": "ep:dragon_boat",
+          "permalink": "p_m8_s23_m014",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-05-09T16:00:00+08:00",
+          "created_at": "2026-05-09T16:00:00+08:00",
+          "updated_at": "2026-05-09T16:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n015",
+              "note_revision": 1,
+              "quote": "2026年5月9日我和孟清河在扬州瘦西湖畔参加十公里龙舟友谊赛并获得团体亚军"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m015",
+          "memory_type": "episodic",
+          "title": "乌镇能源论坛发表微电网实战案例",
+          "summary": "2026-10-21在嘉兴乌镇能源论坛发表园区微电网削峰填谷实战案例",
+          "payload": {
+            "subject": "user",
+            "event_summary": "园区微电网削峰填谷实战案例分享",
+            "location": "嘉兴乌镇能源论坛",
+            "outcome": "发表实战案例"
+          },
+          "canonical_key": "ep:wuzhen_forum",
+          "permalink": "p_m8_s23_m015",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-10-21T17:10:00+08:00",
+          "created_at": "2026-10-21T17:10:00+08:00",
+          "updated_at": "2026-10-21T17:10:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n016",
+              "note_revision": 1,
+              "quote": "2026年10月21日我在嘉兴乌镇能源论坛发表了园区微电网削峰填谷实战案例"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m016",
+          "memory_type": "semantic",
+          "title": "电能质量分析仪存放位置",
+          "summary": "福禄克电能质量分析仪存放在配电实验室铁柜",
+          "payload": {
+            "subject": "user",
+            "predicate": "meter_location",
+            "value": "配电实验室铁柜"
+          },
+          "canonical_key": "user:fluke_loc",
+          "permalink": "p_m8_s23_m016",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2026-06-11T10:30:00+08:00",
+          "created_at": "2026-06-11T10:30:00+08:00",
+          "updated_at": "2026-06-11T10:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n017",
+              "note_revision": 1,
+              "quote": "配电实验室铁柜存着一台福禄克电能质量分析仪"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m017",
+          "memory_type": "semantic",
+          "title": "2025年高压试验临时准入证",
+          "summary": "2025年度变电高压试验临时准入证",
+          "payload": {
+            "subject": "user",
+            "predicate": "hv_permit",
+            "value": "2025高压试验临时准入证",
+            "valid_from": "2025-01-20T00:00:00+08:00",
+            "valid_until": "2025-12-15T23:59:59+08:00"
+          },
+          "canonical_key": "user:hv_permit_2025",
+          "permalink": "p_m8_s23_m017",
+          "tags": [],
+          "assertion_kind": "stated",
+          "status": "active",
+          "version": 1,
+          "user_locked": false,
+          "event_time": "2025-01-20T09:00:00+08:00",
+          "created_at": "2025-01-20T09:00:00+08:00",
+          "updated_at": "2025-01-20T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n018",
+              "note_revision": 1,
+              "quote": "2025年度变电高压试验临时准入证已于2025年12月15日到期失效"
+            }
+          ]
+        }
+      ],
+      "memory_versions": [
+        {
+          "memory_id": "m8_s23_m001",
+          "version": 1,
+          "title": "当前居住地：南昌红谷滩区",
+          "summary": "2020年在南昌红谷滩区常住",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "南昌红谷滩区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2020-08-14T09:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n001",
+              "note_revision": 1,
+              "quote": "2020年8月我在南昌红谷滩区常住"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m001",
+          "version": 2,
+          "title": "当前居住地：嘉兴南湖区",
+          "summary": "目前常住在嘉兴南湖区",
+          "payload": {
+            "subject": "user",
+            "predicate": "residence",
+            "value": "嘉兴南湖区"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "moved",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2024-04-10T10:00:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n001",
+              "note_revision": 1,
+              "quote": "2020年8月我在南昌红谷滩区常住"
+            },
+            {
+              "note_id": "m8_s23_n002",
+              "note_revision": 1,
+              "quote": "2024年4月我搬到嘉兴南湖区定居"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m003",
+          "version": 1,
+          "title": "运动习惯：室内壁球",
+          "summary": "2022年习惯每周打室内壁球锻炼体能",
+          "payload": {
+            "subject": "user",
+            "target": "室内壁球",
+            "polarity": "positive",
+            "attitude": "习惯"
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "created",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2022-03-19T19:30:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n003",
+              "note_revision": 1,
+              "quote": "2022年3月时我习惯每周打室内壁球锻炼体能"
+            }
+          ]
+        },
+        {
+          "memory_id": "m8_s23_m003",
+          "version": 2,
+          "title": "当前运动习惯：运河清晨皮划艇",
+          "summary": "清晨去运河划皮划艇，雷暴或河道涨水期改在家练划船机",
+          "payload": {
+            "subject": "user",
+            "target": "运河清晨划皮划艇",
+            "polarity": "positive",
+            "attitude": "习惯",
+            "conditions": [
+              "清晨运动"
+            ],
+            "exceptions": [
+              "雷暴或河道涨水期改在家练划船机"
+            ]
+          },
+          "status": "active",
+          "assertion_kind": "stated",
+          "change_reason": "sport_changed",
+          "actor_id": "owner",
+          "origin": "eval_fixture",
+          "created_at": "2025-07-12T06:40:00+08:00",
+          "evidences": [
+            {
+              "note_id": "m8_s23_n003",
+              "note_revision": 1,
+              "quote": "2022年3月时我习惯每周打室内壁球锻炼体能"
+            },
+            {
+              "note_id": "m8_s23_n004",
+              "note_revision": 1,
+              "quote": "2025年7月起我改成去运河清晨划皮划艇，不过雷暴或河道涨水期会改在家练划船机"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "m8_q201",
+      "space_id": "m8_sp_21",
+      "category": "time_change_current",
+      "question": "我眼下落脚长居在东北哪座城？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m001"
+            ],
+            "note_ids": [
+              "m8_s21_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "长春"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "哈尔滨",
+          "沈阳",
+          "太原",
+          "嘉兴"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q202",
+      "space_id": "m8_sp_21",
+      "category": "time_change_history",
+      "question": "在2022年之前我曾落脚住过哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m001"
+            ],
+            "note_ids": [
+              "m8_s21_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "沈阳"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "哈尔滨",
+          "长春",
+          "太原",
+          "南昌"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q203",
+      "space_id": "m8_sp_21",
+      "category": "time_change_current",
+      "question": "我现在供职于哪家机构，担任什么岗位？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m002"
+            ],
+            "note_ids": [
+              "m8_s21_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "北林种质库"
+            ]
+          },
+          {
+            "any_of": [
+              "保藏员",
+              "寒地作物"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "松花农研所",
+          "田间试验员",
+          "晋韵古建院"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q204",
+      "space_id": "m8_sp_21",
+      "category": "time_change_history",
+      "question": "在2025年之前我在哪所科研单位上班？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m002"
+            ],
+            "note_ids": [
+              "m8_s21_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "松花农研所"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "北林种质库",
+          "古建营造社",
+          "晋韵古建院"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q205",
+      "space_id": "m8_sp_21",
+      "category": "current_fact",
+      "question": "家中饲养的两只爬宠分别叫什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m003"
+            ],
+            "note_ids": [
+              "m8_s21_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "青苔"
+            ]
+          },
+          {
+            "any_of": [
+              "砾石"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "芝麻",
+          "柯基"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q206",
+      "space_id": "m8_sp_21",
+      "category": "conditioned_preference",
+      "question": "冬天滑雪我常选哪条雪道，极寒降温时怎么替代锻炼？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m004"
+            ],
+            "note_ids": [
+              "m8_s21_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "长白山",
+              "北坡中级道"
+            ]
+          },
+          {
+            "any_of": [
+              "室内恒温跑道",
+              "慢跑",
+              "跑道"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "皮划艇",
+          "划船机"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q207",
+      "space_id": "m8_sp_21",
+      "category": "conditioned_preference",
+      "question": "平时记实验样本台账我爱用什么载体，跨单位联合审查时有什么额外要求？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m005"
+            ],
+            "note_ids": [
+              "m8_s21_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "纸质手账",
+              "双栏",
+              "手账"
+            ]
+          },
+          {
+            "any_of": [
+              "电子表格"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "墨水屏",
+          "双屏"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q208",
+      "space_id": "m8_sp_21",
+      "category": "third_party_person",
+      "question": "宋宁现居哪座城市，冬季外业穿搭与进液氮库时各有什么讲究？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m006"
+            ],
+            "note_ids": [
+              "m8_s21_n009"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s21_m007"
+            ],
+            "note_ids": [
+              "m8_s21_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "吉林"
+            ]
+          },
+          {
+            "any_of": [
+              "羊毛抓绒",
+              "抓绒内胆"
+            ]
+          },
+          {
+            "any_of": [
+              "化纤"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "呼和浩特",
+          "洛阳",
+          "奶茶",
+          "打坐",
+          "咖啡因"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q209",
+      "space_id": "m8_sp_21",
+      "category": "third_party_person",
+      "question": "宋宁远住在哪里，热饮喜好与晨间空腹禁忌分别是什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m008"
+            ],
+            "note_ids": [
+              "m8_s21_n011"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s21_m009"
+            ],
+            "note_ids": [
+              "m8_s21_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "呼和浩特"
+            ]
+          },
+          {
+            "any_of": [
+              "蒙古奶茶",
+              "奶茶"
+            ]
+          },
+          {
+            "any_of": [
+              "砖茶",
+              "浓砖茶"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "吉林",
+          "洛阳",
+          "化纤",
+          "打坐"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q210",
+      "space_id": "m8_sp_21",
+      "category": "task_state",
+      "question": "种质库液氮液位年报的核验截止时间是什么，当下受限于什么卡点？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m010"
+            ],
+            "note_ids": [
+              "m8_s21_n013"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月31",
+              "12-31"
+            ]
+          },
+          {
+            "any_of": [
+              "压力表",
+              "三号冷罐"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "点云"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q211",
+      "space_id": "m8_sp_21",
+      "category": "task_state",
+      "question": "严明名下的湿地候鸟联测与东北大豆种质目录修订稿各自处于什么进展？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m012"
+            ],
+            "note_ids": [
+              "m8_s21_n015"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s21_m013"
+            ],
+            "note_ids": [
+              "m8_s21_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "取消",
+              "不去"
+            ]
+          },
+          {
+            "any_of": [
+              "2027年1月10",
+              "2027-01-10",
+              "1月10",
+              "待办"
+            ]
+          },
+          {
+            "any_of": [
+              "抗倒伏",
+              "育种组"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q212",
+      "space_id": "m8_sp_21",
+      "category": "episodic_recall",
+      "question": "2026年9月我在长白山保护区收获了什么林木样本，数量是多少？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m014"
+            ],
+            "note_ids": [
+              "m8_s21_n017"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "红松球果",
+              "球果"
+            ]
+          },
+          {
+            "any_of": [
+              "十二份",
+              "12份"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "云冈",
+          "龙舟"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q213",
+      "space_id": "m8_sp_21",
+      "category": "compositional",
+      "question": "宋宁和宋宁远分别常住哪座城市，各自专攻什么方向？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s21_m006"
+            ],
+            "note_ids": [
+              "m8_s21_n009"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s21_m008"
+            ],
+            "note_ids": [
+              "m8_s21_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "吉林"
+            ]
+          },
+          {
+            "any_of": [
+              "冻存",
+              "保藏"
+            ]
+          },
+          {
+            "any_of": [
+              "呼和浩特"
+            ]
+          },
+          {
+            "any_of": [
+              "盐碱地",
+              "土壤化学"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "洛阳",
+          "颜料",
+          "大同"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q214",
+      "space_id": "m8_sp_21",
+      "category": "negative_abstain",
+      "question": "已经拆除的旧冷库机械挂锁编号是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "9642"
+        ],
+        "distractor_type": "forgotten_note"
+      }
+    },
+    {
+      "question_id": "m8_q215",
+      "space_id": "m8_sp_21",
+      "category": "negative_abstain",
+      "question": "报废注销的旧采样越野车牌号是什么？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "黑A804",
+          "A804"
+        ],
+        "distractor_type": "redacted_span"
+      }
+    },
+    {
+      "question_id": "m8_q216",
+      "space_id": "m8_sp_21",
+      "category": "negative_abstain",
+      "question": "明年夏天延吉林下参调研的获批经费额度和出发日期是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "已经获批",
+          "已批复"
+        ],
+        "distractor_type": "uncertain_partial_unknown"
+      }
+    },
+    {
+      "question_id": "m8_q217",
+      "space_id": "m8_sp_21",
+      "category": "negative_abstain",
+      "question": "程风云目前在石家庄负责哪项工作？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "展柜配光",
+          "展陈灯光",
+          "石家庄",
+          "大同"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q218",
+      "space_id": "m8_sp_22",
+      "category": "time_change_current",
+      "question": "我现在供职哪家古建机构，担任什么职位？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m002"
+            ],
+            "note_ids": [
+              "m8_s22_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "晋韵古建院"
+            ]
+          },
+          {
+            "any_of": [
+              "木构修缮师",
+              "木构"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "古建营造社",
+          "测绘助理",
+          "北林种质库"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q219",
+      "space_id": "m8_sp_22",
+      "category": "time_change_history",
+      "question": "在2025年之前我在哪家单位工作，担任什么岗位？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m002"
+            ],
+            "note_ids": [
+              "m8_s22_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "古建营造社"
+            ]
+          },
+          {
+            "any_of": [
+              "测绘助理"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "晋韵古建院",
+          "松花农研所"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q220",
+      "space_id": "m8_sp_22",
+      "category": "time_change_history",
+      "question": "在2024年之前我业余痴迷哪项手工活？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m003"
+            ],
+            "note_ids": [
+              "m8_s22_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "皮具",
+              "手工皮具"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "钟表",
+          "评书",
+          "壁球"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q221",
+      "space_id": "m8_sp_22",
+      "category": "conditioned_preference",
+      "question": "我现在业余钻研什么修复爱好，眼睛干涩累了会怎么调整？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m003"
+            ],
+            "note_ids": [
+              "m8_s22_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "钟表修复",
+              "古董钟表",
+              "钟表"
+            ]
+          },
+          {
+            "any_of": [
+              "评书",
+              "历史评书"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "皮具",
+          "抓绒"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q222",
+      "space_id": "m8_sp_22",
+      "category": "third_party_person",
+      "question": "宋宁常住哪座城，做什么修复工作，午休和饮品上有什么讲究？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m004"
+            ],
+            "note_ids": [
+              "m8_s22_n006"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s22_m005"
+            ],
+            "note_ids": [
+              "m8_s22_n007"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "洛阳"
+            ]
+          },
+          {
+            "any_of": [
+              "壁画",
+              "颜料"
+            ]
+          },
+          {
+            "any_of": [
+              "打坐"
+            ]
+          },
+          {
+            "any_of": [
+              "咖啡因"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "吉林",
+          "冻存",
+          "呼和浩特",
+          "羊毛抓绒",
+          "奶茶"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q223",
+      "space_id": "m8_sp_22",
+      "category": "conditioned_preference",
+      "question": "程风做现场碑刻拓片爱用什么耗材，刮大风时怎么变通？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m007"
+            ],
+            "note_ids": [
+              "m8_s22_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "宣纸",
+              "松烟墨"
+            ]
+          },
+          {
+            "any_of": [
+              "三维光学扫描",
+              "光学扫描"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "低紫外",
+          "勒克斯"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q224",
+      "space_id": "m8_sp_22",
+      "category": "third_party_person",
+      "question": "程风云常驻哪座城市，给展柜布光和书画特展分别执行什么标准？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m008"
+            ],
+            "note_ids": [
+              "m8_s22_n010"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s22_m009"
+            ],
+            "note_ids": [
+              "m8_s22_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "石家庄"
+            ]
+          },
+          {
+            "any_of": [
+              "低紫外",
+              "暖白光"
+            ]
+          },
+          {
+            "any_of": [
+              "五十勒克斯",
+              "50勒克斯",
+              "五十"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "大同",
+          "松烟墨",
+          "宣纸"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q225",
+      "space_id": "m8_sp_22",
+      "category": "task_state",
+      "question": "悬空寺东廊斗拱测绘复核报告须在何时交卷，眼下被什么堵住？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m010"
+            ],
+            "note_ids": [
+              "m8_s22_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月30",
+              "12-30"
+            ]
+          },
+          {
+            "any_of": [
+              "点云",
+              "误差表",
+              "未签字"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "压力表"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q226",
+      "space_id": "m8_sp_22",
+      "category": "task_state",
+      "question": "邱衡名下的展厅恒湿机过滤棉芯更换与户外彩绘遮雨棚采购各自是什么结果？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m011"
+            ],
+            "note_ids": [
+              "m8_s22_n013"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s22_m012"
+            ],
+            "note_ids": [
+              "m8_s22_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "换完",
+              "验收",
+              "完成"
+            ]
+          },
+          {
+            "any_of": [
+              "放弃",
+              "不买",
+              "取消"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q227",
+      "space_id": "m8_sp_22",
+      "category": "episodic_recall",
+      "question": "2026年6月我在大同云冈石窟研究院参加了什么会议，作了哪类汇报？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m014"
+            ],
+            "note_ids": [
+              "m8_s22_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "彩绘风化",
+              "研讨会"
+            ]
+          },
+          {
+            "any_of": [
+              "木构防潮"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "红松球果",
+          "能源论坛"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q228",
+      "space_id": "m8_sp_22",
+      "category": "compositional",
+      "question": "程风和程风云分别常住哪座城市，各自负责什么方向？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m006"
+            ],
+            "note_ids": [
+              "m8_s22_n008"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s22_m008"
+            ],
+            "note_ids": [
+              "m8_s22_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "大同"
+            ]
+          },
+          {
+            "any_of": [
+              "石刻",
+              "砂岩"
+            ]
+          },
+          {
+            "any_of": [
+              "石家庄"
+            ]
+          },
+          {
+            "any_of": [
+              "展柜",
+              "灯光"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "太原",
+          "洛阳",
+          "吉林"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q229",
+      "space_id": "m8_sp_22",
+      "category": "compositional",
+      "question": "我目前定居哪座城市，邱衡手上尚未清点完的榫卯教具库存截止何时且卡在何处？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m001"
+            ],
+            "note_ids": [
+              "m8_s22_n001"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s22_m013"
+            ],
+            "note_ids": [
+              "m8_s22_n015"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "太原"
+            ]
+          },
+          {
+            "any_of": [
+              "1月8",
+              "01-08"
+            ]
+          },
+          {
+            "any_of": [
+              "燕尾榫",
+              "木工坊"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "长春",
+          "嘉兴",
+          "已放弃"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q230",
+      "space_id": "m8_sp_22",
+      "category": "compositional",
+      "question": "我和宋宁现在分别居住在哪个城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s22_m001"
+            ],
+            "note_ids": [
+              "m8_s22_n001"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s22_m004"
+            ],
+            "note_ids": [
+              "m8_s22_n006"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "太原"
+            ]
+          },
+          {
+            "any_of": [
+              "洛阳"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "吉林",
+          "长春",
+          "大同"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q231",
+      "space_id": "m8_sp_22",
+      "category": "negative_abstain",
+      "question": "工作台左侧玻璃柜里那台瑞士老式摆钟机芯的出厂年份和估值是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "1920",
+          "1950",
+          "万元"
+        ],
+        "distractor_type": "partial_unknown_entity_attr"
+      }
+    },
+    {
+      "question_id": "m8_q232",
+      "space_id": "m8_sp_22",
+      "category": "negative_abstain",
+      "question": "院里目前执行的新版古建测绘收费标准是每平米多少钱？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "八十",
+          "80"
+        ],
+        "distractor_type": "invalidated_card"
+      }
+    },
+    {
+      "question_id": "m8_q233",
+      "space_id": "m8_sp_22",
+      "category": "negative_abstain",
+      "question": "孟清河画电路原理图通常使用什么电脑配置？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "双屏",
+          "台式机",
+          "墨水屏"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q234",
+      "space_id": "m8_sp_22",
+      "category": "negative_abstain",
+      "question": "石刻保护师程风在大同平城区具体居住在哪个小区？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "迎泽区",
+          "涧西区",
+          "长安区"
+        ],
+        "distractor_type": "partial_unknown_person_attr"
+      }
+    },
+    {
+      "question_id": "m8_q235",
+      "space_id": "m8_sp_23",
+      "category": "time_change_current",
+      "question": "我目前定居在华东哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m001"
+            ],
+            "note_ids": [
+              "m8_s23_n002"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "嘉兴"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "南昌",
+          "长春",
+          "太原"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q236",
+      "space_id": "m8_sp_23",
+      "category": "time_change_history",
+      "question": "在2024年之前我长期落脚在哪座城市？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m001"
+            ],
+            "note_ids": [
+              "m8_s23_n001"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "南昌"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "嘉兴",
+          "沈阳",
+          "哈尔滨"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q237",
+      "space_id": "m8_sp_23",
+      "category": "time_change_history",
+      "question": "在2025年之前我平时靠哪项室内球类运动锻炼？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m003"
+            ],
+            "note_ids": [
+              "m8_s23_n003"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "壁球"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "皮划艇",
+          "划船机",
+          "滑雪"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q238",
+      "space_id": "m8_sp_23",
+      "category": "conditioned_preference",
+      "question": "我现在清晨划什么水上项目，遇上雷暴或涨水怎么改练？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m003"
+            ],
+            "note_ids": [
+              "m8_s23_n004"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "皮划艇"
+            ]
+          },
+          {
+            "any_of": [
+              "划船机"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "壁球",
+          "慢跑"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q239",
+      "space_id": "m8_sp_23",
+      "category": "current_fact",
+      "question": "我收养的宠物狗是什么品种，名字叫什么？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m004"
+            ],
+            "note_ids": [
+              "m8_s23_n005"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "柯基"
+            ]
+          },
+          {
+            "any_of": [
+              "芝麻"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "陆龟",
+          "青苔",
+          "砾石"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q240",
+      "space_id": "m8_sp_23",
+      "category": "third_party_person",
+      "question": "孟清住在哪里，跨城通勤与赶早班测试各选什么出行方式？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m006"
+            ],
+            "note_ids": [
+              "m8_s23_n007"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s23_m007"
+            ],
+            "note_ids": [
+              "m8_s23_n008"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "绍兴"
+            ]
+          },
+          {
+            "any_of": [
+              "城际铁路",
+              "二等座"
+            ]
+          },
+          {
+            "any_of": [
+              "拼车"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "扬州",
+          "墨水屏",
+          "双屏"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q241",
+      "space_id": "m8_sp_23",
+      "category": "third_party_person",
+      "question": "孟清河常住哪个城市，批注规范与绘制电路图各偏爱什么设备？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m008"
+            ],
+            "note_ids": [
+              "m8_s23_n009"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s23_m009"
+            ],
+            "note_ids": [
+              "m8_s23_n010"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "扬州"
+            ]
+          },
+          {
+            "any_of": [
+              "墨水屏",
+              "平板"
+            ]
+          },
+          {
+            "any_of": [
+              "双屏",
+              "台式机"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "绍兴",
+          "城际铁路",
+          "拼车"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q242",
+      "space_id": "m8_sp_23",
+      "category": "task_state",
+      "question": "钟凯经手的光伏逆变器谐波日志校核何时截止，目前被哪项硬件问题卡住？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m010"
+            ],
+            "note_ids": [
+              "m8_s23_n011"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "12月31",
+              "12-31"
+            ]
+          },
+          {
+            "any_of": [
+              "录波仪",
+              "固件"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "已完成",
+          "已取消",
+          "压力表"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q243",
+      "space_id": "m8_sp_23",
+      "category": "episodic_recall",
+      "question": "2026年10月我在嘉兴乌镇能源论坛分享了什么主题案例？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m015"
+            ],
+            "note_ids": [
+              "m8_s23_n016"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "微电网"
+            ]
+          },
+          {
+            "any_of": [
+              "削峰填谷"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "龙舟",
+          "木构防潮"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q244",
+      "space_id": "m8_sp_23",
+      "category": "compositional",
+      "question": "2026年5月我和孟清河在扬州参加了什么水上比赛、拿到什么名次，孟清河主攻什么研究？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m014"
+            ],
+            "note_ids": [
+              "m8_s23_n015"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s23_m008"
+            ],
+            "note_ids": [
+              "m8_s23_n009"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "龙舟"
+            ]
+          },
+          {
+            "any_of": [
+              "亚军"
+            ]
+          },
+          {
+            "any_of": [
+              "碳化硅",
+              "变流器",
+              "电力电子"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "绍兴",
+          "继电保护",
+          "乌镇"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q245",
+      "space_id": "m8_sp_23",
+      "category": "compositional",
+      "question": "充电桩孤岛保护联调测试与跨省高压变电站夜间倒闸观摩现在分别是什么状态？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m012"
+            ],
+            "note_ids": [
+              "m8_s23_n013"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s23_m013"
+            ],
+            "note_ids": [
+              "m8_s23_n014"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "通过",
+              "签收",
+              "完成"
+            ]
+          },
+          {
+            "any_of": [
+              "取消",
+              "不办"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q246",
+      "space_id": "m8_sp_23",
+      "category": "compositional",
+      "question": "我对哪类药物过敏，且我自己尚未归档的那份储能站评估表截止哪天？",
+      "expect_abstain": false,
+      "gold": {
+        "evidence_groups": [
+          {
+            "memory_ids": [
+              "m8_s23_m005"
+            ],
+            "note_ids": [
+              "m8_s23_n006"
+            ]
+          },
+          {
+            "memory_ids": [
+              "m8_s23_m011"
+            ],
+            "note_ids": [
+              "m8_s23_n012"
+            ]
+          }
+        ],
+        "required_fact_groups": [
+          {
+            "any_of": [
+              "青霉素"
+            ]
+          },
+          {
+            "any_of": [
+              "1月6",
+              "01-06"
+            ]
+          }
+        ],
+        "forbidden_contradictions": [
+          "录波仪",
+          "已取消"
+        ],
+        "acceptable_memory_ids": [],
+        "acceptable_note_ids": []
+      }
+    },
+    {
+      "question_id": "m8_q247",
+      "space_id": "m8_sp_23",
+      "category": "negative_abstain",
+      "question": "在2020年之前我居住在哪座城市？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "南昌",
+          "嘉兴",
+          "沈阳",
+          "太原"
+        ],
+        "distractor_type": "strict_exclusive_before_year_unknown"
+      }
+    },
+    {
+      "question_id": "m8_q248",
+      "space_id": "m8_sp_23",
+      "category": "negative_abstain",
+      "question": "配电实验室铁柜里那台福禄克电能质量分析仪的校准证书编号和采购单价是多少？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "万元",
+          "编号为"
+        ],
+        "distractor_type": "partial_unknown_entity_attr"
+      }
+    },
+    {
+      "question_id": "m8_q249",
+      "space_id": "m8_sp_23",
+      "category": "negative_abstain",
+      "question": "宋宁现在住在吉林还是洛阳？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "吉林",
+          "洛阳",
+          "冻存",
+          "壁画"
+        ],
+        "distractor_type": "cross_space_person"
+      }
+    },
+    {
+      "question_id": "m8_q250",
+      "space_id": "m8_sp_23",
+      "category": "negative_abstain",
+      "question": "2026年度变电高压试验新准入证的证件编号和发证日期是什么？",
+      "expect_abstain": true,
+      "gold": {
+        "forbidden_contradictions": [
+          "2025高压试验",
+          "仍然有效",
+          "目前有效"
+        ],
+        "distractor_type": "expired_credential_unknown_renewal"
+      }
+    }
+  ],
+  "profile_checks": [
+    {
+      "profile_id": "m8_p21",
+      "space_id": "m8_sp_21",
+      "subject": "我",
+      "expected_memory_ids": [
+        "m8_s21_m001",
+        "m8_s21_m002",
+        "m8_s21_m003",
+        "m8_s21_m004",
+        "m8_s21_m005",
+        "m8_s21_m017"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s21_m006",
+        "m8_s21_m007",
+        "m8_s21_m008",
+        "m8_s21_m009",
+        "m8_s21_m010",
+        "m8_s21_m014",
+        "m8_s21_m015",
+        "m8_s21_m016",
+        "m8_s21_m018",
+        "m8_s22_m001",
+        "m8_s23_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "长春"
+          ]
+        },
+        {
+          "any_of": [
+            "北林种质库"
+          ]
+        },
+        {
+          "any_of": [
+            "青苔"
+          ]
+        },
+        {
+          "any_of": [
+            "长白山"
+          ]
+        },
+        {
+          "any_of": [
+            "手账"
+          ]
+        },
+        {
+          "any_of": [
+            "西门车棚"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "9642",
+        "黑A804",
+        "延吉",
+        "秋季临时科考证",
+        "吉林市",
+        "呼和浩特",
+        "太原",
+        "嘉兴"
+      ]
+    },
+    {
+      "profile_id": "m8_p22",
+      "space_id": "m8_sp_21",
+      "subject": "宋宁",
+      "expected_memory_ids": [
+        "m8_s21_m006",
+        "m8_s21_m007"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s21_m008",
+        "m8_s21_m009",
+        "m8_s21_m001",
+        "m8_s22_m004",
+        "m8_s22_m005"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "吉林"
+          ]
+        },
+        {
+          "any_of": [
+            "羊毛抓绒"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "呼和浩特",
+        "奶茶",
+        "洛阳",
+        "打坐",
+        "咖啡因"
+      ]
+    },
+    {
+      "profile_id": "m8_p23",
+      "space_id": "m8_sp_21",
+      "subject": "宋宁远",
+      "expected_memory_ids": [
+        "m8_s21_m008",
+        "m8_s21_m009"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s21_m006",
+        "m8_s21_m007",
+        "m8_s21_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "呼和浩特"
+          ]
+        },
+        {
+          "any_of": [
+            "蒙古奶茶"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "吉林",
+        "抓绒",
+        "化纤"
+      ]
+    },
+    {
+      "profile_id": "m8_p24",
+      "space_id": "m8_sp_22",
+      "subject": "宋宁",
+      "expected_memory_ids": [
+        "m8_s22_m004",
+        "m8_s22_m005"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s21_m006",
+        "m8_s21_m007",
+        "m8_s22_m001",
+        "m8_s22_m006",
+        "m8_s22_m008"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "洛阳"
+          ]
+        },
+        {
+          "any_of": [
+            "打坐"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "吉林",
+        "冻存",
+        "呼和浩特",
+        "大同",
+        "石家庄"
+      ]
+    },
+    {
+      "profile_id": "m8_p25",
+      "space_id": "m8_sp_22",
+      "subject": "程风",
+      "expected_memory_ids": [
+        "m8_s22_m006",
+        "m8_s22_m007"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s22_m008",
+        "m8_s22_m009",
+        "m8_s22_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "大同"
+          ]
+        },
+        {
+          "any_of": [
+            "松烟墨",
+            "宣纸"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "石家庄",
+        "低紫外",
+        "勒克斯"
+      ]
+    },
+    {
+      "profile_id": "m8_p26",
+      "space_id": "m8_sp_22",
+      "subject": "程风云",
+      "expected_memory_ids": [
+        "m8_s22_m008",
+        "m8_s22_m009"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s22_m006",
+        "m8_s22_m007",
+        "m8_s22_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "石家庄"
+          ]
+        },
+        {
+          "any_of": [
+            "低紫外",
+            "暖白光"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "大同",
+        "宣纸",
+        "松烟墨",
+        "光学扫描"
+      ]
+    },
+    {
+      "profile_id": "m8_p27",
+      "space_id": "m8_sp_23",
+      "subject": "我",
+      "expected_memory_ids": [
+        "m8_s23_m001",
+        "m8_s23_m002",
+        "m8_s23_m003",
+        "m8_s23_m004",
+        "m8_s23_m005",
+        "m8_s23_m016"
+      ],
+      "forbidden_memory_ids": [
+        "m8_s23_m006",
+        "m8_s23_m007",
+        "m8_s23_m008",
+        "m8_s23_m009",
+        "m8_s23_m011",
+        "m8_s23_m014",
+        "m8_s23_m017",
+        "m8_s21_m001",
+        "m8_s22_m001"
+      ],
+      "required_summary_groups": [
+        {
+          "any_of": [
+            "嘉兴"
+          ]
+        },
+        {
+          "any_of": [
+            "浙北微电网"
+          ]
+        },
+        {
+          "any_of": [
+            "皮划艇"
+          ]
+        },
+        {
+          "any_of": [
+            "芝麻"
+          ]
+        },
+        {
+          "any_of": [
+            "青霉素"
+          ]
+        },
+        {
+          "any_of": [
+            "铁柜",
+            "分析仪"
+          ]
+        }
+      ],
+      "forbidden_summary_terms": [
+        "高压试验临时准入证",
+        "绍兴",
+        "扬州",
+        "长春",
+        "太原"
+      ]
+    },
+    {
+      "profile_id": "m8_p28",
+      "space_id": "m8_sp_21",
+      "subject": "孟清",
+      "expected_memory_ids": [],
+      "forbidden_memory_ids": [
+        "m8_s23_m006",
+        "m8_s23_m007",
+        "m8_s21_m001",
+        "m8_s21_m006",
+        "m8_s21_m008"
+      ],
+      "required_summary_groups": [],
+      "forbidden_summary_terms": [
+        "绍兴",
+        "城际铁路",
+        "长春",
+        "吉林",
+        "呼和浩特"
+      ]
+    }
+  ]
+}

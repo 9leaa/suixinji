@@ -77,7 +77,7 @@ class StreamClient:
             返回 `tuple[str, str]`，表示由多个相关值组成的结果。
         """
         stream = self.keys.stream(task_type)
-        group = GROUPS[task_type]
+        group = ("cg-" + task_type) if task_type in {"write_extract", "write_commit", "write_embed"} else GROUPS[task_type]
         if task_type in self._ensured_groups:
             return stream, group
         try:
@@ -104,18 +104,29 @@ class StreamClient:
         返回结果说明：
             返回 `str`，通常是格式化后的文本、标识或路径。
         """
+        stream, fields = self._entry(event_id, payload)
+        context = current()
+        if context:
+            fields.update(trace_id=context["trace_id"], parent_span_id=context.get("span_id", ""), published_at=datetime.now(timezone.utc).isoformat())
+        return str(self.client.xadd(stream, fields, maxlen=max(1000, STREAM_MAXLEN), approximate=True))
+
+    def _entry(self, event_id, payload):
         task_type = str(payload["task_type"])
-        stream = self.keys.stream(task_type)
         fields = {
             "event_id": event_id,
             "task_id": str(payload["task_id"]),
             "task_type": task_type,
             "attempt": str(payload.get("attempt") or 1),
         }
-        context = current()
-        if context:
-            fields.update(trace_id=context["trace_id"], parent_span_id=context.get("span_id", ""), published_at=datetime.now(timezone.utc).isoformat())
-        return str(self.client.xadd(stream, fields, maxlen=max(1000, STREAM_MAXLEN), approximate=True))
+        return self.keys.stream(task_type), fields
+
+    def publish_write_batch(self, events):
+        """Pipeline independent hints. Each XADD has its own success or error."""
+        with self.client.pipeline(transaction=False) as pipe:
+            for event in events:
+                stream, fields = self._entry(event["id"], event["payload"])
+                pipe.xadd(stream, fields, maxlen=max(1000, STREAM_MAXLEN), approximate=True)
+            return pipe.execute(raise_on_error=False)
 
     def read(self, task_type: str, consumer: str, *, count: int = STREAM_BATCH_SIZE, block_ms: int = STREAM_BLOCK_MS) -> list[StreamMessage]:
         """函数功能：`StreamClient.read` 在类 `StreamClient` 中负责读取，服务于本文件职责：Redis Streams 客户端。
@@ -194,14 +205,23 @@ class StreamClient:
         """
         stream, group = self.ensure_group(task_type)
         cursor_key = (task_type, consumer)
-        response = self.client.xautoclaim(
-            stream,
-            group,
-            consumer,
-            min_idle_time=max(1, min_idle_ms),
-            start_id=self._reclaim_cursors.get(cursor_key, "0-0"),
-            count=max(1, count),
-        )
+        try:
+            response = self.client.xautoclaim(
+                stream,
+                group,
+                consumer,
+                min_idle_time=max(1, min_idle_ms),
+                start_id=self._reclaim_cursors.get(cursor_key, "0-0"),
+                count=max(1, count),
+            )
+        except ResponseError as exc:
+            if "NOGROUP" not in str(exc):
+                raise
+            # There can be no pending leases without this group. Let the
+            # following read recreate it and consume entries from the start.
+            self._ensured_groups.discard(task_type)
+            self._reclaim_cursors.pop(cursor_key, None)
+            return []
         self._reclaim_cursors[cursor_key] = str(response[0] or "0-0")
         entries = response[1] if len(response) > 1 else []
         return [StreamMessage(stream, str(message_id), {str(key): str(value) for key, value in fields.items()}) for message_id, fields in entries]
@@ -217,16 +237,17 @@ class StreamClient:
         return self._reclaim_cursors.get((task_type, consumer), "0-0")
 
     @traced("Redis · XACK", "queue")
-    def ack(self, task_type: str, message_id: str) -> int:
+    def ack(self, task_type: str, message_id: str, *other_ids: str) -> int:
         """函数功能：`StreamClient.ack` 在类 `StreamClient` 中负责处理 ack，服务于本文件职责：Redis Streams 客户端。
         传参：
             task_type: task type 参数，由调用方传入，类型为 `str`。
-            message_id: 外部或本地消息标识，用于入口幂等和追踪，类型为 `str`。
+            message_id: 待确认的 Redis Stream 消息 ID。
+            other_ids: 同一消费组的其他已处理消息 ID。
         返回结果说明：
             返回 `int`，表示计算得到的数值结果。
         """
         stream, group = self.ensure_group(task_type)
-        return int(self.client.xack(stream, group, message_id))
+        return int(self.client.xack(stream, group, message_id, *other_ids))
 
     def dead_letter(self, message: StreamMessage, *, error: str) -> str:
         """函数功能：`StreamClient.dead_letter` 在类 `StreamClient` 中负责处理 dead letter，服务于本文件职责：Redis Streams 客户端。

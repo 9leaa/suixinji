@@ -1,0 +1,157 @@
+{
+  "pair_diagnostic_version": "m8_pair_diag_v1",
+  "pair_joint_pass_rate": {
+    "baseline": {
+      "status": "available",
+      "value": 0.875,
+      "numerator": 42,
+      "denominator": 48,
+      "unavailable_count": 0
+    },
+    "candidate": {
+      "status": "available",
+      "value": 0.9375,
+      "numerator": 45,
+      "denominator": 48,
+      "unavailable_count": 0
+    },
+    "delta": 0.0625
+  },
+  "single_side_asymmetry_rate": {
+    "baseline": {
+      "status": "available",
+      "value": 0.125,
+      "numerator": 6,
+      "denominator": 48,
+      "unavailable_count": 0
+    },
+    "candidate": {
+      "status": "available",
+      "value": 0.0625,
+      "numerator": 3,
+      "denominator": 48,
+      "unavailable_count": 0
+    },
+    "delta": -0.0625
+  },
+  "by_pair_type": {
+    "condition_default_vs_exception": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 5,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 5,
+        "denominator": 5,
+        "unavailable_count": 0
+      }
+    },
+    "counterfactual_subject_swap": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 6,
+        "denominator": 6,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 6,
+        "denominator": 6,
+        "unavailable_count": 0
+      }
+    },
+    "known_vs_unknown_granularity": {
+      "baseline": {
+        "status": "available",
+        "value": 0.9286,
+        "numerator": 13,
+        "denominator": 14,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 14,
+        "denominator": 14,
+        "unavailable_count": 0
+      }
+    },
+    "mixed_clause_compositional_vs_atomic": {
+      "baseline": {
+        "status": "available",
+        "value": 0.6,
+        "numerator": 3,
+        "denominator": 5,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.8,
+        "numerator": 4,
+        "denominator": 5,
+        "unavailable_count": 0
+      }
+    },
+    "paraphrase_invariance": {
+      "baseline": {
+        "status": "available",
+        "value": 0.5,
+        "numerator": 3,
+        "denominator": 6,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 0.6667,
+        "numerator": 4,
+        "denominator": 6,
+        "unavailable_count": 0
+      }
+    },
+    "temporal_current_vs_history": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 8,
+        "denominator": 8,
+        "unavailable_count": 0
+      }
+    },
+    "true_vs_false_scalar": {
+      "baseline": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      },
+      "candidate": {
+        "status": "available",
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "unavailable_count": 0
+      }
+    }
+  },
+  "gained_pairs": [
+    "cp23",
+    "cp30",
+    "cp32"
+  ],
+  "regressed_pairs": []
+}

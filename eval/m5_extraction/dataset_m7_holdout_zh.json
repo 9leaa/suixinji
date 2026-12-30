@@ -1,0 +1,261 @@
+{
+  "dataset": "m7_holdout_extraction_zh_v1",
+  "version": "1.0.0",
+  "protocol_version": "m6_v1",
+  "default_event_time": "2027-05-12T10:00:00+08:00",
+  "description": "Sealed held-out synthetic Chinese benchmark (16 unseen cases disjoint from M5/M6, with 4 strict mixed cases and minimal pairs) for paired OLD dual vs NEW dual T2 evaluation.",
+  "cases": [
+    {
+      "case_id": "m7_h01",
+      "suite": "mixed_dependency",
+      "text": "前面发的那版展位设计图往后延到下周二再定稿。",
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [
+        {"fragment_keywords": ["展位设计图", "下周二"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h02",
+      "suite": "mixed_dependency",
+      "text": "刚才提的那条差旅申请先撤回，另外上面约好的二楼投影室也改成明天下午。",
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [
+        {"fragment_keywords": ["差旅申请", "撤回"], "forbid_in_fragment": ["投影室"]},
+        {"fragment_keywords": ["投影室", "明天下午"], "forbid_in_fragment": ["差旅申请"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h03",
+      "suite": "mixed_dependency",
+      "text": "那个外包排期先取消吧，我平时不太喜欢吃榴莲。",
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {
+          "memory_type": "preference",
+          "must_contain": ["榴莲"],
+          "evidence_keywords": ["榴莲"],
+          "forbid_in_span": ["排期"],
+          "polarity": "negative"
+        }
+      ],
+      "expected_deferred": [
+        {"fragment_keywords": ["排期", "取消"], "forbid_in_fragment": ["榴莲"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h04",
+      "suite": "mixed_dependency",
+      "text": "上回说的运维巡检单先延后，明天上午十一点前由周敏负责把新机房布线图发出来。",
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {
+          "memory_type": "task",
+          "must_contain": ["布线图"],
+          "evidence_keywords": ["布线图"],
+          "forbid_in_span": ["巡检单"],
+          "assignee": "周敏",
+          "due_expression_keywords": ["明天", "十一点"],
+          "expected_due_date": "2027-05-13",
+          "expected_due_hour": 11
+        }
+      ],
+      "expected_deferred": [
+        {"fragment_keywords": ["巡检单", "延后"], "forbid_in_fragment": ["布线图"]}
+      ]
+    },
+    {
+      "case_id": "m7_h05",
+      "suite": "mixed_dependency",
+      "text": "前面那个接口限流补丁已经合完了，昨天下午我去植物园逛了两个小时。",
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["植物园"],
+          "evidence_keywords": ["植物园"],
+          "forbid_in_span": ["限流补丁"]
+        }
+      ],
+      "expected_deferred": [
+        {"fragment_keywords": ["限流补丁", "合完"], "forbid_in_fragment": ["植物园"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h06",
+      "suite": "mixed_dependency",
+      "text": "那个客户回访往后推一天，我平时很爱吃黑巧克力，但临睡前两小时绝不碰甜食。",
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {
+          "memory_type": "preference",
+          "must_contain": ["黑巧克力"],
+          "evidence_keywords": ["黑巧克力", "临睡前"],
+          "forbid_in_span": ["客户回访"],
+          "polarity": "positive",
+          "exception_keywords": ["临睡前"]
+        }
+      ],
+      "expected_deferred": [
+        {"fragment_keywords": ["客户回访", "推一天"], "forbid_in_fragment": ["黑巧克力"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h07",
+      "suite": "event_vs_closing",
+      "text": "昨天上午沿着东湖绿道骑行了二十公里。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["东湖绿道", "骑行"],
+          "evidence_keywords": ["东湖绿道"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h08",
+      "suite": "event_vs_closing",
+      "text": "昨天上午把年度安全演练总结报告交上去了，这项待办已经结项了。",
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [
+        {"fragment_keywords": ["安全演练总结报告"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h09",
+      "suite": "time",
+      "text": "这周五下午四点前由赵磊负责完成多活容灾切换演练。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "task",
+          "must_contain": ["容灾切换"],
+          "evidence_keywords": ["容灾切换"],
+          "assignee": "赵磊",
+          "due_expression_keywords": ["周五", "四点"],
+          "expected_due_date": "2027-05-14",
+          "expected_due_hour": 16
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["episodic"]
+    },
+    {
+      "case_id": "m7_h10",
+      "suite": "time",
+      "text": "2023年8月我在西安参加过一次嵌入式系统研讨会。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["嵌入式系统研讨会"],
+          "evidence_keywords": ["嵌入式系统研讨会"],
+          "event_year": "2023"
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h11",
+      "suite": "conditional_preferences",
+      "text": "我平时不喜欢吃油炸食品，不过过年回家的时候偶尔会吃一点炸丸子。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "preference",
+          "must_contain": ["油炸"],
+          "evidence_keywords": ["油炸", "炸丸子"],
+          "polarity": "negative",
+          "exception_keywords": ["炸丸子"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h12",
+      "suite": "conditional_preferences",
+      "text": "晚上看技术书籍的时候，我习惯把台灯调成暖黄光护眼。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "preference",
+          "must_contain": ["暖黄光"],
+          "evidence_keywords": ["暖黄光"],
+          "polarity": "positive",
+          "condition_keywords": ["技术书"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h13",
+      "suite": "coexisting_state_event",
+      "text": "上个月正式把家从武汉搬到宁波定居了。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["搬", "宁波"],
+          "evidence_keywords": ["宁波"]
+        },
+        {
+          "memory_type": "semantic",
+          "must_contain": ["宁波"],
+          "evidence_keywords": ["宁波"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h14",
+      "suite": "coexisting_state_event",
+      "text": "上周三正式入职启明光电担任固件开发负责人了。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["入职", "启明光电"],
+          "evidence_keywords": ["启明光电"]
+        },
+        {
+          "memory_type": "semantic",
+          "must_contain": ["启明光电", "固件"],
+          "evidence_keywords": ["启明光电"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m7_h15",
+      "suite": "unrelated_empty",
+      "text": "没问题，先这样吧。",
+      "expected_t2_status": "empty",
+      "expected_independent": [],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m7_h16",
+      "suite": "unrelated_empty",
+      "text": "最近天气忽冷忽热的，要是下个月能请到年假去草原看星星该多舒服啊？",
+      "expected_t2_status": "empty",
+      "expected_independent": [],
+      "expected_deferred": []
+    }
+  ]
+}

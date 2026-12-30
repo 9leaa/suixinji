@@ -1,0 +1,124 @@
+{
+  "frozen_at_utc": "2026-12-29T10:18:29+00:00",
+  "suite_version": "m8_system_v1",
+  "protocol_version": "m8_system_protocol_v1",
+  "dataset": "m8_system_holdout_zh_v1",
+  "counts": {
+    "spaces": 3,
+    "raw_notes": 56,
+    "forgotten_notes": 1,
+    "memories": 50,
+    "memory_versions": 13,
+    "questions_total": 52,
+    "questions_answerable": 42,
+    "questions_negative": 10,
+    "profile_checks": 8,
+    "questions_by_category": {
+      "compositional": 4,
+      "conditioned_preference": 6,
+      "current_fact": 4,
+      "episodic_recall": 3,
+      "negative_abstain": 10,
+      "task_state": 6,
+      "third_party_person": 7,
+      "time_change_current": 5,
+      "time_change_history": 7
+    },
+    "questions_by_space": {
+      "m8_sp_01": 18,
+      "m8_sp_02": 18,
+      "m8_sp_03": 16
+    },
+    "profiles_by_space": {
+      "m8_sp_01": 4,
+      "m8_sp_02": 3,
+      "m8_sp_03": 1
+    }
+  },
+  "files": {
+    "eval/m8_system/__init__.py": {
+      "sha256": "2643b2214ace09a227f088818c204e9d0fb42b24008d77b97c371fc6bf9d8d2a",
+      "bytes": 211
+    },
+    "eval/m8_system/env_guard.py": {
+      "sha256": "d9a43fa4219be85cb1a1e7072026574b524bffd272cd774aae33ee2d81cd0457",
+      "bytes": 7211
+    },
+    "eval/m8_system/schema.py": {
+      "sha256": "10563c9a69be591d27dca8ede7a83970ffa3b05f34c439540f0ace40116f55c4",
+      "bytes": 13657
+    },
+    "eval/m8_system/fixtures_helpers.py": {
+      "sha256": "ae4d0bf7206e97d69c0f3e34de9e1097f63bf04c5d8e7f99fd1eadd400980f18",
+      "bytes": 4497
+    },
+    "eval/m8_system/fixtures_s01.py": {
+      "sha256": "c66e1c8414761b8656561551997acf47fcf5f40886be9c3d8d20b116f391a5e9",
+      "bytes": 12831
+    },
+    "eval/m8_system/fixtures_s02.py": {
+      "sha256": "750bc6abf8e4280e61b57ec5f9cbc7988ee8027916f8a1e0cdab6bb2fa42be72",
+      "bytes": 11617
+    },
+    "eval/m8_system/fixtures_s03.py": {
+      "sha256": "12bc4d7b2aa0fafee47932cdb7865800d74c330b65d812a1582e0e23f9de7564",
+      "bytes": 12012
+    },
+    "eval/m8_system/questions_b1.py": {
+      "sha256": "2f4e2982c53626f04d66dc02ef1d67a553dfda92c54ab97d76632b45654a0c4d",
+      "bytes": 5121
+    },
+    "eval/m8_system/questions_b2.py": {
+      "sha256": "91e6f3e098aa1171b0bc224e1200ee20bfb8b15deff6eee95b6a2a4b9e7025ad",
+      "bytes": 5257
+    },
+    "eval/m8_system/questions_b3.py": {
+      "sha256": "642a9f1368537c666268d4c5edf5b2827bea80350e7450ea7c082c25aa6ce2d7",
+      "bytes": 5104
+    },
+    "eval/m8_system/profiles_b1.py": {
+      "sha256": "a7e30182671de1c9f7b185a1addf0e620da5bdf275ad7b874c7eb239cb401148",
+      "bytes": 4310
+    },
+    "eval/m8_system/dataset_builder.py": {
+      "sha256": "e67b408f7f0bee31025cbf607e642f12dd196013583e0c79577e5127d5b0bb73",
+      "bytes": 2000
+    },
+    "eval/m8_system/dataset_m8_system_zh.json": {
+      "sha256": "9f97e19478284c0531278a0e4b406310b2ddc4feeb119e527df7d275da05522b",
+      "bytes": 142748
+    },
+    "eval/m8_system/scorer_retrieval.py": {
+      "sha256": "c5e4d03e0bcda0143ba26b246741fa3b2357a3ba01722889534cb15db5f5d5f5",
+      "bytes": 5850
+    },
+    "eval/m8_system/scorer_qa.py": {
+      "sha256": "f1ac184007973cc920600f7483a1243dc6e5e8f7ed2a518ad4ad2cf43539c23a",
+      "bytes": 7468
+    },
+    "eval/m8_system/scorer_profile.py": {
+      "sha256": "000cf64983e73ebd287a906c1ec9a4515c941199be49c3e0f80282d395539564",
+      "bytes": 4880
+    },
+    "eval/m8_system/scorer.py": {
+      "sha256": "6a766390ac8a64e324163be7e46e0c6934dc83a5635bb57aa79deed64baa0194",
+      "bytes": 14673
+    },
+    "eval/m8_system/run_eval.py": {
+      "sha256": "15e7d441e2bd25aabff33566fab755b071b211f2cf52660f033fa72889b6abf0",
+      "bytes": 7730
+    },
+    "eval/m8_system/test_scorer_adversarial.py": {
+      "sha256": "666779fc2a06cc1de14f09be5839c0428d3cf1546fa66f48e786a4d9aad32c96",
+      "bytes": 10359
+    },
+    "eval/m8_system/test_dataset_and_runner.py": {
+      "sha256": "56729e4f6bc26d0d70ce58e39cbd9c249cd878fc53422cb4d6ae03ca5fe0d5d7",
+      "bytes": 7732
+    },
+    "eval/m8_system/freeze.py": {
+      "sha256": "3cb302521c44f8e93b241bd5c26774ac58c3567506872085ebe8c011dd253f96",
+      "bytes": 3619
+    }
+  }
+}

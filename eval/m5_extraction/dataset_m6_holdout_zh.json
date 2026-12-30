@@ -1,0 +1,285 @@
+{
+  "dataset": "m6_holdout_extraction_zh_v1",
+  "version": "1.0.0",
+  "protocol_version": "m6_v1",
+  "default_event_time": "2027-03-10T09:30:00+08:00",
+  "description": "Frozen held-out synthetic Chinese benchmark (18 unseen cases with minimal pairs) for independent M6 single-LLM vs merged dual-LLM T2 candidate extraction evaluation.",
+  "cases": [
+    {
+      "case_id": "m6_h01",
+      "suite": "mixed_dependency",
+      "text": "前面那份预算表改到下周一再发。",
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [
+        {"fragment_keywords": ["预算表", "下周一"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h02",
+      "suite": "mixed_dependency",
+      "text": "刚才那张报销单先作废，另外上面那条审批提醒也往后延两天。",
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [
+        {"fragment_keywords": ["报销单", "作废"], "forbid_in_fragment": ["审批提醒"]},
+        {"fragment_keywords": ["审批提醒", "延两天"], "forbid_in_fragment": ["报销单"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h03",
+      "suite": "mixed_dependency",
+      "text": "那个日程改到周四，我平时不太喜欢吃香菜。",
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {
+          "memory_type": "preference",
+          "must_contain": ["香菜"],
+          "evidence_keywords": ["香菜"],
+          "forbid_in_span": ["改到周四"],
+          "polarity": "negative"
+        }
+      ],
+      "expected_deferred": [
+        {"fragment_keywords": ["改到周四"], "forbid_in_fragment": ["香菜"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h04",
+      "suite": "mixed_dependency",
+      "text": "上回说的采购单先别推了，明天下午四点提醒陈琳把季度盘点清单核对完。",
+      "expected_t2_status": "mixed",
+      "expected_independent": [
+        {
+          "memory_type": "task",
+          "must_contain": ["盘点清单"],
+          "evidence_keywords": ["盘点清单"],
+          "forbid_in_span": ["采购单"],
+          "assignee": "陈琳",
+          "due_expression_keywords": ["明天", "四点"],
+          "expected_due_date": "2027-03-11",
+          "expected_due_hour": 16
+        }
+      ],
+      "expected_deferred": [
+        {"fragment_keywords": ["采购单"], "forbid_in_fragment": ["盘点清单"]}
+      ]
+    },
+    {
+      "case_id": "m6_h05",
+      "suite": "event_vs_closing",
+      "text": "昨天傍晚在滨江公园跑了十公里，顺便拍了几张晚霞。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["滨江公园", "十公里"],
+          "evidence_keywords": ["滨江公园"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h06",
+      "suite": "event_vs_closing",
+      "text": "昨天傍晚把季度合规自查表提交完成了。",
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [
+        {"fragment_keywords": ["合规自查表"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h07",
+      "suite": "event_vs_closing",
+      "text": "今天上午带家里的柯基去宠物医院打了年度疫苗。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["宠物医院", "疫苗"],
+          "evidence_keywords": ["疫苗"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h08",
+      "suite": "event_vs_closing",
+      "text": "今天上午把原定周五的供应商比价会取消了，不用再准备材料了。",
+      "expected_t2_status": "needs_context",
+      "expected_independent": [],
+      "expected_deferred": [
+        {"fragment_keywords": ["比价会", "取消"]}
+      ],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h09",
+      "suite": "time",
+      "text": "下周一上午十点前我要把客户续约合同发给法务复核。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "task",
+          "must_contain": ["续约合同"],
+          "evidence_keywords": ["续约合同"],
+          "assignee": "self",
+          "due_expression_keywords": ["下周一", "十点"],
+          "expected_due_date": "2027-03-15",
+          "expected_due_hour": 10
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["episodic"]
+    },
+    {
+      "case_id": "m6_h10",
+      "suite": "time",
+      "text": "这周五下午五点前由林涛负责把线上备份演练脚本验收完。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "task",
+          "must_contain": ["备份演练"],
+          "evidence_keywords": ["备份演练"],
+          "assignee": "林涛",
+          "due_expression_keywords": ["周五", "五点"],
+          "expected_due_date": "2027-03-12",
+          "expected_due_hour": 17
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["episodic"]
+    },
+    {
+      "case_id": "m6_h11",
+      "suite": "time",
+      "text": "2024年10月我去成都出差参加了开源存储峰会。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["开源存储峰会"],
+          "evidence_keywords": ["开源存储峰会"],
+          "event_year": "2024"
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h12",
+      "suite": "conditional_preferences",
+      "text": "我平时很喜欢吃芒果甜品，但嗓子发炎的时候一点甜食都不碰。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "preference",
+          "must_contain": ["芒果"],
+          "evidence_keywords": ["芒果", "嗓子发炎"],
+          "polarity": "positive",
+          "exception_keywords": ["嗓子发炎"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h13",
+      "suite": "conditional_preferences",
+      "text": "我平时不喜欢吃生冷食物，不过夏天很热的时候偶尔会吃一点冰镇西瓜。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "preference",
+          "must_contain": ["生冷"],
+          "evidence_keywords": ["生冷", "西瓜"],
+          "polarity": "negative",
+          "exception_keywords": ["西瓜"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h14",
+      "suite": "conditional_preferences",
+      "text": "长途坐高铁出差的时候，我习惯尽量选靠窗座位方便补觉。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "preference",
+          "must_contain": ["靠窗"],
+          "evidence_keywords": ["靠窗"],
+          "polarity": "positive",
+          "condition_keywords": ["高铁"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h15",
+      "suite": "coexisting_state_event",
+      "text": "上个月正式把家从济南搬到厦门定居了。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["搬", "厦门"],
+          "evidence_keywords": ["厦门"]
+        },
+        {
+          "memory_type": "semantic",
+          "must_contain": ["厦门"],
+          "evidence_keywords": ["厦门"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h16",
+      "suite": "coexisting_state_event",
+      "text": "上周一正式转岗到青藤研究院做分布式系统架构师了。",
+      "expected_t2_status": "ready",
+      "expected_independent": [
+        {
+          "memory_type": "episodic",
+          "must_contain": ["转岗", "青藤研究院"],
+          "evidence_keywords": ["青藤研究院"]
+        },
+        {
+          "memory_type": "semantic",
+          "must_contain": ["青藤研究院", "架构师"],
+          "evidence_keywords": ["青藤研究院"]
+        }
+      ],
+      "expected_deferred": [],
+      "forbid_types": ["task"]
+    },
+    {
+      "case_id": "m6_h17",
+      "suite": "unrelated_empty",
+      "text": "行，麻烦你了，辛苦啦。",
+      "expected_t2_status": "empty",
+      "expected_independent": [],
+      "expected_deferred": []
+    },
+    {
+      "case_id": "m6_h18",
+      "suite": "unrelated_empty",
+      "text": "今天外面风这么大，周末要是能放晴去海边吹吹风该多好啊？",
+      "expected_t2_status": "empty",
+      "expected_independent": [],
+      "expected_deferred": []
+    }
+  ]
+}
