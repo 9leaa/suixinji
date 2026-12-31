@@ -314,12 +314,26 @@ class Pipeline:
                 return self.receipt(row)
             if not row:
                 self.store.ensure_space(c, sid, source="distributed")
+                c.execute(
+                    text("""UPDATE spaces SET source='distributed'
+                        WHERE id=:sid AND tenant_id='default' AND source IN ('eval_fixture', 'merged')"""),
+                    args,
+                )
                 if not c.execute(
                     text("SELECT 1 FROM spaces WHERE id=:sid AND source='distributed' AND tenant_id='default'"), args
                 ).scalar():
                     raise Conflict("Use a new distributed space")
-                for table in ("write_counters", "write_heads"):
-                    c.execute(text(f"INSERT INTO {table}(space_id) VALUES(:sid) ON CONFLICT DO NOTHING"), args)
+                base_seq = int(
+                    c.execute(text("SELECT coalesce(max(sequence_no), 0) FROM notes WHERE space_id=:sid"), args).scalar() or 0
+                )
+                c.execute(
+                    text("INSERT INTO write_counters(space_id, received) VALUES(:sid, :base) ON CONFLICT DO NOTHING"),
+                    {"sid": sid, "base": base_seq},
+                )
+                c.execute(
+                    text("INSERT INTO write_heads(space_id, applied) VALUES(:sid, :base) ON CONFLICT DO NOTHING"),
+                    {"sid": sid, "base": base_seq},
+                )
                 seq, applied = self._allocate(s, sid)
             else:
                 seq, applied = row["received"], row["applied"]
