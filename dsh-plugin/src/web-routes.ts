@@ -120,12 +120,14 @@ export function registerSuixinjiWebRoutes(
           themes,
           preferences: profile.preferences,
           fact_cards: profile.fact_cards || [],
+          episodic_cards: profile.episodic_cards || [],
           conflicts: profile.conflicts || [],
           tasks,
           counts: {
             preference_themes: themes.length,
             preferences: prefTotal,
             facts: (profile.fact_cards || []).length,
+            episodics: (profile.episodic_cards || []).length,
             tasks: tasksPack.total ?? tasks.length,
             q1: q1Count,
             overdue: overdueCount,
@@ -269,13 +271,15 @@ export function registerSuixinjiWebRoutes(
     },
   });
 
-  // 8. Trigger AI root-cause diagnosis on flywheel pool.
+  // 8. Trigger AI root-cause diagnosis on flywheel pool (all or specific memory domain).
   webServer.register({
     method: "POST",
     path: "/api/suixinji/flywheel/diagnose",
-    handler: async (_req, res) => {
+    handler: async (req, res) => {
       try {
-        const data = await client.flywheelDiagnose();
+        const body = await readJsonBody(req).catch(() => ({} as Record<string, any>));
+        const memoryDomain = String((body as Record<string, any>)?.memory_domain || "").trim();
+        const data = await client.flywheelDiagnose(memoryDomain);
         sendJson(res, { ok: true, ...data });
       } catch (err: any) {
         logger?.warn?.("[suixinji-memory] /api/suixinji/flywheel/diagnose failed:", err);
@@ -346,6 +350,88 @@ export function registerSuixinjiWebRoutes(
         sendJson(res, { ok: true, ...data });
       } catch (err: any) {
         logger?.warn?.("[suixinji-memory] /api/suixinji/memory/edit failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  // 12. Calendar unified feed + create/update/delete proxy routes.
+  webServer.register({
+    method: "GET",
+    path: "/api/suixinji/calendar",
+    handler: async (req, res) => {
+      try {
+        const url = new URL(req.url || "/api/suixinji/calendar", "http://127.0.0.1");
+        const start = url.searchParams.get("start") || "";
+        const end = url.searchParams.get("end") || "";
+        const data = await client.listCalendar(start, end);
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/calendar failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/calendar/create",
+    handler: async (req, res) => {
+      try {
+        const body = await readJsonBody(req);
+        const data = await client.createCalendarEvent({
+          title: String(body?.title || ""),
+          start_at: String(body?.start_at || ""),
+          end_at: body?.end_at ? String(body.end_at) : "",
+          notes: body?.notes ? String(body.notes) : "",
+          location: body?.location ? String(body.location) : "",
+          all_day: Boolean(body?.all_day),
+          quadrant: body?.quadrant ? String(body.quadrant) : "Q2",
+        });
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/calendar/create failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/calendar/update",
+    handler: async (req, res) => {
+      try {
+        const body = await readJsonBody(req);
+        const itemId = String(body?.id || "").trim();
+        if (!itemId) {
+          sendJson(res, { ok: false, error: "id 不能为空" }, 400);
+          return;
+        }
+        const { id: _ignore, ...patch } = body;
+        const data = await client.updateCalendarItem(itemId, patch);
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/calendar/update failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/calendar/delete",
+    handler: async (req, res) => {
+      try {
+        const body = await readJsonBody(req);
+        const itemId = String(body?.id || "").trim();
+        if (!itemId) {
+          sendJson(res, { ok: false, error: "id 不能为空" }, 400);
+          return;
+        }
+        const data = await client.deleteCalendarItem(itemId);
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/calendar/delete failed:", err);
         sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
       }
     },

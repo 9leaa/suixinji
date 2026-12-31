@@ -24,6 +24,7 @@ from agent.memory_qa import decide as qa_decide, run_agent
 from core.settings import DATABASE_URL
 from core.time_tools import beijing_now_iso
 from infrastructure.database import get_engine
+from memory.calendar_store import CalendarStore
 from memory.distributed_write import Conflict, Pipeline
 from memory.flywheel_pool import FlywheelPool
 from memory.models import PermissionDeniedError, StaleSourceRevisionError, VersionConflictError, new_id
@@ -57,6 +58,7 @@ retriever = PostgresHybridRetriever(store, reranker=_reranker)
 pipeline = Pipeline(store)
 preference_organizer = PreferenceThemeOrganizer(store)
 flywheel_pool = FlywheelPool(FLYWHEEL_DIR, engine=_db_engine)
+calendar_store = CalendarStore(_db_engine)
 tenant_auth = TenantAuthManager(_db_engine)
 
 
@@ -126,6 +128,7 @@ app.include_router(
         flywheel_pool,
         pipeline=pipeline,
         preference_organizer=preference_organizer,
+        calendar_store=calendar_store,
         replay_ask_fn=_replay_ask_sync,
     )
 )

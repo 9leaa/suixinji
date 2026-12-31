@@ -71,6 +71,31 @@ _STAGE_LABELS = {
     "answer_quality": "回答漏细节/答偏",
 }
 
+DOMAIN_POOL_THRESHOLD = 15
+MEMORY_DOMAINS = (
+    ("preference", "偏好池"),
+    ("task", "待办池 (Task)"),
+    ("episodic", "经历池"),
+    ("semantic", "事实池"),
+)
+
+
+def classify_memory_domain(entry: dict[str, Any]) -> str:
+    explicit = str(entry.get("memory_domain") or "").strip().lower()
+    if explicit in ("preference", "task", "episodic", "semantic"):
+        return explicit
+    cat = str(entry.get("category") or entry.get("failure_type") or "").lower()
+    tr = entry.get("trace_summary") or {}
+    tool = str(tr.get("tool") or "").lower()
+    q = str(entry.get("question") or "")
+    if "task" in cat or "quadrant" in cat or "task" in tool or re.search(r"任务|待办|截止|逾期|四象限|日程|排期|周历|Q[1-4]", q):
+        return "task"
+    if "pref" in cat or re.search(r"喜欢|讨厌|偏好|习惯|口味|爱喝|爱吃|不喜欢|忌口|偏好", q):
+        return "preference"
+    if "daily" in cat or "episodic" in cat or re.search(r"哪天|上次|经历|那天|去了|参加|考试|面试|会议|做过|发给", q):
+        return "episodic"
+    return "semantic"
+
 _DIAG_PROMPT = """你是记忆问答系统的资深诊断工程师。你会收到一批待处理的真实错题（每条含问题、来源、系统自动归类的出错环节、观察到的回答、以及人工期望答案/备注）。
 请按「通用机制根因」对这批错题做聚类诊断，严禁提出针对单个具体题目的硬编码补丁。
 严格输出单个 JSON 对象：
@@ -434,8 +459,25 @@ class FlywheelPool:
                 b = str(r.get("stage_bucket") or _classify_stage(r))
                 bucket_counts[b] = bucket_counts.get(b, 0) + 1
             diags = self.read_diagnoses()
+            by_domain: dict[str, list[dict[str, Any]]] = {k: [] for k, _ in MEMORY_DOMAINS}
+            for r in open_cases:
+                by_domain[classify_memory_domain(r)].append(r)
+            domain_pools = [
+                {
+                    "key": k,
+                    "label": lbl,
+                    "count": len(by_domain[k]),
+                    "threshold": DOMAIN_POOL_THRESHOLD,
+                    "ready": len(by_domain[k]) >= DOMAIN_POOL_THRESHOLD,
+                    "remaining": max(0, DOMAIN_POOL_THRESHOLD - len(by_domain[k])),
+                    "sample_questions": [str(x.get("question") or "") for x in by_domain[k][:5]],
+                }
+                for k, lbl in MEMORY_DOMAINS
+            ]
             return {
                 "threshold": threshold,
+                "domain_threshold": DOMAIN_POOL_THRESHOLD,
+                "domain_pools": domain_pools,
                 "auto_capture": bool(cfg.get("auto_capture", True)),
                 "open_count": len(open_cases),
                 "undiagnosed_count": len(undiag),
@@ -463,7 +505,7 @@ class FlywheelPool:
                 self._write_all(rows)
             return target
 
-    def diagnose(self, *, trigger: str = "manual", use_llm: bool = True) -> dict[str, Any]:
+    def diagnose(self, *, trigger: str = "manual", use_llm: bool = True, memory_domain: str = "") -> dict[str, Any]:
         with self._lock:
             if self._diagnosing:
                 diags = self.read_diagnoses()
@@ -471,6 +513,9 @@ class FlywheelPool:
             self._diagnosing = True
             rows = self.read_all()
             open_cases = [r for r in rows if r.get("status") == "open_golden_case"]
+            dom = str(memory_domain or "").strip().lower()
+            if dom in ("preference", "task", "episodic", "semantic"):
+                open_cases = [r for r in open_cases if classify_memory_domain(r) == dom]
 
         try:
             now = beijing_now_iso()

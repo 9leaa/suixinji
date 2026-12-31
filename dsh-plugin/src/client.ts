@@ -142,10 +142,10 @@ export class SuixinjiMemoryClient {
     });
   }
 
-  async flywheelDiagnose(): Promise<Record<string, unknown>> {
+  async flywheelDiagnose(memoryDomain = ""): Promise<Record<string, unknown>> {
     return this.request("/api/v1/memory/flywheel/diagnose", {
       method: "POST",
-      body: JSON.stringify({}),
+      body: JSON.stringify(memoryDomain ? { memory_domain: memoryDomain } : {}),
     });
   }
 
@@ -204,6 +204,39 @@ export class SuixinjiMemoryClient {
     return this.request(`/api/v1/memory/notes/${encodeURIComponent(noteId)}/forget`, {
       method: "POST",
       body: JSON.stringify({ span_to_forget: spanToForget }),
+    });
+  }
+
+  async listCalendar(start: string, end: string): Promise<Record<string, unknown>> {
+    const qs = new URLSearchParams({ start, end });
+    return this.request(`/api/v1/memory/calendar?${qs.toString()}`, { method: "GET" });
+  }
+
+  async createCalendarEvent(payload: {
+    title: string;
+    start_at: string;
+    end_at?: string;
+    notes?: string;
+    location?: string;
+    all_day?: boolean;
+    quadrant?: string;
+  }): Promise<Record<string, unknown>> {
+    return this.request("/api/v1/memory/calendar", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async updateCalendarItem(itemId: string, payload: Record<string, unknown>): Promise<Record<string, unknown>> {
+    return this.request(`/api/v1/memory/calendar/${encodeURIComponent(itemId)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async deleteCalendarItem(itemId: string): Promise<Record<string, unknown>> {
+    return this.request(`/api/v1/memory/calendar/${encodeURIComponent(itemId)}`, {
+      method: "DELETE",
     });
   }
 

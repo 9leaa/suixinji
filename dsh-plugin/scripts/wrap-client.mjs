@@ -7,7 +7,14 @@ const root = resolve(here, "..");
 const rawDir = resolve(root, "dist-client-raw");
 const outPath = resolve(root, "dist/client-ui.js");
 
-const modules = ["theme-and-store", "graph-view", "flywheel-view", "client-ui"];
+const modules = [
+  "theme-and-store",
+  "memory-page",
+  "tasks-calendar-page",
+  "graph-view",
+  "flywheel-view",
+  "client-ui",
+];
 const defs = modules.map((mod) => {
   const code = readFileSync(resolve(rawDir, `${mod}.js`), "utf8");
   return `  "./${mod}": function (require, module, exports) {\n${code}\n  }`;

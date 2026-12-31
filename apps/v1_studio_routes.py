@@ -16,7 +16,8 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
-from memory.flywheel_pool import FlywheelPool
+from memory.calendar_store import CalendarStore
+from memory.flywheel_pool import FlywheelPool, classify_memory_domain
 from memory.models import PermissionDeniedError, StaleSourceRevisionError, VersionConflictError, new_id
 from memory.multi_tenant import TenantAuthManager
 from memory.pg_evidence_store import PostgresEvidenceStore, mapping_to_card, mapping_to_note
@@ -87,6 +88,34 @@ class V1ForgetNoteReq(BaseModel):
 class V1ConsolidatePrefsReq(BaseModel):
     space_id: str = ""
     force: bool = True
+
+
+class V1DiagnoseReq(BaseModel):
+    space_id: str = ""
+    memory_domain: str = ""
+
+
+class V1CalendarCreateReq(BaseModel):
+    space_id: str = ""
+    title: str
+    start_at: str
+    end_at: str = ""
+    notes: str = ""
+    location: str = ""
+    all_day: bool = False
+    quadrant: str = "Q2"
+
+
+class V1CalendarUpdateReq(BaseModel):
+    space_id: str = ""
+    title: str | None = None
+    start_at: str | None = None
+    end_at: str | None = None
+    notes: str | None = None
+    location: str | None = None
+    all_day: bool | None = None
+    quadrant: str | None = None
+    status: str | None = None
 
 
 def _load_iterations_and_benchmarks() -> list[dict[str, Any]]:
@@ -179,6 +208,7 @@ def build_v1_studio_router(
     *,
     pipeline=None,
     preference_organizer=None,
+    calendar_store: CalendarStore | None = None,
     replay_ask_fn=None,
 ) -> APIRouter:
     router = APIRouter(prefix="/api/v1/memory", tags=["v1-studio"])
@@ -396,11 +426,13 @@ def build_v1_studio_router(
         return {"ok": True, **out}
 
     @router.post("/flywheel/diagnose")
-    def v1_flywheel_diagnose(request: Request, space_id: str = "") -> dict[str, Any]:
+    def v1_flywheel_diagnose(request: Request, req: V1DiagnoseReq | None = None, space_id: str = "") -> dict[str, Any]:
+        sid = (req.space_id if req else "") or space_id
+        dom = req.memory_domain if req else ""
         tenant_auth.authenticate(
-            request.headers.get("authorization", ""), requested_space_id=space_id, action="write"
+            request.headers.get("authorization", ""), requested_space_id=sid, action="write"
         )
-        res = flywheel_pool.diagnose(trigger="manual")
+        res = flywheel_pool.diagnose(trigger="manual", memory_domain=dom)
         return {"ok": True, **res, "pool": flywheel_pool.status_summary()}
 
     @router.post("/flywheel/replay")
@@ -676,5 +708,136 @@ def build_v1_studio_router(
             raise HTTPException(status_code=503, detail="preference organizer not configured")
         proj = preference_organizer.consolidate(ident.space_id, force=req.force, trigger="manual")
         return {"ok": True, "space_id": ident.space_id, **proj}
+
+    # ==================== UNIFIED CALENDAR (EVENTS + TIMED TASKS) ====================
+
+    @router.get("/calendar")
+    def v1_list_calendar(
+        request: Request,
+        start: str = Query(...),
+        end: str = Query(...),
+        space_id: str = "",
+    ) -> dict[str, Any]:
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=space_id, action="read"
+        )
+        if calendar_store is None:
+            raise HTTPException(status_code=503, detail="calendar store not configured")
+        cards, _ = retriever.query_tasks(ident.space_id, task_status="all", subjects={"user"}, limit=120)
+        try:
+            out = calendar_store.list_unified(ident.space_id, start_iso=start, end_iso=end, timed_tasks=cards)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"ok": True, **out}
+
+    @router.post("/calendar", status_code=201)
+    def v1_create_calendar_event(req: V1CalendarCreateReq, request: Request) -> dict[str, Any]:
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write"
+        )
+        if calendar_store is None:
+            raise HTTPException(status_code=503, detail="calendar store not configured")
+        try:
+            ev = calendar_store.create_event(
+                ident.space_id,
+                title=req.title,
+                start_at=req.start_at,
+                end_at=req.end_at,
+                notes=req.notes,
+                location=req.location,
+                all_day=req.all_day,
+                quadrant=req.quadrant,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"ok": True, "item": ev}
+
+    @router.patch("/calendar/{item_id}")
+    def v1_update_calendar_item(item_id: str, req: V1CalendarUpdateReq, request: Request) -> dict[str, Any]:
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write"
+        )
+        if calendar_store is None:
+            raise HTTPException(status_code=503, detail="calendar store not configured")
+        sid = ident.space_id
+        # 1. Dedicated calendar event (`cal_*`)
+        if item_id.startswith("cal_"):
+            try:
+                ev = calendar_store.update_event(sid, item_id, req.model_dump(exclude_none=True))
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            if ev is None:
+                raise HTTPException(status_code=404, detail=f"日程 {item_id} 不存在")
+            return {"ok": True, "item": ev}
+
+        # 2. Scheduled task memory projected onto the calendar
+        if pipeline is None:
+            raise HTTPException(status_code=503, detail="write pipeline not configured")
+        with store.read_conn() as conn:
+            row = conn.execute(
+                text("SELECT id, space_id, memory_type, current_version FROM memories WHERE id = :mid"),
+                {"mid": item_id},
+            ).mappings().one_or_none()
+        if row is None or str(row["space_id"]) != sid:
+            raise HTTPException(status_code=404, detail=f"日程或任务 {item_id} 不存在")
+        ver = int(row["current_version"])
+        quad_map = {"Q1": "Q1_do_first", "Q2": "Q2_schedule", "Q3": "Q3_delegate", "Q4": "Q4_eliminate"}
+        action = "update_quadrant"
+        if req.status == "done":
+            action = "complete_task"
+        elif req.status == "cancelled":
+            action = "cancel_task"
+        elif req.status == "scheduled":
+            action = "reopen_task"
+        patch: dict[str, Any] = {}
+        if req.start_at:
+            patch["due_at"] = req.start_at
+        if req.quadrant:
+            patch["quadrant"] = quad_map.get(req.quadrant.upper(), req.quadrant)
+        if req.location is not None:
+            patch["location"] = req.location
+        out = pipeline.mutate(
+            sid,
+            "manual",
+            item_id,
+            expected_version=ver,
+            action=action,
+            title=req.title or "",
+            summary=req.notes or "",
+            payload_patch=patch or None,
+            lock_for_user=True,
+        )
+        return {"ok": True, "item": out.card.to_dict() if out.card else {"id": item_id}, "status": out.status}
+
+    @router.delete("/calendar/{item_id}")
+    def v1_delete_calendar_item(item_id: str, request: Request, space_id: str = "") -> dict[str, Any]:
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=space_id, action="write"
+        )
+        if calendar_store is None:
+            raise HTTPException(status_code=503, detail="calendar store not configured")
+        if item_id.startswith("cal_"):
+            ok = calendar_store.delete_event(ident.space_id, item_id)
+            if not ok:
+                raise HTTPException(status_code=404, detail=f"日程 {item_id} 不存在")
+            return {"ok": True, "deleted": item_id}
+        if pipeline is None:
+            raise HTTPException(status_code=503, detail="write pipeline not configured")
+        with store.read_conn() as conn:
+            row = conn.execute(
+                text("SELECT id, space_id, current_version FROM memories WHERE id = :mid"),
+                {"mid": item_id},
+            ).mappings().one_or_none()
+        if row is None or str(row["space_id"]) != ident.space_id:
+            raise HTTPException(status_code=404, detail=f"日程或任务 {item_id} 不存在")
+        out = pipeline.mutate(
+            ident.space_id,
+            "manual",
+            item_id,
+            expected_version=int(row["current_version"]),
+            action="cancel_task",
+            lock_for_user=True,
+        )
+        return {"ok": True, "deleted": item_id, "status": out.status}
 
     return router

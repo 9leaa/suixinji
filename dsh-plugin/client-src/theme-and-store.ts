@@ -1,27 +1,34 @@
-/* Shared design system, scoped CSS injection, SVG icons, and reactive multi-view store */
+/* Shared dark-glass design system (#0D1017), SVG icons, and reactive multi-page store */
 
 declare const require: (id: string) => any;
 export const React = require("react");
-export const { useState, useEffect, useCallback, useMemo } = React;
+export const { useState, useEffect, useCallback, useMemo, useRef } = React;
 export const h = React.createElement;
 
-export const TYPE_META: Record<string, { label: string; color: string; bg: string; glow: string }> = {
-  preference: { label: "个人偏好", color: "#f59e0b", bg: "rgba(245,158,11,0.14)", glow: "rgba(245,158,11,0.35)" },
-  task: { label: "四象限待办", color: "#f43f5e", bg: "rgba(244,63,94,0.14)", glow: "rgba(244,63,94,0.35)" },
-  semantic: { label: "事实档案", color: "#6366f1", bg: "rgba(99,102,241,0.15)", glow: "rgba(99,102,241,0.35)" },
-  episodic: { label: "事件经历", color: "#10b981", bg: "rgba(16,185,129,0.15)", glow: "rgba(16,185,129,0.35)" },
-  note: { label: "原文笔记", color: "#64748b", bg: "rgba(100,116,139,0.14)", glow: "rgba(100,116,139,0.28)" },
+export const TYPE_META: Record<string, { label: string; color: string; bg: string }> = {
+  preference: { label: "个人偏好", color: "#f59e0b", bg: "rgba(245,158,11,0.14)" },
+  task: { label: "待办任务", color: "#f43f5e", bg: "rgba(244,63,94,0.14)" },
+  semantic: { label: "事实档案", color: "#6366f1", bg: "rgba(99,102,241,0.15)" },
+  episodic: { label: "事件经历", color: "#10b981", bg: "rgba(16,185,129,0.15)" },
+  note: { label: "原文笔记", color: "#64748b", bg: "rgba(100,116,139,0.14)" },
 };
 
-export const THEME_COLORS = [
-  "#6366f1", "#10b981", "#f59e0b", "#ec4899", "#06b6d4", "#8b5cf6", "#f97316", "#14b8a6",
+export const THEME_PALETTE = [
+  { color: "#f59e0b", bg: "rgba(245,158,11,0.11)", border: "rgba(245,158,11,0.38)" },
+  { color: "#10b981", bg: "rgba(16,185,129,0.11)", border: "rgba(16,185,129,0.38)" },
+  { color: "#6366f1", bg: "rgba(99,102,241,0.12)", border: "rgba(99,102,241,0.40)" },
+  { color: "#06b6d4", bg: "rgba(6,182,212,0.11)", border: "rgba(6,182,212,0.38)" },
+  { color: "#ec4899", bg: "rgba(236,72,153,0.11)", border: "rgba(236,72,153,0.38)" },
+  { color: "#8b5cf6", bg: "rgba(139,92,246,0.11)", border: "rgba(139,92,246,0.38)" },
+  { color: "#f97316", bg: "rgba(249,115,22,0.11)", border: "rgba(249,115,22,0.38)" },
+  { color: "#14b8a6", bg: "rgba(20,184,166,0.11)", border: "rgba(20,184,166,0.38)" },
 ];
 
 export function quadrantMeta(q: string) {
-  if (q === "Q1") return { label: "Q1 重要紧急", color: "#ef4444", bg: "rgba(239,68,68,0.13)", border: "rgba(239,68,68,0.35)" };
-  if (q === "Q2") return { label: "Q2 重要不紧急", color: "#3b82f6", bg: "rgba(59,130,246,0.13)", border: "rgba(59,130,246,0.35)" };
-  if (q === "Q3") return { label: "Q3 紧急不重要", color: "#f59e0b", bg: "rgba(245,158,11,0.14)", border: "rgba(245,158,11,0.35)" };
-  return { label: "Q4 可暂缓", color: "#64748b", bg: "rgba(100,116,139,0.14)", border: "rgba(100,116,139,0.3)" };
+  if (q === "Q1") return { short: "Q1", label: "Q1 紧急重要", color: "#ef4444", bg: "rgba(239,68,68,0.16)", border: "rgba(239,68,68,0.42)" };
+  if (q === "Q2") return { short: "Q2", label: "Q2 重要规划", color: "#6366f1", bg: "rgba(99,102,241,0.16)", border: "rgba(99,102,241,0.42)" };
+  if (q === "Q3") return { short: "Q3", label: "Q3 琐事委派", color: "#f59e0b", bg: "rgba(245,158,11,0.16)", border: "rgba(245,158,11,0.42)" };
+  return { short: "Q4", label: "Q4 可暂缓", color: "#64748b", bg: "rgba(100,116,139,0.16)", border: "rgba(100,116,139,0.36)" };
 }
 
 export function formatDue(due: string): string {
@@ -29,155 +36,160 @@ export function formatDue(due: string): string {
   return due.replace("T", " ").replace("+08:00", "").slice(0, 16);
 }
 
-const CSS_ID = "sxj-dsh-ui-styles-v2";
+export function friendlyError(msg: string): string {
+  if (/embedding unavailable|503/i.test(msg)) {
+    return "4090 向量检索服务暂时离线，请稍后重试。";
+  }
+  return msg;
+}
+
+const CSS_ID = "sxj-dsh-ui-styles-v4";
 const STYLES = `
 .sxj-root {
   display: flex; flex-direction: column; width: 100%; height: 100%;
   min-width: 0; min-height: 0; box-sizing: border-box; overflow: hidden;
-  background: var(--dsw-alias-bg-base, #0f1117);
+  background: var(--dsw-alias-bg-base, #0d1017);
   color: var(--dsw-alias-label-primary, #e5e7eb);
-  font-family: var(--dsh-font-family-text, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--dsh-font-family-text, -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif);
   font-size: 13px; line-height: 1.5;
 }
 .sxj-root * { box-sizing: border-box; }
-.sxj-header {
+.sxj-topbar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 14px 10px; flex-shrink: 0;
-  border-bottom: 1px solid var(--dsw-alias-border-l1, rgba(148,163,184,0.16));
-  background: linear-gradient(180deg, rgba(99,102,241,0.08) 0%, transparent 100%);
-}
-.sxj-brand-badge {
-  width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center; color: #fff;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #06b6d4 100%);
-  box-shadow: 0 4px 14px rgba(99,102,241,0.34);
-}
-.sxj-live-dot {
-  display: inline-block; width: 7px; height: 7px; border-radius: 999px;
-  background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.22);
-  margin-right: 5px; vertical-align: middle;
-}
-.sxj-nav {
-  display: flex; gap: 4px; padding: 8px 12px; flex-shrink: 0; overflow-x: auto;
+  padding: 10px 16px; flex-shrink: 0;
   border-bottom: 1px solid var(--dsw-alias-border-l1, rgba(148,163,184,0.14));
-  background: var(--dsw-alias-bg-layer-1, rgba(148,163,184,0.04));
-  scrollbar-width: none;
+  background: var(--dsw-alias-bg-base, #0d1017);
 }
-.sxj-nav::-webkit-scrollbar { display: none; }
-.sxj-nav-btn {
+.sxj-brand {
+  display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.sxj-brand-icon {
+  width: 26px; height: 26px; border-radius: 8px; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #06b6d4 100%);
+  box-shadow: 0 3px 12px rgba(99,102,241,0.34);
+}
+.sxj-tabs {
+  display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
+}
+.sxj-tabs::-webkit-scrollbar { display: none; }
+.sxj-tab {
   display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
-  padding: 5px 10px; border-radius: 8px; border: 1px solid transparent;
+  padding: 6px 12px; border-radius: 9px; border: 1px solid transparent;
   background: transparent; color: var(--dsw-alias-label-secondary, #94a3b8);
-  font-size: 12px; font-weight: 500; cursor: pointer; transition: all 140ms ease;
+  font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all 140ms ease;
 }
-.sxj-nav-btn:hover {
-  background: var(--dsw-alias-interactive-bg-hover, rgba(148,163,184,0.10));
+.sxj-tab:hover {
   color: var(--dsw-alias-label-primary, #f8fafc);
+  background: rgba(148,163,184,0.09);
 }
-.sxj-nav-btn.active {
-  background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(6,182,212,0.12));
-  border-color: rgba(99,102,241,0.38);
-  color: var(--dsw-alias-label-primary, #f8fafc);
-  font-weight: 600;
+.sxj-tab.active {
+  color: var(--dsw-alias-label-primary, #ffffff); font-weight: 600;
+  background: rgba(99,102,241,0.18);
+  border-color: rgba(99,102,241,0.42);
+  box-shadow: 0 0 14px rgba(99,102,241,0.16);
 }
-.sxj-badge {
-  font-size: 10.5px; padding: 0 5px; border-radius: 999px; font-weight: 600;
-  background: rgba(148,163,184,0.18); color: inherit; line-height: 16px;
+.sxj-body {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
 }
 .sxj-scroll {
-  flex: 1; overflow-y: auto; overflow-x: hidden; padding: 14px 14px 28px;
+  flex: 1; overflow-y: auto; overflow-x: hidden; padding: 14px 16px 22px;
 }
-.sxj-scroll::-webkit-scrollbar { width: 6px; }
-.sxj-scroll::-webkit-scrollbar-thumb {
-  background: rgba(148,163,184,0.22); border-radius: 999px;
+.sxj-scroll::-webkit-scrollbar { width: 5px; }
+.sxj-scroll::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.22); border-radius: 999px; }
+.sxj-panel {
+  background: var(--dsw-alias-bg-layer-1, #141923);
+  border: 1px solid var(--dsw-alias-border-l1, rgba(148,163,184,0.14));
+  border-radius: 13px; padding: 12px 14px;
 }
-.sxj-card {
-  background: var(--dsw-alias-bg-layer-1, rgba(148,163,184,0.05));
-  border: 1px solid var(--dsw-alias-border-l1, rgba(148,163,184,0.15));
-  border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
-  transition: border-color 150ms ease, transform 150ms ease;
+.sxj-seg {
+  display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 8px;
+  background: rgba(148,163,184,0.10); border: 1px solid rgba(148,163,184,0.14);
 }
-.sxj-card-hover:hover {
-  border-color: rgba(99,102,241,0.42);
+.sxj-seg-btn {
+  padding: 3px 9px; border-radius: 6px; border: none; background: transparent;
+  color: var(--dsw-alias-label-secondary, #94a3b8); font-size: 11.5px; font-weight: 500;
+  cursor: pointer; transition: all 120ms ease; white-space: nowrap;
 }
-.sxj-kpi-grid {
-  display: grid; gap: 10px; margin-bottom: 12px;
-}
-.sxj-kpi {
-  position: relative; overflow: hidden; border-radius: 12px; padding: 11px 12px;
-  background: var(--dsw-alias-bg-layer-1, rgba(148,163,184,0.06));
-  border: 1px solid var(--dsw-alias-border-l1, rgba(148,163,184,0.15));
-}
-.sxj-kpi-bar {
-  position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
+.sxj-seg-btn.active {
+  background: rgba(99,102,241,0.28); color: #ffffff; font-weight: 600;
 }
 .sxj-input {
   width: 100%; min-width: 0; padding: 8px 11px; border-radius: 9px;
-  border: 1px solid var(--dsw-alias-border-l2, rgba(148,163,184,0.25));
-  background: var(--dsw-alias-bg-base, rgba(15,17,23,0.45));
-  color: var(--dsw-alias-label-primary, inherit); font-size: 12.5px; outline: none;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  border: 1px solid var(--dsw-alias-border-l2, rgba(148,163,184,0.22));
+  background: var(--dsw-alias-bg-base, #0d1017);
+  color: var(--dsw-alias-label-primary, #f1f5f9); font-size: 12.5px; outline: none;
 }
-.sxj-input:focus {
-  border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.18);
-}
+.sxj-input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.18); }
 .sxj-btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   padding: 7px 14px; border-radius: 9px; border: none; flex-shrink: 0;
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-  color: #ffffff; font-size: 12px; font-weight: 600; cursor: pointer;
-  box-shadow: 0 2px 10px rgba(79,70,229,0.32); transition: opacity 140ms ease, transform 120ms ease;
-  white-space: nowrap;
+  background: linear-gradient(135deg, #4f46e5, #6366f1); color: #ffffff;
+  font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(79,70,229,0.32); transition: opacity 130ms ease;
 }
-.sxj-btn-primary:hover:not(:disabled) { opacity: 0.92; transform: translateY(-0.5px); }
-.sxj-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+.sxj-btn-primary:hover:not(:disabled) { opacity: 0.92; }
+.sxj-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.sxj-btn-amber {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 6px 13px; border-radius: 8px; border: none; flex-shrink: 0;
+  background: linear-gradient(135deg, #f59e0b, #ea580c); color: #111827;
+  font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(245,158,11,0.34);
+}
 .sxj-btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  padding: 5px 10px; border-radius: 8px; flex-shrink: 0;
-  border: 1px solid var(--dsw-alias-border-l1, rgba(148,163,184,0.22));
+  padding: 5px 9px; border-radius: 8px; flex-shrink: 0;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(148,163,184,0.20));
   background: transparent; color: var(--dsw-alias-label-secondary, #94a3b8);
-  font-size: 11.5px; font-weight: 500; cursor: pointer; transition: all 140ms ease;
-  white-space: nowrap;
+  font-size: 11.5px; cursor: pointer; white-space: nowrap; transition: all 130ms ease;
 }
 .sxj-btn-ghost:hover:not(:disabled) {
-  background: var(--dsw-alias-interactive-bg-hover, rgba(148,163,184,0.12));
-  color: var(--dsw-alias-label-primary, #f8fafc);
-  border-color: rgba(99,102,241,0.4);
-}
-.sxj-chip {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
-  border: 1px solid var(--dsw-alias-border-l1, rgba(148,163,184,0.2));
-  background: transparent; color: var(--dsw-alias-label-secondary, #94a3b8);
-  cursor: pointer; transition: all 130ms ease; white-space: nowrap;
-}
-.sxj-chip:hover { border-color: rgba(99,102,241,0.45); color: var(--dsw-alias-label-primary, #f8fafc); }
-.sxj-chip.active {
-  background: rgba(99,102,241,0.18); border-color: rgba(99,102,241,0.55);
-  color: var(--dsw-alias-label-primary, #ffffff); font-weight: 600;
+  color: var(--dsw-alias-label-primary, #ffffff); border-color: rgba(99,102,241,0.45);
+  background: rgba(148,163,184,0.09);
 }
 .sxj-muted { color: var(--dsw-alias-label-secondary, #94a3b8); font-size: 12px; }
-.sxj-section-title {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font-weight: 600; font-size: 12.5px; margin-bottom: 9px;
+.sxj-profile-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 8px; font-size: 12px;
+  background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.16);
+  transition: border-color 130ms ease;
 }
-.sxj-evo-badge {
-  display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
-  font-size: 10.5px; font-weight: 600;
-  background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(234,88,12,0.18));
-  color: #f59e0b; border: 1px solid rgba(245,158,11,0.35);
+.sxj-profile-chip:hover { border-color: rgba(99,102,241,0.42); }
+.sxj-micro-btn {
+  border: none; background: transparent; color: var(--dsw-alias-label-secondary, #94a3b8);
+  cursor: pointer; padding: 1px 3px; font-size: 11.5px; border-radius: 4px; line-height: 1;
+}
+.sxj-micro-btn:hover { color: #ffffff; background: rgba(148,163,184,0.18); }
+.sxj-tile {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 11px 14px; border-radius: 11px; cursor: pointer; transition: all 150ms ease;
+  border: 1px solid rgba(148,163,184,0.16); background: rgba(148,163,184,0.05);
+}
+.sxj-tile:hover { transform: translateY(-1px); }
+.sxj-item-row {
+  padding: 8px 11px; border-radius: 9px; cursor: pointer; transition: background 130ms ease;
+}
+.sxj-item-row:hover { background: rgba(148,163,184,0.08); }
+.sxj-item-row.selected { background: rgba(99,102,241,0.12); }
+.sxj-dot-grid {
+  background-color: #0b0e14;
+  background-image: radial-gradient(rgba(148,163,184,0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.sxj-hud-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 10px; background: rgba(15,19,29,0.82); backdrop-filter: blur(10px);
+  border: 1px solid rgba(148,163,184,0.20); box-shadow: 0 8px 24px rgba(0,0,0,0.34);
 }
 .sxj-modal-backdrop {
-  position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.62);
-  backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;
-  padding: 16px;
+  position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.66);
+  backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px;
 }
 .sxj-modal {
-  width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto;
-  border-radius: 14px; padding: 16px 18px;
-  background: var(--dsw-alias-bg-overlay, #141822);
-  border: 1px solid var(--dsw-alias-border-l2, rgba(148,163,184,0.26));
-  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  width: 100%; max-width: 540px; max-height: 82vh; overflow-y: auto; border-radius: 14px; padding: 16px 18px;
+  background: var(--dsw-alias-bg-overlay, #141923);
+  border: 1px solid rgba(148,163,184,0.24); box-shadow: 0 24px 60px rgba(0,0,0,0.5);
   color: var(--dsw-alias-label-primary, #f1f5f9);
 }
 `;
@@ -191,7 +203,6 @@ export function ensureStyles() {
   document.head.appendChild(el);
 }
 
-// Crisp inline SVG icons (zero external icon deps)
 function svgIcon(size: number, paths: any[]) {
   return h(
     "svg",
@@ -211,13 +222,17 @@ function svgIcon(size: number, paths: any[]) {
 }
 
 export function MemoryIcon(props: { size?: number }) {
-  return svgIcon(props?.size || 16, [
+  return svgIcon(props?.size || 15, [
     h("path", { d: "M12 3a6 6 0 0 0-6 6c0 2.2 1.2 4.1 3 5.2V17a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2.8c1.8-1.1 3-3 3-5.2a6 6 0 0 0-6-6Z" }),
     h("path", { d: "M9.5 21h5" }),
-    h("path", { d: "M10 14h4" }),
   ]);
 }
-
+export function CheckIcon(props: { size?: number }) {
+  return svgIcon(props?.size || 14, [
+    h("rect", { x: 3, y: 3, width: 18, height: 18, rx: 4 }),
+    h("path", { d: "M8.5 12.2l2.4 2.4 4.8-5.2" }),
+  ]);
+}
 export function GraphIcon(props: { size?: number }) {
   return svgIcon(props?.size || 14, [
     h("circle", { cx: 12, cy: 5, r: 2.5 }),
@@ -226,7 +241,6 @@ export function GraphIcon(props: { size?: number }) {
     h("path", { d: "M10.5 7.2 6.5 15.8M13.5 7.2l4 8.6M7.5 18h9" }),
   ]);
 }
-
 export function FlywheelIcon(props: { size?: number }) {
   return svgIcon(props?.size || 14, [
     h("path", { d: "M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" }),
@@ -236,27 +250,6 @@ export function FlywheelIcon(props: { size?: number }) {
   ]);
 }
 
-export function SparkleIcon(props: { size?: number }) {
-  return svgIcon(props?.size || 14, [
-    h("path", { d: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" }),
-  ]);
-}
-
-export function CheckIcon(props: { size?: number }) {
-  return svgIcon(props?.size || 14, [
-    h("rect", { x: 3, y: 3, width: 18, height: 18, rx: 4 }),
-    h("path", { d: "M8.5 12.2l2.4 2.4 4.8-5.2" }),
-  ]);
-}
-
-export function SearchIcon(props: { size?: number }) {
-  return svgIcon(props?.size || 14, [
-    h("circle", { cx: 11, cy: 11, r: 7 }),
-    h("path", { d: "m20 20-3.8-3.8" }),
-  ]);
-}
-
-// Shared reactive store across all panels & views
 export const sxjStore = {
   overview: null as any,
   overviewLoading: false,
@@ -272,6 +265,12 @@ export const sxjStore = {
   flywheelLoading: false,
   flywheelError: "",
 
+  calendar: null as any,
+  calendarLoading: false,
+  calendarError: "",
+  calendarRange: { start: "", end: "" },
+
+  historyCache: {} as Record<string, { loading: boolean; error: string; versions: any[] }>,
   historyModal: null as null | { memoryId: string; title: string; loading: boolean; error: string; versions: any[] },
 
   listeners: new Set<() => void>(),
@@ -297,9 +296,28 @@ export const sxjStore = {
       if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
       sxjStore.overview = json;
     } catch (e: any) {
-      sxjStore.overviewError = String(e?.message || e || "加载失败");
+      sxjStore.overviewError = friendlyError(String(e?.message || e || "加载失败"));
     } finally {
       sxjStore.overviewLoading = false;
+      sxjStore.notify();
+    }
+  },
+
+  async refreshCalendar(start: string, end: string) {
+    sxjStore.calendarRange = { start, end };
+    sxjStore.calendarLoading = true;
+    sxjStore.calendarError = "";
+    sxjStore.notify();
+    try {
+      const qs = new URLSearchParams({ start, end });
+      const resp = await fetch(`/api/suixinji/calendar?${qs.toString()}`, { credentials: "same-origin" });
+      const json = await resp.json();
+      if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
+      sxjStore.calendar = json;
+    } catch (e: any) {
+      sxjStore.calendarError = String(e?.message || e || "日历加载失败");
+    } finally {
+      sxjStore.calendarLoading = false;
       sxjStore.notify();
     }
   },
@@ -310,7 +328,7 @@ export const sxjStore = {
     sxjStore.graphError = "";
     sxjStore.notify();
     try {
-      const qs = new URLSearchParams({ limit: "60" });
+      const qs = new URLSearchParams({ limit: "65" });
       if (sxjStore.graphTypeFilter) qs.set("memory_type", sxjStore.graphTypeFilter);
       const resp = await fetch(`/api/suixinji/graph?${qs.toString()}`, { credentials: "same-origin" });
       const json = await resp.json();
@@ -334,15 +352,17 @@ export const sxjStore = {
       if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
       sxjStore.flywheel = json;
     } catch (e: any) {
-      sxjStore.flywheelError = String(e?.message || e || "飞轮数据加载失败");
+      sxjStore.flywheelError = String(e?.message || e || "飞轮加载失败");
     } finally {
       sxjStore.flywheelLoading = false;
       sxjStore.notify();
     }
   },
 
-  async openHistory(memoryId: string, title = "") {
-    sxjStore.historyModal = { memoryId, title, loading: true, error: "", versions: [] };
+  async fetchHistoryInline(memoryId: string) {
+    if (!memoryId) return;
+    if (sxjStore.historyCache[memoryId]?.versions?.length) return;
+    sxjStore.historyCache[memoryId] = { loading: true, error: "", versions: [] };
     sxjStore.notify();
     try {
       const resp = await fetch(`/api/suixinji/history?id=${encodeURIComponent(memoryId)}`, {
@@ -350,26 +370,31 @@ export const sxjStore = {
       });
       const json = await resp.json();
       if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
-      if (sxjStore.historyModal?.memoryId === memoryId) {
-        sxjStore.historyModal = {
-          memoryId,
-          title: title || json.versions?.[0]?.title || memoryId,
-          loading: false,
-          error: "",
-          versions: Array.isArray(json.versions) ? json.versions : [],
-        };
-      }
+      sxjStore.historyCache[memoryId] = {
+        loading: false,
+        error: "",
+        versions: Array.isArray(json.versions) ? json.versions : [],
+      };
     } catch (e: any) {
-      if (sxjStore.historyModal?.memoryId === memoryId) {
-        sxjStore.historyModal = {
-          memoryId,
-          title,
-          loading: false,
-          error: String(e?.message || e),
-          versions: [],
-        };
-      }
+      sxjStore.historyCache[memoryId] = { loading: false, error: String(e?.message || e), versions: [] };
     } finally {
+      sxjStore.notify();
+    }
+  },
+
+  async openHistory(memoryId: string, title = "") {
+    sxjStore.historyModal = { memoryId, title, loading: true, error: "", versions: [] };
+    sxjStore.notify();
+    await sxjStore.fetchHistoryInline(memoryId);
+    const cached = sxjStore.historyCache[memoryId];
+    if (sxjStore.historyModal?.memoryId === memoryId && cached) {
+      sxjStore.historyModal = {
+        memoryId,
+        title: title || cached.versions?.[0]?.title || memoryId,
+        loading: false,
+        error: cached.error,
+        versions: cached.versions,
+      };
       sxjStore.notify();
     }
   },

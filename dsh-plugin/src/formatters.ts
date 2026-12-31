@@ -159,13 +159,26 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
       : [];
 
   const facts = allItems
-    .filter((x) => x?.memory_type !== "preference")
+    .filter((x) => x?.memory_type === "semantic")
+    .slice(0, 80)
+    .map((x) => ({
+      id: String(x?.memory_id || x?.id || ""),
+      title: String(x?.title || "").trim(),
+      summary: String(x?.summary || x?.content || x?.title || "").trim(),
+      version: Number(x?.current_version ?? x?.version ?? 1),
+      event_time: String(x?.event_time || x?.updated_at || ""),
+    }))
+    .filter((x) => x.summary);
+
+  const episodics = allItems
+    .filter((x) => x?.memory_type === "episodic")
     .slice(0, 60)
     .map((x) => ({
       id: String(x?.memory_id || x?.id || ""),
       title: String(x?.title || "").trim(),
       summary: String(x?.summary || x?.content || x?.title || "").trim(),
       version: Number(x?.current_version ?? x?.version ?? 1),
+      event_time: String(x?.event_time || x?.updated_at || ""),
     }))
     .filter((x) => x.summary);
 
@@ -183,6 +196,7 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
     preference_records: rawPrefs,
     facts: facts.map((f) => f.summary),
     fact_cards: facts,
+    episodic_cards: episodics,
     conflicts,
   };
 }
@@ -287,4 +301,19 @@ export function renderForgetNoteResult(value: Record<string, any>): ContentBlock
       text: `原话遗忘已完成：note_id=${value?.note_id || ""}，已级联清理 ${mids.length} 张关联记忆卡${mids.length ? `（${mids.join(", ")}）` : ""}。`,
     },
   ];
+}
+
+export function renderCalendarListResult(value: Record<string, any>): ContentBlock[] {
+  const items: any[] = Array.isArray(value?.items) ? value.items : [];
+  if (items.length === 0) {
+    return [{ type: "text", text: "该时间范围内没有日历日程或带截止时间的任务。" }];
+  }
+  const lines = [`共找到 ${items.length} 条日历日程（热点小时: ${(value?.hot_hours || []).join(", ") || "无"}）：`];
+  for (const it of items) {
+    const start = String(it.start_at || "").replace("T", " ").slice(0, 16);
+    const end = String(it.end_at || "").replace("T", " ").slice(11, 16);
+    const src = it.source === "task" ? "任务" : "日程";
+    lines.push(`- [${it.quadrant || "Q2"}|${src}|id=${it.id}] ${start}${end ? `-${end}` : ""} ${it.title}${it.status === "done" ? " (已完成)" : ""}`);
+  }
+  return [{ type: "text", text: lines.join("\n") }];
 }
