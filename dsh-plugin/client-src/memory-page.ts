@@ -1,8 +1,9 @@
-/* Page 1: "我的记忆" — Collapsible Editable Profile + Hero 3-in-1 (偏好/事实/经历 + inline evolution) + QA/Write with Visual Pipeline */
+/* Page 1: "我的记忆" — Notion/Linear Minimal Chrome, Single-Row Category Pills, Live Split Evolution Inspector, Sticky Bottom QA/Write Dock */
 
 import {
   h,
   useState,
+  useEffect,
   useCallback,
   useMemo,
   THEME_PALETTE,
@@ -12,61 +13,91 @@ import {
   formatDue,
 } from "./theme-and-store";
 
-export function MyMemoryPage(props: { wide?: boolean }) {
+export function MyMemoryPage(props: { width: number }) {
   const store = useSxjStore();
+  const isDesktop = props.width >= 760;
   const data = store.overview;
   const themes: any[] = data?.themes || [];
   const factCards: any[] = data?.fact_cards || [];
   const episodicCards: any[] = data?.episodic_cards || [];
 
-  // 1. Top collapsible editable "个人画像"
+  // 1. Collapsible personal profile strip (borderless Notion style)
   const [profileCollapsed, setProfileCollapsed] = useState(false);
   const [editingChipId, setEditingChipId] = useState("");
   const [editingChipText, setEditingChipText] = useState("");
   const [profileBusyId, setProfileBusyId] = useState("");
 
-  // 2. Middle HERO 3-in-1 selector: "pref" | "fact" | "episodic"
+  // 2. Center hero 3-in-1 (only 1 of 偏好 | 事实 | 经历 shown!)
   const [heroMode, setHeroMode] = useState("pref");
   const [selectedTheme, setSelectedTheme] = useState("");
   const [selectedItemId, setSelectedItemId] = useState("");
+  const [selectedItemText, setSelectedItemText] = useState("");
 
-  // 3. Bottom QA / Remember + 4-step Visual Pipeline
-  const [barMode, setBarMode] = useState("ask"); // "ask" | "remember"
+  // 3. Sticky bottom QA & Write dock + 4-step pipeline
+  const [barMode, setBarMode] = useState("ask");
   const [barInput, setBarInput] = useState("");
   const [barBusy, setBarBusy] = useState(false);
-  const [pipeStage, setPipeStage] = useState(0); // 0=idle, 1..3=running, 4=done
+  const [pipeStage, setPipeStage] = useState(0);
   const [barResult, setBarResult] = useState(null as any);
   const [barLastQ, setBarLastQ] = useState("");
   const [barError, setBarError] = useState("");
   const [fbState, setFbState] = useState("");
 
-  // Profile chips come from top active semantic facts + key preferences with real memory_id
   const profileChips = useMemo(() => {
     const chips: Array<{ id: string; text: string }> = [];
-    for (const f of factCards.slice(0, 6)) {
+    for (const f of factCards.slice(0, 5)) {
       if (f.id && f.summary) chips.push({ id: f.id, text: f.summary });
     }
-    if (chips.length < 4) {
-      for (const t of themes) {
-        const recs: any[] = t.item_records || [];
-        for (const r of recs.slice(0, 1)) {
-          if (r.memory_ids?.[0] && r.summary && chips.length < 6) {
-            chips.push({ id: r.memory_ids[0], text: r.summary });
-          }
-        }
-      }
-    }
     return chips;
-  }, [factCards, themes]);
+  }, [factCards]);
 
   const activeThemeObj = useMemo(() => {
     if (!themes.length) return null;
-    if (selectedTheme) {
-      const hit = themes.find((t) => t.theme === selectedTheme);
-      if (hit) return hit;
-    }
-    return themes[0];
+    return (selectedTheme && themes.find((t) => t.theme === selectedTheme)) || themes[0];
   }, [themes, selectedTheme]);
+
+  // Auto-select first item in desktop split mode so Evolution Inspector is immediately rich & alive!
+  const activePrefRecords = useMemo(() => {
+    if (!activeThemeObj) return [];
+    return activeThemeObj.item_records?.length
+      ? activeThemeObj.item_records
+      : (activeThemeObj.items || []).map((s: string) => ({ summary: s, memory_ids: [] }));
+  }, [activeThemeObj]);
+
+  useEffect(() => {
+    if (!isDesktop) return;
+    if (heroMode === "pref" && activePrefRecords.length > 0) {
+      const hasCurrent = activePrefRecords.some((r: any) => r.memory_ids?.[0] === selectedItemId);
+      if (!hasCurrent) {
+        const first = activePrefRecords.find((r: any) => r.memory_ids?.[0]) || activePrefRecords[0];
+        const mid = first?.memory_ids?.[0] || "";
+        if (mid) {
+          setSelectedItemId(mid);
+          setSelectedItemText(first.summary || "");
+          void sxjStore.fetchHistoryInline(mid);
+        }
+      }
+    } else if (heroMode === "fact" && factCards.length > 0 && !factCards.some((f) => f.id === selectedItemId)) {
+      setSelectedItemId(factCards[0].id);
+      setSelectedItemText(factCards[0].summary);
+      void sxjStore.fetchHistoryInline(factCards[0].id);
+    } else if (heroMode === "episodic" && episodicCards.length > 0 && !episodicCards.some((e) => e.id === selectedItemId)) {
+      setSelectedItemId(episodicCards[0].id);
+      setSelectedItemText(episodicCards[0].summary);
+      void sxjStore.fetchHistoryInline(episodicCards[0].id);
+    }
+  }, [isDesktop, heroMode, activePrefRecords, factCards, episodicCards, selectedItemId]);
+
+  const selectItem = useCallback((memId: string, summaryText: string) => {
+    if (!memId) return;
+    if (!isDesktop && selectedItemId === memId) {
+      setSelectedItemId("");
+      return;
+    }
+    setSelectedItemId(memId);
+    setSelectedItemText(summaryText);
+    void sxjStore.fetchHistoryInline(memId);
+  }, [isDesktop, selectedItemId]);
 
   const saveProfileChip = useCallback(async (id: string) => {
     const next = editingChipText.trim();
@@ -98,23 +129,11 @@ export function MyMemoryPage(props: { wide?: boolean }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ memory_id: id, action: "archive", lock_for_user: true }),
       });
-      if (resp.ok) {
-        await sxjStore.refreshOverview();
-      }
+      if (resp.ok) await sxjStore.refreshOverview();
     } finally {
       setProfileBusyId("");
     }
   }, [profileBusyId]);
-
-  const toggleItemEvolution = useCallback((memId: string) => {
-    if (!memId) return;
-    if (selectedItemId === memId) {
-      setSelectedItemId("");
-      return;
-    }
-    setSelectedItemId(memId);
-    void sxjStore.fetchHistoryInline(memId);
-  }, [selectedItemId]);
 
   const submitBar = useCallback(async () => {
     const text = barInput.trim();
@@ -126,7 +145,6 @@ export function MyMemoryPage(props: { wide?: boolean }) {
     setPipeStage(1);
     const t1 = setTimeout(() => setPipeStage((s: number) => (s === 1 ? 2 : s)), 350);
     const t2 = setTimeout(() => setPipeStage((s: number) => (s === 2 ? 3 : s)), 950);
-
     try {
       if (barMode === "remember") {
         const resp = await fetch("/api/suixinji/remember", {
@@ -139,7 +157,7 @@ export function MyMemoryPage(props: { wide?: boolean }) {
         if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
         setBarInput("");
         setPipeStage(4);
-        setBarResult({ kind: "remember", note_id: json.note_id, answer: "已记住，后台正在同步抽取并更新画像。" });
+        setBarResult({ kind: "remember", answer: "已记住，后台正在抽取并更新画像。" });
         setTimeout(() => void sxjStore.refreshOverview(), 2800);
       } else {
         setBarLastQ(text);
@@ -187,67 +205,97 @@ export function MyMemoryPage(props: { wide?: boolean }) {
     }
   }, [barLastQ, barResult]);
 
-  const renderInlineEvolution = (memId: string) => {
-    if (!memId || selectedItemId !== memId) return null;
-    const entry = store.historyCache[memId];
-    if (!entry || entry.loading) {
-      return h("div", { className: "sxj-muted", style: { marginTop: "7px", paddingLeft: "12px", fontSize: "11.5px" } }, "加载演化轨迹中…");
+  const renderEvolutionDetail = (memId: string, inline: boolean) => {
+    const entry = memId ? store.historyCache[memId] : null;
+    if (!memId) {
+      return h("div", { style: { color: "var(--sxj-text-3)", fontSize: "13px", padding: "24px 0" } }, "点击左侧任意一条记忆，查看完整演变过程与原文依据。");
     }
-    if (entry.error) {
-      return h("div", { style: { marginTop: "7px", paddingLeft: "12px", fontSize: "11.5px", color: "#f43f5e" } }, entry.error);
+    if (!entry || entry.loading) {
+      return h("div", { style: { color: "var(--sxj-text-3)", fontSize: "12.5px", padding: inline ? "6px 0 2px 14px" : "18px 0" } }, "加载演化过程…");
     }
     const versions: any[] = entry.versions || [];
     if (versions.length === 0) {
-      return h("div", { className: "sxj-muted", style: { marginTop: "6px", paddingLeft: "12px", fontSize: "11.5px" } }, "当前仅 1 个初始版本");
+      return h("div", { style: { color: "var(--sxj-text-3)", fontSize: "12.5px", padding: inline ? "6px 0 2px 14px" : "12px 0" } }, "暂无历史变更记录（初始版本）。");
     }
+
+    // Vertical clean Apple/Linear timeline with connecting rail & version dots
     return h(
       "div",
       {
-        style: {
-          marginTop: "8px",
-          marginLeft: "10px",
-          padding: "8px 11px",
-          borderRadius: "8px",
-          background: "rgba(13,16,23,0.72)",
-          border: "1px solid rgba(245,158,11,0.28)",
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: "6px",
-          fontSize: "12px",
-        },
+        style: inline
+          ? { marginTop: "8px", marginLeft: "14px", paddingLeft: "12px", borderLeft: "2px solid rgba(229,160,55,0.45)", display: "flex", flexDirection: "column", gap: "8px" }
+          : { position: "relative", paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "12px" },
       },
-      ...versions.flatMap((v: any, idx: number) => {
+      !inline && versions.length > 1
+        ? h("span", {
+            style: {
+              position: "absolute",
+              left: "5px",
+              top: "14px",
+              bottom: "14px",
+              width: "1.5px",
+              background: "linear-gradient(180deg, rgba(255,255,255,0.14), rgba(229,160,55,0.55))",
+            },
+          })
+        : null,
+      ...versions.map((v: any, idx: number) => {
         const isLast = idx === versions.length - 1;
-        const step = h(
-          "span",
+        const quotes: string[] = Array.isArray(v.evidence_quotes)
+          ? v.evidence_quotes
+          : Array.isArray(v.evidences)
+            ? v.evidences.map((ev: any) => ev?.quote || ev?.content || "").filter(Boolean)
+            : [];
+        return h(
+          "div",
           {
-            key: `v-${idx}`,
-            style: { color: isLast ? "#f8fafc" : "#94a3b8", fontWeight: isLast ? 600 : 400 },
+            key: v.version ?? idx,
+            style: {
+              position: "relative",
+              padding: inline ? "4px 0" : "11px 14px",
+              borderRadius: inline ? 0 : "10px",
+              background: inline ? "transparent" : isLast ? "rgba(229,160,55,0.08)" : "rgba(255,255,255,0.025)",
+              border: inline ? "none" : isLast ? "1px solid rgba(229,160,55,0.32)" : "1px solid var(--sxj-hairline)",
+            },
           },
-          h("span", { style: { color: isLast ? "#f59e0b" : "#64748b", marginRight: "4px", fontWeight: 600 } }, `v${v.version ?? idx + 1}`),
-          String(v.summary || v.content || v.title || "").slice(0, 32),
-          isLast ? " (当前)" : ""
+          !inline
+            ? h("span", {
+                style: {
+                  position: "absolute",
+                  left: "-17px",
+                  top: "14px",
+                  width: "9px",
+                  height: "9px",
+                  borderRadius: "999px",
+                  background: isLast ? "#e5a037" : "#1b1f27",
+                  border: isLast ? "2px solid rgba(229,160,55,0.38)" : "2px solid rgba(255,255,255,0.28)",
+                  boxShadow: isLast ? "0 0 0 3px rgba(229,160,55,0.14)" : "none",
+                },
+              })
+            : null,
+          h(
+            "div",
+            { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "4px", fontSize: "12px" } },
+            h(
+              "span",
+              { style: { fontWeight: 600, color: isLast ? "#e5a037" : "var(--sxj-text-3)" } },
+              `v${v.version ?? idx + 1}${isLast ? " · 当前生效" : " · 历史版本"}`
+            ),
+            h("span", { className: "sxj-num", style: { fontSize: "11px", color: "var(--sxj-text-3)" } }, formatDue(v.updated_at || v.created_at || v.event_time || "").slice(0, 10))
+          ),
+          h(
+            "div",
+            { style: { fontSize: "13.5px", color: isLast ? "var(--sxj-text-1)" : "var(--sxj-text-2)", fontWeight: isLast ? 500 : 400, lineHeight: 1.55 } },
+            v.summary || v.content || v.title || ""
+          ),
+          quotes.length > 0 && !inline
+            ? h(
+                "div",
+                { style: { marginTop: "6px", fontSize: "12px", color: "var(--sxj-text-3)", lineHeight: 1.5 } },
+                `原文：「${quotes[0]}」`
+              )
+            : null
         );
-        return idx < versions.length - 1
-          ? [step, h("span", { key: `a-${idx}`, style: { color: "#64748b" } }, "→")]
-          : [step];
-      }),
-      h(
-        "span",
-        {
-          style: {
-            marginLeft: "auto",
-            fontSize: "10.5px",
-            padding: "1px 6px",
-            borderRadius: "999px",
-            background: "rgba(245,158,11,0.16)",
-            color: "#f59e0b",
-            fontWeight: 600,
-          },
-        },
-        versions.length > 1 ? `已演化 · ${versions.length}版` : "初始版本"
-      )
+      })
     );
   };
 
@@ -258,23 +306,30 @@ export function MyMemoryPage(props: { wide?: boolean }) {
 
   return h(
     "div",
-    {
-      className: "sxj-scroll",
-      style: { display: "flex", flexDirection: "column", gap: "12px", maxWidth: props.wide ? "1120px" : "100%", margin: props.wide ? "0 auto" : undefined, width: "100%" },
-    },
-    // ==================== 1. TOP ZONE: Collapsible Editable 个人画像 ====================
+    { style: { display: "flex", flexDirection: "column", height: "100%", minHeight: 0, overflow: "hidden" } },
+
+    // ==================== 1. TOP STRIP: Borderless Collapsible 个人画像 ====================
     h(
       "div",
-      { className: "sxj-panel", style: { padding: profileCollapsed ? "9px 14px" : "11px 14px", flexShrink: 0 } },
+      {
+        style: {
+          flexShrink: 0,
+          padding: profileCollapsed
+            ? isDesktop ? "8px 20px" : "8px 14px"
+            : isDesktop ? "10px 20px 12px" : "8px 14px 10px",
+          borderBottom: "1px solid var(--sxj-hairline)",
+          background: "var(--sxj-floor)",
+        },
+      },
       h(
         "div",
-        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } },
+        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" } },
         h(
           "div",
-          { style: { display: "flex", alignItems: "center", gap: "7px" } },
-          h("span", { style: { fontWeight: 600, fontSize: "13px" } }, "个人画像"),
-          profileCollapsed && profileChips.length > 0
-            ? h("span", { className: "sxj-muted", style: { fontSize: "11.5px" } }, `${profileChips.length} 项核心特征`)
+          { style: { display: "flex", alignItems: "center", gap: "8px" } },
+          h("span", { style: { fontSize: "12px", fontWeight: 600, color: "var(--sxj-text-2)", letterSpacing: "0.02em" } }, "个人画像"),
+          profileCollapsed
+            ? h("span", { style: { fontSize: "12px", color: "var(--sxj-text-3)" } }, `${profileChips.length} 项核心特征`)
             : null
         ),
         h(
@@ -286,12 +341,12 @@ export function MyMemoryPage(props: { wide?: boolean }) {
       !profileCollapsed
         ? h(
             "div",
-            { style: { display: "flex", flexWrap: "wrap", gap: "7px", marginTop: "9px" } },
+            { style: { display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "7px" } },
             ...profileChips.map((chip) =>
               editingChipId === chip.id
                 ? h(
                     "div",
-                    { key: chip.id, style: { display: "inline-flex", alignItems: "center", gap: "5px", maxWidth: "100%" } },
+                    { key: chip.id, style: { display: "inline-flex", alignItems: "center", gap: "6px" } },
                     h("input", {
                       className: "sxj-input",
                       value: editingChipText,
@@ -300,60 +355,73 @@ export function MyMemoryPage(props: { wide?: boolean }) {
                         if (e.key === "Enter") void saveProfileChip(chip.id);
                         if (e.key === "Escape") setEditingChipId("");
                       },
-                      style: { width: "240px", padding: "4px 8px", fontSize: "12px" },
+                      style: { width: "260px", padding: "4px 9px", fontSize: "12.5px" },
                     }),
-                    h("button", { className: "sxj-btn-primary", style: { padding: "4px 9px", fontSize: "11px" }, onClick: () => void saveProfileChip(chip.id) }, "保存"),
-                    h("button", { className: "sxj-btn-ghost", style: { padding: "4px 7px", fontSize: "11px" }, onClick: () => setEditingChipId("") }, "取消")
+                    h("button", { className: "sxj-btn-primary", style: { padding: "4px 10px", fontSize: "12px" }, onClick: () => void saveProfileChip(chip.id) }, "保存"),
+                    h("button", { className: "sxj-btn-ghost", style: { padding: "4px 8px", fontSize: "12px" }, onClick: () => setEditingChipId("") }, "取消")
                   )
                 : h(
                     "span",
-                    { key: chip.id, className: "sxj-profile-chip" },
-                    h("span", { style: { maxWidth: "300px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, chip.text),
+                    { key: chip.id, className: "sxj-profile-tag" },
+                    h("span", { style: { maxWidth: isDesktop ? "320px" : "248px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, chip.text),
                     h(
-                      "button",
-                      {
-                        className: "sxj-micro-btn",
-                        title: "直接修改",
-                        onClick: () => {
-                          setEditingChipId(chip.id);
-                          setEditingChipText(chip.text);
+                      "span",
+                      { className: "sxj-tag-actions" },
+                      h(
+                        "button",
+                        {
+                          className: "sxj-micro-btn",
+                          title: "修改",
+                          onClick: () => {
+                            setEditingChipId(chip.id);
+                            setEditingChipText(chip.text);
+                          },
                         },
-                      },
-                      "✎"
-                    ),
-                    h(
-                      "button",
-                      {
-                        className: "sxj-micro-btn",
-                        title: "停用删除",
-                        disabled: profileBusyId === chip.id,
-                        onClick: () => void deleteProfileChip(chip.id),
-                      },
-                      "×"
+                        "✎"
+                      ),
+                      h(
+                        "button",
+                        {
+                          className: "sxj-micro-btn",
+                          title: "删除",
+                          disabled: profileBusyId === chip.id,
+                          onClick: () => void deleteProfileChip(chip.id),
+                        },
+                        "×"
+                      )
                     )
                   )
-            ),
-            profileChips.length === 0 ? h("span", { className: "sxj-muted" }, "暂无画像标签") : null
+            )
           )
         : null
     ),
 
-    // ==================== 2. MIDDLE HERO ZONE (LARGEST): 偏好 | 事实 | 经历 ====================
+    // ==================== 2. CENTER HERO CONTENT (DOMINANT ~70% HEIGHT, ZERO NESTED BOXES) ====================
     h(
       "div",
-      {
-        className: "sxj-panel",
-        style: { flex: "1 0 auto", minHeight: props.wide ? "350px" : "280px", display: "flex", flexDirection: "column" },
-      },
+      { style: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", padding: isDesktop ? "14px 20px 10px" : "12px 14px 8px" } },
+      // Section header + compact 3-in-1 toggle
       h(
         "div",
-        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "12px" } },
+        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", marginBottom: "10px", flexShrink: 0 } },
         h(
-          "span",
-          { style: { fontWeight: 600, fontSize: "13.5px" } },
-          heroMode === "pref" ? "偏好清单" : heroMode === "fact" ? "事实档案" : "个人经历"
+          "div",
+          { style: { display: "flex", alignItems: "baseline", gap: "8px" } },
+          h(
+            "span",
+            { style: { fontSize: "16px", fontWeight: 600, letterSpacing: "-0.01em" } },
+            heroMode === "pref" ? "偏好清单" : heroMode === "fact" ? "事实档案" : "个人经历"
+          ),
+          h(
+            "span",
+            { className: "sxj-num", style: { fontSize: "12px", color: "var(--sxj-text-3)" } },
+            heroMode === "pref"
+              ? `${data?.counts?.preferences ?? 0} 条 · ${themes.length} 类`
+              : heroMode === "fact"
+                ? `${factCards.length} 条`
+                : `${episodicCards.length} 条`
+          )
         ),
-        // Compact 3-in-1 pill (minimal footprint!)
         h(
           "div",
           { className: "sxj-seg" },
@@ -363,162 +431,181 @@ export function MyMemoryPage(props: { wide?: boolean }) {
         )
       ),
 
-      // Mode A: 偏好 (Tactile Category Tiles + Single-Expanded List + Inline Evolution)
+      // Single-row sleek category pill strip (only in 偏好 mode — takes 36px, NEVER 5 rows of giant boxes!)
       heroMode === "pref"
         ? h(
             "div",
-            { style: { display: "flex", flexDirection: "column", gap: "12px", flex: 1 } },
-            h(
-              "div",
-              {
-                style: {
-                  display: "grid",
-                  gridTemplateColumns: props.wide ? "repeat(auto-fill, minmax(150px, 1fr))" : "repeat(2, minmax(0, 1fr))",
-                  gap: "8px",
-                },
+            {
+              style: {
+                display: "flex",
+                alignItems: "center",
+                gap: "7px",
+                overflowX: "auto",
+                paddingBottom: "10px",
+                marginBottom: "8px",
+                borderBottom: "1px solid var(--sxj-hairline)",
+                flexShrink: 0,
+                scrollbarWidth: "none",
               },
-              ...themes.map((t, idx) => {
-                const pal = THEME_PALETTE[idx % THEME_PALETTE.length];
-                const isActive = activeThemeObj?.theme === t.theme;
+            },
+            ...themes.map((t, idx) => {
+              const pal = THEME_PALETTE[idx % THEME_PALETTE.length];
+              const isAct = activeThemeObj?.theme === t.theme;
+              return h(
+                "button",
+                {
+                  key: t.theme,
+                  className: "sxj-pill",
+                  onClick: () => {
+                    setSelectedTheme(t.theme);
+                    setSelectedItemId("");
+                  },
+                  style: isAct
+                    ? { background: pal.bg, borderColor: pal.border, color: pal.color, fontWeight: 600 }
+                    : undefined,
+                },
+                h("span", { style: { width: "7px", height: "7px", borderRadius: "999px", background: pal.color } }),
+                t.theme,
+                h("span", { className: "sxj-num", style: { fontSize: "11.5px", opacity: 0.78 } }, String(t.count ?? (t.items || []).length))
+              );
+            })
+          )
+        : null,
+
+      // Main Reading + Evolution Split Area
+      h(
+        "div",
+        {
+          style: {
+            flex: 1,
+            minHeight: 0,
+            display: "grid",
+            gridTemplateColumns: isDesktop ? "minmax(0, 1.35fr) minmax(300px, 0.95fr)" : "1fr",
+            gap: isDesktop ? "20px" : "0",
+            overflow: "hidden",
+          },
+        },
+        // Left scrollable crisp content list
+        h(
+          "div",
+          { className: "sxj-scroll", style: { paddingRight: isDesktop ? "6px" : "0" } },
+          heroMode === "pref"
+            ? activePrefRecords.map((rec: any, idx: number) => {
+                const memId = rec.memory_ids?.[0] || "";
+                const isSel = Boolean(memId && selectedItemId === memId);
+                const cachedVers = memId ? store.historyCache[memId]?.versions?.length || 0 : 0;
                 return h(
                   "div",
                   {
-                    key: t.theme,
-                    className: "sxj-tile",
-                    onClick: () => {
-                      setSelectedTheme(t.theme);
-                      setSelectedItemId("");
-                    },
-                    style: {
-                      background: isActive ? pal.bg : "rgba(148,163,184,0.04)",
-                      borderColor: isActive ? pal.border : "rgba(148,163,184,0.14)",
-                      boxShadow: isActive ? `0 0 18px ${pal.bg}` : "none",
-                    },
+                    key: memId || idx,
+                    className: `sxj-row ${isSel ? "selected" : ""}`,
+                    onClick: () => selectItem(memId, rec.summary),
                   },
                   h(
-                    "span",
-                    { style: { display: "inline-flex", alignItems: "center", gap: "7px", fontWeight: 600, fontSize: "13px", color: isActive ? pal.color : "inherit" } },
-                    h("span", { style: { width: "8px", height: "8px", borderRadius: "999px", background: pal.color } }),
-                    t.theme
+                    "div",
+                    { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" } },
+                    h(
+                      "span",
+                      { style: { fontSize: "14px", color: isSel ? "#ffffff" : "var(--sxj-text-1)", fontWeight: isSel ? 500 : 400 } },
+                      rec.summary
+                    ),
+                    cachedVers > 1
+                      ? h(
+                          "span",
+                          {
+                            className: "sxj-num",
+                            style: {
+                              fontSize: "11px",
+                              fontWeight: 600,
+                              padding: "1px 7px",
+                              borderRadius: "999px",
+                              background: "rgba(229,160,55,0.16)",
+                              color: "#e5a037",
+                              flexShrink: 0,
+                            },
+                          },
+                          `v${cachedVers} 演化`
+                        )
+                      : memId
+                        ? h("span", { style: { fontSize: "11.5px", color: "var(--sxj-text-3)", flexShrink: 0 } }, isSel ? "●" : "›")
+                        : null
                   ),
-                  h("span", { style: { fontSize: "12px", color: isActive ? pal.color : "#94a3b8", fontWeight: 600 } }, String(t.count ?? (t.items || []).length))
+                  !isDesktop && isSel ? renderEvolutionDetail(memId, true) : null
                 );
               })
-            ),
-            activeThemeObj
-              ? h(
-                  "div",
-                  {
-                    style: {
-                      flex: 1,
-                      maxHeight: props.wide ? "320px" : "260px",
-                      overflowY: "auto",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "2px",
-                      paddingTop: "4px",
-                      borderTop: "1px solid rgba(148,163,184,0.12)",
-                    },
-                  },
-                  ...(activeThemeObj.item_records?.length
-                    ? activeThemeObj.item_records
-                    : (activeThemeObj.items || []).map((s: string) => ({ summary: s, memory_ids: [] }))
-                  ).map((rec: any, i: number) => {
-                    const memId = rec.memory_ids?.[0] || "";
-                    const isSel = Boolean(memId && selectedItemId === memId);
-                    return h(
+            : heroMode === "fact"
+              ? factCards.map((f: any, idx: number) => {
+                  const isSel = selectedItemId === f.id;
+                  return h(
+                    "div",
+                    { key: f.id || idx, className: `sxj-row ${isSel ? "selected" : ""}`, onClick: () => selectItem(f.id, f.summary) },
+                    h(
                       "div",
-                      {
-                        key: memId || i,
-                        className: `sxj-item-row ${isSel ? "selected" : ""}`,
-                        onClick: () => toggleItemEvolution(memId),
-                      },
-                      h(
-                        "div",
-                        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } },
-                        h(
-                          "span",
-                          { style: { fontSize: "13px" } },
-                          h("span", { style: { color: "#f59e0b", marginRight: "8px" } }, "•"),
-                          rec.summary
-                        ),
-                        memId
-                          ? h("span", { className: "sxj-muted", style: { fontSize: "11px", flexShrink: 0 } }, isSel ? "收起" : "演化 ›")
-                          : null
-                      ),
-                      renderInlineEvolution(memId)
-                    );
-                  })
-                )
-              : h("div", { className: "sxj-muted" }, "暂无偏好分类")
-          )
-        : null,
+                      { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" } },
+                      h("span", { style: { fontSize: "14px" } }, f.summary),
+                      f.version >= 2
+                        ? h("span", { className: "sxj-num", style: { fontSize: "11px", color: "#e5a037", flexShrink: 0 } }, `v${f.version}`)
+                        : null
+                    ),
+                    !isDesktop && isSel ? renderEvolutionDetail(f.id, true) : null
+                  );
+                })
+              : episodicCards.map((ep: any, idx: number) => {
+                  const isSel = selectedItemId === ep.id;
+                  return h(
+                    "div",
+                    { key: ep.id || idx, className: `sxj-row ${isSel ? "selected" : ""}`, onClick: () => selectItem(ep.id, ep.summary) },
+                    h(
+                      "div",
+                      { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" } },
+                      h("span", { style: { fontSize: "14px" } }, ep.summary),
+                      ep.event_time
+                        ? h("span", { className: "sxj-num", style: { fontSize: "11.5px", color: "var(--sxj-text-3)", flexShrink: 0 } }, formatDue(ep.event_time).slice(0, 10))
+                        : null
+                    ),
+                    !isDesktop && isSel ? renderEvolutionDetail(ep.id, true) : null
+                  );
+                })
+        ),
 
-      // Mode B: 事实档案
-      heroMode === "fact"
-        ? h(
-            "div",
-            { style: { display: "flex", flexDirection: "column", gap: "4px", maxHeight: "360px", overflowY: "auto" } },
-            ...factCards.map((f: any, idx: number) => {
-              const isSel = selectedItemId === f.id;
-              return h(
+        // Right Dedicated Evolution Inspector on Desktop (always clean, generous whitespace, highlights v1 -> v2 -> v3!)
+        isDesktop
+          ? h(
+              "div",
+              {
+                className: "sxj-scroll",
+                style: {
+                  borderLeft: "1px solid var(--sxj-hairline)",
+                  paddingLeft: "18px",
+                  display: "flex",
+                  flexDirection: "column",
+                },
+              },
+              h(
                 "div",
-                { key: f.id || idx, className: `sxj-item-row ${isSel ? "selected" : ""}`, onClick: () => toggleItemEvolution(f.id) },
-                h(
-                  "div",
-                  { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } },
-                  h(
-                    "span",
-                    { style: { fontSize: "13px" } },
-                    h("span", { style: { color: "#6366f1", marginRight: "8px" } }, "•"),
-                    f.summary
-                  ),
-                  f.version >= 2
-                    ? h("span", { style: { fontSize: "10.5px", color: "#f59e0b", flexShrink: 0 } }, `v${f.version} 演化 ›`)
-                    : h("span", { className: "sxj-muted", style: { fontSize: "11px", flexShrink: 0 } }, "详情 ›")
-                ),
-                renderInlineEvolution(f.id)
-              );
-            }),
-            factCards.length === 0 ? h("div", { className: "sxj-muted" }, "暂无稳定事实记录") : null
-          )
-        : null,
-
-      // Mode C: 个人经历
-      heroMode === "episodic"
-        ? h(
-            "div",
-            { style: { display: "flex", flexDirection: "column", gap: "4px", maxHeight: "360px", overflowY: "auto" } },
-            ...episodicCards.map((ep: any, idx: number) => {
-              const isSel = selectedItemId === ep.id;
-              return h(
-                "div",
-                { key: ep.id || idx, className: `sxj-item-row ${isSel ? "selected" : ""}`, onClick: () => toggleItemEvolution(ep.id) },
-                h(
-                  "div",
-                  { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } },
-                  h(
-                    "span",
-                    { style: { fontSize: "13px" } },
-                    h("span", { style: { color: "#10b981", marginRight: "8px" } }, "•"),
-                    ep.summary
-                  ),
-                  ep.event_time
-                    ? h("span", { className: "sxj-muted", style: { fontSize: "11px", flexShrink: 0 } }, formatDue(ep.event_time).slice(0, 10))
-                    : null
-                ),
-                renderInlineEvolution(ep.id)
-              );
-            }),
-            episodicCards.length === 0 ? h("div", { className: "sxj-muted" }, "暂无事件经历记录") : null
-          )
-        : null
+                { style: { marginBottom: "10px" } },
+                h("div", { style: { fontSize: "11.5px", fontWeight: 600, color: "var(--sxj-text-3)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "4px" } }, "记忆演化轨迹"),
+                selectedItemText
+                  ? h("div", { style: { fontSize: "14.5px", fontWeight: 600, color: "var(--sxj-text-1)", lineHeight: 1.45 } }, selectedItemText)
+                  : null
+              ),
+              renderEvolutionDetail(selectedItemId, false)
+            )
+          : null
+      )
     ),
 
-    // ==================== 3. BOTTOM ZONE: 问答与键入新消息 + 可视化处理流 ====================
+    // ==================== 3. STICKY BOTTOM DOCK: 问答与记录 + 可视化处理流 ====================
     h(
       "div",
-      { className: "sxj-panel", style: { flexShrink: 0 } },
+      {
+        style: {
+          flexShrink: 0,
+          padding: isDesktop ? "10px 20px 14px" : "10px 14px 12px",
+          borderTop: "1px solid var(--sxj-hairline)",
+          background: "var(--sxj-surface-1)",
+        },
+      },
       h(
         "div",
         { style: { display: "flex", alignItems: "center", gap: "8px" } },
@@ -537,66 +624,47 @@ export function MyMemoryPage(props: { wide?: boolean }) {
           },
           placeholder: barMode === "ask" ? "问任何记忆，如：我最近对牛奶的喜好有变化吗？" : "输入新偏好、事实或待办，如：周五下午三点开评审会",
         }),
-        h("button", { className: "sxj-btn-primary", disabled: barBusy, onClick: () => void submitBar() }, barBusy ? "…" : "→")
+        h("button", { className: "sxj-btn-primary", disabled: barBusy, onClick: () => void submitBar() }, barBusy ? "处理中" : "发送")
       ),
-
-      // 4-step Visual Processing Pipeline Strip
       pipeStage > 0
         ? h(
             "div",
-            { style: { display: "flex", alignItems: "center", gap: "6px", marginTop: "9px", flexWrap: "wrap", fontSize: "11.5px" } },
+            { style: { display: "flex", alignItems: "center", gap: "8px", marginTop: "8px", flexWrap: "wrap", fontSize: "12px" } },
             ...pipeLabels.flatMap((lbl, i) => {
-              const stepNum = i + 1;
-              const done = pipeStage >= stepNum;
-              const isFinal = stepNum === 4 && pipeStage === 4;
-              const pill = h(
+              const done = pipeStage >= i + 1;
+              const isFinal = i === 3 && pipeStage === 4;
+              const step = h(
                 "span",
-                {
-                  key: lbl,
-                  style: {
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "4px",
-                    color: isFinal ? "#10b981" : done ? "#c7d2fe" : "#64748b",
-                    fontWeight: done ? 600 : 400,
-                  },
-                },
-                h("span", { style: { color: isFinal ? "#10b981" : done ? "#818cf8" : "#475569" } }, isFinal ? "✓" : "●"),
-                lbl
+                { key: lbl, style: { color: isFinal ? "#34c38f" : done ? "#c7d2fe" : "var(--sxj-text-3)", fontWeight: done ? 500 : 400 } },
+                `${isFinal ? "✓" : "●"} ${lbl}`
               );
               return i < pipeLabels.length - 1
-                ? [pill, h("span", { key: `sep-${i}`, style: { width: "18px", height: "1px", background: done ? "rgba(129,140,248,0.45)" : "rgba(148,163,184,0.18)" } })]
-                : [pill];
+                ? [step, h("span", { key: `l-${i}`, style: { width: "16px", height: "1px", background: done ? "rgba(110,123,242,0.5)" : "var(--sxj-hairline)" } })]
+                : [step];
             })
           )
         : null,
-
-      barError ? h("div", { style: { marginTop: "8px", fontSize: "12px", color: "#f43f5e" } }, barError) : null,
-
+      barError ? h("div", { style: { marginTop: "6px", fontSize: "12.5px", color: "#e85d6b" } }, barError) : null,
       barResult
         ? h(
             "div",
-            { style: { marginTop: "8px", display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "10px" } },
+            { style: { marginTop: "7px", display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px" } },
             h(
               "div",
-              { style: { fontSize: "12.5px", lineHeight: 1.55, flex: 1 } },
+              { style: { fontSize: "13.5px", lineHeight: 1.55, flex: 1 } },
               h("div", null, barResult.answer),
               Array.isArray(barResult.citations) && barResult.citations.length > 0
-                ? h(
-                    "div",
-                    { className: "sxj-muted", style: { fontSize: "11.5px", marginTop: "4px" } },
-                    `[${barResult.citations[0].handle || "E1"}] ${barResult.citations[0].quote}`
-                  )
+                ? h("div", { style: { fontSize: "12px", color: "var(--sxj-text-3)", marginTop: "3px" } }, `[${barResult.citations[0].handle || "E1"}] ${barResult.citations[0].quote}`)
                 : null
             ),
             barResult.kind === "ask"
               ? fbState
-                ? h("span", { style: { fontSize: "11.5px", color: "#10b981", flexShrink: 0 } }, fbState)
+                ? h("span", { style: { fontSize: "12px", color: "#34c38f", flexShrink: 0 } }, fbState)
                 : h(
                     "div",
-                    { style: { display: "flex", gap: "4px", flexShrink: 0 } },
-                    h("button", { className: "sxj-btn-ghost", onClick: () => void sendFeedback("up") }, "👍"),
-                    h("button", { className: "sxj-btn-ghost", onClick: () => void sendFeedback("down") }, "👎")
+                    { style: { display: "flex", gap: "5px", flexShrink: 0 } },
+                    h("button", { className: "sxj-btn-ghost", onClick: () => void sendFeedback("up") }, "👍 准确"),
+                    h("button", { className: "sxj-btn-ghost", onClick: () => void sendFeedback("down") }, "👎 送飞轮")
                   )
               : null
           )

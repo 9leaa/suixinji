@@ -1,9 +1,11 @@
-/* Minimal 4-Page DeepSeek Harness Memory Shell (我的记忆 | 待办 | 图谱 | 数据飞轮) */
+/* Container-Width-Aware 4-Page DeepSeek Harness Memory Shell (works seamlessly in BOTH 1280x820 fullscreen AND narrow sidebar!) */
 
 import {
   h,
   useState,
   useCallback,
+  useRef,
+  useContainerWidth,
   MemoryIcon,
   CheckIcon,
   GraphIcon,
@@ -28,9 +30,12 @@ const PANEL_ID = "suixinji-memory-main";
 const TAB_ID = "suixinji-memory/panel";
 const TAB_KIND = "suixinjiMemory";
 
-function MemoryAppShell(props: { wide?: boolean }) {
+function MemoryAppShell() {
   const store = useSxjStore();
-  const [tab, setTab] = useState("memory"); // "memory" | "tasks" | "graph" | "flywheel"
+  const rootRef = useRef(null);
+  const width = useContainerWidth(rootRef, 960);
+  const isDesktop = width >= 760;
+  const [tab, setTab] = useState("memory");
 
   const readyPoolCount = (store.flywheel?.pool?.domain_pools || []).filter((p: any) => p.ready).length;
 
@@ -52,16 +57,15 @@ function MemoryAppShell(props: { wide?: boolean }) {
 
   return h(
     "div",
-    { className: "sxj-root" },
-    // Ultra-clean top bar matching our 4 mockups
+    { ref: rootRef, className: "sxj-root" },
     h(
       "div",
-      { className: "sxj-topbar" },
+      { className: "sxj-topbar", style: isDesktop ? undefined : { padding: "0 12px" } },
       h(
         "div",
         { className: "sxj-brand" },
-        h("div", { className: "sxj-brand-icon" }, h(MemoryIcon, { size: 15 })),
-        props.wide ? h("span", { style: { fontWeight: 700, fontSize: "13.5px" } }, "随心记") : null
+        h("div", { className: "sxj-brand-icon" }, h(MemoryIcon, { size: 14 })),
+        isDesktop ? h("span", { style: { fontWeight: 600, fontSize: "14px", letterSpacing: "-0.01em" } }, "随心记") : null
       ),
       h(
         "div",
@@ -72,31 +76,31 @@ function MemoryAppShell(props: { wide?: boolean }) {
             {
               key: n.id,
               className: `sxj-tab ${tab === n.id ? "active" : ""}`,
+              style: isDesktop ? undefined : { padding: "5px 8px", fontSize: "12px" },
               onClick: () => setTab(n.id),
             },
             n.icon,
             h("span", null, n.label),
             n.dot
-              ? h("span", { style: { width: "6px", height: "6px", borderRadius: "999px", background: "#f59e0b" } })
+              ? h("span", { style: { width: "6px", height: "6px", borderRadius: "999px", background: "#e5a037" } })
               : null
           )
         )
       ),
       h(
         "button",
-        { className: "sxj-btn-ghost", onClick: handleRefresh, disabled: store.overviewLoading, title: "刷新数据" },
+        { className: "sxj-btn-ghost", onClick: handleRefresh, disabled: store.overviewLoading, title: "刷新" },
         store.overviewLoading ? "…" : "↻"
       )
     ),
 
-    // Main View Body
     h(
       "div",
       { className: "sxj-body" },
-      tab === "memory" ? h(MyMemoryPage, { wide: props.wide }) : null,
-      tab === "tasks" ? h(TasksCalendarPage, { wide: props.wide }) : null,
-      tab === "graph" ? h(MemoryGraphView, null) : null,
-      tab === "flywheel" ? h(FlywheelStudioView, { wide: props.wide }) : null
+      tab === "memory" ? h(MyMemoryPage, { width }) : null,
+      tab === "tasks" ? h(TasksCalendarPage, { width }) : null,
+      tab === "graph" ? h(MemoryGraphView, { width }) : null,
+      tab === "flywheel" ? h(FlywheelStudioView, { width }) : null
     ),
 
     h(MemoryHistoryModal, null)
@@ -104,7 +108,7 @@ function MemoryAppShell(props: { wide?: boolean }) {
 }
 
 function RightSidebarTab() {
-  return h(MemoryAppShell, { wide: false });
+  return h(MemoryAppShell, null);
 }
 
 function RightSidebarTabTitle() {
@@ -112,7 +116,7 @@ function RightSidebarTabTitle() {
 }
 
 function MainMemoryPage() {
-  return h("div", { style: { height: "100%", width: "100%", overflow: "hidden" } }, h(MemoryAppShell, { wide: true }));
+  return h("div", { style: { height: "100%", width: "100%", overflow: "hidden" } }, h(MemoryAppShell, null));
 }
 
 function HeaderMemoryButton(props: { onOpen?: () => void }) {
@@ -122,7 +126,7 @@ function HeaderMemoryButton(props: { onOpen?: () => void }) {
     "button",
     {
       type: "button",
-      title: "打开随心记（我的记忆 / 待办周历 / 无限图谱 / 数据飞轮）",
+      title: "打开随心记（我的记忆 / 待办周历 / 图谱 / 数据飞轮）",
       onClick: () => props.onOpen?.(),
       style: {
         display: "inline-flex",
@@ -131,8 +135,8 @@ function HeaderMemoryButton(props: { onOpen?: () => void }) {
         height: "28px",
         padding: "0 10px",
         borderRadius: "8px",
-        border: "1px solid rgba(99,102,241,0.34)",
-        background: "linear-gradient(135deg, rgba(99,102,241,0.14), rgba(6,182,212,0.10))",
+        border: "1px solid rgba(110,123,242,0.34)",
+        background: "rgba(110,123,242,0.12)",
         color: "var(--dsw-alias-label-primary, inherit)",
         fontSize: "12px",
         fontWeight: 500,
@@ -145,13 +149,14 @@ function HeaderMemoryButton(props: { onOpen?: () => void }) {
       ? h(
           "span",
           {
+            className: "sxj-num",
             style: {
               fontSize: "10.5px",
               fontWeight: 700,
               padding: "0 5px",
               borderRadius: "999px",
-              background: "rgba(239,68,68,0.18)",
-              color: "#f43f5e",
+              background: "rgba(232,93,107,0.18)",
+              color: "#e85d6b",
             },
           },
           String(q1)
@@ -166,20 +171,20 @@ function SessionAsideSummary(props: { onOpen?: () => void }) {
   const q1List = (store.overview?.tasks || []).filter((t: any) => t.quadrant === "Q1").slice(0, 3);
   return h(
     "div",
-    { style: { padding: "4px 2px", fontSize: "12px" } },
+    { style: { padding: "4px 2px", fontSize: "12.5px" } },
     h(
       "div",
       { style: { display: "flex", justifyContent: "space-between", marginBottom: "6px" } },
-      h("span", { className: "sxj-muted" }, `偏好 ${counts?.preferences ?? 0}`),
-      h("span", { style: { color: (counts?.q1 || 0) > 0 ? "#f43f5e" : "#10b981", fontWeight: 600 } }, `紧急待办 ${counts?.q1 ?? 0}`)
+      h("span", { style: { color: "var(--sxj-text-2)" } }, `偏好 ${counts?.preferences ?? 0}`),
+      h("span", { style: { color: (counts?.q1 || 0) > 0 ? "#e85d6b" : "#34c38f", fontWeight: 600 } }, `紧急待办 ${counts?.q1 ?? 0}`)
     ),
     ...q1List.map((t: any, i: number) =>
       h("div", { key: t.id || i, style: { marginBottom: "3px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, `• ${t.title}`)
     ),
     h(
       "button",
-      { type: "button", className: "sxj-btn-primary", onClick: () => props.onOpen?.(), style: { marginTop: "6px", width: "100%" } },
-      "打开随心记面板"
+      { type: "button", className: "sxj-btn-primary", onClick: () => props.onOpen?.(), style: { marginTop: "6px", width: "100%", padding: "6px 10px", fontSize: "12px" } },
+      "打开随心记"
     )
   );
 }

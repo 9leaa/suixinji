@@ -1,4 +1,4 @@
-/* Page 3: "图谱" — Full-Bleed Draggable & Zoomable Infinite Memory Constellation Canvas + History Modal */
+/* Page 3: "图谱" — Legible, Non-Overlapping Draggable Infinite Mindmap-Constellation Canvas + History Modal */
 
 import {
   h,
@@ -12,68 +12,195 @@ import {
   formatDue,
 } from "./theme-and-store";
 
-interface Pos {
+interface LaidOutNode {
+  id: string;
+  kind: "core" | "cluster" | "memory" | "more";
+  memory_type: string;
+  label: string;
+  title?: string;
+  summary?: string;
+  version?: number;
   x: number;
   y: number;
+  w: number;
+  h: number;
+  side: "center" | "left" | "right";
+  parentId?: string;
+  clusterKey?: string;
+  extraCount?: number;
+  raw?: any;
 }
 
-function computeOrganicLayout(nodes: any[], edges: any[]): Record<string, Pos> {
-  const pos: Record<string, Pos> = {};
-  const cx = 560;
-  const cy = 340;
-  pos["__core__"] = { x: cx, y: cy };
+function buildMindmapLayout(
+  rawNodes: any[],
+  expandedClusters: Record<string, boolean>,
+  onlyEvolved: boolean,
+  typeFilter: string,
+  searchQuery: string,
+  isPortrait: boolean
+): { nodes: LaidOutNode[]; edges: Array<{ from: LaidOutNode; to: LaidOutNode; color: string }> } {
+  const q = searchQuery.trim().toLowerCase();
+  const memories = rawNodes.filter((n) => {
+    if (n.kind !== "memory") return false;
+    if (onlyEvolved && Number(n.version || 1) < 2) return false;
+    if (typeFilter && n.memory_type !== typeFilter) return false;
+    if (q) {
+      const hay = `${n.title || ""} ${n.label || ""} ${n.summary || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
 
-  const clusters = nodes.filter((n) => n.kind === "cluster");
-  const memories = nodes.filter((n) => n.kind === "memory");
+  // Group into the 4 canonical memory domains, sorting evolved (v2+) first and deduplicating exact carbon-copy summaries!
+  const byType: Record<string, any[]> = { preference: [], semantic: [], task: [], episodic: [] };
+  const seenKeys = new Set<string>();
+  for (const m of memories) {
+    const k = byType[m.memory_type] ? m.memory_type : "semantic";
+    const dedupeKey = `${k}|${String(m.title || "").trim()}|${String(m.summary || "").trim()}`;
+    if (seenKeys.has(dedupeKey)) continue;
+    seenKeys.add(dedupeKey);
+    byType[k].push(m);
+  }
+  for (const k of Object.keys(byType)) {
+    byType[k].sort((a, b) => Number(b.version || 1) - Number(a.version || 1));
+  }
 
-  const clusterAngles: Record<string, number> = {
-    "cluster:preference": -Math.PI * 0.72,
-    "cluster:task": -Math.PI * 0.28,
-    "cluster:semantic": Math.PI * 0.72,
-    "cluster:episodic": Math.PI * 0.28,
+  const perClusterCap = typeFilter ? 10 : isPortrait ? 4 : 5;
+  const rowGap = isPortrait ? 40 : 44; // Guaranteed vertical spacing — ZERO overlapping labels!
+  const cx = isPortrait ? 64 : 620;
+  const cy = 360;
+
+  const core: LaidOutNode = {
+    id: "__core__",
+    kind: "core",
+    memory_type: "semantic",
+    label: "我",
+    x: cx,
+    y: cy,
+    w: 56,
+    h: 56,
+    side: "center",
   };
 
-  clusters.forEach((c, idx) => {
-    const angle =
-      clusterAngles[c.id] !== undefined
-        ? clusterAngles[c.id]
-        : (idx / Math.max(clusters.length, 1)) * Math.PI * 2 - Math.PI / 2;
-    clusterAngles[c.id] = angle;
-    pos[c.id] = {
-      x: cx + Math.cos(angle) * 165,
-      y: cy + Math.sin(angle) * 135,
-    };
-  });
+  const laidNodes: LaidOutNode[] = [core];
+  const nodeById: Record<string, LaidOutNode> = { __core__: core };
+  const edges: Array<{ from: LaidOutNode; to: LaidOutNode; color: string }> = [];
 
-  const memToCluster: Record<string, string> = {};
-  for (const e of edges) {
-    if (e.kind === "belongs_to") memToCluster[e.target] = e.source;
-  }
+  const placeWing = (types: string[], side: "left" | "right") => {
+    const activeTypes = types.filter((t) => byType[t].length > 0);
+    if (activeTypes.length === 0) return;
 
-  const byCluster: Record<string, any[]> = {};
-  for (const m of memories) {
-    const cid = memToCluster[m.id] || clusters[0]?.id || "__core__";
-    if (!byCluster[cid]) byCluster[cid] = [];
-    byCluster[cid].push(m);
-  }
-
-  Object.entries(byCluster).forEach(([cid, list]) => {
-    const baseAngle = clusterAngles[cid] ?? 0;
-    const spread = Math.min(Math.PI * 0.42, 0.2 * Math.max(list.length, 2));
-    list.forEach((m, i) => {
-      const ring = i % 3;
-      const frac = list.length === 1 ? 0.5 : i / (list.length - 1);
-      const angle = baseAngle - spread / 2 + frac * spread;
-      const rx = 215 + ring * 56;
-      const ry = 148 + ring * 42;
-      pos[m.id] = {
-        x: cx + Math.cos(angle) * rx,
-        y: cy + Math.sin(angle) * ry,
-      };
+    const clusterBlocks = activeTypes.map((t) => {
+      const all = byType[t];
+      const cap = expandedClusters[t] ? Math.min(all.length, isPortrait ? 10 : 14) : perClusterCap;
+      const shown = all.slice(0, cap);
+      const remaining = Math.max(0, all.length - shown.length);
+      const rowCount = shown.length + (remaining > 0 ? 1 : 0);
+      const blockHeight = Math.max(rowGap, rowCount * rowGap);
+      return { type: t, shown, remaining, total: all.length, blockHeight };
     });
-  });
 
-  return pos;
+    const clusterGap = isPortrait ? 26 : 38;
+    const totalHeight =
+      clusterBlocks.reduce((acc, b) => acc + b.blockHeight, 0) +
+      Math.max(0, clusterBlocks.length - 1) * clusterGap;
+
+    let cursorY = cy - totalHeight / 2;
+    const dir = side === "left" ? -1 : 1;
+    const hubX = isPortrait ? cx + 132 : cx + dir * 185;
+    const leafAnchorX = isPortrait ? cx + 232 : cx + dir * 305;
+
+    for (const blk of clusterBlocks) {
+      const meta = TYPE_META[blk.type] || TYPE_META.semantic;
+      const hubY = cursorY + blk.blockHeight / 2;
+      const hubNode: LaidOutNode = {
+        id: `hub:${blk.type}`,
+        kind: "cluster",
+        memory_type: blk.type,
+        label: `${meta.label} (${blk.total})`,
+        x: hubX,
+        y: hubY,
+        w: 116,
+        h: 34,
+        side,
+        parentId: "__core__",
+        clusterKey: blk.type,
+      };
+      laidNodes.push(hubNode);
+      nodeById[hubNode.id] = hubNode;
+      edges.push({ from: core, to: hubNode, color: meta.color });
+
+      // Detect duplicate titles inside this cluster (e.g. multiple "当前居住城市") and prefer concise summary!
+      const titleFreq: Record<string, number> = {};
+      for (const m of blk.shown) {
+        const t = String(m.title || m.label || "").trim();
+        titleFreq[t] = (titleFreq[t] || 0) + 1;
+      }
+
+      let itemY = cursorY + rowGap / 2;
+      for (const m of blk.shown) {
+        const rawTitle = String(m.title || m.label || "").trim();
+        const rawSummary = String(m.summary || "").trim().replace(/^(用户|目前|当前)(的)?/, "");
+        const displayRaw = titleFreq[rawTitle] > 1 && rawSummary && rawSummary !== rawTitle ? rawSummary : rawTitle || rawSummary;
+        const maxChars = isPortrait ? 13 : 14;
+        const cleanLabel = displayRaw.length > maxChars ? displayRaw.slice(0, maxChars - 1) + "…" : displayRaw;
+        const pillW = Math.min(isPortrait ? 216 : 224, Math.max(126, cleanLabel.length * 13 + (m.version >= 2 ? 52 : 28)));
+        const leafX = side === "left" ? leafAnchorX - pillW / 2 : leafAnchorX + pillW / 2;
+        const leafNode: LaidOutNode = {
+          id: m.id,
+          kind: "memory",
+          memory_type: blk.type,
+          label: cleanLabel,
+          title: m.title,
+          summary: m.summary,
+          version: Number(m.version || 1),
+          x: leafX,
+          y: itemY,
+          w: pillW,
+          h: 32,
+          side,
+          parentId: hubNode.id,
+          raw: m,
+        };
+        laidNodes.push(leafNode);
+        nodeById[leafNode.id] = leafNode;
+        edges.push({ from: hubNode, to: leafNode, color: meta.color });
+        itemY += rowGap;
+      }
+
+      if (blk.remaining > 0) {
+        const moreW = 116;
+        const moreNode: LaidOutNode = {
+          id: `more:${blk.type}`,
+          kind: "more",
+          memory_type: blk.type,
+          label: `+${blk.remaining} 展开更多`,
+          x: side === "left" ? leafAnchorX - moreW / 2 : leafAnchorX + moreW / 2,
+          y: itemY,
+          w: moreW,
+          h: 28,
+          side,
+          parentId: hubNode.id,
+          clusterKey: blk.type,
+          extraCount: blk.remaining,
+        };
+        laidNodes.push(moreNode);
+        edges.push({ from: hubNode, to: moreNode, color: meta.color });
+      }
+
+      cursorY += blk.blockHeight + clusterGap;
+    }
+  };
+
+  if (isPortrait) {
+    // Portrait narrow sidebar: compact single-side tree uses tall vertical space -> ~2x larger legible Chinese text!
+    placeWing(["preference", "semantic", "task", "episodic"], "right");
+  } else {
+    placeWing(["preference", "semantic"], "left");
+    placeWing(["task", "episodic"], "right");
+  }
+
+  return { nodes: laidNodes, edges };
 }
 
 export function MemoryHistoryModal() {
@@ -94,19 +221,19 @@ export function MemoryHistoryModal() {
       { className: "sxj-modal" },
       h(
         "div",
-        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", marginBottom: "12px" } },
+        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", marginBottom: "14px" } },
         h(
           "div",
           null,
-          h("div", { style: { fontWeight: 700, fontSize: "14.5px" } }, modal.title || "记忆演化历史"),
-          h("div", { className: "sxj-muted", style: { fontSize: "11.5px" } }, `共 ${modal.versions.length} 个版本`)
+          h("div", { style: { fontWeight: 600, fontSize: "15.5px" } }, modal.title || "记忆演化历史"),
+          h("div", { style: { fontSize: "12px", color: "var(--sxj-text-3)" } }, `共 ${modal.versions.length} 个版本`)
         ),
         h("button", { className: "sxj-btn-ghost", onClick: () => sxjStore.closeHistory() }, "关闭")
       ),
       modal.loading
-        ? h("div", { className: "sxj-muted", style: { padding: "20px 0", textAlign: "center" } }, "加载演化版本中…")
+        ? h("div", { style: { color: "var(--sxj-text-3)", padding: "20px 0", textAlign: "center" } }, "加载演化版本中…")
         : modal.error
-          ? h("div", { style: { color: "#f43f5e", fontSize: "12.5px" } }, modal.error)
+          ? h("div", { style: { color: "#e85d6b", fontSize: "13px" } }, modal.error)
           : h(
               "div",
               { style: { display: "flex", flexDirection: "column", gap: "10px" } },
@@ -123,25 +250,23 @@ export function MemoryHistoryModal() {
                     key: v.version ?? idx,
                     style: {
                       borderRadius: "10px",
-                      padding: "11px 13px",
-                      background: isLatest ? "rgba(99,102,241,0.11)" : "rgba(148,163,184,0.06)",
-                      border: isLatest ? "1px solid rgba(99,102,241,0.44)" : "1px solid rgba(148,163,184,0.16)",
+                      padding: "12px 14px",
+                      background: isLatest ? "rgba(229,160,55,0.09)" : "rgba(255,255,255,0.03)",
+                      border: isLatest ? "1px solid rgba(229,160,55,0.34)" : "1px solid var(--sxj-hairline)",
                     },
                   },
                   h(
                     "div",
-                    { style: { display: "flex", justifyContent: "space-between", marginBottom: "5px", fontSize: "11.5px" } },
-                    h("span", { style: { fontWeight: 700, color: isLatest ? "#f59e0b" : "#94a3b8" } }, `v${v.version ?? idx + 1}${isLatest ? " · 当前生效" : ""}`),
-                    h("span", { className: "sxj-muted", style: { fontSize: "11px" } }, formatDue(v.updated_at || v.created_at || v.event_time || ""))
+                    { style: { display: "flex", justifyContent: "space-between", marginBottom: "5px", fontSize: "12px" } },
+                    h("span", { style: { fontWeight: 600, color: isLatest ? "#e5a037" : "var(--sxj-text-3)" } }, `v${v.version ?? idx + 1}${isLatest ? " · 当前生效" : ""}`),
+                    h("span", { className: "sxj-num", style: { fontSize: "11px", color: "var(--sxj-text-3)" } }, formatDue(v.updated_at || v.created_at || v.event_time || ""))
                   ),
-                  h("div", { style: { fontSize: "13px", fontWeight: 500 } }, v.summary || v.content || v.title || ""),
+                  h("div", { style: { fontSize: "14px", fontWeight: 500, lineHeight: 1.55 } }, v.summary || v.content || v.title || ""),
                   quotes.length > 0
                     ? h(
                         "div",
-                        { style: { marginTop: "6px", paddingTop: "6px", borderTop: "1px dashed rgba(148,163,184,0.2)" } },
-                        ...quotes.slice(0, 3).map((q, qi) =>
-                          h("div", { key: qi, className: "sxj-muted", style: { fontSize: "11.5px" } }, `「${q}」`)
-                        )
+                        { style: { marginTop: "6px", paddingTop: "6px", borderTop: "1px dashed var(--sxj-hairline)", fontSize: "12px", color: "var(--sxj-text-3)" } },
+                        `原文：「${quotes[0]}」`
                       )
                     : null
                 );
@@ -151,14 +276,17 @@ export function MemoryHistoryModal() {
   );
 }
 
-export function MemoryGraphView() {
+export function MemoryGraphView(props: { width: number }) {
   const store = useSxjStore();
+  const isDesktop = props.width >= 760;
   const [onlyEvolved, setOnlyEvolved] = useState(false);
+  const [searchQ, setSearchQ] = useState("");
+  const [expandedClusters, setExpandedClusters] = useState({} as Record<string, boolean>);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const [hoveredId, setHoveredId] = useState("");
-  const [selectedNode, setSelectedNode] = useState(null as any);
+  const [selectedNode, setSelectedNode] = useState(null as LaidOutNode | null);
   const dragOrigin = useRef({ x: 0, y: 0, px: 0, py: 0 });
 
   useEffect(() => {
@@ -167,36 +295,54 @@ export function MemoryGraphView() {
     }
   }, []);
 
-  const g = store.graph;
-  const visible = useMemo(() => {
-    const rawNodes: any[] = g?.nodes || [];
-    const rawEdges: any[] = g?.edges || [];
-    const keepMem = new Set(
-      rawNodes
-        .filter((n) => n.kind === "memory" && (!onlyEvolved || Number(n.version || 1) >= 2))
-        .map((n) => n.id)
-    );
-    const keepEdges = rawEdges.filter((e) => e.kind === "belongs_to" && keepMem.has(e.target));
-    const keepIds = new Set<string>([...keepMem]);
-    for (const e of keepEdges) keepIds.add(e.source);
-    return {
-      nodes: rawNodes.filter((n) => keepIds.has(n.id)),
-      edges: keepEdges,
-    };
-  }, [g, onlyEvolved]);
+  const isPortrait = !isDesktop;
+  const layout = useMemo(
+    () =>
+      buildMindmapLayout(
+        store.graph?.nodes || [],
+        expandedClusters,
+        onlyEvolved,
+        store.graphTypeFilter || "",
+        searchQ,
+        isPortrait
+      ),
+    [store.graph, expandedClusters, onlyEvolved, store.graphTypeFilter, searchQ, isPortrait]
+  );
 
-  const pos = useMemo(() => computeOrganicLayout(visible.nodes, visible.edges), [visible]);
+  // Compute tight auto-fit viewBox with explicit top clearance for the floating filter HUD!
+  const bounds = useMemo(() => {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const n of layout.nodes) {
+      minX = Math.min(minX, n.x - n.w / 2);
+      maxX = Math.max(maxX, n.x + n.w / 2);
+      minY = Math.min(minY, n.y - n.h / 2);
+      maxY = Math.max(maxY, n.y + n.h / 2);
+    }
+    if (!Number.isFinite(minX)) {
+      return { x: 0, y: 0, w: 600, h: 600, cx: 300, cy: 300 };
+    }
+    const padX = isPortrait ? 20 : 38;
+    const padTop = isPortrait ? 66 : 74;
+    const padBottom = isPortrait ? 58 : 42;
+    const bx = minX - padX;
+    const by = minY - padTop;
+    const bw = maxX - minX + padX * 2;
+    const bh = maxY - minY + padTop + padBottom;
+    return { x: bx, y: by, w: bw, h: bh, cx: bx + bw / 2, cy: by + bh / 2 };
+  }, [layout.nodes, isPortrait]);
 
-  const connected = useMemo(() => {
-    const focus = hoveredId || selectedNode?.id || "";
-    if (!focus) return null;
-    const set = new Set<string>([focus]);
-    for (const e of visible.edges) {
-      if (e.source === focus) set.add(e.target);
-      if (e.target === focus) set.add(e.source);
+  const activeFocusId = hoveredId || selectedNode?.id || "";
+  const activePathIds = useMemo(() => {
+    if (!activeFocusId) return null;
+    const set = new Set<string>([activeFocusId, "__core__"]);
+    const focused = layout.nodes.find((n) => n.id === activeFocusId);
+    if (focused?.parentId) set.add(focused.parentId);
+    for (const e of layout.edges) {
+      if (e.from.id === activeFocusId) set.add(e.to.id);
+      if (e.to.id === activeFocusId) set.add(e.from.id);
     }
     return set;
-  }, [hoveredId, selectedNode, visible.edges]);
+  }, [activeFocusId, layout]);
 
   const onPointerDown = (e: any) => {
     if (e.target?.closest?.("[data-sxj-interactive='1']")) return;
@@ -211,13 +357,11 @@ export function MemoryGraphView() {
     });
   };
   const onPointerUp = () => setDragging(false);
-
   const onWheel = (e: any) => {
     e.preventDefault();
     const delta = e.deltaY < 0 ? 0.12 : -0.12;
-    setZoom((z: number) => Math.max(0.5, Math.min(2.4, +(z + delta).toFixed(2))));
+    setZoom((z: number) => Math.max(0.55, Math.min(2.2, +(z + delta).toFixed(2))));
   };
-
   const resetView = () => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
@@ -245,13 +389,13 @@ export function MemoryGraphView() {
         userSelect: "none",
       },
     },
-    // Top-left floating filter HUD pill
+    // Top-left floating filter + search HUD
     h(
       "div",
       {
         "data-sxj-interactive": "1",
         className: "sxj-hud-pill",
-        style: { position: "absolute", top: "14px", left: "14px", zIndex: 10, flexWrap: "wrap" },
+        style: { position: "absolute", top: "14px", left: "14px", zIndex: 10, flexWrap: "wrap", maxWidth: "calc(100% - 28px)" },
       },
       ...[
         { k: "", l: "全部" },
@@ -259,50 +403,70 @@ export function MemoryGraphView() {
         { k: "task", l: "待办" },
         { k: "semantic", l: "事实" },
         { k: "episodic", l: "经历" },
-      ].map((f) =>
-        h(
+      ].map((f) => {
+        const act = (store.graphTypeFilter || "") === f.k;
+        return h(
           "button",
           {
             key: f.k || "all",
             onClick: () => {
               setSelectedNode(null);
+              resetView();
               void sxjStore.refreshGraph(f.k);
             },
             style: {
               border: "none",
-              background: store.graphTypeFilter === f.k ? "rgba(99,102,241,0.28)" : "transparent",
-              color: store.graphTypeFilter === f.k ? "#ffffff" : "#94a3b8",
-              padding: "3px 8px",
-              borderRadius: "6px",
-              fontSize: "12px",
-              fontWeight: store.graphTypeFilter === f.k ? 600 : 400,
+              background: act ? "rgba(110,123,242,0.26)" : "transparent",
+              color: act ? "#ffffff" : "var(--sxj-text-2)",
+              padding: "4px 9px",
+              borderRadius: "7px",
+              fontSize: "12.5px",
+              fontWeight: act ? 600 : 400,
               cursor: "pointer",
             },
           },
           f.l
-        )
-      ),
-      h("span", { style: { width: "1px", height: "14px", background: "rgba(148,163,184,0.22)" } }),
+        );
+      }),
+      h("span", { style: { width: "1px", height: "14px", background: "var(--sxj-hairline-strong)", margin: "0 2px" } }),
       h(
         "button",
         {
           onClick: () => setOnlyEvolved((v: boolean) => !v),
           style: {
             border: "none",
-            background: onlyEvolved ? "rgba(245,158,11,0.24)" : "transparent",
-            color: onlyEvolved ? "#f59e0b" : "#94a3b8",
-            padding: "3px 8px",
-            borderRadius: "6px",
-            fontSize: "12px",
+            background: onlyEvolved ? "rgba(229,160,55,0.22)" : "transparent",
+            color: onlyEvolved ? "#e5a037" : "var(--sxj-text-2)",
+            padding: "4px 9px",
+            borderRadius: "7px",
+            fontSize: "12.5px",
             fontWeight: onlyEvolved ? 600 : 400,
             cursor: "pointer",
           },
         },
         onlyEvolved ? "● 仅演化" : "仅演化"
-      )
+      ),
+      isDesktop
+        ? h("input", {
+            value: searchQ,
+            onChange: (e: any) => setSearchQ(e.target.value),
+            placeholder: "定位节点…",
+            style: {
+              width: "110px",
+              padding: "3px 8px",
+              marginLeft: "4px",
+              borderRadius: "6px",
+              border: "1px solid var(--sxj-hairline)",
+              background: "rgba(255,255,255,0.04)",
+              color: "var(--sxj-text-1)",
+              fontSize: "12px",
+              outline: "none",
+            },
+          })
+        : null
     ),
 
-    // Bottom-right floating zoom & center HUD pill
+    // Bottom-right zoom & recenter HUD
     h(
       "div",
       {
@@ -310,14 +474,14 @@ export function MemoryGraphView() {
         className: "sxj-hud-pill",
         style: { position: "absolute", right: "14px", bottom: "14px", zIndex: 10 },
       },
-      h("button", { className: "sxj-micro-btn", onClick: () => setZoom((z: number) => Math.max(0.5, +(z - 0.15).toFixed(2))) }, "−"),
-      h("span", { style: { fontSize: "12px", minWidth: "42px", textAlign: "center", color: "#cbd5e1" } }, `${Math.round(zoom * 100)}%`),
-      h("button", { className: "sxj-micro-btn", onClick: () => setZoom((z: number) => Math.min(2.4, +(z + 0.15).toFixed(2))) }, "+"),
-      h("span", { style: { width: "1px", height: "14px", background: "rgba(148,163,184,0.22)" } }),
+      h("button", { className: "sxj-micro-btn", onClick: () => setZoom((z: number) => Math.max(0.55, +(z - 0.15).toFixed(2))) }, "−"),
+      h("span", { className: "sxj-num", style: { fontSize: "12px", minWidth: "42px", textAlign: "center", color: "var(--sxj-text-2)" } }, `${Math.round(zoom * 100)}%`),
+      h("button", { className: "sxj-micro-btn", onClick: () => setZoom((z: number) => Math.min(2.2, +(z + 0.15).toFixed(2))) }, "+"),
+      h("span", { style: { width: "1px", height: "14px", background: "var(--sxj-hairline-strong)", margin: "0 2px" } }),
       h("button", { className: "sxj-micro-btn", onClick: resetView }, "居中")
     ),
 
-    // Selected Node Floating Glass Popover
+    // Selected Node Glass Detail Card
     selectedNode
       ? h(
           "div",
@@ -329,25 +493,25 @@ export function MemoryGraphView() {
               top: "14px",
               right: "14px",
               zIndex: 12,
-              width: "268px",
+              width: isDesktop ? "288px" : "240px",
               flexDirection: "column",
               alignItems: "stretch",
-              padding: "12px 14px",
+              padding: "14px 16px",
               gap: "8px",
             },
           },
           h(
             "div",
-            { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" } },
-            h("span", { style: { fontWeight: 700, fontSize: "13px" } }, selectedNode.title || selectedNode.label),
+            { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } },
+            h("span", { style: { fontWeight: 600, fontSize: "14px" } }, selectedNode.title || selectedNode.label),
             h("button", { className: "sxj-micro-btn", onClick: () => setSelectedNode(null) }, "×")
           ),
-          h("div", { className: "sxj-muted", style: { fontSize: "12px", lineHeight: 1.45 } }, selectedNode.summary),
+          h("div", { style: { fontSize: "13px", color: "var(--sxj-text-2)", lineHeight: 1.55 } }, selectedNode.summary),
           selectedHistory?.versions?.length > 1
             ? h(
                 "div",
-                { style: { fontSize: "11.5px", color: "#f59e0b" } },
-                selectedHistory.versions.map((v: any, i: number) => `v${v.version ?? i + 1}`).join(" → ")
+                { className: "sxj-num", style: { fontSize: "12px", color: "#e5a037", fontWeight: 600 } },
+                `已演化 ${selectedHistory.versions.length} 个版本（${selectedHistory.versions.map((v: any, i: number) => `v${v.version ?? i + 1}`).join(" → ")}）`
               )
             : null,
           h(
@@ -357,18 +521,18 @@ export function MemoryGraphView() {
               style: { width: "100%", marginTop: "2px" },
               onClick: () => void sxjStore.openHistory(selectedNode.id, selectedNode.title),
             },
-            "查看完整演化 →"
+            "查看完整演化详情 →"
           )
         )
       : null,
 
-    // Infinite Full-Bleed SVG Canvas
+    // Infinite Full-Bleed Mindmap SVG Canvas
     h(
       "svg",
       {
         width: "100%",
         height: "100%",
-        viewBox: "0 0 1120 680",
+        viewBox: `${bounds.x} ${bounds.y} ${bounds.w} ${bounds.h}`,
         preserveAspectRatio: "xMidYMid meet",
         style: { display: "block", width: "100%", height: "100%" },
       },
@@ -377,124 +541,178 @@ export function MemoryGraphView() {
         null,
         h(
           "radialGradient",
-          { id: "sxjCenterCore", cx: "50%", cy: "50%", r: "50%" },
-          h("stop", { offset: "0%", stopColor: "#818cf8" }),
-          h("stop", { offset: "100%", stopColor: "#4f46e5" })
-        ),
-        h(
-          "filter",
-          { id: "sxjGlow", x: "-40%", y: "-40%", width: "180%", height: "180%" },
-          h("feGaussianBlur", { stdDeviation: "4", result: "blur" }),
-          h("feMerge", null, h("feMergeNode", { in: "blur" }), h("feMergeNode", { in: "SourceGraphic" }))
+          { id: "sxjCoreGradV5", cx: "50%", cy: "50%", r: "50%" },
+          h("stop", { offset: "0%", stopColor: "#7c88f7" }),
+          h("stop", { offset: "100%", stopColor: "#4f5be5" })
         )
       ),
       h(
         "g",
         {
-          transform: `translate(${560 + pan.x}, ${340 + pan.y}) scale(${zoom}) translate(-560, -340)`,
+          transform: `translate(${bounds.cx + pan.x}, ${bounds.cy + pan.y}) scale(${zoom}) translate(${-bounds.cx}, ${-bounds.cy})`,
         },
-        // Curved spokes: Core -> Cluster
-        ...visible.nodes
-          .filter((n) => n.kind === "cluster")
-          .map((c) => {
-            const p = pos[c.id];
-            if (!p) return null;
-            const meta = TYPE_META[c.memory_type] || TYPE_META.semantic;
-            const mx = (560 + p.x) / 2;
-            const my = (340 + p.y) / 2 - 18;
-            return h("path", {
-              key: `spoke-${c.id}`,
-              d: `M560,340 Q${mx},${my} ${p.x},${p.y}`,
-              fill: "none",
-              stroke: meta.color,
-              strokeOpacity: 0.35,
-              strokeWidth: 1.8,
-            });
-          }),
-        // Curved edges: Cluster -> Memory
-        ...visible.edges.map((e, i) => {
-          const s = pos[e.source];
-          const t = pos[e.target];
-          if (!s || !t) return null;
-          const memNode = visible.nodes.find((n) => n.id === e.target);
-          const meta = TYPE_META[memNode?.memory_type] || TYPE_META.semantic;
-          const hi = !connected || (connected.has(e.source) && connected.has(e.target));
-          const mx = (s.x + t.x) / 2;
-          const my = (s.y + t.y) / 2 + 12;
+        // Smooth horizontal S-curve Bezier links
+        ...layout.edges.map((e, idx) => {
+          const sx = e.from.side === "center" ? e.from.x : e.from.x + (e.to.side === "left" ? -e.from.w / 2 : e.from.w / 2);
+          const tx = e.to.x + (e.to.side === "left" ? e.to.w / 2 : -e.to.w / 2);
+          const cpx = (sx + tx) / 2;
+          const hi = !activePathIds || (activePathIds.has(e.from.id) && activePathIds.has(e.to.id));
           return h("path", {
-            key: `edge-${i}`,
-            d: `M${s.x},${s.y} Q${mx},${my} ${t.x},${t.y}`,
+            key: `ed-${idx}`,
+            d: `M${sx},${e.from.y} C${cpx},${e.from.y} ${cpx},${e.to.y} ${tx},${e.to.y}`,
             fill: "none",
-            stroke: meta.color,
-            strokeOpacity: hi ? 0.38 : 0.08,
-            strokeWidth: hi && connected ? 2 : 1.1,
+            stroke: e.color,
+            strokeOpacity: hi ? 0.45 : 0.1,
+            strokeWidth: hi && activePathIds ? 2.2 : 1.4,
           });
         }),
-        // Central Hub "我"
-        h(
-          "g",
-          { filter: "url(#sxjGlow)" },
-          h("circle", { cx: 560, cy: 340, r: 34, fill: "rgba(99,102,241,0.16)" }),
-          h("circle", { cx: 560, cy: 340, r: 23, fill: "url(#sxjCenterCore)", stroke: "#c7d2fe", strokeWidth: 1.8 }),
-          h("text", { x: 560, y: 345, textAnchor: "middle", fill: "#ffffff", fontSize: 13.5, fontWeight: 700 }, "我")
-        ),
-        // Cluster & Memory Nodes
-        ...visible.nodes.map((n) => {
-          const p = pos[n.id];
-          if (!p) return null;
-          const meta = TYPE_META[n.memory_type] || TYPE_META.semantic;
-          const isEvo = n.kind === "memory" && Number(n.version || 1) >= 2;
-          const dimmed = connected && !connected.has(n.id);
-          const isFocused = hoveredId === n.id || selectedNode?.id === n.id;
-          const r = n.kind === "cluster" ? 16 : isEvo ? 11 : 7.5;
 
+        // Render Nodes (Core + Cluster Hubs + Crisp Readable Named Memory Pill Cards!)
+        ...layout.nodes.map((n) => {
+          const meta = TYPE_META[n.memory_type] || TYPE_META.semantic;
+          const dimmed = activePathIds && !activePathIds.has(n.id);
+
+          if (n.kind === "core") {
+            return h(
+              "g",
+              { key: n.id },
+              h("circle", { cx: n.x, cy: n.y, r: 36, fill: "rgba(110,123,242,0.14)" }),
+              h("circle", { cx: n.x, cy: n.y, r: 25, fill: "url(#sxjCoreGradV5)", stroke: "#c7d2fe", strokeWidth: 1.6 }),
+              h("text", { x: n.x, y: n.y + 5, textAnchor: "middle", fill: "#ffffff", fontSize: 15, fontWeight: 700 }, "我")
+            );
+          }
+
+          if (n.kind === "cluster") {
+            return h(
+              "g",
+              {
+                key: n.id,
+                "data-sxj-interactive": "1",
+                style: { cursor: "pointer", opacity: dimmed ? 0.25 : 1 },
+                onMouseEnter: () => setHoveredId(n.id),
+                onMouseLeave: () => setHoveredId(""),
+                onClick: () => {
+                  if (n.clusterKey) {
+                    setExpandedClusters((prev: Record<string, boolean>) => ({
+                      ...prev,
+                      [n.clusterKey!]: !prev[n.clusterKey!],
+                    }));
+                  }
+                },
+              },
+              h("rect", {
+                x: n.x - n.w / 2,
+                y: n.y - n.h / 2,
+                width: n.w,
+                height: n.h,
+                rx: 10,
+                fill: meta.bg,
+                stroke: meta.border,
+                strokeWidth: 1.4,
+              }),
+              h(
+                "text",
+                { x: n.x, y: n.y + 4.5, textAnchor: "middle", fill: meta.color, fontSize: 12.5, fontWeight: 700 },
+                n.label
+              )
+            );
+          }
+
+          if (n.kind === "more") {
+            return h(
+              "g",
+              {
+                key: n.id,
+                "data-sxj-interactive": "1",
+                style: { cursor: "pointer", opacity: dimmed ? 0.25 : 0.9 },
+                onClick: () => {
+                  if (n.clusterKey) {
+                    setExpandedClusters((prev: Record<string, boolean>) => ({ ...prev, [n.clusterKey!]: true }));
+                  }
+                },
+              },
+              h("rect", {
+                x: n.x - n.w / 2,
+                y: n.y - n.h / 2,
+                width: n.w,
+                height: n.h,
+                rx: 14,
+                fill: "rgba(255,255,255,0.04)",
+                stroke: "rgba(255,255,255,0.16)",
+                strokeDasharray: "3 3",
+              }),
+              h("text", { x: n.x, y: n.y + 4, textAnchor: "middle", fill: "#9aa2b1", fontSize: 11.5 }, n.label)
+            );
+          }
+
+          // Memory Leaf Node — Calm Obsidian/Linear Glass Pill + Restrained Golden v2+ Tag!
+          const ver = Number(n.version || 1);
+          const isEvo = ver >= 2;
+          const isFocused = hoveredId === n.id || selectedNode?.id === n.id;
           return h(
             "g",
             {
               key: n.id,
-              "data-sxj-interactive": n.kind === "memory" ? "1" : undefined,
-              style: { cursor: n.kind === "memory" ? "pointer" : "default", opacity: dimmed ? 0.16 : 1 },
+              "data-sxj-interactive": "1",
+              style: { cursor: "pointer", opacity: dimmed ? 0.2 : 1 },
               onMouseEnter: () => setHoveredId(n.id),
               onMouseLeave: () => setHoveredId(""),
               onClick: (ev: any) => {
-                if (n.kind !== "memory") return;
                 ev.stopPropagation();
                 setSelectedNode(n);
                 void sxjStore.fetchHistoryInline(n.id);
               },
             },
-            isEvo
-              ? h("circle", {
-                  cx: p.x,
-                  cy: p.y,
-                  r: r + 4.5,
-                  fill: "none",
-                  stroke: "#f59e0b",
-                  strokeWidth: 1.8,
-                  strokeDasharray: "3 2.5",
-                })
-              : null,
-            h("circle", {
-              cx: p.x,
-              cy: p.y,
-              r,
-              fill: n.kind === "cluster" ? meta.bg : meta.color,
-              stroke: isFocused ? "#ffffff" : n.kind === "cluster" ? meta.color : "#0b0e14",
-              strokeWidth: isFocused ? 2.2 : 1.5,
+            h("rect", {
+              x: n.x - n.w / 2,
+              y: n.y - n.h / 2,
+              width: n.w,
+              height: n.h,
+              rx: 9,
+              fill: isFocused ? "#222836" : "#151922",
+              stroke: isFocused ? "#ffffff" : ver >= 3 ? "rgba(229,160,55,0.52)" : "rgba(255,255,255,0.13)",
+              strokeWidth: isFocused ? 1.8 : ver >= 3 ? 1.3 : 1,
             }),
-            n.kind === "cluster" || isFocused
+            // Colored leading dot inside pill
+            h("circle", { cx: n.x - n.w / 2 + 12, cy: n.y, r: 3.5, fill: meta.color }),
+            // Legible Chinese title
+            h(
+              "text",
+              {
+                x: n.x - n.w / 2 + 22,
+                y: n.y + 4.5,
+                textAnchor: "start",
+                fill: isFocused ? "#ffffff" : "#e5e7eb",
+                fontSize: 12.5,
+                fontWeight: isFocused ? 600 : 400,
+              },
+              n.label
+            ),
+            // Compact golden v2+ pill badge on right of card
+            isEvo
               ? h(
-                  "text",
-                  {
-                    x: p.x,
-                    y: p.y + (n.kind === "cluster" ? -24 : -17),
-                    textAnchor: "middle",
-                    fill: n.kind === "cluster" ? meta.color : "#f8fafc",
-                    fontSize: n.kind === "cluster" ? 12.5 : 11,
-                    fontWeight: 700,
-                    style: { paintOrder: "stroke", stroke: "#0b0e14", strokeWidth: 3.5 },
-                  },
-                  String(n.label || "").slice(0, 14)
+                  "g",
+                  null,
+                  h("rect", {
+                    x: n.x + n.w / 2 - 31,
+                    y: n.y - 9,
+                    width: 24,
+                    height: 18,
+                    rx: 6,
+                    fill: ver >= 3 ? "rgba(229,160,55,0.22)" : "rgba(229,160,55,0.13)",
+                  }),
+                  h(
+                    "text",
+                    {
+                      x: n.x + n.w / 2 - 19,
+                      y: n.y + 3.5,
+                      textAnchor: "middle",
+                      fill: "#f0b44c",
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                    },
+                    `v${ver}`
+                  )
                 )
               : null
           );
