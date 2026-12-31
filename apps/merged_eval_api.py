@@ -550,13 +550,15 @@ def v1_memory_me(request: Request, space_id: str = "") -> dict[str, Any]:
 def v1_memory_remember(req: MemoryRememberReq, request: Request) -> dict[str, Any]:
     ident = tenant_auth.authenticate(request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write")
     try:
-        rec = pipeline.admit(
+        rec = pipeline.receive(
             ident.space_id,
             req.content,
             user_id=ident.user_id,
             event_time=req.event_time,
             idempotency_key=req.idempotency_key or new_id("dsh"),
         )
+    except PermissionDeniedError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Conflict as exc:
