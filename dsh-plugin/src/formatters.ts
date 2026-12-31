@@ -182,6 +182,17 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
     }))
     .filter((x) => x.summary);
 
+  const profileItems = allItems
+    .slice(0, 200)
+    .map((x) => ({
+      id: String(x?.memory_id || x?.id || ""),
+      memory_type: String(x?.memory_type || "semantic"),
+      title: String(x?.title || "").trim(),
+      summary: String(x?.summary || x?.content || x?.title || "").trim(),
+      version: Number(x?.current_version ?? x?.version ?? 1),
+    }))
+    .filter((x) => x.summary);
+
   const conflicts = Array.isArray(raw?.conflicts)
     ? raw.conflicts.slice(0, 10).map((c) => (typeof c === "string" ? c : JSON.stringify(c)))
     : [];
@@ -190,6 +201,7 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
     space_id: String(raw?.space_id || ""),
     subject,
     summary: String(raw?.summary || ""),
+    profile_items: profileItems,
     preference_theme_count: themes.length,
     themes,
     preferences: rawPrefs.map((p) => p.summary),

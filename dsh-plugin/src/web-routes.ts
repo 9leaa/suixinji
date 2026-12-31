@@ -117,6 +117,7 @@ export function registerSuixinjiWebRoutes(
           endpoint: config.endpoint.replace(/\/+$/, ""),
           subject: profile.subject,
           summary: profile.summary,
+          profile_items: profile.profile_items || [],
           themes,
           preferences: profile.preferences,
           fact_cards: profile.fact_cards || [],

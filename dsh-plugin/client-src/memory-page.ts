@@ -21,8 +21,9 @@ export function MyMemoryPage(props: { width: number }) {
   const factCards: any[] = data?.fact_cards || [];
   const episodicCards: any[] = data?.episodic_cards || [];
 
-  // 1. Collapsible personal profile strip (borderless Notion style)
-  const [profileCollapsed, setProfileCollapsed] = useState(false);
+  // 1. Collapsible & expandable full personal portrait (Notion-style flowing editable prose!)
+  const [profileState, setProfileState] = useState("compact"); // "collapsed" | "compact" | "expanded"
+  const [profileFilter, setProfileFilter] = useState("all"); // "all" | "semantic" | "preference"
   const [editingChipId, setEditingChipId] = useState("");
   const [editingChipText, setEditingChipText] = useState("");
   const [profileBusyId, setProfileBusyId] = useState("");
@@ -43,13 +44,45 @@ export function MyMemoryPage(props: { width: number }) {
   const [barError, setBarError] = useState("");
   const [fbState, setFbState] = useState("");
 
-  const profileChips = useMemo(() => {
-    const chips: Array<{ id: string; text: string }> = [];
-    for (const f of factCards.slice(0, 5)) {
-      if (f.id && f.summary) chips.push({ id: f.id, text: f.summary });
+  const allProfileItems = useMemo(() => {
+    const raw: any[] = Array.isArray(data?.profile_items) ? data.profile_items : [];
+    if (raw.length > 0) {
+      return raw
+        .filter((x) => x && x.summary)
+        .map((x) => ({
+          id: String(x.id || ""),
+          memory_type: String(x.memory_type || "semantic"),
+          title: String(x.title || ""),
+          text: String(x.summary || "").trim(),
+          version: Number(x.version || 1),
+        }));
     }
-    return chips;
-  }, [factCards]);
+    // Fallback if older host proxy hasn't returned profile_items yet
+    const out: Array<{ id: string; memory_type: string; title: string; text: string; version: number }> = [];
+    for (const f of factCards) {
+      if (f.summary) out.push({ id: f.id || "", memory_type: "semantic", title: f.title || "", text: f.summary, version: Number(f.version || 1) });
+    }
+    for (const t of themes) {
+      for (const r of t.item_records || []) {
+        if (r.summary) out.push({ id: r.memory_ids?.[0] || "", memory_type: "preference", title: t.theme || "", text: r.summary, version: 1 });
+      }
+    }
+    return out;
+  }, [data?.profile_items, factCards, themes]);
+
+  const visibleProfileItems = useMemo(() => {
+    if (profileFilter === "all") return allProfileItems;
+    return allProfileItems.filter((x) => x.memory_type === profileFilter);
+  }, [allProfileItems, profileFilter]);
+
+  const profileFactCount = useMemo(
+    () => allProfileItems.filter((x) => x.memory_type === "semantic").length,
+    [allProfileItems]
+  );
+  const profilePrefCount = useMemo(
+    () => allProfileItems.filter((x) => x.memory_type === "preference").length,
+    [allProfileItems]
+  );
 
   const activeThemeObj = useMemo(() => {
     if (!themes.length) return null;
@@ -308,89 +341,156 @@ export function MyMemoryPage(props: { width: number }) {
     "div",
     { style: { display: "flex", flexDirection: "column", height: "100%", minHeight: 0, overflow: "hidden" } },
 
-    // ==================== 1. TOP STRIP: Borderless Collapsible 个人画像 ====================
+    // ==================== 1. TOP STRIP: Full Flowing Editable 个人画像 (ALL 117 assertions, click any sentence to edit/delete) ====================
     h(
       "div",
       {
         style: {
           flexShrink: 0,
-          padding: profileCollapsed
-            ? isDesktop ? "8px 20px" : "8px 14px"
-            : isDesktop ? "10px 20px 12px" : "8px 14px 10px",
+          padding:
+            profileState === "collapsed"
+              ? isDesktop ? "8px 20px" : "8px 14px"
+              : isDesktop ? "10px 20px 12px" : "9px 14px 10px",
           borderBottom: "1px solid var(--sxj-hairline)",
           background: "var(--sxj-floor)",
         },
       },
       h(
         "div",
-        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" } },
+        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", flexWrap: "wrap" } },
         h(
           "div",
-          { style: { display: "flex", alignItems: "center", gap: "8px" } },
-          h("span", { style: { fontSize: "12px", fontWeight: 600, color: "var(--sxj-text-2)", letterSpacing: "0.02em" } }, "个人画像"),
-          profileCollapsed
-            ? h("span", { style: { fontSize: "12px", color: "var(--sxj-text-3)" } }, `${profileChips.length} 项核心特征`)
+          { style: { display: "flex", alignItems: "center", gap: "8px", minWidth: 0 } },
+          h("span", { style: { fontSize: "13px", fontWeight: 600, color: "var(--sxj-text-1)", letterSpacing: "0.01em" } }, "个人画像"),
+          h(
+            "span",
+            { className: "sxj-num", style: { fontSize: "11.5px", color: "var(--sxj-text-3)" } },
+            `${allProfileItems.length} 条（${profileFactCount} 事实 · ${profilePrefCount} 偏好）`
+          ),
+          isDesktop && profileState !== "collapsed" && !editingChipId
+            ? h("span", { style: { fontSize: "11.5px", color: "var(--sxj-text-3)", opacity: 0.78 } }, "· 点击任意句子可修改或删除")
             : null
         ),
         h(
-          "button",
-          { className: "sxj-micro-btn", onClick: () => setProfileCollapsed((c: boolean) => !c) },
-          profileCollapsed ? "展开 ▼" : "折叠 ▲"
+          "div",
+          { style: { display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 } },
+          profileState !== "collapsed"
+            ? h(
+                "div",
+                { className: "sxj-seg", style: { padding: "1px" } },
+                h("button", { className: `sxj-seg-btn ${profileFilter === "all" ? "active" : ""}`, style: { padding: "2px 7px", fontSize: "11.5px" }, onClick: () => setProfileFilter("all") }, "全部"),
+                h("button", { className: `sxj-seg-btn ${profileFilter === "semantic" ? "active" : ""}`, style: { padding: "2px 7px", fontSize: "11.5px" }, onClick: () => setProfileFilter("semantic") }, "事实"),
+                h("button", { className: `sxj-seg-btn ${profileFilter === "preference" ? "active" : ""}`, style: { padding: "2px 7px", fontSize: "11.5px" }, onClick: () => setProfileFilter("preference") }, "偏好")
+              )
+            : null,
+          profileState !== "collapsed"
+            ? h(
+                "button",
+                {
+                  className: "sxj-micro-btn",
+                  onClick: () => setProfileState((s: string) => (s === "expanded" ? "compact" : "expanded")),
+                },
+                profileState === "expanded" ? "收起高度" : "展开全文"
+              )
+            : null,
+          h(
+            "button",
+            {
+              className: "sxj-micro-btn",
+              onClick: () => {
+                setEditingChipId("");
+                setProfileState((s: string) => (s === "collapsed" ? "compact" : "collapsed"));
+              },
+            },
+            profileState === "collapsed" ? "展开 ▼" : "折叠 ▲"
+          )
         )
       ),
-      !profileCollapsed
+      profileState !== "collapsed"
         ? h(
             "div",
-            { style: { display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "7px" } },
-            ...profileChips.map((chip) =>
-              editingChipId === chip.id
-                ? h(
-                    "div",
-                    { key: chip.id, style: { display: "inline-flex", alignItems: "center", gap: "6px" } },
-                    h("input", {
-                      className: "sxj-input",
-                      value: editingChipText,
-                      onChange: (e: any) => setEditingChipText(e.target.value),
-                      onKeyDown: (e: any) => {
-                        if (e.key === "Enter") void saveProfileChip(chip.id);
-                        if (e.key === "Escape") setEditingChipId("");
+            { style: { marginTop: "8px" } },
+            // Inline edit bar when user clicks any sentence in the portrait
+            editingChipId
+              ? h(
+                  "div",
+                  {
+                    style: {
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                      marginBottom: "8px",
+                      padding: "6px 8px",
+                      borderRadius: "8px",
+                      background: "var(--sxj-surface-1)",
+                      border: "1px solid rgba(110,123,242,0.4)",
+                    },
+                  },
+                  h("input", {
+                    className: "sxj-input",
+                    value: editingChipText,
+                    autoFocus: true,
+                    onChange: (e: any) => setEditingChipText(e.target.value),
+                    onKeyDown: (e: any) => {
+                      if (e.key === "Enter") void saveProfileChip(editingChipId);
+                      if (e.key === "Escape") setEditingChipId("");
+                    },
+                    style: { padding: "5px 9px", fontSize: "13px", border: "none", background: "transparent" },
+                  }),
+                  h(
+                    "button",
+                    { className: "sxj-btn-primary", style: { padding: "5px 11px", fontSize: "12px" }, disabled: profileBusyId === editingChipId, onClick: () => void saveProfileChip(editingChipId) },
+                    "保存"
+                  ),
+                  h(
+                    "button",
+                    {
+                      className: "sxj-btn-ghost",
+                      style: { padding: "5px 9px", fontSize: "12px", color: "#e85d6b", borderColor: "rgba(232,93,107,0.32)" },
+                      disabled: profileBusyId === editingChipId,
+                      onClick: async () => {
+                        await deleteProfileChip(editingChipId);
+                        setEditingChipId("");
                       },
-                      style: { width: "260px", padding: "4px 9px", fontSize: "12.5px" },
-                    }),
-                    h("button", { className: "sxj-btn-primary", style: { padding: "4px 10px", fontSize: "12px" }, onClick: () => void saveProfileChip(chip.id) }, "保存"),
-                    h("button", { className: "sxj-btn-ghost", style: { padding: "4px 8px", fontSize: "12px" }, onClick: () => setEditingChipId("") }, "取消")
-                  )
-                : h(
-                    "span",
-                    { key: chip.id, className: "sxj-profile-tag" },
-                    h("span", { style: { maxWidth: isDesktop ? "320px" : "248px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, chip.text),
-                    h(
+                    },
+                    "删除"
+                  ),
+                  h("button", { className: "sxj-btn-ghost", style: { padding: "5px 8px", fontSize: "12px" }, onClick: () => setEditingChipId("") }, "取消")
+                )
+              : null,
+            // Flowing natural-language Chinese portrait prose covering ALL assertions cleanly!
+            h(
+              "div",
+              {
+                className: "sxj-bio-prose",
+                style: {
+                  maxHeight:
+                    profileState === "expanded"
+                      ? isDesktop ? "288px" : "240px"
+                      : "96px",
+                },
+              },
+              visibleProfileItems.length === 0
+                ? h("span", { style: { color: "var(--sxj-text-3)" } }, "暂无画像内容，试着在下方记一条关于你的习惯或事实。")
+                : visibleProfileItems.map((item, idx) => {
+                    const clean = item.text.replace(/[。\s]+$/, "");
+                    const punct = /[！？!?]$/.test(clean) ? "" : "。";
+                    const isAct = editingChipId === item.id;
+                    return h(
                       "span",
-                      { className: "sxj-tag-actions" },
-                      h(
-                        "button",
-                        {
-                          className: "sxj-micro-btn",
-                          title: "修改",
-                          onClick: () => {
-                            setEditingChipId(chip.id);
-                            setEditingChipText(chip.text);
-                          },
+                      {
+                        key: item.id || idx,
+                        className: `sxj-bio-sent ${isAct ? "active" : ""}`,
+                        title: item.id ? "点击直接修改或删除这句话" : "",
+                        onClick: () => {
+                          if (!item.id) return;
+                          setEditingChipId(item.id);
+                          setEditingChipText(item.text);
                         },
-                        "✎"
-                      ),
-                      h(
-                        "button",
-                        {
-                          className: "sxj-micro-btn",
-                          title: "删除",
-                          disabled: profileBusyId === chip.id,
-                          onClick: () => void deleteProfileChip(chip.id),
-                        },
-                        "×"
-                      )
-                    )
-                  )
+                      },
+                      clean + punct
+                    );
+                  })
             )
           )
         : null
@@ -406,17 +506,19 @@ export function MyMemoryPage(props: { width: number }) {
         { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", marginBottom: "10px", flexShrink: 0 } },
         h(
           "div",
-          { style: { display: "flex", alignItems: "baseline", gap: "8px" } },
+          { style: { display: "flex", alignItems: "baseline", gap: "8px", minWidth: 0, whiteSpace: "nowrap" } },
           h(
             "span",
-            { style: { fontSize: "16px", fontWeight: 600, letterSpacing: "-0.01em" } },
+            { style: { fontSize: props.width < 380 ? "14.5px" : "16px", fontWeight: 600, letterSpacing: "-0.01em", whiteSpace: "nowrap" } },
             heroMode === "pref" ? "偏好清单" : heroMode === "fact" ? "事实档案" : "个人经历"
           ),
           h(
             "span",
-            { className: "sxj-num", style: { fontSize: "12px", color: "var(--sxj-text-3)" } },
+            { className: "sxj-num", style: { fontSize: "12px", color: "var(--sxj-text-3)", whiteSpace: "nowrap" } },
             heroMode === "pref"
-              ? `${data?.counts?.preferences ?? 0} 条 · ${themes.length} 类`
+              ? props.width < 380
+                ? `${data?.counts?.preferences ?? 0} 条`
+                : `${data?.counts?.preferences ?? 0} 条 · ${themes.length} 类`
               : heroMode === "fact"
                 ? `${factCards.length} 条`
                 : `${episodicCards.length} 条`

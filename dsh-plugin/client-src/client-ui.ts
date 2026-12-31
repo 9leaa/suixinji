@@ -35,6 +35,7 @@ function MemoryAppShell() {
   const rootRef = useRef(null);
   const width = useContainerWidth(rootRef, 960);
   const isDesktop = width >= 760;
+  const isUltraNarrow = width < 390;
   const [tab, setTab] = useState("memory");
 
   const readyPoolCount = (store.flywheel?.pool?.domain_pools || []).filter((p: any) => p.ready).length;
@@ -49,10 +50,10 @@ function MemoryAppShell() {
   }, [tab, store.calendarRange]);
 
   const nav = [
-    { id: "memory", label: "我的记忆", icon: h(MemoryIcon, { size: 14 }) },
-    { id: "tasks", label: "待办", icon: h(CheckIcon, { size: 14 }) },
-    { id: "graph", label: "图谱", icon: h(GraphIcon, { size: 14 }) },
-    { id: "flywheel", label: "数据飞轮", icon: h(FlywheelIcon, { size: 14 }), dot: readyPoolCount > 0 },
+    { id: "memory", label: isUltraNarrow ? "记忆" : "我的记忆", icon: h(MemoryIcon, { size: isUltraNarrow ? 13 : 14 }) },
+    { id: "tasks", label: "待办", icon: h(CheckIcon, { size: isUltraNarrow ? 13 : 14 }) },
+    { id: "graph", label: "图谱", icon: h(GraphIcon, { size: isUltraNarrow ? 13 : 14 }) },
+    { id: "flywheel", label: isUltraNarrow ? "飞轮" : "数据飞轮", icon: h(FlywheelIcon, { size: isUltraNarrow ? 13 : 14 }), dot: readyPoolCount > 0 },
   ];
 
   return h(
@@ -60,23 +61,25 @@ function MemoryAppShell() {
     { ref: rootRef, className: "sxj-root" },
     h(
       "div",
-      { className: "sxj-topbar", style: isDesktop ? undefined : { padding: "0 12px" } },
+      { className: "sxj-topbar", style: isDesktop ? undefined : { padding: isUltraNarrow ? "0 8px" : "0 12px", gap: isUltraNarrow ? "6px" : "10px" } },
+      !isUltraNarrow
+        ? h(
+            "div",
+            { className: "sxj-brand" },
+            h("div", { className: "sxj-brand-icon" }, h(MemoryIcon, { size: 14 })),
+            isDesktop ? h("span", { style: { fontWeight: 600, fontSize: "14px", letterSpacing: "-0.01em" } }, "随心记") : null
+          )
+        : null,
       h(
         "div",
-        { className: "sxj-brand" },
-        h("div", { className: "sxj-brand-icon" }, h(MemoryIcon, { size: 14 })),
-        isDesktop ? h("span", { style: { fontWeight: 600, fontSize: "14px", letterSpacing: "-0.01em" } }, "随心记") : null
-      ),
-      h(
-        "div",
-        { className: "sxj-tabs" },
+        { className: "sxj-tabs", style: isUltraNarrow ? { gap: "2px" } : undefined },
         ...nav.map((n) =>
           h(
             "button",
             {
               key: n.id,
               className: `sxj-tab ${tab === n.id ? "active" : ""}`,
-              style: isDesktop ? undefined : { padding: "5px 8px", fontSize: "12px" },
+              style: isDesktop ? undefined : { padding: isUltraNarrow ? "4px 6px" : "5px 8px", fontSize: "12px", gap: isUltraNarrow ? "4px" : "5px" },
               onClick: () => setTab(n.id),
             },
             n.icon,
@@ -89,7 +92,7 @@ function MemoryAppShell() {
       ),
       h(
         "button",
-        { className: "sxj-btn-ghost", onClick: handleRefresh, disabled: store.overviewLoading, title: "刷新" },
+        { className: "sxj-btn-ghost", style: isUltraNarrow ? { padding: "4px 7px" } : undefined, onClick: handleRefresh, disabled: store.overviewLoading, title: "刷新" },
         store.overviewLoading ? "…" : "↻"
       )
     ),
