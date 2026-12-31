@@ -1,13 +1,14 @@
-# 1) 先用 dsh CLI 把插件装进目标 profile（例如 desktop 或 web）
-# 2) 再把下面这段追加到 ~/.dsh/profiles/desktop/cordis.patch.yml 末尾并重启 DeepSeek Harness
+# 将下面这段追加到 ~/.dsh/profiles/desktop/cordis.patch.yml 末尾（或在桌面端「设置 → 配置编辑器」中粘贴）
+# 注意：新增本地插件必须放在 `- insert:` 下，并使用编译后 dist/index.js 的绝对路径！
 
-- id: suixinji-memory
-  name: "dsh-plugin-suixinji-memory"
-  config:
-    # 本机试跑先填 http://127.0.0.1:18082；上 406 绑好域名后改成 https://mem.你的域名.com
-    endpoint: "http://127.0.0.1:18082"
-    apiKey: "sxj_replace_with_user_api_key"
-    injectPrompt: true
-    contextCacheMs: 60000
-    maxContextChars: 1200
-    autoCapture: false
+- insert:
+    - id: suixinji-memory
+      name: "/Users/zhangchengjie/Projects/suixinji/memory-eval/dsh-plugin/dist/index.js"
+      config:
+        # 本机试跑先填 http://127.0.0.1:18082；上 406 绑好域名后改成 https://mem.你的域名.com
+        endpoint: "http://127.0.0.1:18082"
+        apiKey: "sxj_replace_with_user_api_key"
+        injectPrompt: true
+        contextCacheMs: 60000
+        maxContextChars: 1200
+        autoCapture: false
