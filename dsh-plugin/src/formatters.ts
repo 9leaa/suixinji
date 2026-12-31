@@ -55,7 +55,10 @@ export function renderAskResult(value: Record<string, any>): ContentBlock[] {
     lines.push("");
     lines.push("原文引用：");
     for (const c of citations) {
-      if (c?.quote) lines.push(`- [${c.handle || "E"}] ${c.quote}`);
+      if (c?.quote) {
+        const nid = c.note_id ? ` | note_id=${c.note_id}` : "";
+        lines.push(`- [${c.handle || "E"}${nid}] ${c.quote}`);
+      }
     }
   }
   return [{ type: "text", text: lines.join("\n") }];
@@ -106,7 +109,8 @@ export function renderTasksResult(value: Record<string, any>): ContentBlock[] {
     const detail = t.summary && t.summary !== t.title ? ` — ${t.summary}` : "";
     const blockerPart =
       Array.isArray(t.blockers) && t.blockers.length > 0 ? ` | 阻塞: ${t.blockers.join("、")}` : "";
-    lines.push(`- ${qTag}${stTag} ${t.title}${detail}${duePart}${overdueTag}${blockerPart}`);
+    const idTag = t.id ? ` [id=${t.id}]` : "";
+    lines.push(`- ${qTag}${stTag}${idTag} ${t.title}${detail}${duePart}${overdueTag}${blockerPart}`);
   }
   return [{ type: "text", text: lines.join("\n") }];
 }
@@ -122,14 +126,22 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
 
   const themes = rawThemes.map((t) => {
     const rawItems: any[] = Array.isArray(t?.items) ? t.items : [];
-    const summaries = rawItems
-      .map((x) => (typeof x === "string" ? x : String(x?.summary || x?.content || x?.title || "")).trim())
-      .filter(Boolean);
+    const detailed = rawItems
+      .map((x) => {
+        if (typeof x === "string") return { summary: x.trim(), memory_ids: [] as string[], note_ids: [] as string[] };
+        return {
+          summary: String(x?.summary || x?.content || x?.title || "").trim(),
+          memory_ids: Array.isArray(x?.memory_ids) ? x.memory_ids.map(String) : [],
+          note_ids: Array.isArray(x?.note_ids) ? x.note_ids.map(String) : [],
+        };
+      })
+      .filter((x) => x.summary);
     return {
       theme: String(t?.theme || t?.name || t?.title || "未分类"),
-      count: Number(t?.count ?? summaries.length),
+      count: Number(t?.count ?? detailed.length),
       is_dynamic: Boolean(t?.is_dynamic),
-      items: summaries,
+      items: detailed.map((x) => x.summary),
+      item_records: detailed,
     };
   });
 
@@ -139,14 +151,18 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
       ? allItems
           .filter((x) => x?.memory_type === "preference")
           .slice(0, 80)
-          .map((x) => String(x?.summary || x?.content || x?.title || "").trim())
-          .filter(Boolean)
+          .map((x) => ({
+            id: String(x?.memory_id || x?.id || ""),
+            summary: String(x?.summary || x?.content || x?.title || "").trim(),
+          }))
+          .filter((x) => x.summary)
       : [];
 
   const facts = allItems
     .filter((x) => x?.memory_type !== "preference")
     .slice(0, 60)
     .map((x) => ({
+      id: String(x?.memory_id || x?.id || ""),
       title: String(x?.title || "").trim(),
       summary: String(x?.summary || x?.content || x?.title || "").trim(),
       version: Number(x?.current_version ?? x?.version ?? 1),
@@ -163,7 +179,8 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
     summary: String(raw?.summary || ""),
     preference_theme_count: themes.length,
     themes,
-    preferences: rawPrefs,
+    preferences: rawPrefs.map((p) => p.summary),
+    preference_records: rawPrefs,
     facts: facts.map((f) => f.summary),
     fact_cards: facts,
     conflicts,
@@ -173,8 +190,8 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
 export function renderProfileResult(value: Record<string, any>): ContentBlock[] {
   const subject = value.subject || "user";
   const themes: any[] = Array.isArray(value.themes) ? value.themes : [];
-  const rawPrefs: string[] = Array.isArray(value.preferences) ? value.preferences : [];
-  const facts: string[] = Array.isArray(value.facts) ? value.facts : [];
+  const rawPrefRecs: any[] = Array.isArray(value.preference_records) ? value.preference_records : [];
+  const factCards: any[] = Array.isArray(value.fact_cards) ? value.fact_cards : [];
   const conflicts: string[] = Array.isArray(value.conflicts) ? value.conflicts : [];
 
   const lines: string[] = [`画像主体: ${subject}`];
@@ -184,21 +201,29 @@ export function renderProfileResult(value: Record<string, any>): ContentBlock[] 
     lines.push(`\n## 按主题整理的个人偏好（${themes.length} 个主题，共 ${totalPref} 条）`);
     for (const t of themes) {
       lines.push(`\n### ${t.theme}（${t.count ?? t.items?.length ?? 0} 条）`);
-      for (const s of t.items || []) {
-        lines.push(`- ${s}`);
+      const recs: any[] = Array.isArray(t.item_records) ? t.item_records : [];
+      if (recs.length > 0) {
+        for (const r of recs) {
+          const mid = r.memory_ids?.[0] ? ` [id=${r.memory_ids[0]}]` : "";
+          lines.push(`-${mid} ${r.summary}`);
+        }
+      } else {
+        for (const s of t.items || []) {
+          lines.push(`- ${s}`);
+        }
       }
     }
-  } else if (rawPrefs.length > 0) {
-    lines.push(`\n## 偏好列表（共 ${rawPrefs.length} 条）`);
-    for (const p of rawPrefs) {
-      lines.push(`- ${p}`);
+  } else if (rawPrefRecs.length > 0) {
+    lines.push(`\n## 偏好列表（共 ${rawPrefRecs.length} 条）`);
+    for (const p of rawPrefRecs) {
+      lines.push(`-${p.id ? ` [id=${p.id}]` : ""} ${p.summary}`);
     }
   }
 
-  if (facts.length > 0) {
-    lines.push(`\n## 稳定事实与经历（展示 ${facts.length} 条）`);
-    for (const f of facts) {
-      lines.push(`- ${f}`);
+  if (factCards.length > 0) {
+    lines.push(`\n## 稳定事实与经历（展示 ${factCards.length} 条）`);
+    for (const f of factCards) {
+      lines.push(`-${f.id ? ` [id=${f.id}]` : ""} ${f.summary}`);
     }
   }
 
@@ -213,4 +238,53 @@ export function renderProfileResult(value: Record<string, any>): ContentBlock[] 
     lines.push("暂未查到该主体的结构化画像记录。");
   }
   return [{ type: "text", text: lines.join("\n") }];
+}
+
+export function renderNotesListResult(value: Record<string, any>): ContentBlock[] {
+  const notes: any[] = Array.isArray(value?.notes) ? value.notes : [];
+  if (notes.length === 0) {
+    return [{ type: "text", text: "没有找到匹配的原始笔记。" }];
+  }
+  const lines = [`共找到 ${value.total ?? notes.length} 条原始笔记：`];
+  for (const n of notes) {
+    const dt = String(n.event_time || n.created_at || "").replace("T", " ").slice(0, 16);
+    lines.push(`- [note_id=${n.note_id} | rev=${n.revision ?? 1}${dt ? ` | ${dt}` : ""}] ${n.content}`);
+  }
+  return [{ type: "text", text: lines.join("\n") }];
+}
+
+export function renderBatchTasksResult(value: Record<string, any>): ContentBlock[] {
+  const list: any[] = Array.isArray(value?.results) ? value.results : [];
+  const lines = [`批量任务更新完成：成功 ${value?.updated ?? 0} / ${value?.total ?? list.length} 条`];
+  for (const r of list) {
+    if (r.ok) {
+      const reason = r.close_reason ? `(${r.close_reason})` : "";
+      lines.push(`- ✓ [id=${r.memory_id}] ${r.title || ""} → status=${r.task_status || r.status}${reason} (v${r.version})`);
+    } else {
+      lines.push(`- ✗ [id=${r.memory_id}] 失败：${r.error || "unknown error"}`);
+    }
+  }
+  return [{ type: "text", text: lines.join("\n") }];
+}
+
+export function renderEditMemoryResult(value: Record<string, any>): ContentBlock[] {
+  const mem = value?.memory || {};
+  const mid = mem.memory_id || mem.id || "";
+  const ver = mem.current_version ?? mem.version ?? "";
+  return [
+    {
+      type: "text",
+      text: `记忆卡已更新：status=${value?.status || "updated"}${mid ? `, id=${mid}` : ""}${ver ? `, v${ver}` : ""}\n标题：${mem.title || ""}\n内容：${mem.summary || mem.content || ""}`,
+    },
+  ];
+}
+
+export function renderForgetNoteResult(value: Record<string, any>): ContentBlock[] {
+  const mids: any[] = Array.isArray(value?.forgotten_memory_ids) ? value.forgotten_memory_ids : [];
+  return [
+    {
+      type: "text",
+      text: `原话遗忘已完成：note_id=${value?.note_id || ""}，已级联清理 ${mids.length} 张关联记忆卡${mids.length ? `（${mids.join(", ")}）` : ""}。`,
+    },
+  ];
 }

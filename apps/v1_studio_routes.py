@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 
 from memory.flywheel_pool import FlywheelPool
-from memory.models import PermissionDeniedError
+from memory.models import PermissionDeniedError, StaleSourceRevisionError, VersionConflictError, new_id
 from memory.multi_tenant import TenantAuthManager
 from memory.pg_evidence_store import PostgresEvidenceStore, mapping_to_card, mapping_to_note
 from memory.pg_hybrid_retrieval import PostgresHybridRetriever
@@ -40,6 +40,53 @@ class V1ReplayReq(BaseModel):
     space_id: str = ""
     limit: int = Field(default=15, ge=1, le=50)
     auto_resolve: bool = False
+
+
+class V1TaskItemUpdate(BaseModel):
+    memory_id: str
+    action: str = Field(default="complete_task", pattern="^(complete_task|cancel_task|reopen_task|update_quadrant|update)$")
+    title: str = ""
+    summary: str = ""
+    due_at: str | None = None
+    quadrant: str | None = None
+    importance: int | None = Field(default=None, ge=1, le=5)
+    urgency: int | None = Field(default=None, ge=1, le=5)
+    blockers: list[str] | None = None
+    progress_note: str = ""
+    close_reason: str = ""
+    expected_version: int | None = None
+
+
+class V1TasksBatchReq(BaseModel):
+    space_id: str = ""
+    updates: list[V1TaskItemUpdate] = Field(min_length=1, max_length=30)
+
+
+class V1EditMemoryReq(BaseModel):
+    space_id: str = ""
+    action: str = Field(default="update", pattern="^(update|archive|restore)$")
+    title: str = ""
+    summary: str = ""
+    payload_patch: dict[str, Any] = Field(default_factory=dict)
+    lock_for_user: bool = True
+    expected_version: int | None = None
+
+
+class V1EditNoteReq(BaseModel):
+    space_id: str = ""
+    new_content: str
+    re_extract: bool = True
+    idempotency_key: str = ""
+
+
+class V1ForgetNoteReq(BaseModel):
+    space_id: str = ""
+    span_to_forget: str = ""
+
+
+class V1ConsolidatePrefsReq(BaseModel):
+    space_id: str = ""
+    force: bool = True
 
 
 def _load_iterations_and_benchmarks() -> list[dict[str, Any]]:
@@ -130,6 +177,8 @@ def build_v1_studio_router(
     tenant_auth: TenantAuthManager,
     flywheel_pool: FlywheelPool,
     *,
+    pipeline=None,
+    preference_organizer=None,
     replay_ask_fn=None,
 ) -> APIRouter:
     router = APIRouter(prefix="/api/v1/memory", tags=["v1-studio"])
@@ -363,5 +412,269 @@ def build_v1_studio_router(
             raise HTTPException(status_code=503, detail="replay runner not configured")
         res = flywheel_pool.replay_open(replay_ask_fn, limit=req.limit, auto_resolve=req.auto_resolve)
         return {"ok": True, **res, "pool": flywheel_pool.status_summary()}
+
+    # ==================== DIRECT MUTATION & CRUD ENDPOINTS ====================
+
+    @router.post("/tasks/batch")
+    def v1_batch_update_tasks(req: V1TasksBatchReq, request: Request) -> dict[str, Any]:
+        """Batch complete / cancel / reopen / reschedule tasks strictly inside user's space."""
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write"
+        )
+        if pipeline is None:
+            raise HTTPException(status_code=503, detail="write pipeline not configured")
+        sid = ident.space_id
+        quad_map = {
+            "Q1": "Q1_do_first",
+            "Q2": "Q2_schedule",
+            "Q3": "Q3_delegate",
+            "Q4": "Q4_eliminate",
+        }
+        results: list[dict[str, Any]] = []
+        succeeded = 0
+        for item in req.updates:
+            mid = item.memory_id.strip()
+            try:
+                with store.read_conn() as conn:
+                    row = conn.execute(
+                        text("SELECT id, space_id, memory_type, title, current_version, scope_json FROM memories WHERE id = :mid"),
+                        {"mid": mid},
+                    ).mappings().one_or_none()
+                if row is None:
+                    results.append({"memory_id": mid, "ok": False, "error": "任务不存在"})
+                    continue
+                if str(row["space_id"]) != sid:
+                    results.append({"memory_id": mid, "ok": False, "error": "无权操作其他空间的任务"})
+                    continue
+                if str(row["memory_type"]) != "task":
+                    results.append({"memory_id": mid, "ok": False, "error": "该记录不是任务类型，请改用记忆编辑工具"})
+                    continue
+
+                ver = item.expected_version if item.expected_version is not None else int(row["current_version"])
+                patch: dict[str, Any] = {}
+                if item.due_at is not None:
+                    patch["due_at"] = item.due_at
+                if item.quadrant:
+                    q_key = item.quadrant.strip().upper()
+                    patch["quadrant"] = quad_map.get(q_key, item.quadrant.strip())
+                if item.importance is not None:
+                    patch["importance"] = int(item.importance)
+                if item.urgency is not None:
+                    patch["urgency"] = int(item.urgency)
+                if item.blockers is not None:
+                    patch["blockers"] = list(item.blockers)
+                if item.close_reason:
+                    patch["close_reason"] = item.close_reason.strip()
+                if item.progress_note.strip():
+                    existing_scope = row["scope_json"] if isinstance(row["scope_json"], dict) else {}
+                    existing_payload = existing_scope.get("payload") if isinstance(existing_scope.get("payload"), dict) else {}
+                    notes_list = list(existing_payload.get("progress_notes") or [])
+                    notes_list.append(item.progress_note.strip())
+                    patch["progress_notes"] = notes_list
+
+                out = pipeline.mutate(
+                    sid,
+                    "manual",
+                    mid,
+                    expected_version=ver,
+                    action=item.action,
+                    title=item.title,
+                    summary=item.summary,
+                    payload_patch=patch or None,
+                    lock_for_user=True,
+                )
+                card = out.card
+                succeeded += 1
+                results.append({
+                    "memory_id": mid,
+                    "ok": True,
+                    "status": out.status,
+                    "title": card.title if card else str(row["title"]),
+                    "task_status": card.task_status if card else "",
+                    "close_reason": (card.payload or {}).get("close_reason", "") if card else "",
+                    "quadrant": (card.payload or {}).get("quadrant", "") if card else "",
+                    "version": card.version if card else ver + 1,
+                })
+            except (VersionConflictError, PermissionDeniedError, ValueError, StaleSourceRevisionError) as exc:
+                results.append({"memory_id": mid, "ok": False, "error": str(exc)})
+        return {"ok": succeeded > 0, "space_id": sid, "updated": succeeded, "total": len(req.updates), "results": results}
+
+    @router.patch("/memories/{memory_id}")
+    def v1_edit_memory(memory_id: str, req: V1EditMemoryReq, request: Request) -> dict[str, Any]:
+        """Directly edit, archive, or restore any structured memory card (preference / profile fact / episodic)."""
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write"
+        )
+        if pipeline is None:
+            raise HTTPException(status_code=503, detail="write pipeline not configured")
+        sid = ident.space_id
+        with store.read_conn() as conn:
+            row = conn.execute(
+                text("SELECT id, space_id, memory_type, current_version FROM memories WHERE id = :mid"),
+                {"mid": memory_id},
+            ).mappings().one_or_none()
+        if row is None:
+            raise HTTPException(status_code=404, detail=f"记忆卡 {memory_id} 不存在")
+        if str(row["space_id"]) != sid:
+            raise HTTPException(status_code=403, detail="无权操作其他空间的记忆卡")
+
+        ver = req.expected_version if req.expected_version is not None else int(row["current_version"])
+        try:
+            out = pipeline.mutate(
+                sid,
+                "manual",
+                memory_id,
+                expected_version=ver,
+                action=req.action,
+                title=req.title,
+                summary=req.summary,
+                payload_patch=req.payload_patch or None,
+                lock_for_user=req.lock_for_user,
+            )
+        except VersionConflictError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        except PermissionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except (ValueError, StaleSourceRevisionError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        # If a preference card changed, refresh preference theme projection in background/sync if fast
+        if str(row["memory_type"]) == "preference" and preference_organizer is not None:
+            try:
+                preference_organizer.consolidate(sid, force=True, trigger="manual_edit")
+            except Exception:
+                pass
+
+        return {
+            "ok": True,
+            "space_id": sid,
+            "status": out.status,
+            "message": out.message,
+            "memory": out.card.to_dict() if out.card else None,
+        }
+
+    @router.get("/notes")
+    def v1_list_notes(
+        request: Request,
+        space_id: str = "",
+        q: str = "",
+        start: str = "",
+        end: str = "",
+        limit: int = Query(default=30, ge=1, le=100),
+    ) -> dict[str, Any]:
+        """List or keyword-search raw notes strictly inside user's space so DSH can locate note_id before edit/forget."""
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=space_id, action="read"
+        )
+        sid = ident.space_id
+        with store.read_conn() as conn:
+            clauses = ["space_id = :sid", "is_forgotten = FALSE"]
+            params: dict[str, Any] = {"sid": sid, "lim": int(limit)}
+            if q.strip():
+                clauses.append("text ILIKE :kw")
+                params["kw"] = f"%{q.strip()}%"
+            if start.strip():
+                clauses.append("created_at >= CAST(:st AS timestamptz)")
+                params["st"] = start.strip()
+            if end.strip():
+                clauses.append("created_at < CAST(:ed AS timestamptz)")
+                params["ed"] = end.strip()
+            rows = conn.execute(
+                text(f"SELECT * FROM notes WHERE {' AND '.join(clauses)} ORDER BY created_at DESC LIMIT :lim"),
+                params,
+            ).mappings().all()
+            notes = [mapping_to_note(r).to_dict() for r in rows]
+        return {
+            "ok": True,
+            "space_id": sid,
+            "total": len(notes),
+            "notes": [
+                {
+                    "note_id": n["note_id"],
+                    "content": n.get("visible_content") or n.get("content") or "",
+                    "revision": n.get("revision", 1),
+                    "event_time": n.get("event_time", ""),
+                    "created_at": n.get("created_at", ""),
+                }
+                for n in notes
+            ],
+        }
+
+    @router.put("/notes/{note_id}")
+    def v1_edit_note(note_id: str, req: V1EditNoteReq, request: Request) -> dict[str, Any]:
+        """Edit an original raw note and re-extract derived memory cards."""
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write"
+        )
+        if pipeline is None:
+            raise HTTPException(status_code=503, detail="write pipeline not configured")
+        sid = ident.space_id
+        with store.read_conn() as conn:
+            row = conn.execute(
+                text("SELECT id, space_id, is_forgotten FROM notes WHERE id = :nid"),
+                {"nid": note_id},
+            ).mappings().one_or_none()
+        if row is None:
+            raise HTTPException(status_code=404, detail=f"原话笔记 {note_id} 不存在")
+        if str(row["space_id"]) != sid:
+            raise HTTPException(status_code=403, detail="无权修改其他空间的原话笔记")
+        if bool(row["is_forgotten"]):
+            raise HTTPException(status_code=400, detail="已遗忘的笔记不可再修改")
+
+        try:
+            receipt = pipeline.receive(
+                sid,
+                req.new_content,
+                user_id=ident.user_id,
+                idempotency_key=req.idempotency_key or new_id("dsh_edit"),
+                edit_id=note_id,
+                re_extract=req.re_extract,
+            )
+        except PermissionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"ok": True, "space_id": sid, "status": "accepted", **receipt}
+
+    @router.post("/notes/{note_id}/forget")
+    def v1_forget_note(note_id: str, req: V1ForgetNoteReq, request: Request) -> dict[str, Any]:
+        """Forget an entire raw note or redact a specific span, cascading cleanup to derived memory cards."""
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write"
+        )
+        if pipeline is None:
+            raise HTTPException(status_code=503, detail="write pipeline not configured")
+        sid = ident.space_id
+        with store.read_conn() as conn:
+            row = conn.execute(
+                text("SELECT id, space_id FROM notes WHERE id = :nid"),
+                {"nid": note_id},
+            ).mappings().one_or_none()
+        if row is None:
+            raise HTTPException(status_code=404, detail=f"原话笔记 {note_id} 不存在")
+        if str(row["space_id"]) != sid:
+            raise HTTPException(status_code=403, detail="无权遗忘其他空间的原话笔记")
+        try:
+            out = pipeline.mutate(sid, "forget", note_id, span_to_forget=req.span_to_forget)
+        except PermissionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        if preference_organizer is not None:
+            try:
+                preference_organizer.consolidate(sid, force=True, trigger="forget_note")
+            except Exception:
+                pass
+        return {"ok": True, "space_id": sid, **out}
+
+    @router.post("/preferences/consolidate")
+    def v1_consolidate_preferences(req: V1ConsolidatePrefsReq, request: Request) -> dict[str, Any]:
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write"
+        )
+        if preference_organizer is None:
+            raise HTTPException(status_code=503, detail="preference organizer not configured")
+        proj = preference_organizer.consolidate(ident.space_id, force=req.force, trigger="manual")
+        return {"ok": True, "space_id": ident.space_id, **proj}
 
     return router

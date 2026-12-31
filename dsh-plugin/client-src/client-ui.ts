@@ -1,4 +1,4 @@
-/* Native DeepSeek Harness (DSH 0.4) Visual Memory Console + Graph + Data Flywheel */
+/* Simplified, intuitive, visual-first DeepSeek Harness Memory Console (4 clean tabs) */
 
 import {
   h,
@@ -11,9 +11,7 @@ import {
   MemoryIcon,
   GraphIcon,
   FlywheelIcon,
-  SparkleIcon,
   CheckIcon,
-  SearchIcon,
   sxjStore,
   useSxjStore,
 } from "./theme-and-store";
@@ -32,19 +30,11 @@ const PANEL_ID = "suixinji-memory-main";
 const TAB_ID = "suixinji-memory/panel";
 const TAB_KIND = "suixinjiMemory";
 
-function KpiCard(props: { label: string; value: number | string; sub?: string; gradient: string; accent?: string }) {
-  return h(
-    "div",
-    { className: "sxj-kpi" },
-    h("div", { className: "sxj-kpi-bar", style: { background: props.gradient } }),
-    h("div", { className: "sxj-muted", style: { fontSize: "11px", marginBottom: "3px" } }, props.label),
-    h(
-      "div",
-      { style: { display: "flex", alignItems: "baseline", gap: "6px" } },
-      h("span", { style: { fontSize: "20px", fontWeight: 700, letterSpacing: "-0.02em", color: props.accent || "inherit" } }, String(props.value)),
-      props.sub ? h("span", { className: "sxj-muted", style: { fontSize: "11px" } }, props.sub) : null
-    )
-  );
+function friendlyError(msg: string): string {
+  if (/embedding unavailable|503/i.test(msg)) {
+    return "4090 向量检索服务暂时未连通，请稍后重试或检查 18081 隧道状态。";
+  }
+  return msg;
 }
 
 function MemoryDashboard(props: { wide?: boolean }) {
@@ -54,89 +44,81 @@ function MemoryDashboard(props: { wide?: boolean }) {
   const error = store.overviewError;
   const taskStatus = store.taskStatus;
 
-  const [tab, setTab] = useState("overview");
-  const [filterText, setFilterText] = useState("");
-  const [activeTheme, setActiveTheme] = useState("ALL");
-  const [quadFilter, setQuadFilter] = useState("ALL");
-
-  // Quick write state
-  const [noteInput, setNoteInput] = useState("");
-  const [noteBusy, setNoteBusy] = useState(false);
-  const [noteMsg, setNoteMsg] = useState("");
-
-  // Ask memory + flywheel feedback state
-  const [askInput, setAskInput] = useState("");
-  const [askBusy, setAskBusy] = useState(false);
+  // 4 clean intuitive tabs: memory | tasks | graph | flywheel
+  const [tab, setTab] = useState("memory");
+  const [barMode, setBarMode] = useState("ask"); // "ask" | "remember"
+  const [barInput, setBarInput] = useState("");
+  const [barBusy, setBarBusy] = useState(false);
+  const [barNoteMsg, setBarNoteMsg] = useState("");
   const [askRes, setAskRes] = useState(null as any);
   const [askLastQ, setAskLastQ] = useState("");
   const [askErr, setAskErr] = useState("");
   const [fbState, setFbState] = useState("");
 
-  const handleRefreshAll = useCallback(() => {
+  const [prefQuery, setPrefQuery] = useState("");
+  const [activeTheme, setActiveTheme] = useState("ALL");
+  const [quadFilter, setQuadFilter] = useState("ALL");
+  const [busyTaskId, setBusyTaskId] = useState("");
+
+  const handleRefresh = useCallback(() => {
     void sxjStore.refreshOverview();
     if (tab === "graph") void sxjStore.refreshGraph();
     if (tab === "flywheel") void sxjStore.refreshFlywheel();
   }, [tab]);
 
-  const submitNote = useCallback(async () => {
-    const content = noteInput.trim();
-    if (!content || noteBusy) return;
-    setNoteBusy(true);
-    setNoteMsg("");
-    try {
-      const resp = await fetch("/api/suixinji/remember", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ content }),
-      });
-      const json = await resp.json();
-      if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
-      setNoteInput("");
-      setNoteMsg(`已入队写入（${json.note_id || "accepted"}），几秒后自动同步`);
-      setTimeout(() => {
-        void sxjStore.refreshOverview();
-        if (sxjStore.graph) void sxjStore.refreshGraph();
-      }, 2800);
-    } catch (e: any) {
-      setNoteMsg(`写入失败：${e?.message || e}`);
-    } finally {
-      setNoteBusy(false);
-    }
-  }, [noteInput, noteBusy]);
+  const submitBar = useCallback(
+    async (overrideText?: string, overrideMode?: "ask" | "remember") => {
+      const mode = overrideMode || barMode;
+      const text = (overrideText ?? barInput).trim();
+      if (!text || barBusy) return;
+      if (overrideMode) setBarMode(overrideMode);
+      if (overrideText) setBarInput(overrideText);
 
-  const submitAsk = useCallback(
-    async (overrideQ?: string) => {
-      const question = (overrideQ ?? askInput).trim();
-      if (!question || askBusy) return;
-      if (overrideQ) setAskInput(overrideQ);
-      setAskBusy(true);
+      setBarBusy(true);
       setAskErr("");
+      setBarNoteMsg("");
       setFbState("");
-      setAskLastQ(question);
+
       try {
-        const resp = await fetch("/api/suixinji/ask", {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ question }),
-        });
-        const json = await resp.json();
-        if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
-        setAskRes(json);
+        if (mode === "remember") {
+          const resp = await fetch("/api/suixinji/remember", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ content: text }),
+          });
+          const json = await resp.json();
+          if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
+          setBarInput("");
+          setBarNoteMsg("已记住，后台正在同步更新你的画像与待办。");
+          setTimeout(() => void sxjStore.refreshOverview(), 2800);
+        } else {
+          setAskLastQ(text);
+          const resp = await fetch("/api/suixinji/ask", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ question: text }),
+          });
+          const json = await resp.json();
+          if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
+          setAskRes(json);
+        }
       } catch (e: any) {
-        setAskErr(String(e?.message || e));
+        const msg = friendlyError(String(e?.message || e));
+        if (mode === "remember") setBarNoteMsg(`写入失败：${msg}`);
+        else setAskErr(msg);
       } finally {
-        setAskBusy(false);
+        setBarBusy(false);
       }
     },
-    [askInput, askBusy]
+    [barMode, barInput, barBusy]
   );
 
   const sendFeedback = useCallback(
     async (rating: "up" | "down") => {
       if (!askLastQ) return;
-      setFbState("saving");
+      setFbState("提交中…");
       try {
         const resp = await fetch("/api/suixinji/feedback", {
           method: "POST",
@@ -150,7 +132,7 @@ function MemoryDashboard(props: { wide?: boolean }) {
         });
         const json = await resp.json();
         if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
-        setFbState(rating === "up" ? "已记录为准确样本" : "已送入数据飞轮进化池");
+        setFbState(rating === "up" ? "已点赞" : "已送入飞轮进化池");
         if (sxjStore.flywheel) void sxjStore.refreshFlywheel();
       } catch (e: any) {
         setFbState(`反馈失败：${e?.message || e}`);
@@ -159,9 +141,29 @@ function MemoryDashboard(props: { wide?: boolean }) {
     [askLastQ, askRes]
   );
 
+  const toggleTaskDone = useCallback(async (task: any) => {
+    if (!task?.id || busyTaskId) return;
+    setBusyTaskId(task.id);
+    try {
+      const action = task.task_status === "done" ? "reopen_task" : "complete_task";
+      const resp = await fetch("/api/suixinji/tasks/batch", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ updates: [{ memory_id: task.id, action }] }),
+      });
+      const json = await resp.json();
+      if (resp.ok && json.ok) {
+        await sxjStore.refreshOverview();
+      }
+    } finally {
+      setBusyTaskId("");
+    }
+  }, [busyTaskId]);
+
   const themes: any[] = data?.themes || [];
   const filteredThemes = useMemo(() => {
-    const q = filterText.trim().toLowerCase();
+    const q = prefQuery.trim().toLowerCase();
     return themes
       .filter((t) => activeTheme === "ALL" || t.theme === activeTheme)
       .map((t) => ({
@@ -171,56 +173,133 @@ function MemoryDashboard(props: { wide?: boolean }) {
           : t.items || [],
       }))
       .filter((t) => t.items.length > 0);
-  }, [themes, activeTheme, filterText]);
+  }, [themes, activeTheme, prefQuery]);
 
   const tasks: any[] = data?.tasks || [];
   const filteredTasks = useMemo(() => {
     if (quadFilter === "ALL") return tasks;
-    return tasks.filter((t) => t.quadrant === quadFilter);
+    return tasks.filter((t) => (t.quadrant || "Q4") === quadFilter);
   }, [tasks, quadFilter]);
 
   const counts = data?.counts || { preference_themes: 0, preferences: 0, facts: 0, tasks: 0, q1: 0, overdue: 0 };
 
   const navItems = [
-    { id: "overview", label: "概览", icon: h(SparkleIcon, { size: 13 }) },
-    { id: "prefs", label: "偏好", badge: counts.preferences, icon: h(MemoryIcon, { size: 13 }) },
-    { id: "tasks", label: "待办", badge: counts.tasks, icon: h(CheckIcon, { size: 13 }) },
+    { id: "memory", label: "我的记忆", badge: counts.preferences, icon: h(MemoryIcon, { size: 13 }) },
+    { id: "tasks", label: "待办", badge: counts.q1 > 0 ? counts.q1 : counts.tasks, icon: h(CheckIcon, { size: 13 }) },
     { id: "graph", label: "记忆图谱", icon: h(GraphIcon, { size: 13 }) },
     { id: "flywheel", label: "数据飞轮", icon: h(FlywheelIcon, { size: 13 }) },
-    { id: "ask", label: "查记忆", icon: h(SearchIcon, { size: 13 }) },
   ];
+
+  const renderTaskRow = (t: any, idx: number, accentColor: string) => {
+    const isDone = t.task_status === "done";
+    const isBusy = busyTaskId === t.id;
+    return h(
+      "div",
+      {
+        key: t.id || idx,
+        style: {
+          display: "flex",
+          alignItems: "flex-start",
+          gap: "9px",
+          padding: "9px 11px",
+          borderRadius: "10px",
+          background: "rgba(148,163,184,0.05)",
+          borderLeft: `3px solid ${isDone ? "#10b981" : accentColor}`,
+          opacity: isDone ? 0.68 : 1,
+        },
+      },
+      h(
+        "button",
+        {
+          type: "button",
+          title: isDone ? "重新打开任务" : "标记为已完成",
+          disabled: isBusy,
+          onClick: () => void toggleTaskDone(t),
+          style: {
+            marginTop: "2px",
+            width: "17px",
+            height: "17px",
+            borderRadius: "999px",
+            flexShrink: 0,
+            border: `1.8px solid ${isDone ? "#10b981" : accentColor}`,
+            background: isDone ? "#10b981" : "transparent",
+            color: "#ffffff",
+            fontSize: "10.5px",
+            fontWeight: 700,
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "pointer",
+            padding: 0,
+          },
+        },
+        isDone ? "✓" : ""
+      ),
+      h(
+        "div",
+        { style: { minWidth: 0, flex: 1 } },
+        h(
+          "div",
+          { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" } },
+          h(
+            "span",
+            { style: { fontWeight: 600, fontSize: "12.5px", textDecoration: isDone ? "line-through" : "none" } },
+            t.title
+          ),
+          t.is_overdue && !isDone
+            ? h("span", { style: { fontSize: "10.5px", color: "#f43f5e", fontWeight: 600, flexShrink: 0 } }, "已逾期")
+            : null
+        ),
+        t.summary && t.summary !== t.title
+          ? h("div", { className: "sxj-muted", style: { fontSize: "11.5px", marginTop: "2px" } }, t.summary)
+          : null,
+        t.due_at
+          ? h("div", { className: "sxj-muted", style: { fontSize: "11px", marginTop: "2px" } }, `截止 ${formatDue(t.due_at)}`)
+          : null
+      )
+    );
+  };
 
   return h(
     "div",
-    { className: "sxj-root", style: props.wide ? { maxWidth: "1180px", margin: "0 auto" } : undefined },
-    // Top Brand Header
+    { className: "sxj-root", style: props.wide ? { maxWidth: "1080px", margin: "0 auto" } : undefined },
+    // Minimal Header
     h(
       "div",
       { className: "sxj-header" },
       h(
         "div",
-        { style: { display: "flex", alignItems: "center", gap: "10px", minWidth: 0 } },
-        h("div", { className: "sxj-brand-badge" }, h(MemoryIcon, { size: 17 })),
+        { style: { display: "flex", alignItems: "center", gap: "9px", minWidth: 0 } },
+        h("div", { className: "sxj-brand-badge" }, h(MemoryIcon, { size: 16 })),
         h(
           "div",
-          { style: { minWidth: 0 } },
-          h("div", { style: { fontWeight: 700, fontSize: "13.5px", letterSpacing: "-0.01em" } }, "随心记 · 长期记忆引擎"),
+          { style: { display: "flex", alignItems: "center", gap: "8px", minWidth: 0 } },
+          h("span", { style: { fontWeight: 700, fontSize: "14px", letterSpacing: "-0.01em" } }, "随心记"),
           h(
-            "div",
-            { className: "sxj-muted", style: { fontSize: "11px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } },
+            "span",
+            {
+              className: "sxj-muted",
+              style: {
+                fontSize: "11px",
+                padding: "1px 7px",
+                borderRadius: "999px",
+                background: "rgba(16,185,129,0.12)",
+                color: "#10b981",
+              },
+            },
             h("span", { className: "sxj-live-dot" }),
-            data ? `${data.user_id} · ${data.space_id}` : "连接记忆服务中…"
+            "记忆在线"
           )
         )
       ),
       h(
         "button",
-        { className: "sxj-btn-ghost", onClick: handleRefreshAll, disabled: loading },
-        loading ? "刷新中…" : "↻ 刷新"
+        { className: "sxj-btn-ghost", onClick: handleRefresh, disabled: loading },
+        loading ? "同步中…" : "↻ 刷新"
       )
     ),
 
-    // Segmented Pill Navigation
+    // Clean 4-Tab Nav
     h(
       "div",
       { className: "sxj-nav" },
@@ -239,70 +318,49 @@ function MemoryDashboard(props: { wide?: boolean }) {
       )
     ),
 
-    // Scrollable Content Area
+    // Content Scroll Area
     h(
       "div",
       { className: "sxj-scroll" },
-      error ? h("div", { className: "sxj-card", style: { borderColor: "rgba(244,63,94,0.45)", color: "#f43f5e" } }, `加载失败：${error}`) : null,
+      error ? h("div", { className: "sxj-card", style: { color: "#f43f5e" } }, friendlyError(error)) : null,
 
-      // ==================== TAB 1: OVERVIEW ====================
-      tab === "overview"
+      // ==================== TAB 1: 我的记忆 (Unified Clean Home) ====================
+      tab === "memory"
         ? h(
             "div",
             null,
-            h(
-              "div",
-              {
-                className: "sxj-kpi-grid",
-                style: { gridTemplateColumns: props.wide ? "repeat(4, minmax(0, 1fr))" : "repeat(2, minmax(0, 1fr))" },
-              },
-              h(KpiCard, {
-                label: "个人偏好",
-                value: counts.preferences,
-                sub: `${counts.preference_themes} 主题`,
-                gradient: "linear-gradient(90deg, #f59e0b, #f97316)",
-              }),
-              h(KpiCard, {
-                label: "Q1 紧急待办",
-                value: counts.q1,
-                sub: counts.overdue > 0 ? `${counts.overdue} 逾期` : "无逾期",
-                gradient: "linear-gradient(90deg, #ef4444, #f43f5e)",
-                accent: counts.q1 > 0 ? "#f43f5e" : undefined,
-              }),
-              h(KpiCard, {
-                label: "稳定事实画像",
-                value: counts.facts,
-                sub: "活跃档案",
-                gradient: "linear-gradient(90deg, #6366f1, #8b5cf6)",
-              }),
-              h(KpiCard, {
-                label: "压测准确率",
-                value: "99.0%",
-                sub: "偏好 · 任务 98.7%",
-                gradient: "linear-gradient(90deg, #10b981, #06b6d4)",
-                accent: "#10b981",
-              })
-            ),
-
-            // Quick Write Capsule Card
+            // Dual-mode Ask / Remember Capsule
             h(
               "div",
               {
                 className: "sxj-card",
                 style: {
-                  background: "linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(6,182,212,0.05) 100%)",
+                  background: "linear-gradient(135deg, rgba(99,102,241,0.09) 0%, rgba(6,182,212,0.05) 100%)",
                   borderColor: "rgba(99,102,241,0.28)",
                 },
               },
               h(
                 "div",
-                { className: "sxj-section-title" },
-                h("span", null, "⚡ 随手记一条（异步锚定抽取 + 双向索引）"),
+                { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" } },
                 h(
                   "div",
                   { style: { display: "flex", gap: "5px" } },
-                  h("button", { className: "sxj-btn-ghost", onClick: () => setTab("graph") }, "记忆图谱 →"),
-                  h("button", { className: "sxj-btn-ghost", onClick: () => setTab("flywheel") }, "数据飞轮 →")
+                  h(
+                    "button",
+                    { className: `sxj-chip ${barMode === "ask" ? "active" : ""}`, onClick: () => setBarMode("ask") },
+                    "问记忆"
+                  ),
+                  h(
+                    "button",
+                    { className: `sxj-chip ${barMode === "remember" ? "active" : ""}`, onClick: () => setBarMode("remember") },
+                    "记一条"
+                  )
+                ),
+                h(
+                  "div",
+                  { style: { display: "flex", gap: "10px", fontSize: "11.5px" } },
+                  h("span", { className: "sxj-muted", style: { cursor: "pointer" }, onClick: () => setTab("tasks") }, `紧急待办 ${counts.q1}`),
+                  h("span", { className: "sxj-muted", style: { cursor: "pointer" }, onClick: () => setTab("graph") }, `稳定事实 ${counts.facts}`)
                 )
               ),
               h(
@@ -310,165 +368,77 @@ function MemoryDashboard(props: { wide?: boolean }) {
                 { style: { display: "flex", gap: "8px" } },
                 h("input", {
                   className: "sxj-input",
-                  value: noteInput,
-                  onChange: (e: any) => setNoteInput(e.target.value),
+                  value: barInput,
+                  onChange: (e: any) => setBarInput(e.target.value),
                   onKeyDown: (e: any) => {
-                    if (e.key === "Enter") void submitNote();
+                    if (e.key === "Enter") void submitBar();
                   },
-                  placeholder: "例：我最近晚上改喝无咖啡因花草茶 / 周五下午三点前提交评测报告",
+                  placeholder:
+                    barMode === "ask"
+                      ? "问任何记忆，如：我喜欢喝什么？/ 消融实验用什么骨干？"
+                      : "随手记一条偏好、事实或待办，如：周五下午交报告",
                 }),
-                h("button", { className: "sxj-btn-primary", disabled: noteBusy, onClick: () => void submitNote() }, noteBusy ? "写入中" : "记住")
-              ),
-              noteMsg ? h("div", { style: { marginTop: "7px", fontSize: "12px", color: "#10b981" } }, noteMsg) : null
-            ),
-
-            // Two-column layout on wide screen: Q1 tasks + Theme distribution & summary
-            h(
-              "div",
-              {
-                style: {
-                  display: "grid",
-                  gridTemplateColumns: props.wide ? "1.15fr 0.85fr" : "1fr",
-                  gap: "12px",
-                },
-              },
-              // Q1 Urgent Card
-              h(
-                "div",
-                { className: "sxj-card", style: { marginBottom: 0 } },
                 h(
-                  "div",
-                  { className: "sxj-section-title" },
-                  h("span", null, `🔥 紧急待办 Q1（${counts.q1}）`),
-                  h("button", { className: "sxj-btn-ghost", onClick: () => setTab("tasks") }, "四象限看板")
-                ),
-                ...tasks
-                  .filter((t) => t.quadrant === "Q1")
-                  .slice(0, 6)
-                  .map((t, idx) =>
+                  "button",
+                  { className: "sxj-btn-primary", disabled: barBusy, onClick: () => void submitBar() },
+                  barBusy ? "处理中…" : barMode === "ask" ? "查询" : "记住"
+                )
+              ),
+              barNoteMsg ? h("div", { style: { marginTop: "8px", fontSize: "12px", color: "#10b981" } }, barNoteMsg) : null,
+              askErr ? h("div", { style: { marginTop: "8px", fontSize: "12px", color: "#f43f5e" } }, askErr) : null,
+              askRes && barMode === "ask"
+                ? h(
+                    "div",
+                    {
+                      style: {
+                        marginTop: "10px",
+                        paddingTop: "10px",
+                        borderTop: "1px dashed rgba(148,163,184,0.22)",
+                      },
+                    },
+                    h("div", { style: { whiteSpace: "pre-wrap", fontSize: "13px", lineHeight: 1.6, marginBottom: "8px" } }, askRes.answer || "无返回内容"),
+                    Array.isArray(askRes.citations) && askRes.citations.length > 0
+                      ? h(
+                          "div",
+                          { style: { display: "flex", flexDirection: "column", gap: "4px", marginBottom: "8px" } },
+                          ...askRes.citations.slice(0, 4).map((c: any, idx: number) =>
+                            h(
+                              "div",
+                              { key: idx, className: "sxj-muted", style: { fontSize: "11.5px" } },
+                              h("strong", { style: { color: "#818cf8", marginRight: "5px" } }, `[${c.handle || "E" + (idx + 1)}]`),
+                              c.quote
+                            )
+                          )
+                        )
+                      : null,
                     h(
                       "div",
-                      {
-                        key: t.id || idx,
-                        style: {
-                          padding: "7px 9px",
-                          marginBottom: "6px",
-                          borderRadius: "8px",
-                          borderLeft: "3px solid #ef4444",
-                          background: "rgba(239,68,68,0.06)",
-                        },
-                      },
-                      h(
-                        "div",
-                        { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" } },
-                        h("span", { style: { fontWeight: 600, fontSize: "12.5px" } }, t.title),
-                        t.is_overdue
-                          ? h(
-                              "span",
-                              { style: { fontSize: "10.5px", padding: "1px 6px", borderRadius: "999px", background: "rgba(239,68,68,0.18)", color: "#f43f5e", fontWeight: 600, flexShrink: 0 } },
-                              "已逾期"
-                            )
-                          : null
-                      ),
-                      t.due_at ? h("div", { className: "sxj-muted", style: { fontSize: "11px", marginTop: "2px" } }, `截止：${formatDue(t.due_at)}`) : null
-                    )
-                  ),
-                tasks.filter((t) => t.quadrant === "Q1").length === 0 ? h("div", { className: "sxj-muted" }, "暂无 Q1 紧急待办") : null
-              ),
-
-              // Theme bar + Summary card
-              h(
-                "div",
-                { style: { display: "flex", flexDirection: "column", gap: "12px" } },
-                h(
-                  "div",
-                  { className: "sxj-card", style: { marginBottom: 0 } },
-                  h(
-                    "div",
-                    { className: "sxj-section-title" },
-                    h("span", null, `偏好主题分布（${themes.length} 类）`),
-                    h("button", { className: "sxj-btn-ghost", onClick: () => setTab("prefs") }, "全部偏好")
-                  ),
-                  h(
-                    "div",
-                    { style: { display: "flex", height: "8px", borderRadius: "999px", overflow: "hidden", marginBottom: "10px", background: "rgba(148,163,184,0.15)" } },
-                    ...themes.map((t, idx) =>
-                      h("div", {
-                        key: t.theme,
-                        title: `${t.theme}: ${t.count} 条`,
-                        style: {
-                          width: `${Math.max(4, (Number(t.count || 0) / Math.max(counts.preferences, 1)) * 100)}%`,
-                          background: THEME_COLORS[idx % THEME_COLORS.length],
-                        },
-                      })
-                    )
-                  ),
-                  h(
-                    "div",
-                    { style: { display: "flex", flexWrap: "wrap", gap: "6px" } },
-                    ...themes.map((t, idx) =>
-                      h(
-                        "span",
-                        {
-                          key: t.theme,
-                          onClick: () => {
-                            setActiveTheme(t.theme);
-                            setTab("prefs");
-                          },
-                          style: {
-                            cursor: "pointer",
-                            fontSize: "11.5px",
-                            padding: "2px 8px",
-                            borderRadius: "999px",
-                            background: `${THEME_COLORS[idx % THEME_COLORS.length]}1e`,
-                            color: THEME_COLORS[idx % THEME_COLORS.length],
-                            border: `1px solid ${THEME_COLORS[idx % THEME_COLORS.length]}40`,
-                          },
-                        },
-                        `${t.theme} · ${t.count}`
-                      )
+                      { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
+                      h("span", { className: "sxj-muted", style: { fontSize: "11px" } }, askRes.status === "complete" ? "✓ 已核验原文证据" : askRes.status),
+                      fbState
+                        ? h("span", { style: { fontSize: "11.5px", color: "#10b981" } }, fbState)
+                        : h(
+                            "div",
+                            { style: { display: "flex", gap: "5px" } },
+                            h("button", { className: "sxj-btn-ghost", onClick: () => void sendFeedback("up") }, "👍 准确"),
+                            h("button", { className: "sxj-btn-ghost", onClick: () => void sendFeedback("down") }, "👎 标错送飞轮")
+                          )
                     )
                   )
-                ),
-                data?.summary
-                  ? h(
-                      "div",
-                      { className: "sxj-card", style: { marginBottom: 0 } },
-                      h("div", { className: "sxj-section-title" }, h("span", null, "核心画像摘要")),
-                      h(
-                        "div",
-                        { className: "sxj-muted", style: { fontSize: "12.5px", lineHeight: 1.6 } },
-                        data.summary.slice(0, 260) + (data.summary.length > 260 ? "…" : "")
-                      )
-                    )
-                  : null
-              )
-            )
-          )
-        : null,
+                : null
+            ),
 
-      // ==================== TAB 2: PREFERENCE THEMES ====================
-      tab === "prefs"
-        ? h(
-            "div",
-            null,
+            // Clean Preference Theme Filter + Cards
             h(
               "div",
-              { className: "sxj-card" },
-              h("input", {
-                className: "sxj-input",
-                value: filterText,
-                onChange: (e: any) => setFilterText(e.target.value),
-                placeholder: "筛选个人偏好关键词，如：咖啡、牛奶、酒店、键盘、手表…",
-                style: { marginBottom: "9px" },
-              }),
+              { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "8px", flexWrap: "wrap" } },
               h(
                 "div",
                 { style: { display: "flex", gap: "5px", flexWrap: "wrap" } },
                 h(
                   "button",
                   { className: `sxj-chip ${activeTheme === "ALL" ? "active" : ""}`, onClick: () => setActiveTheme("ALL") },
-                  `全部 (${counts.preferences})`
+                  `全部偏好 (${counts.preferences})`
                 ),
                 ...themes.map((t, idx) =>
                   h(
@@ -479,11 +449,19 @@ function MemoryDashboard(props: { wide?: boolean }) {
                       onClick: () => setActiveTheme(t.theme),
                     },
                     h("span", { style: { width: "6px", height: "6px", borderRadius: "999px", background: THEME_COLORS[idx % THEME_COLORS.length] } }),
-                    `${t.theme} (${t.count})`
+                    `${t.theme} ${t.count}`
                   )
                 )
-              )
+              ),
+              h("input", {
+                className: "sxj-input",
+                value: prefQuery,
+                onChange: (e: any) => setPrefQuery(e.target.value),
+                placeholder: "筛选偏好…",
+                style: { width: props.wide ? "200px" : "100%", padding: "5px 10px" },
+              })
             ),
+
             h(
               "div",
               {
@@ -497,55 +475,46 @@ function MemoryDashboard(props: { wide?: boolean }) {
                 const color = THEME_COLORS[idx % THEME_COLORS.length];
                 return h(
                   "div",
-                  {
-                    key: t.theme,
-                    className: "sxj-card sxj-card-hover",
-                    style: { marginBottom: 0, borderTop: `2.5px solid ${color}` },
-                  },
+                  { key: t.theme, className: "sxj-card", style: { marginBottom: 0 } },
                   h(
                     "div",
-                    { className: "sxj-section-title" },
-                    h("span", { style: { color } }, t.theme),
-                    h("span", { className: "sxj-badge" }, `${t.items.length} 条`)
+                    { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" } },
+                    h(
+                      "span",
+                      { style: { fontWeight: 600, fontSize: "13px", display: "inline-flex", alignItems: "center", gap: "6px" } },
+                      h("span", { style: { width: "8px", height: "8px", borderRadius: "999px", background: color } }),
+                      t.theme
+                    ),
+                    h("span", { className: "sxj-muted", style: { fontSize: "11px" } }, `${t.items.length} 条`)
                   ),
                   h(
                     "div",
-                    { style: { display: "flex", flexDirection: "column", gap: "6px" } },
+                    { style: { display: "flex", flexDirection: "column", gap: "5px" } },
                     ...t.items.map((item: string, i: number) =>
-                      h(
-                        "div",
-                        {
-                          key: i,
-                          style: {
-                            padding: "6px 9px",
-                            borderRadius: "7px",
-                            background: "rgba(148,163,184,0.06)",
-                            fontSize: "12.5px",
-                          },
-                        },
+                      h("div", { key: i, style: { fontSize: "12.5px", paddingLeft: "14px", position: "relative" } },
+                        h("span", { style: { position: "absolute", left: "3px", color } }, "·"),
                         item
                       )
                     )
                   )
                 );
               })
-            ),
-            filteredThemes.length === 0 ? h("div", { className: "sxj-muted" }, "没有匹配的偏好记录。") : null
+            )
           )
         : null,
 
-      // ==================== TAB 3: TASKS (EISENHOWER MATRIX) ====================
+      // ==================== TAB 2: 待办 (Interactive Checkboxes + Matrix) ====================
       tab === "tasks"
         ? h(
             "div",
             null,
             h(
               "div",
-              { className: "sxj-card", style: { display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" } },
+              { style: { display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", marginBottom: "10px" } },
               h(
                 "div",
-                { style: { display: "flex", gap: "5px", flexWrap: "wrap" } },
-                ...["todo", "all", "done"].map((st) =>
+                { style: { display: "flex", gap: "5px" } },
+                ...["todo", "done", "all"].map((st) =>
                   h(
                     "button",
                     {
@@ -560,20 +529,12 @@ function MemoryDashboard(props: { wide?: boolean }) {
               !props.wide
                 ? h(
                     "div",
-                    { style: { display: "flex", gap: "5px", flexWrap: "wrap" } },
+                    { style: { display: "flex", gap: "4px" } },
                     ...["ALL", "Q1", "Q2", "Q3", "Q4"].map((q) =>
-                      h(
-                        "button",
-                        {
-                          key: q,
-                          className: `sxj-chip ${quadFilter === q ? "active" : ""}`,
-                          onClick: () => setQuadFilter(q),
-                        },
-                        q === "ALL" ? "全象限" : q
-                      )
+                      h("button", { key: q, className: `sxj-chip ${quadFilter === q ? "active" : ""}`, onClick: () => setQuadFilter(q) }, q === "ALL" ? "全部" : q)
                     )
                   )
-                : h("span", { className: "sxj-muted", style: { fontSize: "11.5px" } }, `艾森豪威尔四象限矩阵 · 共 ${tasks.length} 项`)
+                : h("span", { className: "sxj-muted", style: { fontSize: "11.5px" } }, "点击左侧圆圈可直接完成或重开任务")
             ),
             props.wide
               ? h(
@@ -584,169 +545,39 @@ function MemoryDashboard(props: { wide?: boolean }) {
                     const qTasks = tasks.filter((t) => (t.quadrant || "Q4") === q);
                     return h(
                       "div",
-                      { key: q, className: "sxj-card", style: { marginBottom: 0, borderTop: `3px solid ${qm.color}` } },
+                      { key: q, className: "sxj-card", style: { marginBottom: 0 } },
                       h(
                         "div",
                         { className: "sxj-section-title" },
                         h("span", { style: { color: qm.color } }, qm.label),
-                        h("span", { className: "sxj-badge" }, String(qTasks.length))
+                        h("span", { className: "sxj-muted", style: { fontSize: "11.5px" } }, `${qTasks.length} 项`)
                       ),
                       qTasks.length === 0
-                        ? h("div", { className: "sxj-muted", style: { padding: "8px 0" } }, "该象限暂无任务")
+                        ? h("div", { className: "sxj-muted", style: { padding: "6px 0" } }, "暂无任务")
                         : h(
                             "div",
-                            { style: { display: "flex", flexDirection: "column", gap: "7px", maxHeight: "320px", overflowY: "auto" } },
-                            ...qTasks.map((t, idx) =>
-                              h(
-                                "div",
-                                {
-                                  key: t.id || idx,
-                                  style: {
-                                    padding: "8px 10px",
-                                    borderRadius: "8px",
-                                    background: qm.bg,
-                                    border: `1px solid ${qm.border}`,
-                                  },
-                                },
-                                h(
-                                  "div",
-                                  { style: { display: "flex", justifyContent: "space-between", gap: "6px", fontWeight: 600, fontSize: "12.5px" } },
-                                  h("span", null, t.title),
-                                  t.is_overdue ? h("span", { style: { color: "#f43f5e", fontSize: "10.5px", flexShrink: 0 } }, "已逾期") : null
-                                ),
-                                t.summary && t.summary !== t.title ? h("div", { className: "sxj-muted", style: { fontSize: "11.5px", marginTop: "2px" } }, t.summary) : null,
-                                t.due_at ? h("div", { className: "sxj-muted", style: { fontSize: "11px", marginTop: "3px" } }, `截止：${formatDue(t.due_at)}`) : null
-                              )
-                            )
+                            { style: { display: "flex", flexDirection: "column", gap: "7px", maxHeight: "340px", overflowY: "auto" } },
+                            ...qTasks.map((t, idx) => renderTaskRow(t, idx, qm.color))
                           )
                     );
                   })
                 )
               : h(
                   "div",
-                  null,
-                  ...filteredTasks.map((t, idx) => {
-                    const qm = quadrantMeta(t.quadrant || "Q4");
-                    return h(
-                      "div",
-                      { key: t.id || idx, className: "sxj-card", style: { borderLeft: `3px solid ${qm.color}` } },
-                      h(
-                        "div",
-                        { style: { display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", marginBottom: "4px" } },
-                        h("span", { style: { fontSize: "10.5px", fontWeight: 700, padding: "1px 6px", borderRadius: "5px", background: qm.bg, color: qm.color } }, t.quadrant || "Q4"),
-                        h("span", { style: { fontWeight: 600, fontSize: "12.5px" } }, t.title),
-                        t.is_overdue ? h("span", { style: { fontSize: "10.5px", color: "#f43f5e", fontWeight: 600 } }, "· 已逾期") : null
-                      ),
-                      t.summary && t.summary !== t.title ? h("div", { className: "sxj-muted", style: { marginBottom: "3px" } }, t.summary) : null,
-                      t.due_at ? h("div", { className: "sxj-muted", style: { fontSize: "11px" } }, `截止：${formatDue(t.due_at)}`) : null
-                    );
-                  }),
-                  filteredTasks.length === 0 ? h("div", { className: "sxj-muted" }, "当前筛选条件下没有任务。") : null
+                  { style: { display: "flex", flexDirection: "column", gap: "7px" } },
+                  ...filteredTasks.map((t, idx) => renderTaskRow(t, idx, quadrantMeta(t.quadrant || "Q4").color)),
+                  filteredTasks.length === 0 ? h("div", { className: "sxj-muted" }, "暂无匹配任务") : null
                 )
           )
         : null,
 
-      // ==================== TAB 4: MEMORY CONSTELLATION GRAPH & EVOLUTION ====================
+      // ==================== TAB 3: 记忆图谱 ====================
       tab === "graph" ? h(MemoryGraphView, { wide: props.wide }) : null,
 
-      // ==================== TAB 5: DATA FLYWHEEL STUDIO ====================
-      tab === "flywheel" ? h(FlywheelStudioView, { wide: props.wide }) : null,
-
-      // ==================== TAB 6: GROUNDED QA + FLYWHEEL FEEDBACK ====================
-      tab === "ask"
-        ? h(
-            "div",
-            null,
-            h(
-              "div",
-              { className: "sxj-card" },
-              h(
-                "div",
-                { style: { display: "flex", gap: "8px", marginBottom: "9px" } },
-                h("input", {
-                  className: "sxj-input",
-                  value: askInput,
-                  onChange: (e: any) => setAskInput(e.target.value),
-                  onKeyDown: (e: any) => {
-                    if (e.key === "Enter") void submitAsk();
-                  },
-                  placeholder: "输入问题，直连三档动态召回 + 个人短目录 + 4090 精排…",
-                }),
-                h("button", { className: "sxj-btn-primary", disabled: askBusy, onClick: () => void submitAsk() }, askBusy ? "检索中…" : "查询")
-              ),
-              h(
-                "div",
-                { style: { display: "flex", gap: "5px", flexWrap: "wrap" } },
-                ...["做模块去除对照时用的是哪个骨干？", "我最近喝咖啡和茶的习惯有什么变化？", "我有哪些已逾期的 Q1 紧急任务？"].map((q) =>
-                  h("button", { key: q, className: "sxj-chip", onClick: () => void submitAsk(q) }, q)
-                )
-              )
-            ),
-            askErr ? h("div", { className: "sxj-card", style: { color: "#f43f5e" } }, `查询失败：${askErr}`) : null,
-            askRes
-              ? h(
-                  "div",
-                  { className: "sxj-card" },
-                  h(
-                    "div",
-                    { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "8px" } },
-                    h(
-                      "span",
-                      {
-                        className: "sxj-badge",
-                        style: {
-                          padding: "2px 8px",
-                          background: askRes.status === "complete" ? "rgba(16,185,129,0.18)" : "rgba(245,158,11,0.18)",
-                          color: askRes.status === "complete" ? "#10b981" : "#f59e0b",
-                        },
-                      },
-                      askRes.status === "complete" ? "有据可查 · complete" : askRes.status || "result"
-                    ),
-                    h(
-                      "div",
-                      { style: { display: "flex", gap: "6px", alignItems: "center" } },
-                      fbState
-                        ? h("span", { style: { fontSize: "11.5px", color: "#10b981" } }, fbState)
-                        : h(
-                            "div",
-                            { style: { display: "flex", gap: "5px" } },
-                            h("button", { className: "sxj-btn-ghost", onClick: () => void sendFeedback("up") }, "👍 准确"),
-                            h("button", { className: "sxj-btn-ghost", onClick: () => void sendFeedback("down") }, "👎 标错送飞轮")
-                          )
-                    )
-                  ),
-                  h("div", { style: { whiteSpace: "pre-wrap", fontSize: "13px", lineHeight: 1.65, marginBottom: "10px" } }, askRes.answer || "无返回内容"),
-                  Array.isArray(askRes.citations) && askRes.citations.length > 0
-                    ? h(
-                        "div",
-                        { style: { borderTop: "1px dashed rgba(148,163,184,0.22)", paddingTop: "8px" } },
-                        h("div", { className: "sxj-muted", style: { fontWeight: 600, marginBottom: "5px" } }, `原文证据引用（${askRes.citations.length}）`),
-                        ...askRes.citations.map((c: any, idx: number) =>
-                          h(
-                            "div",
-                            {
-                              key: idx,
-                              style: {
-                                padding: "5px 8px",
-                                borderRadius: "7px",
-                                background: "rgba(99,102,241,0.08)",
-                                fontSize: "12px",
-                                marginBottom: "4px",
-                              },
-                            },
-                            h("strong", { style: { color: "#818cf8", marginRight: "6px" } }, `[${c.handle || "E" + (idx + 1)}]`),
-                            c.quote
-                          )
-                        )
-                      )
-                    : null
-                )
-              : null
-          )
-        : null
+      // ==================== TAB 4: 数据飞轮 ====================
+      tab === "flywheel" ? h(FlywheelStudioView, { wide: props.wide }) : null
     ),
 
-    // Evolution History Diff Modal
     h(MemoryHistoryModal, null)
   );
 }
@@ -756,7 +587,7 @@ function RightSidebarTab() {
 }
 
 function RightSidebarTabTitle() {
-  return h("span", { style: { display: "inline-flex", alignItems: "center", gap: "5px" } }, h(MemoryIcon, { size: 13 }), "随心记记忆");
+  return h("span", { style: { display: "inline-flex", alignItems: "center", gap: "5px" } }, h(MemoryIcon, { size: 13 }), "随心记");
 }
 
 function MainMemoryPage() {
@@ -770,7 +601,7 @@ function HeaderMemoryButton(props: { onOpen?: () => void }) {
     "button",
     {
       type: "button",
-      title: "在右侧栏展开随心记长期记忆、记忆图谱与数据飞轮",
+      title: "打开随心记侧边栏（记忆 / 待办 / 图谱 / 飞轮）",
       onClick: () => props.onOpen?.(),
       style: {
         display: "inline-flex",
@@ -817,32 +648,23 @@ function SessionAsideSummary(props: { onOpen?: () => void }) {
     "div",
     { style: { padding: "4px 2px", fontSize: "12px" } },
     store.overviewLoading && !data
-      ? h("div", { className: "sxj-muted" }, "加载随心记记忆中…")
+      ? h("div", { className: "sxj-muted" }, "加载中…")
       : h(
           "div",
           null,
           h(
             "div",
             { style: { display: "flex", justifyContent: "space-between", marginBottom: "6px" } },
-            h("span", { className: "sxj-muted" }, `偏好 ${counts?.preferences ?? 0} · 主题 ${counts?.preference_themes ?? 0}`),
-            h("span", { style: { color: (counts?.q1 || 0) > 0 ? "#f43f5e" : "#10b981", fontWeight: 600 } }, `Q1 ${counts?.q1 ?? 0}`)
+            h("span", { className: "sxj-muted" }, `偏好 ${counts?.preferences ?? 0}`),
+            h("span", { style: { color: (counts?.q1 || 0) > 0 ? "#f43f5e" : "#10b981", fontWeight: 600 } }, `紧急待办 ${counts?.q1 ?? 0}`)
           ),
           ...q1List.map((t: any, i: number) =>
-            h(
-              "div",
-              { key: t.id || i, style: { marginBottom: "4px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } },
-              `• ${t.title}`
-            )
+            h("div", { key: t.id || i, style: { marginBottom: "3px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, `• ${t.title}`)
           ),
           h(
             "button",
-            {
-              type: "button",
-              className: "sxj-btn-primary",
-              onClick: () => props.onOpen?.(),
-              style: { marginTop: "6px", width: "100%" },
-            },
-            "打开记忆图谱与飞轮面板"
+            { type: "button", className: "sxj-btn-primary", onClick: () => props.onOpen?.(), style: { marginTop: "6px", width: "100%" } },
+            "打开随心记面板"
           )
         )
   );
@@ -856,7 +678,7 @@ export function apply(ctx: any) {
         return;
       }
     } catch {
-      // fall back to main panel
+      // fallback
     }
     try {
       ctx.layout?.selectPanel?.(PANEL_ID);
@@ -870,13 +692,13 @@ export function apply(ctx: any) {
       const disposeTabType = ctx.sidebarRightTabs.register({
         id: TAB_ID,
         kind: TAB_KIND,
-        title: () => "随心记记忆",
+        title: () => "随心记",
       });
       if (typeof ctx.effect === "function" && typeof disposeTabType === "function") {
         ctx.effect(() => disposeTabType, "suixinji-memory: right sidebar tab type");
       }
     } catch {
-      // ignore duplicate registration
+      // ignore
     }
   }
 
@@ -904,7 +726,7 @@ export function apply(ctx: any) {
         name: "conversation.session.panel.section",
         id: "suixinji-memory-summary",
         order: 60,
-        label: "随心记记忆",
+        label: "随心记",
         inject: (sessionId: string) => ({ onOpen: () => openMemoryPanel(sessionId) }),
       },
       SessionAsideSummary

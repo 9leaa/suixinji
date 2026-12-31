@@ -124,6 +124,8 @@ app.include_router(
         retriever,
         tenant_auth,
         flywheel_pool,
+        pipeline=pipeline,
+        preference_organizer=preference_organizer,
         replay_ask_fn=_replay_ask_sync,
     )
 )

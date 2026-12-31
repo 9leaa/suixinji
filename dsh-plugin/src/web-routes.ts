@@ -302,4 +302,52 @@ export function registerSuixinjiWebRoutes(
       }
     },
   });
+
+  // 10. Batch task completion / cancel / reopen from the visual panel.
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/tasks/batch",
+    handler: async (req, res) => {
+      try {
+        const body = await readJsonBody(req);
+        const updates = Array.isArray(body?.updates) ? body.updates : [];
+        if (updates.length === 0) {
+          sendJson(res, { ok: false, error: "updates 不能为空" }, 400);
+          return;
+        }
+        const data = await client.batchUpdateTasks(updates);
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/tasks/batch failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  // 11. Direct memory card edit / archive from the visual panel.
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/memory/edit",
+    handler: async (req, res) => {
+      try {
+        const body = await readJsonBody(req);
+        const memoryId = String(body?.memory_id || "").trim();
+        if (!memoryId) {
+          sendJson(res, { ok: false, error: "memory_id 不能为空" }, 400);
+          return;
+        }
+        const data = await client.editMemory(memoryId, {
+          action: body?.action || "update",
+          title: body?.title,
+          summary: body?.summary,
+          payload_patch: body?.payload_patch,
+          lock_for_user: body?.lock_for_user !== false,
+        });
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/memory/edit failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
 }

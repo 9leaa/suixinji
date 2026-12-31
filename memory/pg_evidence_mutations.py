@@ -258,10 +258,19 @@ def update_memory_in_tx(
     new_title = title.strip() or existing.title
     new_summary = summary.strip() or existing.summary
     new_event_time = event_time or existing.event_time
+    next_status = existing.status
     outcome_status = "updated"
     outcome_msg = "Memory updated"
 
-    if existing.memory_type == "task":
+    if action in ("archive", "delete"):
+        next_status = "archived"
+        outcome_status = "archived"
+        outcome_msg = "Memory archived"
+    elif action == "restore":
+        next_status = "active"
+        outcome_status = "restored"
+        outcome_msg = "Memory restored"
+    elif existing.memory_type == "task":
         if action == "complete_task":
             new_payload["task_status"] = "done"
             new_payload["close_reason"] = patch.get("close_reason") or "completed"
@@ -354,7 +363,7 @@ def update_memory_in_tx(
         text(
             """
             UPDATE memories
-            SET title = :title, content = :summary, normalized_content = :norm, task_status = :tstatus,
+            SET title = :title, content = :summary, normalized_content = :norm, status = :status, task_status = :tstatus,
                 object_value = :obj, polarity = :pol, scope_json = CAST(:scope AS jsonb), tags_json = CAST(:tags AS jsonb),
                 user_locked = :locked, event_time = :ev_dt, updated_at = :now_dt,
                 last_confirmed_at = :now_dt, current_version = :nver
@@ -365,6 +374,7 @@ def update_memory_in_tx(
             "title": new_title,
             "summary": new_summary,
             "norm": normalize_content(new_summary),
+            "status": next_status,
             "tstatus": next_task_status,
             "obj": str(new_payload.get("value") or new_payload.get("target") or new_title),
             "pol": new_payload.get("polarity") if existing.memory_type == "preference" else None,
@@ -388,6 +398,7 @@ def update_memory_in_tx(
             **existing.__dict__,
             "title": new_title,
             "summary": new_summary,
+            "status": next_status,
             "payload": new_payload,
             "tags": next_tags,
             "task_status": next_task_status,

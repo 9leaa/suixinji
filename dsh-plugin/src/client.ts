@@ -156,6 +156,57 @@ export class SuixinjiMemoryClient {
     });
   }
 
+  async batchUpdateTasks(updates: Array<Record<string, unknown>>): Promise<Record<string, unknown>> {
+    this.cacheExpiresAt = 0;
+    return this.request("/api/v1/memory/tasks/batch", {
+      method: "POST",
+      body: JSON.stringify({ updates }),
+    });
+  }
+
+  async editMemory(
+    memoryId: string,
+    payload: {
+      action?: "update" | "archive" | "restore";
+      title?: string;
+      summary?: string;
+      payload_patch?: Record<string, unknown>;
+      lock_for_user?: boolean;
+      expected_version?: number;
+    }
+  ): Promise<Record<string, unknown>> {
+    this.cacheExpiresAt = 0;
+    return this.request(`/api/v1/memory/memories/${encodeURIComponent(memoryId)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async listNotes(opts: { q?: string; start?: string; end?: string; limit?: number } = {}): Promise<Record<string, unknown>> {
+    const qs = new URLSearchParams();
+    if (opts.q) qs.set("q", opts.q);
+    if (opts.start) qs.set("start", opts.start);
+    if (opts.end) qs.set("end", opts.end);
+    if (opts.limit) qs.set("limit", String(opts.limit));
+    return this.request(`/api/v1/memory/notes?${qs.toString()}`, { method: "GET" });
+  }
+
+  async editNote(noteId: string, newContent: string, reExtract = true): Promise<Record<string, unknown>> {
+    this.cacheExpiresAt = 0;
+    return this.request(`/api/v1/memory/notes/${encodeURIComponent(noteId)}`, {
+      method: "PUT",
+      body: JSON.stringify({ new_content: newContent, re_extract: reExtract }),
+    });
+  }
+
+  async forgetNote(noteId: string, spanToForget = ""): Promise<Record<string, unknown>> {
+    this.cacheExpiresAt = 0;
+    return this.request(`/api/v1/memory/notes/${encodeURIComponent(noteId)}/forget`, {
+      method: "POST",
+      body: JSON.stringify({ span_to_forget: spanToForget }),
+    });
+  }
+
   async fetchContext(): Promise<ContextResponse> {
     const qs = new URLSearchParams({ max_chars: String(this.maxContextChars) });
     return this.request<ContextResponse>(`/api/v1/memory/context?${qs.toString()}`, { method: "GET" });
