@@ -156,6 +156,7 @@
         <div class="row-between" style="margin-bottom:14px">
           <div class="filter-pills" id="memoryTypeFilter">
             <button class="filter-pill active" data-type="" onclick="setMemoryTypeFilter('')">全部</button>
+            <button class="filter-pill" data-type="evolved" onclick="setMemoryTypeFilter('evolved')">已演化 (v2+)</button>
             <button class="filter-pill" data-type="semantic" onclick="setMemoryTypeFilter('semantic')">事实</button>
             <button class="filter-pill" data-type="preference" onclick="setMemoryTypeFilter('preference')">偏好</button>
             <button class="filter-pill" data-type="task" onclick="setMemoryTypeFilter('task')">待办</button>
@@ -237,6 +238,61 @@
           </div>
         </div>
         <div id="biTemporalList" class="stack scroll-col" style="max-height:300px"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">自动错题池与池满诊断</h2>
+            <p class="panel-sub">人工点 👎、低分红灯弃答、接口 502/504 自动去重入池；待诊断数达阈值自动出根因诊断单，支持一键批量重跑验证</p>
+          </div>
+          <div class="row" style="flex-wrap:wrap;gap:6px">
+            <label style="font-size:12px;color:var(--ink-secondary);display:flex;align-items:center;gap:4px">
+              自动触发阈值
+              <select id="poolThresholdSel" class="input" style="width:76px;padding:4px 6px;font-size:12px" onchange="updatePoolConfig()">
+                <option value="3">3 条</option>
+                <option value="5">5 条</option>
+                <option value="10" selected>10 条</option>
+                <option value="20">20 条</option>
+              </select>
+            </label>
+            <label style="font-size:12px;color:var(--ink-secondary);display:flex;align-items:center;gap:4px;cursor:pointer">
+              <input type="checkbox" id="poolAutoCaptureChk" checked onchange="updatePoolConfig()" /> 自动捕获
+            </label>
+            <button id="btnRunDiagnosis" class="btn btn-sm btn-primary" onclick="runPoolDiagnosisNow()">立即诊断</button>
+            <button id="btnReplayPool" class="btn btn-sm btn-ghost" onclick="runPoolReplayNow()">一键重跑错题池</button>
+            <label style="font-size:12px;color:var(--ink-secondary);display:flex;align-items:center;gap:4px;cursor:pointer">
+              <input type="checkbox" id="poolAutoResolveChk" /> 通过自动归档
+            </label>
+          </div>
+        </div>
+        <div id="flywheelPoolBar" style="margin-bottom:14px"></div>
+        <div class="grid-2" style="margin-bottom:16px">
+          <div>
+            <strong style="font-size:12.5px;display:block;margin-bottom:8px">最新错因诊断单</strong>
+            <div id="poolDiagnosisBox" class="stack scroll-col" style="max-height:280px"></div>
+          </div>
+          <div>
+            <strong style="font-size:12.5px;display:block;margin-bottom:8px">批量重跑验收结果</strong>
+            <div id="poolReplayBox" class="stack scroll-col" style="max-height:280px"></div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:14px">
+          <div class="row-between" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <strong style="font-size:13px">进化池数据明细（自动挖掘难例库 + 线上反馈池）</strong>
+              <div class="filter-pills" id="evolutionPoolFilter">
+                <button class="filter-pill active" data-filter="all" onclick="setEvolutionPoolFilter('all')">全部</button>
+                <button class="filter-pill" data-filter="open" onclick="setEvolutionPoolFilter('open')">待攻克</button>
+                <button class="filter-pill" data-filter="resolved" onclick="setEvolutionPoolFilter('resolved')">已攻克</button>
+                <button class="filter-pill" data-filter="online" onclick="setEvolutionPoolFilter('online')">线上错题池</button>
+              </div>
+              <span id="evolutionPoolCount" class="tag">0 条</span>
+            </div>
+            <input id="evolutionPoolSearch" class="input" style="max-width:240px;padding:5px 9px;font-size:12px" placeholder="搜问题 / 类别 / 轮次…" oninput="renderEvolutionPoolList()" />
+          </div>
+          <div id="evolutionPoolList" class="stack scroll-col" style="max-height:320px"></div>
+        </div>
       </div>
 
       <div class="panel">

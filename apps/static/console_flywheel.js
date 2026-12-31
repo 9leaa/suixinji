@@ -1,14 +1,302 @@
-// 评测趋势与 A/B 实验对比视图
+// 评测趋势、自动错题池诊断与 A/B 实验对比视图
+let _evolutionFilter = "all";
+
 window.loadFlywheelStudio = async function () {
-  const [fw, exps, fb] = await Promise.all([api("/api/flywheel"), api("/api/flywheel/experiments"), api("/api/feedback")]);
+  const [fw, exps, fb, pool] = await Promise.all([
+    api("/api/flywheel"),
+    api("/api/flywheel/experiments"),
+    api("/api/feedback"),
+    api("/api/flywheel/pool"),
+  ]);
   state.flywheel = fw;
   state.experiments = exps;
+  state.flywheelPool = pool;
+  state.flywheelFeedback = fb;
+  renderFlywheelPoolPanel(pool);
+  renderEvolutionPoolList();
   renderFlywheelKPIs(fw, fb);
   renderFlywheelTrendSvg(fw.iterations || []);
   populateExperimentSelectors(exps);
   renderHumanFeedbackList(fb);
   await loadExperimentDiff();
 };
+
+function setEvolutionPoolFilter(mode) {
+  _evolutionFilter = mode || "all";
+  document.querySelectorAll("#evolutionPoolFilter .filter-pill").forEach((b) => {
+    b.classList.toggle("active", b.dataset.filter === _evolutionFilter);
+  });
+  renderEvolutionPoolList();
+}
+
+function renderEvolutionPoolList() {
+  const box = $("evolutionPoolList");
+  if (!box) return;
+  const kw = ($("evolutionPoolSearch")?.value || "").trim().toLowerCase();
+  const hardCases = ((state.flywheel && state.flywheel.hard_cases) || []).map((c) => ({
+    origin: "bank",
+    status: c.status === "resolved" ? "resolved" : "open",
+    question: c.question || "",
+    category: c.category || c.dataset || "hard_case",
+    dataset: c.dataset || "",
+    failure_type: c.failure_type || "unknown",
+    discovered_in: c.discovered_in || "",
+    resolved_in: c.resolved_in || "",
+    last_seen_in: c.last_seen_in || "",
+    expected_answer: "",
+    case_id: c.case_key || "",
+    hit_count: 1,
+  }));
+  const onlineCases = ((state.flywheelFeedback && state.flywheelFeedback.items) || []).map((it) => ({
+    origin: "online",
+    status: it.status === "resolved" ? "resolved" : "open",
+    question: it.question || "",
+    category: it.space_id || "online",
+    dataset: it.source || "human_feedback",
+    failure_type: it.failure_type || "unclassified",
+    discovered_in: (it.created_at || "").slice(0, 10),
+    resolved_in: it.status === "resolved" ? ((it.resolved_at || it.updated_at || it.created_at || "").slice(0, 10)) : "",
+    last_seen_in: (it.last_seen_at || "").slice(0, 10),
+    expected_answer: it.expected_answer || "",
+    case_id: it.case_id || "",
+    hit_count: Number(it.hit_count || 1),
+    rating: it.rating || "down",
+  }));
+
+  const flbl = {
+    recall_miss: "召回漏检",
+    rerank_drop: "精排跌落",
+    gate_over_abstain: "门控误拒",
+    unanswerable_false_positive: "无答案幻觉",
+    http_error: "接口异常",
+    pass: "人工通过",
+  };
+  const srcLbl = {
+    human_down: "线上·人工标错",
+    human_up: "线上·人工准确",
+    auto_low_conf: "线上·红灯弃答",
+    auto_error: "线上·接口异常",
+  };
+
+  let all = [...onlineCases, ...hardCases];
+  if (_evolutionFilter === "open") all = all.filter((x) => x.status === "open");
+  else if (_evolutionFilter === "resolved") all = all.filter((x) => x.status === "resolved");
+  else if (_evolutionFilter === "online") all = all.filter((x) => x.origin === "online");
+
+  if (kw) {
+    all = all.filter((x) =>
+      `${x.question} ${x.category} ${x.dataset} ${x.failure_type} ${x.discovered_in} ${x.resolved_in} ${x.expected_answer}`
+        .toLowerCase()
+        .includes(kw)
+    );
+  }
+  // Put open cases first so actionable evolution items are immediately visible at the top.
+  all.sort((a, b) => (a.status === b.status ? 0 : a.status === "open" ? -1 : 1));
+
+  if ($("evolutionPoolCount")) {
+    const openCnt = all.filter((x) => x.status === "open").length;
+    const resCnt = all.length - openCnt;
+    $("evolutionPoolCount").textContent = `共 ${all.length} 条（待攻克 ${openCnt} · 已攻克 ${resCnt}）`;
+  }
+
+  box.innerHTML = all.slice(0, 60).map((it) => {
+    const isOpen = it.status === "open";
+    const life = it.origin === "bank"
+      ? (isOpen ? `发现于 ${it.discovered_in || "-"} · 待攻克` : `${it.discovered_in || "-"} 发现 → ${it.resolved_in || "-"} 攻克`)
+      : (isOpen ? `入池 ${it.discovered_in} · 待处理` : `已归档 ${it.resolved_in}`);
+    const originTag = it.origin === "online"
+      ? `<span class="tag tag-plum">${esc(srcLbl[it.dataset] || "线上反馈")}</span>`
+      : `<span class="tag">${esc(it.dataset || "自动挖掘")}</span>`;
+    return `
+      <div class="entry-card">
+        <div class="row-between" style="flex-wrap:wrap;gap:6px">
+          <div class="row" style="flex-wrap:wrap;gap:4px">
+            <span class="tag ${isOpen ? "tag-brick" : "tag-teal"}">${isOpen ? "待攻克" : "已攻克"}</span>
+            ${originTag}
+            <span class="tag">${esc(it.category)}</span>
+            <span class="tag tag-ochre">${esc(flbl[it.failure_type] || it.failure_type)}</span>
+            <span class="tag tag-mono">${esc(life)}</span>
+            ${it.hit_count > 1 ? `<span class="tag tag-mono">×${it.hit_count}</span>` : ""}
+          </div>
+          <div class="row" style="gap:4px">
+            <button class="btn btn-sm btn-ghost" onclick="jumpTestQuestion(${JSON.stringify(it.question).replace(/"/g, "&quot;")})">去复现 →</button>
+            ${it.origin === "online" && it.rating === "down" ? `<button class="btn btn-sm btn-ghost" onclick="toggleCaseResolved('${esc(it.case_id)}', ${isOpen ? "true" : "false"})">${isOpen ? "归档" : "重开"}</button>` : ""}
+          </div>
+        </div>
+        <div style="font-size:12.5px;margin-top:5px;color:var(--ink)">${esc(it.question)}</div>
+        ${it.expected_answer ? `<div style="font-size:11.5px;color:var(--teal);margin-top:3px">期望：${esc(it.expected_answer)}</div>` : ""}
+      </div>
+    `;
+  }).join("") + (all.length > 60 ? `<div style="text-align:center;font-size:12px;color:var(--ink-muted);padding:6px">已展示前 60 条（共 ${all.length} 条），可用搜索框筛选更多</div>` : "")
+    || `<div class="empty-state">当前筛选条件下暂无进化池数据</div>`;
+}
+
+function renderFlywheelPoolPanel(pool) {
+  if (!pool) return;
+  const sel = $("poolThresholdSel");
+  if (sel) sel.value = String(pool.threshold || 10);
+  const chk = $("poolAutoCaptureChk");
+  if (chk) chk.checked = pool.auto_capture !== false;
+
+  const thr = Math.max(1, Number(pool.threshold || 10));
+  const undiag = Number(pool.undiagnosed_count || 0);
+  const openN = Number(pool.open_count || 0);
+  const pct = Math.min(100, Math.round((undiag / thr) * 100));
+  const src = pool.source_counts || {};
+  const barCol = undiag >= thr ? "var(--brick)" : (undiag >= Math.ceil(thr * 0.6) ? "var(--ochre)" : "var(--teal)");
+
+  if ($("flywheelPoolBar")) {
+    $("flywheelPoolBar").innerHTML = `
+      <div class="entry-card" style="background:var(--surface-subtle)">
+        <div class="row-between" style="margin-bottom:6px">
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <strong style="font-size:13px">待诊断新错题：${undiag} / ${thr} 条</strong>
+            <span class="tag ${openN ? "tag-ochre" : "tag-teal"}">待处理池 ${openN} 条</span>
+            <span class="tag">已解决 ${pool.resolved_count || 0} 条</span>
+            ${src.human_down ? `<span class="tag tag-brick">人工标错 ${src.human_down}</span>` : ""}
+            ${src.auto_low_conf ? `<span class="tag tag-ochre">自动·红灯弃答 ${src.auto_low_conf}</span>` : ""}
+            ${src.auto_error ? `<span class="tag tag-brick">自动·接口异常 ${src.auto_error}</span>` : ""}
+            ${pool.diagnosing ? `<span class="tag tag-plum">正在生成诊断单…</span>` : ""}
+          </div>
+          <span style="font-size:11.5px;color:var(--ink-muted)">${undiag >= thr ? "已达阈值，触发自动诊断" : `再累积 ${Math.max(0, thr - undiag)} 条将自动触发诊断`}</span>
+        </div>
+        <div style="height:7px;background:var(--border);border-radius:999px;overflow:hidden">
+          <div style="width:${pct}%;height:100%;background:${barCol};transition:width .25s"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  const diag = pool.latest_diagnosis;
+  if ($("poolDiagnosisBox")) {
+    if (!diag) {
+      $("poolDiagnosisBox").innerHTML = `<div class="empty-state">暂无错因诊断单。错题池满 ${thr} 条时会自动生成，也可点右上角「立即诊断」。</div>`;
+    } else {
+      const trigLbl = diag.trigger === "auto_threshold" ? "池满自动触发" : "手动触发";
+      const clustersHtml = (diag.clusters || []).map((c) => `
+        <div class="entry-card">
+          <div class="row-between">
+            <strong style="font-size:12.5px">${esc(c.cause || "未知根因")}</strong>
+            <span class="tag tag-ochre">${esc(c.count || 0)} 题</span>
+          </div>
+          <div style="font-size:12px;color:var(--ink-secondary);margin-top:4px">${esc(c.why || "")}</div>
+          <div style="font-size:12px;color:var(--teal);margin-top:4px">建议：${esc(c.general_fix || "")}</div>
+        </div>
+      `).join("");
+      const actsHtml = (diag.priority_actions || []).length
+        ? `<div class="entry-card" style="background:var(--surface-subtle)"><strong style="font-size:12px">优先落地动作</strong><ol style="margin:6px 0 0 18px;font-size:12px;color:var(--ink-secondary)">${diag.priority_actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ol></div>`
+        : "";
+      $("poolDiagnosisBox").innerHTML = `
+        <div class="entry-card" style="border-color:var(--teal-border);background:var(--teal-soft)">
+          <div class="row-between">
+            <strong style="font-size:13px;color:var(--ink)">${esc(diag.headline || "错因诊断已完成")}</strong>
+            <span class="tag tag-teal">${trigLbl} · ${diag.open_cases_analyzed || 0} 题</span>
+          </div>
+          <div style="font-size:11px;color:var(--ink-muted);margin-top:4px">${esc((diag.created_at || "").slice(0, 19).replace("T", " "))}</div>
+        </div>
+        ${clustersHtml}
+        ${actsHtml}
+      `;
+    }
+  }
+
+  if ($("poolReplayBox") && !$("poolReplayBox").dataset.hasResult) {
+    $("poolReplayBox").innerHTML = `<div class="empty-state">点击右上角「一键重跑错题池」，将对当前 ${openN} 条待处理错题实时复测并对比结果。</div>`;
+  }
+}
+
+async function updatePoolConfig() {
+  const threshold = Number($("poolThresholdSel")?.value || 10);
+  const auto_capture = Boolean($("poolAutoCaptureChk")?.checked);
+  const res = await api("/api/flywheel/pool/config", {
+    method: "POST",
+    body: JSON.stringify({ threshold, auto_capture }),
+  });
+  renderFlywheelPoolPanel(res.pool);
+  toast(`已更新：满 ${threshold} 条自动诊断，自动捕获${auto_capture ? "已开启" : "已关闭"}`);
+}
+
+async function runPoolDiagnosisNow() {
+  const btn = $("btnRunDiagnosis");
+  if (btn) { btn.disabled = true; btn.textContent = "诊断中…"; }
+  try {
+    const res = await api("/api/flywheel/diagnose", { method: "POST" });
+    if (res.status === "empty") {
+      toast("当前没有待处理的错题，无需诊断");
+    } else {
+      toast("已生成最新错因诊断单");
+    }
+    renderFlywheelPoolPanel(res.pool);
+  } catch (err) {
+    toast("诊断失败：" + err.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "立即诊断"; }
+  }
+}
+
+async function runPoolReplayNow() {
+  const btn = $("btnReplayPool");
+  const autoResolve = Boolean($("poolAutoResolveChk")?.checked);
+  if (btn) { btn.disabled = true; btn.textContent = "批量重跑中…"; }
+  try {
+    const res = await api("/api/flywheel/replay", {
+      method: "POST",
+      body: JSON.stringify({ limit: 20, auto_resolve: autoResolve }),
+    });
+    const box = $("poolReplayBox");
+    if (box) {
+      box.dataset.hasResult = "1";
+      if (!res.total) {
+        box.innerHTML = `<div class="empty-state">当前待处理错题池为空。</div>`;
+      } else {
+        const head = `<div class="entry-card" style="background:var(--surface-subtle)">
+          <div class="row-between">
+            <strong style="font-size:12.5px">重跑 ${res.total} 题：通过 ${res.passed} · 仍失败 ${res.still_failing}</strong>
+            ${res.resolved_now ? `<span class="tag tag-teal">自动归档 ${res.resolved_now} 题</span>` : ""}
+          </div>
+        </div>`;
+        const rows = (res.results || []).map((r) => `
+          <div class="entry-card">
+            <div class="row-between">
+              <div class="row">
+                <span class="tag ${r.passed ? "tag-teal" : "tag-brick"}">${r.passed ? "通过" : "仍失败"}</span>
+                <span class="tag tag-mono">${esc(r.status || "")}</span>
+                ${r.confidence_band ? `<span class="tag">${esc(r.confidence_band)}</span>` : ""}
+              </div>
+              <button class="btn btn-sm btn-ghost" onclick="jumpTestQuestion(${JSON.stringify(r.question).replace(/"/g, "&quot;")})">查看</button>
+            </div>
+            <div style="font-size:12.5px;margin-top:4px">${esc(r.question)}</div>
+            ${r.answer ? `<div style="font-size:11.5px;color:var(--ink-secondary);margin-top:3px">${esc(r.answer.slice(0, 120))}</div>` : ""}
+          </div>
+        `).join("");
+        box.innerHTML = head + rows;
+      }
+    }
+    if (res.pool) renderFlywheelPoolPanel(res.pool);
+    const fb = await api("/api/feedback");
+    state.flywheelFeedback = fb;
+    renderHumanFeedbackList(fb);
+    renderEvolutionPoolList();
+    toast(`批量重跑完成：${res.passed}/${res.total} 通过`);
+  } catch (err) {
+    toast("批量重跑失败：" + err.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "一键重跑错题池"; }
+  }
+}
+
+async function toggleCaseResolved(caseId, resolved) {
+  const res = await api(`/api/flywheel/pool/${encodeURIComponent(caseId)}/resolve`, {
+    method: "POST",
+    body: JSON.stringify({ resolved }),
+  });
+  if (res.pool) renderFlywheelPoolPanel(res.pool);
+  const fb = await api("/api/feedback");
+  state.flywheelFeedback = fb;
+  renderHumanFeedbackList(fb);
+  renderEvolutionPoolList();
+  toast(resolved ? "已归档为已解决" : "已重新放回待处理错题池");
+}
 
 function renderFlywheelKPIs(fw, fb) {
   const iters = fw.iterations || [];
@@ -147,18 +435,33 @@ function renderDiffCases(d) {
 
 function renderHumanFeedbackList(fb) {
   const items = fb.items || [];
-  $("humanFeedbackBox").innerHTML = items.slice(0, 15).map((it) => `
+  const srcLabels = {
+    human_down: ["👎 人工标错", "tag-brick"],
+    human_up: ["👍 准确", "tag-teal"],
+    auto_low_conf: ["自动·红灯弃答", "tag-ochre"],
+    auto_error: ["自动·接口异常", "tag-brick"],
+  };
+  $("humanFeedbackBox").innerHTML = items.slice(0, 20).map((it) => {
+    const [srcTxt, srcCls] = srcLabels[it.source] || (it.rating === "up" ? ["👍 准确", "tag-teal"] : ["👎 难例", "tag-brick"]);
+    const isOpen = it.status === "open_golden_case";
+    const rp = it.last_replay;
+    return `
     <div class="entry-card">
       <div class="row-between">
-        <div class="row">
-          <span class="tag ${it.rating === "up" ? "tag-teal" : "tag-brick"}">${it.rating === "up" ? "👍 准确" : "👎 难例"}</span>
-          <span class="tag">${esc(it.space_id)}</span>
-          ${it.failure_type && it.failure_type !== "pass" ? `<span class="tag tag-ochre">${esc(it.failure_type)}</span>` : ""}
+        <div class="row" style="flex-wrap:wrap;gap:4px">
+          <span class="tag ${srcCls}">${srcTxt}</span>
+          ${it.hit_count > 1 ? `<span class="tag tag-mono">×${it.hit_count}</span>` : ""}
+          ${isOpen ? `<span class="tag tag-ochre">待处理</span>` : `<span class="tag tag-teal">已解决</span>`}
+          ${rp ? `<span class="tag ${rp.passed ? "tag-teal" : "tag-brick"}">${rp.passed ? "重跑通过" : "重跑未过"}</span>` : ""}
         </div>
-        <button class="btn btn-sm btn-ghost" onclick="jumpTestQuestion(${JSON.stringify(it.question).replace(/"/g, "&quot;")})">重跑</button>
+        <div class="row" style="gap:4px">
+          <button class="btn btn-sm btn-ghost" onclick="jumpTestQuestion(${JSON.stringify(it.question).replace(/"/g, "&quot;")})">重跑</button>
+          ${it.rating === "down" ? `<button class="btn btn-sm btn-ghost" onclick="toggleCaseResolved('${esc(it.case_id)}', ${isOpen ? "true" : "false"})">${isOpen ? "归档" : "重开"}</button>` : ""}
+        </div>
       </div>
       <div style="font-size:12.5px;margin-top:5px">${esc(it.question)}</div>
       ${it.expected_answer ? `<div style="font-size:11.5px;color:var(--teal);margin-top:3px">期望：${esc(it.expected_answer)}</div>` : ""}
     </div>
-  `).join("") || `<div class="empty-state">在「问答与记录」页给回答点 👍 或 👎 后会沉淀到这里</div>`;
+  `;
+  }).join("") || `<div class="empty-state">在「问答与记录」页给回答点 👍 或 👎，或触发低分红灯弃答后会自动沉淀到这里</div>`;
 }

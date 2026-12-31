@@ -121,7 +121,7 @@ function selectGraphNode(id) {
         <div><strong>系统入库时间：</strong><span style="font-family:var(--font-mono)">${esc((node.created_at || "").slice(0, 19).replace("T", " "))}</span></div>
         <div><strong>关联边数：</strong>${relEdges.length} 条 · ${node.user_locked ? "用户已锁定" : "自动演化"}</div>
       </div>
-      <button class="btn btn-primary btn-sm" onclick="openHistoryModal('${esc(node.id)}', '${esc(node.title)}')">查看版本历史</button>
+      <button class="btn btn-primary btn-sm" onclick="openHistoryModal(${JSON.stringify(String(node.id || "")).replace(/"/g, "&quot;")}, ${JSON.stringify(String(node.title || "")).replace(/"/g, "&quot;")})">查看演化过程</button>
     `;
   } else if (node.kind === "note") {
     $("graphNodeInspector").innerHTML = `
@@ -137,17 +137,22 @@ function selectGraphNode(id) {
 }
 
 function renderBiTemporalTimeline(items) {
-  $("biTemporalList").innerHTML = items.slice(0, 16).map((it) => `
-    <div class="entry-card type-${esc(it.memory_type || "semantic")}">
+  $("biTemporalList").innerHTML = items.slice(0, 16).map((it) => {
+    const sid = JSON.stringify(String(it.id || "")).replace(/"/g, "&quot;");
+    const stitle = JSON.stringify(String(it.title || "")).replace(/"/g, "&quot;");
+    const hasEvo = Number(it.version || 1) > 1;
+    return `
+    <div class="entry-card type-${esc(it.memory_type || "semantic")}" style="cursor:pointer" title="点击查看版本演化过程" onclick="openHistoryModal(${sid}, ${stitle})">
       <div class="row-between">
         <div class="row">
           <span class="tag tag-teal tag-mono">发生 ${(it.event_time || "").slice(0, 10)}</span>
           <strong style="font-size:13px">${esc(it.title)}</strong>
-          <span class="tag tag-mono">v${it.version}</span>
+          <span class="tag ${hasEvo ? "tag-plum" : "tag-mono"}">v${it.version}${hasEvo ? " · 已演化" : ""}</span>
         </div>
-        <span style="font-size:11px;color:var(--ink-muted);font-family:var(--font-mono)">入库 ${(it.created_at || "").slice(0, 10)} · ${it.evidence_count} 条证据</span>
+        <span style="font-size:11px;color:var(--ink-muted);font-family:var(--font-mono)">入库 ${(it.created_at || "").slice(0, 10)} · ${it.evidence_count} 条证据 · 点看演化</span>
       </div>
       <div style="font-size:12.5px;color:var(--ink-secondary);margin-top:4px">${esc(it.summary)}</div>
     </div>
-  `).join("") || `<div class="empty-state">暂无双时间轴记录</div>`;
+  `;
+  }).join("") || `<div class="empty-state">暂无双时间轴记录</div>`;
 }

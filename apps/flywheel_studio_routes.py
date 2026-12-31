@@ -15,10 +15,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 
 from core.time_tools import beijing_now_iso
+from memory.flywheel_pool import FlywheelPool
 from memory.models import new_id
 from memory.pg_evidence_store import PostgresEvidenceStore, mapping_to_card, mapping_to_note
 
 FLYWHEEL_DIR = Path(__file__).resolve().parents[1] / "docs" / "reports" / "flywheel"
+EVAL_RESULTS_DIR = Path(__file__).resolve().parents[1] / "eval" / "results"
 CATALOG_PATH = FLYWHEEL_DIR / "sandbox_catalog.json"
 HUMAN_FEEDBACK_PATH = FLYWHEEL_DIR / "human_eval_dataset.jsonl"
 LIVE_EXPERIMENTS_PATH = FLYWHEEL_DIR / "live_experiments.json"
@@ -33,6 +35,20 @@ class FeedbackReq(BaseModel):
     notes: str = ""
     trace_id: str = ""
     observed_summary: str = ""
+
+
+class PoolConfigReq(BaseModel):
+    threshold: int | None = Field(default=None, ge=2, le=100)
+    auto_capture: bool | None = None
+
+
+class ReplayReq(BaseModel):
+    limit: int = Field(default=20, ge=1, le=50)
+    auto_resolve: bool = False
+
+
+class ResolveCaseReq(BaseModel):
+    resolved: bool = True
 
 
 def _read_catalog() -> dict[str, Any]:
@@ -66,8 +82,9 @@ def _read_live_experiments() -> list[dict[str, Any]]:
         return []
 
 
-def build_studio_router(store: PostgresEvidenceStore) -> APIRouter:
+def build_studio_router(store: PostgresEvidenceStore, *, pool: FlywheelPool | None = None, replay_ask_fn=None) -> APIRouter:
     router = APIRouter(prefix="/api", tags=["studio"])
+    fw_pool = pool or FlywheelPool(FLYWHEEL_DIR)
 
     @router.get("/spaces")
     def list_spaces() -> dict[str, Any]:
@@ -202,34 +219,60 @@ def build_studio_router(store: PostgresEvidenceStore) -> APIRouter:
 
     @router.get("/feedback")
     def list_feedback() -> dict[str, Any]:
-        items = _read_human_feedback()
+        items = list(reversed(fw_pool.read_all()))
         return {
             "total": len(items),
             "positive": sum(1 for x in items if x.get("rating") == "up"),
             "negative": sum(1 for x in items if x.get("rating") == "down"),
+            "open": sum(1 for x in items if x.get("status") == "open_golden_case"),
             "items": items,
+            "pool": fw_pool.status_summary(),
         }
 
     @router.post("/feedback")
     def submit_feedback(req: FeedbackReq) -> dict[str, Any]:
         """Online-to-Offline Data Flywheel capture: save manual query thumbs-up/down into Golden Eval Set."""
-        FLYWHEEL_DIR.mkdir(parents=True, exist_ok=True)
-        entry = {
-            "case_id": new_id("fb"),
-            "created_at": beijing_now_iso(),
-            "space_id": req.space_id,
-            "question": req.question,
-            "rating": req.rating,
-            "failure_type": req.failure_type or ("pass" if req.rating == "up" else "unclassified"),
-            "expected_answer": req.expected_answer,
-            "notes": req.notes,
-            "trace_id": req.trace_id,
-            "observed_summary": req.observed_summary,
-            "status": "resolved" if req.rating == "up" else "open_golden_case",
-        }
-        with HUMAN_FEEDBACK_PATH.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-        return {"status": "saved", "entry": entry}
+        return fw_pool.capture(
+            space_id=req.space_id,
+            question=req.question,
+            rating=req.rating,
+            source="human_down" if req.rating == "down" else "human_up",
+            failure_type=req.failure_type,
+            expected_answer=req.expected_answer,
+            notes=req.notes,
+            trace_id=req.trace_id,
+            observed_summary=req.observed_summary,
+        )
+
+    @router.get("/flywheel/pool")
+    def get_flywheel_pool() -> dict[str, Any]:
+        summary = fw_pool.status_summary()
+        summary["recent_diagnoses"] = fw_pool.read_diagnoses()[:5]
+        return summary
+
+    @router.post("/flywheel/pool/config")
+    def update_flywheel_pool_config(req: PoolConfigReq) -> dict[str, Any]:
+        cfg = fw_pool.set_config(threshold=req.threshold, auto_capture=req.auto_capture)
+        return {"status": "ok", "config": cfg, "pool": fw_pool.status_summary()}
+
+    @router.post("/flywheel/diagnose")
+    def trigger_flywheel_diagnosis() -> dict[str, Any]:
+        res = fw_pool.diagnose(trigger="manual")
+        return {**res, "pool": fw_pool.status_summary()}
+
+    @router.post("/flywheel/replay")
+    def trigger_flywheel_replay(req: ReplayReq) -> dict[str, Any]:
+        if replay_ask_fn is None:
+            raise HTTPException(status_code=503, detail="replay runner not configured")
+        res = fw_pool.replay_open(replay_ask_fn, limit=req.limit, auto_resolve=req.auto_resolve)
+        return {**res, "pool": fw_pool.status_summary()}
+
+    @router.post("/flywheel/pool/{case_id}/resolve")
+    def resolve_flywheel_case(case_id: str, req: ResolveCaseReq) -> dict[str, Any]:
+        updated = fw_pool.set_case_status(case_id, resolved=req.resolved)
+        if updated is None:
+            raise HTTPException(status_code=404, detail="case not found")
+        return {"status": "ok", "entry": updated, "pool": fw_pool.status_summary()}
 
     @router.get("/flywheel/experiments")
     def list_experiments() -> dict[str, Any]:
@@ -256,7 +299,47 @@ def build_studio_router(store: PostgresEvidenceStore) -> APIRouter:
                     },
                     "failures": hd.get("failures", []),
                 })
-        custom = _read_live_experiments()
+        custom = list(_read_live_experiments())
+        # Surface recent 300-case stress suites if present so they appear alongside built-in iterations.
+        for fname, exp_id, label in [
+            ("pref_stress_300_report.json", "pref_stress_300", "偏好专项300题压测"),
+            ("task_stress_300_report.json", "task_stress_300", "任务专项300题压测"),
+        ]:
+            fpath = EVAL_RESULTS_DIR / fname
+            if fpath.exists():
+                try:
+                    raw = json.loads(fpath.read_text(encoding="utf-8"))
+                    qa = raw.get("qa") or raw
+                    cases = qa.get("cases") or []
+                    fails = [
+                        {
+                            "question_id": f"{exp_id}_{c.get('idx', i)}",
+                            "category": c.get("category", "other"),
+                            "question": c.get("question", ""),
+                            "failure_type": "recall_miss" if c.get("status") == "insufficient" else "answer_quality",
+                        }
+                        for i, c in enumerate(cases, 1)
+                        if not c.get("passed")
+                    ]
+                    raw_rate = float(qa.get("pass_rate") or 0.0)
+                    rate = raw_rate / 100.0 if raw_rate > 1.0 else raw_rate
+                    custom.append({
+                        "exp_id": exp_id,
+                        "name": f"{label}（{qa.get('passed', 0)}/{qa.get('total', len(cases))} = {rate*100:.1f}%）",
+                        "kind": "stress_benchmark",
+                        "timestamp": "",
+                        "metrics": {
+                            "zh100_recall": rate,
+                            "zh100_unans": rate,
+                            "hard100_recall": rate,
+                            "hard100_full_hit": rate,
+                            "hard100_unans": rate,
+                            "hard100_failures": len(fails),
+                        },
+                        "failures": fails,
+                    })
+                except Exception:
+                    pass
         return {"built_in": built_in, "custom": custom}
 
     @router.get("/flywheel/diff")

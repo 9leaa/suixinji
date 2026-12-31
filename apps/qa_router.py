@@ -55,7 +55,7 @@ def coverage(ret, sid):
         )
 
 
-def build_agent_router(ret, barrier, *, model=decide, on_complete=None):
+def build_agent_router(ret, barrier, *, model=decide, on_complete=None, on_error=None):
     router = APIRouter()
     slots = asyncio.BoundedSemaphore(int(os.getenv("M9_INFLIGHT", "4")))
     workers = int(os.getenv("M9_READ_WORKERS", "2"))
@@ -127,8 +127,18 @@ def build_agent_router(ret, barrier, *, model=decide, on_complete=None):
             except StaleEvidence:
                 raise HTTPException(409, "stale") from None
             except InvalidAction as exc:
+                if on_error is not None:
+                    try:
+                        on_error(req.space_id, req.question, 502, str(exc), trace)
+                    except Exception:
+                        pass
                 raise HTTPException(502, {"reason": str(exc), "stage": trace["stage"], "tool": trace.get("tool")}) from None
             except (TimeoutError, httpx.TimeoutException):
+                if on_error is not None:
+                    try:
+                        on_error(req.space_id, req.question, 504, "deadline", trace)
+                    except Exception:
+                        pass
                 raise HTTPException(504, {"reason": "deadline", "stage": trace["stage"], "tool": trace.get("tool")}) from None
             except (NeuralUnavailable, httpx.HTTPError, SQLAlchemyError, RuntimeError):
                 raise HTTPException(503, "Agent dependency unavailable") from None

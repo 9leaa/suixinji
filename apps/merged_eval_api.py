@@ -18,14 +18,17 @@ from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 from apps.flywheel_studio_routes import build_studio_router
-from apps.qa_router import build_agent_router
+from apps.qa_router import build_agent_router, coverage as qa_coverage
+from agent.memory_qa import decide as qa_decide, run_agent
 from core.settings import DATABASE_URL
 from core.time_tools import beijing_now_iso
 from infrastructure.database import get_engine
 from memory.distributed_write import Conflict, Pipeline
+from memory.flywheel_pool import FlywheelPool
 from memory.models import PermissionDeniedError, StaleSourceRevisionError, VersionConflictError, new_id
 from memory.pg_evidence_store import PostgresEvidenceStore, mapping_to_note, mappings_to_cards
 from memory.pg_hybrid_retrieval import PostgresHybridRetriever
+from memory.qa_tools import ReadTools
 from memory.preference_themes import (
     PreferenceThemeOrganizer,
     list_non_user_memories,
@@ -51,6 +54,29 @@ store = PostgresEvidenceStore(PG_URL, embedder=_embedder, reranker=_reranker, en
 retriever = PostgresHybridRetriever(store, reranker=_reranker)
 pipeline = Pipeline(store)
 preference_organizer = PreferenceThemeOrganizer(store)
+flywheel_pool = FlywheelPool(FLYWHEEL_DIR)
+
+
+def _replay_ask_sync(space_id: str, question: str) -> dict[str, Any]:
+    """Run the live M9 QA agent in-process for flywheel batch replay without re-triggering auto-capture."""
+    import asyncio
+
+    async def _run():
+        async def _read(fn):
+            return await asyncio.to_thread(fn)
+
+        flags = await _read(lambda: qa_coverage(retriever, space_id))
+        return await run_agent(
+            ReadTools(retriever, space_id),
+            question,
+            read=_read,
+            model=qa_decide,
+            coverage=flags,
+            deadline=time.monotonic() + 24.0,
+            trace={},
+        )
+
+    return asyncio.run(_run())
 
 _TRACE_LOG: deque[dict[str, Any]] = deque(maxlen=100)
 
@@ -88,7 +114,7 @@ app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=1)
 _STATIC_DIR = Path(__file__).resolve().parent / "static"
 _STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(_STATIC_DIR)), name="static")
-app.include_router(build_studio_router(store))
+app.include_router(build_studio_router(store, pool=flywheel_pool, replay_ask_fn=_replay_ask_sync))
 
 
 class RecordNoteReq(BaseModel):
@@ -193,7 +219,16 @@ def overview(space_id: str = "demo") -> dict[str, Any]:
         notes = [*reviews.values(), *(n for n in notes if n["note_id"] not in reviews)]
 
         m_rows = conn.execute(
-            text("SELECT * FROM memories WHERE space_id = :sid AND status = 'active' ORDER BY updated_at DESC LIMIT 80"),
+            text(
+                """
+                SELECT * FROM (
+                    (SELECT * FROM memories WHERE space_id = :sid AND status = 'active' AND current_version > 1 ORDER BY updated_at DESC LIMIT 60)
+                    UNION ALL
+                    (SELECT * FROM memories WHERE space_id = :sid AND status = 'active' AND current_version <= 1 ORDER BY updated_at DESC LIMIT 100)
+                ) m
+                ORDER BY m.updated_at DESC
+                """
+            ),
             {"sid": space_id},
         ).mappings().all()
         memories = [card.to_dict() for card in mappings_to_cards(conn, m_rows)]
@@ -377,7 +412,48 @@ def _record_agent_trace(space_id: str, question: str, result: dict[str, Any]) ->
             pass
 
 
-app.include_router(build_agent_router(retriever, barrier, on_complete=_record_agent_trace))
+    # Auto-capture red-light low-confidence abstains into the flywheel pool (deduplicated).
+    if status == "insufficient" and retrievals and retrievals[0].get("low_confidence"):
+        try:
+            r0 = retrievals[0]
+            flywheel_pool.capture(
+                space_id=space_id,
+                question=question,
+                rating="down",
+                source="auto_low_conf",
+                failure_type="recall_miss",
+                observed_status=status,
+                observed_summary=str(result.get("stop_reason") or "low_confidence_abstain"),
+                trace_summary={
+                    "confidence_band": r0.get("confidence_band"),
+                    "top1_score": r0.get("top1_score"),
+                    "tool": tr.get("tool"),
+                    "tool_args": tr.get("tool_args"),
+                },
+            )
+        except Exception:
+            pass
+
+
+def _record_agent_error(space_id: str, question: str, code: int, reason: str, trace: dict[str, Any]) -> None:
+    try:
+        flywheel_pool.capture(
+            space_id=space_id,
+            question=question,
+            rating="down",
+            source="auto_error",
+            failure_type="http_error",
+            observed_status=f"HTTP_{code}",
+            observed_summary=str(reason)[:240],
+            trace_summary={"stage": trace.get("stage"), "tool": trace.get("tool")},
+        )
+    except Exception:
+        pass
+
+
+app.include_router(
+    build_agent_router(retriever, barrier, on_complete=_record_agent_trace, on_error=_record_agent_error)
+)
 
 
 @app.post("/api/notes")

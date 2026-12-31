@@ -261,28 +261,37 @@ function renderMemories(mems) {
   const kw = state.noteFilter;
   const tf = state.memoryTypeFilter;
   const filtered = mems.filter((m) => {
-    if (tf && m.memory_type !== tf) return false;
+    if (tf === "evolved") {
+      if (Number(m.version || 1) <= 1) return false;
+    } else if (tf && m.memory_type !== tf) {
+      return false;
+    }
     if (kw && !(m.title + " " + m.summary).toLowerCase().includes(kw)) return false;
     return true;
   });
   $("memoriesCountPill").textContent = `${filtered.length} / ${mems.length}`;
   $("memoriesList").innerHTML = filtered.slice(0, 50).map((m) => {
     const [lbl, cls] = TYPE_META[m.memory_type] || [m.memory_type, ""];
+    const hasEvo = Number(m.version || 1) > 1;
+    const aliases = (m.payload && Array.isArray(m.payload.search_aliases)) ? m.payload.search_aliases : [];
+    const safeId = JSON.stringify(String(m.memory_id || "")).replace(/"/g, "&quot;");
+    const safeTitle = JSON.stringify(String(m.title || "")).replace(/"/g, "&quot;");
     return `
-      <div class="entry-card type-${esc(m.memory_type)}">
+      <div class="entry-card type-${esc(m.memory_type)}" style="cursor:pointer" title="点击查看版本演化过程" onclick="openHistoryModal(${safeId}, ${safeTitle})">
         <div class="row-between" style="margin-bottom:5px">
-          <div class="row">
+          <div class="row" style="flex-wrap:wrap;gap:5px">
             <span class="tag ${cls}">${lbl}</span>
             <strong style="font-size:13px">${esc(m.title)}</strong>
-            <span class="tag tag-mono">v${m.version}</span>
+            <span class="tag ${hasEvo ? "tag-plum" : "tag-mono"}">v${m.version}${hasEvo ? " · 已演化" : ""}</span>
             ${m.user_locked ? `<span class="tag tag-ochre">已锁定</span>` : ""}
           </div>
-          <div class="row">
-            <button class="btn btn-sm btn-ghost" onclick="openHistoryModal('${esc(m.memory_id)}', '${esc(m.title)}')">版本历史</button>
-            <button class="btn btn-sm btn-ghost" onclick="simulateCasConflict('${esc(m.memory_id)}', ${m.version})">测 CAS</button>
+          <div class="row" style="flex-shrink:0">
+            <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();openHistoryModal(${safeId}, ${safeTitle})">演化过程</button>
+            <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();simulateCasConflict(${safeId}, ${Number(m.version || 1)})">测 CAS</button>
           </div>
         </div>
         <div style="font-size:12.5px;color:var(--ink-secondary)">${esc(m.summary)}</div>
+        ${aliases.length ? `<div class="row" style="margin-top:6px;flex-wrap:wrap;gap:4px">${aliases.slice(0, 4).map((a) => `<span class="tag" style="font-size:10.5px;padding:1px 6px">别名: ${esc(a)}</span>`).join("")}</div>` : ""}
       </div>
     `;
   }).join("") || `<div class="empty-state">暂无匹配的记忆卡</div>`;
@@ -337,8 +346,9 @@ async function loadProfile() {
       ${items.length ? `<div class="profile-grid">
         ${items.map((m) => `
           <details class="entry-card type-${esc(m.memory_type)}">
-            <summary style="cursor:pointer;font-size:12.5px;font-weight:600">
-              ${m.memory_type === "preference" ? "偏好" : "事实"} · ${esc(m.title)} <span class="tag tag-mono">v${m.version}</span>
+            <summary style="cursor:pointer;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span>${m.memory_type === "preference" ? "偏好" : "事实"} · ${esc(m.title)} <span class="tag ${Number(m.version || 1) > 1 ? "tag-plum" : "tag-mono"}">v${m.version}</span></span>
+              <button class="btn btn-sm btn-ghost" onclick="event.preventDefault();event.stopPropagation();openHistoryModal(${JSON.stringify(String(m.memory_id || "")).replace(/"/g, "&quot;")}, ${JSON.stringify(String(m.title || "")).replace(/"/g, "&quot;")})">演化过程</button>
             </summary>
             <div style="margin-top:8px;font-size:12px;color:var(--ink-secondary)">
               ${(m.evidences || []).map((e) => `<div class="evidence-quote">${esc(e.quote)}<div class="evidence-meta">${esc(e.note_id)} · rev.${e.note_revision}</div></div>`).join("")}
@@ -718,19 +728,63 @@ async function simulateCasConflict(memId, ver) {
 }
 
 async function openHistoryModal(memId, title) {
-  const data = await api(`/api/memories/${memId}/history?space_id=${encodeURIComponent(state.spaceId)}`);
-  $("modalTitle").textContent = `版本历史 · ${title}`;
-  $("modalBody").innerHTML = (data.versions || []).map((v) => `
-    <div class="entry-card">
-      <div class="row-between">
-        <span class="tag tag-plum tag-mono">v${v.version} · ${esc(v.status)}</span>
-        <span style="font-size:11px;color:var(--ink-muted);font-family:var(--font-mono)">${esc((v.created_at || "").slice(0, 19).replace("T", " "))}</span>
-      </div>
-      <div style="margin-top:6px;font-size:13px">${esc(v.summary)}</div>
-      <div style="margin-top:4px;font-size:11.5px;color:var(--ink-muted)">原因：${esc(v.change_reason || "初始抽取")}</div>
-    </div>
-  `).join("") || `<div class="empty-state">暂无历史版本快照</div>`;
-  $("historyModal").classList.remove("hidden");
+  if (!memId) return toast("缺少记忆卡 ID");
+  try {
+    const data = await api(`/api/memories/${encodeURIComponent(memId)}/history?space_id=${encodeURIComponent(state.spaceId)}`);
+    const versions = data.versions || [];
+    $("modalTitle").textContent = `演化过程 · ${title || memId}`;
+    const chain = versions.length
+      ? `<div class="entry-card" style="background:var(--surface-subtle);margin-bottom:10px;padding:8px 12px;font-size:12px">
+          <strong>演化链（共 ${versions.length} 个版本）：</strong>
+          ${versions.map((v) => `<span class="tag ${v.version === versions[versions.length - 1].version ? "tag-teal" : "tag-mono"}">v${v.version}</span>`).join(" → ")}
+          <span style="color:var(--ink-muted);margin-left:8px;font-family:var(--font-mono)">${esc(memId)}</span>
+        </div>`
+      : "";
+    $("modalBody").innerHTML = chain + (versions.map((v, idx) => {
+      const p = v.payload || {};
+      const prev = idx > 0 ? versions[idx - 1] : null;
+      const prevP = (prev && prev.payload) || {};
+      const diffs = [];
+      if (prev) {
+        if (prev.summary !== v.summary) diffs.push("内容已更新");
+        if ((prevP.task_status || "") !== (p.task_status || "") || (prevP.close_reason || "") !== (p.close_reason || "")) {
+          diffs.push(`状态：${prevP.close_reason || prevP.task_status || "-"} → ${p.close_reason || p.task_status || "-"}`);
+        }
+        if ((prevP.due_at || "") !== (p.due_at || "")) {
+          diffs.push(`截止：${String(prevP.due_at || "无").slice(0, 16)} → ${String(p.due_at || "无").slice(0, 16)}`);
+        }
+        const prevB = (prevP.blockers || []).join("、");
+        const curB = (p.blockers || []).join("、");
+        if (prevB !== curB) diffs.push(`阻塞：${prevB || "无"} → ${curB || "已解除"}`);
+      }
+      const evs = v.evidences || [];
+      const aliases = Array.isArray(p.search_aliases) ? p.search_aliases : [];
+      const notes = Array.isArray(p.progress_notes) ? p.progress_notes : [];
+      const isLatest = idx === versions.length - 1;
+      return `
+        <div class="entry-card" style="${isLatest ? "border-color:var(--teal-border)" : ""}">
+          <div class="row-between" style="flex-wrap:wrap;gap:6px">
+            <div class="row" style="gap:5px">
+              <span class="tag ${isLatest ? "tag-teal" : "tag-plum"} tag-mono">v${v.version}${isLatest ? " · 当前版" : ""} · ${esc(v.status || "active")}</span>
+              ${p.task_status ? `<span class="tag">${esc(p.close_reason || p.task_status)}</span>` : ""}
+              ${p.due_at ? `<span class="tag tag-ochre">截止 ${esc(String(p.due_at).slice(0, 16))}</span>` : ""}
+            </div>
+            <span style="font-size:11px;color:var(--ink-muted);font-family:var(--font-mono)">发生 ${esc((v.event_time || v.created_at || "").slice(0, 19).replace("T", " "))}</span>
+          </div>
+          <div style="margin-top:8px;font-size:13px;color:var(--ink)">${esc(v.summary || v.title || "")}</div>
+          ${diffs.length ? `<div style="margin-top:6px;font-size:12px;color:var(--teal)">较 v${prev.version} 变化：${esc(diffs.join(" ｜ "))}</div>` : ""}
+          ${notes.length ? `<div style="margin-top:4px;font-size:12px;color:var(--ink-secondary)">进展备注：${esc(notes.join("；"))}</div>` : ""}
+          ${(p.blockers || []).length ? `<div style="margin-top:4px;font-size:12px;color:var(--brick)">阻塞点：${esc(p.blockers.join("；"))}</div>` : ""}
+          <div style="margin-top:5px;font-size:11.5px;color:var(--ink-muted)">演进原因：${esc(v.change_reason || "初始抽取")}</div>
+          ${evs.length ? `<div style="margin-top:8px">${evs.map((e) => `<div class="evidence-quote" style="margin:4px 0;padding:6px 8px"><div>${esc(e.quote || "")}</div><div class="evidence-meta">${esc(e.note_id || "")} · rev.${esc(e.note_revision || 1)}</div></div>`).join("")}</div>` : ""}
+          ${aliases.length ? `<div class="row" style="margin-top:6px;flex-wrap:wrap;gap:4px">${aliases.map((a) => `<span class="tag" style="font-size:10.5px">检索别名: ${esc(a)}</span>`).join("")}</div>` : ""}
+        </div>
+      `;
+    }).join("") || `<div class="empty-state">暂无历史版本快照</div>`);
+    $("historyModal").classList.remove("hidden");
+  } catch (err) {
+    toast(`加载演化过程失败：${err.message}`);
+  }
 }
 
 function renderQuadrants(tasks) {
@@ -757,11 +811,15 @@ function renderQuadrants(tasks) {
           const stCls = st === "done" ? (cr === "cancelled" ? "" : "tag-teal") : "tag-blue";
           const assignee = String(t.payload.assignee || "self");
           const isOther = assignee && !["self", "user", "owner", "我", "本人"].includes(assignee.toLowerCase());
+          const safeId = JSON.stringify(String(t.memory_id || t.id || "")).replace(/"/g, "&quot;");
+          const safeTitle = JSON.stringify(String(t.title || "")).replace(/"/g, "&quot;");
+          const hasEvo = Number(t.version || 1) > 1;
           return `
-          <div class="entry-card">
+          <div class="entry-card" style="cursor:pointer" title="点击查看任务演化过程" onclick="openHistoryModal(${safeId}, ${safeTitle})">
             <div class="row-between">
               <strong style="font-size:13px">${esc(t.title)}</strong>
-              <div class="row">
+              <div class="row" style="flex-wrap:wrap;gap:4px">
+                <span class="tag ${hasEvo ? "tag-plum" : "tag-mono"}">v${t.version || 1}${hasEvo ? " · 演化" : ""}</span>
                 ${isOther ? `<span class="tag tag-ochre">负责人：${esc(assignee)}</span>` : ""}
                 ${t.payload.is_overdue ? `<span class="tag tag-brick">已逾期</span>` : ""}
                 ${t.user_locked ? `<span class="tag tag-ochre">锁定</span>` : ""}
@@ -888,7 +946,13 @@ function renderPreferenceThemes(proj) {
                 <span class="tag tag-mono">${th.count || (th.items || []).length} 条</span>
               </div>
               <ul style="margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-secondary);line-height:1.55">
-                ${(th.items || []).map((it) => `<li>${esc(it.summary)}</li>`).join("")}
+                ${(th.items || []).map((it) => {
+                  const mid = (it.memory_ids && it.memory_ids[0]) || "";
+                  if (!mid) return `<li>${esc(it.summary)}</li>`;
+                  const sid = JSON.stringify(String(mid)).replace(/"/g, "&quot;");
+                  const stitle = JSON.stringify(String(it.summary || "").slice(0, 28)).replace(/"/g, "&quot;");
+                  return `<li style="cursor:pointer" title="点击查看演化过程" onclick="openHistoryModal(${sid}, ${stitle})">${esc(it.summary)} <span style="font-size:11px;color:var(--teal)">[演化]</span></li>`;
+                }).join("")}
               </ul>
             </div>
           `).join("")}
