@@ -185,4 +185,121 @@ export function registerSuixinjiWebRoutes(
       }
     },
   });
+
+  // 4. Knowledge & provenance graph + evolved cards + bi-temporal timeline.
+  webServer.register({
+    method: "GET",
+    path: "/api/suixinji/graph",
+    handler: async (req, res) => {
+      try {
+        const url = new URL(req.url || "/api/suixinji/graph", "http://127.0.0.1");
+        const limit = Number(url.searchParams.get("limit") || 55);
+        const memoryType = url.searchParams.get("memory_type") || "";
+        const data = await client.graph({ limit, memoryType });
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/graph failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  // 5. Memory card version evolution history (`v1 -> v2 -> ...`).
+  webServer.register({
+    method: "GET",
+    path: "/api/suixinji/history",
+    handler: async (req, res) => {
+      try {
+        const url = new URL(req.url || "/api/suixinji/history", "http://127.0.0.1");
+        const memoryId = String(url.searchParams.get("id") || "").trim();
+        if (!memoryId) {
+          sendJson(res, { ok: false, error: "id 不能为空" }, 400);
+          return;
+        }
+        const data = await client.memoryHistory(memoryId);
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/history failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  // 6. Data Flywheel overview (online pool, diagnoses, hard cases bank, iteration curves).
+  webServer.register({
+    method: "GET",
+    path: "/api/suixinji/flywheel",
+    handler: async (_req, res) => {
+      try {
+        const data = await client.flywheel();
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/flywheel failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  // 7. Submit thumbs-up/down feedback into the Data Flywheel pool.
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/feedback",
+    handler: async (req, res) => {
+      try {
+        const body = await readJsonBody(req);
+        const question = String(body?.question || "").trim();
+        const rating = body?.rating === "up" ? "up" : "down";
+        if (!question) {
+          sendJson(res, { ok: false, error: "question 不能为空" }, 400);
+          return;
+        }
+        const data = await client.submitFeedback({
+          question,
+          rating,
+          failure_type: String(body?.failure_type || ""),
+          expected_answer: String(body?.expected_answer || ""),
+          notes: String(body?.notes || ""),
+          observed_summary: String(body?.observed_summary || ""),
+        });
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/feedback failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  // 8. Trigger AI root-cause diagnosis on flywheel pool.
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/flywheel/diagnose",
+    handler: async (_req, res) => {
+      try {
+        const data = await client.flywheelDiagnose();
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/flywheel/diagnose failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  // 9. Batch replay open flywheel pool cases.
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/flywheel/replay",
+    handler: async (req, res) => {
+      try {
+        const body = await readJsonBody(req);
+        const data = await client.flywheelReplay({
+          limit: Number(body?.limit || 15),
+          autoResolve: Boolean(body?.auto_resolve),
+        });
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/flywheel/replay failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
 }

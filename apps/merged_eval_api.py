@@ -18,6 +18,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 from apps.flywheel_studio_routes import build_studio_router
+from apps.v1_studio_routes import build_v1_studio_router
 from apps.qa_router import build_agent_router, coverage as qa_coverage
 from agent.memory_qa import decide as qa_decide, run_agent
 from core.settings import DATABASE_URL
@@ -117,6 +118,15 @@ _STATIC_DIR = Path(__file__).resolve().parent / "static"
 _STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(_STATIC_DIR)), name="static")
 app.include_router(build_studio_router(store, pool=flywheel_pool, replay_ask_fn=_replay_ask_sync))
+app.include_router(
+    build_v1_studio_router(
+        store,
+        retriever,
+        tenant_auth,
+        flywheel_pool,
+        replay_ask_fn=_replay_ask_sync,
+    )
+)
 
 
 class RecordNoteReq(BaseModel):

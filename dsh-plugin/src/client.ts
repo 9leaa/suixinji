@@ -113,6 +113,49 @@ export class SuixinjiMemoryClient {
     return this.request(`/api/v1/memory/profile?${qs.toString()}`, { method: "GET" });
   }
 
+  async graph(opts: { limit?: number; memoryType?: string } = {}): Promise<Record<string, unknown>> {
+    const qs = new URLSearchParams();
+    if (opts.limit) qs.set("limit", String(opts.limit));
+    if (opts.memoryType) qs.set("memory_type", opts.memoryType);
+    return this.request(`/api/v1/memory/graph?${qs.toString()}`, { method: "GET" });
+  }
+
+  async memoryHistory(memoryId: string): Promise<Record<string, unknown>> {
+    return this.request(`/api/v1/memory/memories/${encodeURIComponent(memoryId)}/history`, { method: "GET" });
+  }
+
+  async flywheel(): Promise<Record<string, unknown>> {
+    return this.request("/api/v1/memory/flywheel", { method: "GET" });
+  }
+
+  async submitFeedback(payload: {
+    question: string;
+    rating: "up" | "down";
+    failure_type?: string;
+    expected_answer?: string;
+    notes?: string;
+    observed_summary?: string;
+  }): Promise<Record<string, unknown>> {
+    return this.request("/api/v1/memory/feedback", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async flywheelDiagnose(): Promise<Record<string, unknown>> {
+    return this.request("/api/v1/memory/flywheel/diagnose", {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+  }
+
+  async flywheelReplay(opts: { limit?: number; autoResolve?: boolean } = {}): Promise<Record<string, unknown>> {
+    return this.request("/api/v1/memory/flywheel/replay", {
+      method: "POST",
+      body: JSON.stringify({ limit: opts.limit ?? 15, auto_resolve: Boolean(opts.autoResolve) }),
+    });
+  }
+
   async fetchContext(): Promise<ContextResponse> {
     const qs = new URLSearchParams({ max_chars: String(this.maxContextChars) });
     return this.request<ContextResponse>(`/api/v1/memory/context?${qs.toString()}`, { method: "GET" });
