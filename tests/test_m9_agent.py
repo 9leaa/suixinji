@@ -30,6 +30,11 @@ def test_contract():
     for calls, enabled in [([call], False), ([call, call], True)]:
         with pytest.raises(InvalidAction):
             parse_turn({"tool_calls": calls}, enabled)
+    # Multi-quadrant Tasks validation (list, comma-separated, and Q1_do_first alias)
+    t_multi = TOOL.validate_python({"tool": "query_tasks", "status": "todo", "quadrants": ["Q1_do_first", "Q2"]})
+    assert t_multi.quadrants == ["Q1", "Q2"]
+    t_csv = TOOL.validate_python({"tool": "query_tasks", "quadrant": "Q1,Q2"})
+    assert t_csv.quadrant is None and t_csv.quadrants == ["Q1", "Q2"]
 
 
 @pytest.mark.parametrize(

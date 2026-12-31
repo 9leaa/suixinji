@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter, field_validator, model_validator
 from sqlalchemy import text
 
 from core.time_tools import BEIJING_TZ
@@ -58,12 +58,64 @@ class Profile(Strict):
     kind: Literal["all", "preference", "fact"] = "all"
     topic: Label | None = None
 
+    @field_validator("topic", mode="before")
+    @classmethod
+    def _empty_topic_none(cls, v: object) -> object:
+        return None if isinstance(v, str) and not v.strip() else v
+
+
+QuadCode = Literal["Q1", "Q2", "Q3", "Q4"]
+_QUAD_PREFIX = {"Q1": "Q1", "Q2": "Q2", "Q3": "Q3", "Q4": "Q4"}
+
+
+def _norm_quad(value: object) -> object:
+    if not isinstance(value, str):
+        return value
+    up = value.strip().upper()
+    if len(up) >= 2 and up[:2] in _QUAD_PREFIX and (len(up) == 2 or up[2] in ("_", "-", " ")):
+        return up[:2]
+    return value
+
 
 class Tasks(Strict):
     tool: Literal["query_tasks"]
     status: Literal["todo", "done", "cancelled", "closed", "all"] = "todo"
     subject: Label | None = None
-    quadrant: Literal["Q1", "Q2", "Q3", "Q4"] | None = None
+    quadrant: QuadCode | None = None
+    quadrants: list[QuadCode] = Field(default_factory=list, max_length=4)
+    topic: Label | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _split_multi_quadrant(cls, data: object) -> object:
+        if isinstance(data, dict) and isinstance(data.get("quadrant"), str):
+            raw = data["quadrant"].replace("，", ",")
+            if "," in raw:
+                parts = [p.strip() for p in raw.split(",") if p.strip()]
+                data = {**data, "quadrant": None, "quadrants": list(data.get("quadrants") or []) + parts}
+        return data
+
+    @field_validator("subject", "topic", mode="before")
+    @classmethod
+    def _empty_opt_none(cls, v: object) -> object:
+        return None if isinstance(v, str) and not v.strip() else v
+
+    @field_validator("quadrant", mode="before")
+    @classmethod
+    def _clean_quadrant(cls, v: object) -> object:
+        if isinstance(v, str) and not v.strip():
+            return None
+        return _norm_quad(v)
+
+    @field_validator("quadrants", mode="before")
+    @classmethod
+    def _clean_quadrants(cls, v: object) -> object:
+        if isinstance(v, str):
+            parts = [p.strip() for p in v.replace("，", ",").split(",") if p.strip()]
+            return [_norm_quad(p) for p in parts]
+        if isinstance(v, list):
+            return [_norm_quad(x) for x in v]
+        return v
 
 
 class Events(Period):
@@ -77,11 +129,11 @@ Tool = Annotated[Search | Source | ByTime | Profile | Tasks | Events, Field(disc
 TOOL = TypeAdapter(Tool)
 # Also used as the model's compact tool specification. All fields not marked optional are required.
 TOOLS = {
-    "search": "按内容找独立记录。只要没有明确的同卡或关联边，即使主题相关也用此工具。query 填缺失的具体事实。",
+    "search": "按内容找独立记录。只要没有明确的同卡或关联边，即使主题相关也用此工具。query 填缺失的具体事实；若首轮出现 retrieval_hints.low_confidence=true，query 必须直接借用 retrieval_hints.catalog_hints 里最相关的用户目录词并可搭配中文同义词，禁止照搬原问句旧词。",
     "read_source": "展开已命中笔记本身的原文，handle 例如 E1。",
     "search_by_time": "查一段时间的笔记清单，发生时间用 event，录入时间用 created。",
     "get_related_notes": "仅沿明确给出的卡片引用或关联边查其他来源笔记。无法按话题或关键词搜索。",
-    "query_tasks": "任务与状态清单。todo 待办、done 已完成、cancelled 已取消、closed 两者合计、all 全部。可筛选象限与负责人。",
+    "query_tasks": "任务与状态清单。status 取 todo 待办、done 仅已完成、cancelled 仅已取消、closed 已完成+已取消合计（同时问已完成和已取消时必须用 closed 或 all）、all 全部。仅按四象限筛选时填 quadrant/quadrants（如 ['Q1','Q2']）；查单个具体任务（或任务名含Q1/Q4季度）时不要填 quadrant；topic 仅在追查某单一具体项目名时选填，严禁把时间词（今天/元旦/截止）、属性词（阻塞/逾期）或对比题的其中一项填进 topic；subject 不填默认查本人，查他人填对方称呼。",
     "get_profile": "人物当前有效的个人信息、工作、生活习惯或偏好。本人填 user；仅查喜好/偏好时 kind 填 preference，问具体领域可填 topic（如 饮食/运动/摄影）。",
     "get_memory_history": "追溯同一张卡片历次修改和旧值，必须选带 card 的 handle。",
     "aggregate_events": "按人和时间统计去重事件次数。topic 为原文短关键词，可用 other_topics 补充其他匹配词，取并集。",
@@ -126,7 +178,13 @@ def _label(card):
 
     payload = card["payload"]
     if card["memory_type"] == "task":
-        return " ".join(str(payload.get(k) or "") for k in ("task_status", "close_reason", "quadrant", "assignee")) + " " + card["title"]
+        assignee = str(payload.get("assignee") or "self").strip()
+        owner_tag = "主体:本人" if subject_id(assignee) == "user" else f"主体:{assignee}"
+        due = str(payload.get("due_at") or "")[:16]
+        due_part = f" 截止:{due}" if due else ""
+        overdue_part = " [已逾期]" if payload.get("is_overdue") else ""
+        parts = [owner_tag, "task", str(payload.get("task_status") or ""), str(payload.get("close_reason") or ""), str(payload.get("quadrant") or "")]
+        return " ".join(p for p in parts if p) + due_part + overdue_part + " " + card["title"]
     non_user, nu_label, _, _ = is_non_user_memory(card)
     if non_user and nu_label:
         owner_tag = f"主体:{nu_label} "
@@ -159,8 +217,43 @@ class ReadTools:
             by_note.setdefault(piece.note.note_id, piece)
         items = [by_note.get(n.note_id, Piece(n)) for n in notes.values()]
         items += [p for p in cards if p != by_note.get(p.note.note_id)]
+        effective_k = int(data.get("effective_k") or 10)
+        if data.get("confidence_band") == "mid_expand" and cards:
+            # Guarantee structured memory cards keep a floor of up to 6 slots inside the dynamic window
+            # so noisy raw notes never crowd out verified cards.
+            card_floor = min(6, len(cards))
+            top_window = items[:effective_k]
+            top_cards = [p for p in top_window if p.card]
+            if len(top_cards) < card_floor:
+                extra_cards = [p for p in items[effective_k:] if p.card][: card_floor - len(top_cards)]
+                if extra_cards:
+                    keep_plain = max(0, effective_k - len(top_cards) - len(extra_cards))
+                    reordered = []
+                    plain_kept = 0
+                    for p in top_window:
+                        if p.card:
+                            reordered.append(p)
+                        elif plain_kept < keep_plain:
+                            reordered.append(p)
+                            plain_kept += 1
+                    reordered.extend(extra_cards)
+                    seen_obj = {id(p) for p in reordered}
+                    reordered.extend(p for p in items if id(p) not in seen_obj)
+                    items = reordered
         items += [Piece(n, clue=True) for n in data["clues"]]
-        return Batch(items, trace={k: data[k] for k in ("pre", "top", "scores", "subqueries")})
+        facts = {
+            k: data[k]
+            for k in ("confidence_band", "top1_score", "effective_k", "low_confidence", "catalog_hints")
+            if k in data
+        }
+        trace = {
+            k: data[k]
+            for k in ("pre", "top", "scores", "subqueries", "confidence_band", "top1_score", "effective_k", "low_confidence")
+            if k in data
+        }
+        if data.get("catalog_hints"):
+            trace["catalog_hints_count"] = len(data["catalog_hints"])
+        return Batch(items, facts=facts, trace=trace)
 
     def card_sources(self, cards, notes=None):
         if notes is None:
@@ -208,17 +301,133 @@ class ReadTools:
                 )
             return Batch([Piece(mapping_to_note(r)) for r in rows[:10]], {"clock": action.clock, "more": len(rows) > 10})
         if isinstance(action, Tasks):
+            from memory.profile_view import subject_id
+
             cancelled = action.status == "cancelled"
+            want_quads = list(dict.fromkeys(([action.quadrant] if action.quadrant else []) + list(action.quadrants or [])))
+            if action.subject and action.subject.strip().casefold() == "all":
+                subjects = None
+            elif action.subject:
+                subjects = {subject_id(action.subject)}
+            else:
+                # Default to current user's own tasks so third-party tasks (e.g. 小赵) don't pollute personal todos.
+                subjects = {"user"}
+
             cards, total = self.ret.query_tasks(
                 self.sid,
                 task_status="done" if cancelled or action.status == "closed" else action.status,
                 close_reason="cancelled" if cancelled else "completed" if action.status == "done" else "",
-                subjects={action.subject.lower()} if action.subject else None,
-                quadrants=[action.quadrant] if action.quadrant else [],
+                subjects=subjects,
+                quadrants=want_quads,
                 access_context=OWNER,
-                limit=10,
+                limit=200 if action.topic else 120,
             )
-            return Batch(self.card_sources(cards), {"matching_tasks": total, "more": total > len(cards)})
+            topic_q = (action.topic or "").strip().casefold()
+            topic_matched_count: int | None = None
+            _BLOCKER_TOPIC_CUES = ("阻塞", "卡点", "卡住", "阻断", "blocker")
+            if topic_q:
+                import re as _re
+
+                tokens = [tok for tok in topic_q.replace("，", " ").replace(",", " ").split() if tok]
+                ascii_parts = [p for p in _re.findall(r"[a-z0-9_-]{2,}", topic_q)]
+                cjk_runs = _re.findall(r"[\u4e00-\u9fff]{2,}", topic_q)
+                cjk_bigrams = [run[i : i + 2] for run in cjk_runs for i in range(len(run) - 1)]
+                sub_units = list(dict.fromkeys(ascii_parts + cjk_bigrams))
+                want_blockers = any(cue in topic_q for cue in _BLOCKER_TOPIC_CUES)
+
+                def _match_task(c: dict) -> int:
+                    p = c.get("payload") or {}
+                    quotes = " ".join(str(e.get("quote") or "") for e in (c.get("evidences") or []))
+                    hay = " ".join([
+                        str(c.get("title") or ""),
+                        str(c.get("summary") or ""),
+                        str(p.get("location") or ""),
+                        " ".join(str(x) for x in (p.get("blockers") or [])),
+                        " ".join(str(x) for x in (p.get("progress_notes") or [])),
+                        quotes,
+                    ]).casefold()
+                    score = 0
+                    if want_blockers and p.get("blockers"):
+                        score += 200
+                    if topic_q in hay:
+                        score += 100
+                    elif len(tokens) > 1 and any(tok in hay for tok in tokens):
+                        score += 20 * sum(1 for tok in tokens if tok in hay)
+                    elif sub_units:
+                        hits = sum(1 for u in sub_units if u in hay)
+                        # Match reordered long Chinese/mixed phrases (e.g. "海外支付网关Webhook回调联调"
+                        # vs "联调海外支付网关Webhook回调") while staying zero on truly absent topics ("潜水证").
+                        if (len(sub_units) >= 3 and hits / len(sub_units) >= 0.5) or (
+                            len(sub_units) < 3 and hits == len(sub_units)
+                        ):
+                            score += 10 * hits
+                    return score
+
+                scored_pairs = [(_match_task(c), idx, c) for idx, c in enumerate(cards)]
+                matched = [pair for pair in scored_pairs if pair[0] > 0]
+                topic_matched_count = len(matched)
+                if matched:
+                    # Soft-boost matching tasks to the front while preserving remaining tasks in scope
+                    # so partial/multi-item/meta topics never drop real tasks.
+                    matched.sort(key=lambda t: (-t[0], t[1]))
+                    matched_ids = {t[2]["memory_id"] for t in matched}
+                    rest = [c for c in cards if c["memory_id"] not in matched_ids]
+                    cards = [t[2] for t in matched] + rest
+            cards = cards[:120]
+            quad_order = ("Q1_do_first", "Q2_schedule", "Q3_delegate", "Q4_eliminate")
+            quad_meta = {
+                "Q1_do_first": ("Q1", "Q1（紧急且重要·优先处理）"),
+                "Q2_schedule": ("Q2", "Q2（重要不紧急·计划推进）"),
+                "Q3_delegate": ("Q3", "Q3（紧急不重要·委派跟进）"),
+                "Q4_eliminate": ("Q4", "Q4（不急不重要·观察暂缓）"),
+            }
+            grouped: dict[str, list[dict]] = {q: [] for q in quad_order}
+            for c in cards:
+                p = c.get("payload") or {}
+                qcode = str(p.get("quadrant") or "Q4_eliminate")
+                if qcode not in grouped:
+                    qcode = "Q4_eliminate"
+                item = {
+                    "memory_id": c["memory_id"],
+                    "title": c["title"],
+                    "status": p.get("task_status", "todo"),
+                    "close_reason": p.get("close_reason") or "",
+                    "due_at": str(p.get("due_at") or "")[:16],
+                    "is_overdue": bool(p.get("is_overdue")),
+                    "assignee": "本人" if subject_id(p.get("assignee")) == "user" else str(p.get("assignee") or ""),
+                }
+                if p.get("blockers"):
+                    item["blockers"] = list(p["blockers"])
+                if p.get("progress_notes"):
+                    item["progress_notes"] = list(p["progress_notes"])
+                if p.get("location"):
+                    item["location"] = str(p["location"])
+                grouped[qcode].append(item)
+            task_quadrants = []
+            counts_by_quadrant = {}
+            for qcode in quad_order:
+                short, label = quad_meta[qcode]
+                items = grouped[qcode]
+                if items:
+                    counts_by_quadrant[short] = len(items)
+                    task_quadrants.append({"quadrant": short, "label": label, "count": len(items), "items": items})
+            counts_by_close_reason: dict[str, int] = {}
+            for c in cards:
+                p = c.get("payload") or {}
+                cr = str(p.get("close_reason") or "").strip()
+                if cr:
+                    counts_by_close_reason[cr] = counts_by_close_reason.get(cr, 0) + 1
+            facts = {
+                "matching_tasks": total,
+                "counts_by_quadrant": counts_by_quadrant,
+                "task_quadrants": task_quadrants,
+                "more": total > len(cards),
+            }
+            if topic_matched_count is not None:
+                facts["topic_matched"] = topic_matched_count
+            if counts_by_close_reason:
+                facts["counts_by_close_reason"] = counts_by_close_reason
+            return Batch(self.card_sources(cards), facts)
         if isinstance(action, Profile):
             from memory.preference_themes import PreferenceThemeOrganizer
             from memory.profile_view import subject_id
@@ -273,6 +482,27 @@ class ReadTools:
                         if matched:
                             selected_all = matched
                     cap = 120
+            elif action.kind == "fact":
+                if topic_q:
+                    tokens = [tok for tok in topic_q.replace("，", " ").replace(",", " ").split() if tok]
+                    def _fact_score(c: dict) -> int:
+                        p = c.get("payload") or {}
+                        hay = " ".join([
+                            str(c.get("title") or ""),
+                            str(c.get("summary") or ""),
+                            str(p.get("value") or ""),
+                            " ".join(str(a) for a in (p.get("search_aliases") or [])),
+                        ]).casefold()
+                        if topic_q in hay:
+                            return 100
+                        return sum(10 for tok in tokens if tok in hay)
+                    scored = [(_fact_score(c), i, c) for i, c in enumerate(selected_all)]
+                    matched = [t for t in scored if t[0] > 0]
+                    if matched:
+                        matched.sort(key=lambda t: (-t[0], t[1]))
+                        mids = {t[2]["memory_id"] for t in matched}
+                        selected_all = [t[2] for t in matched] + [c for c in selected_all if c["memory_id"] not in mids]
+                cap = 60
             chosen = selected_all[:cap]
             facts["more"] = len(selected_all) > len(chosen)
             return Batch(self.card_sources(chosen), facts)

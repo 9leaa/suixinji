@@ -159,6 +159,9 @@ class MemoryCardView:
             parts.extend([str(p.get("subject") or ""), str(p.get("predicate") or ""), str(p.get("value") or "")])
         elif self.memory_type == "episodic":
             parts.extend([str(p.get("event_summary") or ""), str(p.get("location") or ""), str(p.get("outcome") or "")])
+        aliases = [str(a).strip() for a in (p.get("search_aliases") or []) if str(a).strip()]
+        if aliases:
+            parts.extend(aliases[:4] if for_rerank else aliases[:6])
         fields = [str(x) for x in parts if str(x or "").strip()]
         return " | ".join(dict.fromkeys(fields) if for_rerank else fields)
 

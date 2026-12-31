@@ -105,8 +105,12 @@ def current_view(card):
     if card.memory_type in {"semantic", "preference"} and sources:
         mid = card.scope.get("current_source_note_id")
         sources = tuple(e for e in sources if e.note_id == mid) if mid else sources[-1:]
-    if card.memory_type == "task" and (refs := card.scope.get("field_sources")):
-        sources = tuple(e for e in sources if e.note_id in refs.values())
+    if card.memory_type == "task" and sources:
+        if refs := card.scope.get("field_sources"):
+            sources = tuple(e for e in sources if e.note_id in refs.values())
+        else:
+            mid = card.scope.get("current_source_note_id")
+            sources = tuple(e for e in sources if e.note_id == mid) if mid else sources[-1:]
     current = replace(card, evidences=sources, payload=payload, scope=dict(card.scope, payload=payload))
     if current.memory_type == "semantic" and payload.get("predicate") in _ATTRIBUTES and payload.get("value"):
         text = statement(current)

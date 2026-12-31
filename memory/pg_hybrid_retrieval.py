@@ -538,6 +538,105 @@ class PostgresHybridRetriever:
         ]
         return filtered_mems, filtered_notes
 
+    def catalog_hints(
+        self,
+        space_id: str,
+        query: str,
+        *,
+        limit: int = 16,
+        access_context: AccessContext | dict[str, Any] | None = None,
+        exclude_texts: list[str] | None = None,
+    ) -> list[str]:
+        """Return a compact, deduplicated list of this space's own short memory titles/aliases for low-confidence rewrites."""
+        from memory.preference_themes import is_non_user_memory, query_mentions_third_party
+
+        cards: list[MemoryCardView] = []
+        try:
+            qvec = _vector_literal(self.store.embed_text(query, is_query=True))
+        except Exception:
+            qvec = ""
+
+        with self.store.read_conn() as conn:
+            rows = []
+            if qvec:
+                rows = conn.execute(
+                    text("""
+                        SELECT m.*
+                        FROM memory_vectors mv
+                        JOIN memories m ON m.id = mv.memory_id
+                        WHERE m.space_id = :sid
+                          AND m.status = 'active'
+                          AND mv.status = 'ready'
+                          AND mv.model = :model
+                          AND mv.embedding IS NOT NULL
+                        ORDER BY mv.embedding <=> CAST(:qvec AS vector) ASC
+                        LIMIT 96
+                    """),
+                    {"sid": space_id, "model": self.store.embed_model_name, "qvec": qvec},
+                ).mappings().all()
+            if not rows:
+                rows = conn.execute(
+                    text("""
+                        SELECT m.*
+                        FROM memories m
+                        WHERE m.space_id = :sid AND m.status = 'active'
+                        ORDER BY m.updated_at DESC
+                        LIMIT 96
+                    """),
+                    {"sid": space_id},
+                ).mappings().all()
+            if rows:
+                cards = [
+                    c for c in mappings_to_cards(conn, list(rows))
+                    if access_context is None or memory_access_allowed(c, access_context)
+                ]
+
+        known_labels: set[str] = set()
+        non_user_ids: set[str] = set()
+        for c in cards:
+            flag, label, _, _ = is_non_user_memory(c)
+            if flag:
+                non_user_ids.add(c.memory_id)
+                if label:
+                    known_labels.add(label)
+        allow_third_party = query_mentions_third_party(query, known_labels)
+
+        seen_titles: set[str] = set()
+        fact_like: list[str] = []
+        task_like: list[str] = []
+        skip_blob = "\n".join(exclude_texts or [])
+        for c in cards:
+            if not allow_third_party and c.memory_id in non_user_ids:
+                continue
+            p = c.payload or {}
+            if c.memory_type == "task" and str(p.get("close_reason") or "").strip() == "dropped":
+                continue
+            title = str(c.title or "").strip()[:32]
+            if not title or title in seen_titles or (skip_blob and title in skip_blob):
+                continue
+            seen_titles.add(title)
+            aliases = [str(a).strip() for a in (p.get("search_aliases") or []) if str(a).strip() and str(a).strip() not in title][:2]
+            entry = f"{title}({ '/'.join(aliases) })" if aliases else title
+            if c.memory_type == "task":
+                task_like.append(entry)
+            else:
+                fact_like.append(entry)
+
+        pool_cap = max(limit * 4, 48)
+        fact_cap = max(pool_cap - 12, int(pool_cap * 0.75))
+        candidates = fact_like[:fact_cap] + task_like[: max(0, pool_cap - len(fact_like[:fact_cap]))]
+        if len(candidates) < pool_cap:
+            candidates += [x for x in fact_like[fact_cap:] if x not in candidates][: pool_cap - len(candidates)]
+        if self.reranker is not None and len(candidates) > 1:
+            try:
+                scored = self.reranker.score_pairs(query, candidates)
+                if scored is not None:
+                    _, logits = scored
+                    candidates = [item for _, item in sorted(zip(logits, candidates), key=lambda x: x[0], reverse=True)]
+            except Exception:
+                pass
+        return candidates[:limit]
+
     def search_evidence(
         self,
         space_id: str,
@@ -551,10 +650,11 @@ class PostgresHybridRetriever:
         """Retrieve live, revision-checked notes, cards, and low-confidence clues for the M9 QA agent."""
         sub_queries = _sub_queries(query, enable_compound_split)
         self.store.prewarm_embeddings(sub_queries, is_query=True)
+        recall_k = max(top_k, 12)
         mem_hits, mem_pool = self.search_memories(
             space_id,
             query,
-            top_k=top_k,
+            top_k=recall_k,
             min_vector_score=min_vector_score,
             access_context=access_context,
             enable_compound_split=enable_compound_split,
@@ -566,7 +666,7 @@ class PostgresHybridRetriever:
             note_hits, note_pool = self.search_notes(
                 space_id,
                 query,
-                top_k=top_k,
+                top_k=recall_k,
                 min_vector_score=min_vector_score,
                 enable_compound_split=enable_compound_split,
                 _pool_only=True,
@@ -574,11 +674,38 @@ class PostgresHybridRetriever:
         else:
             note_hits, note_pool = [], {"bm25_ids": [], "vector_ids": [], "sub_queries": sub_queries}
 
-        pool_size = max(24, 3 * top_k)
+        pool_size = max(36, 3 * recall_k)
+        rerank_k = max(top_k, 18)
         mem_hits = self._link_sources(space_id, mem_hits, note_hits, access_context, pool_size)
         mem_hits, note_hits = self._filter_non_user_hits(space_id, query, mem_hits, note_hits)
         initial_notes = [h.note.note_id for h in note_hits]
-        mem_hits, note_hits = self._rerank(sub_queries, [(mem_hits[:pool_size], mem_pool), (note_hits, note_pool)], top_k)
+        mem_hits, note_hits = self._rerank(sub_queries, [(mem_hits[:pool_size], mem_pool), (note_hits, note_pool)], rerank_k)
+
+        all_rerank_scores = sorted(
+            (h.rerank_score for h in (*mem_hits, *note_hits) if h.rerank_score is not None),
+            reverse=True,
+        )
+        top1_score = round(float(all_rerank_scores[0]), 4) if all_rerank_scores else None
+        score_at_6 = float(all_rerank_scores[5]) if len(all_rerank_scores) >= 6 else 0.0
+        if top1_score is None:
+            confidence_band = "lexical_only"
+            effective_k = top_k
+            low_confidence = False
+        elif top1_score < 0.15:
+            confidence_band = "low_confidence"
+            effective_k = top_k
+            low_confidence = True
+        elif top1_score >= 0.70 and (top1_score - score_at_6) >= 0.45:
+            confidence_band = "high_precision"
+            effective_k = min(top_k, 8)
+            low_confidence = False
+        else:
+            confidence_band = "mid_expand"
+            effective_k = max(top_k, 18)
+            low_confidence = False
+
+        mem_hits = mem_hits[:effective_k]
+        note_hits = note_hits[:effective_k]
 
         accepted_mems = [
             h
@@ -623,6 +750,14 @@ class PostgresHybridRetriever:
         for nid in sorted({e.note_id for h in accepted_mems for e in h.card.evidences}.difference(notes_by_id)):
             notes_by_id[nid] = live[nid]
 
+        if low_confidence:
+            shown_texts = [h.note.visible_content() for h in note_hits[:4]]
+            hints = self.catalog_hints(
+                space_id, query, limit=16, access_context=access_context, exclude_texts=shown_texts
+            )
+        else:
+            hints = []
+
         return {
             "notes": list(notes_by_id.values()) if allow_raw else [],
             "cards": [h.card.to_dict() for h in accepted_mems],
@@ -639,6 +774,11 @@ class PostgresHybridRetriever:
             "top": [h.note.note_id for h in note_hits],
             "scores": [h.rerank_score for h in note_hits],
             "subqueries": len(sub_queries),
+            "confidence_band": confidence_band,
+            "top1_score": top1_score,
+            "effective_k": effective_k,
+            "low_confidence": low_confidence,
+            "catalog_hints": hints,
         }
 
     def list_notes_by_created_range(
@@ -722,7 +862,15 @@ class PostgresHybridRetriever:
             d["payload"] = live_payload
             matched.append(d)
 
-        matched.sort(key=lambda t: (t["payload"]["task_status"] == "todo", float(t["payload"]["priority_score"]), t["memory_id"]), reverse=True)
+        def _task_sort_key(t: dict[str, Any]):
+            p = t["payload"]
+            st = p["task_status"]
+            cr = p.get("close_reason") or ""
+            # Rank active todos first, then real completed/cancelled tasks, leaving dropped decoys last.
+            tier = 2 if st == "todo" else (1 if cr in ("completed", "cancelled") else 0)
+            return (tier, float(p["priority_score"]), t["memory_id"])
+
+        matched.sort(key=_task_sort_key, reverse=True)
         return matched[offset : offset + limit], len(matched)
 
     def _resolve_person(self, space_id, subject, access_context):

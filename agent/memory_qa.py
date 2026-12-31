@@ -13,7 +13,7 @@ from pydantic import Field, TypeAdapter, ValidationError
 
 from core.time_tools import beijing_now_iso
 from memory.llm_helper import LLMHelper, _request_json
-from memory.qa_tools import Batch, Handle, InvalidAction, Piece, Profile, ReadTools, Search, StaleEvidence, Strict, TOOL, TOOLS, Tool
+from memory.qa_tools import Batch, Handle, InvalidAction, Piece, Profile, ReadTools, Search, StaleEvidence, Strict, TOOL, TOOLS, Tasks, Tool
 
 
 class Lookup(Strict):
@@ -22,13 +22,13 @@ class Lookup(Strict):
 
 
 class Claim(Strict):
-    text: str = Field(min_length=1, max_length=1600)
-    evidence: list[Handle] = Field(min_length=1, max_length=40)
+    text: str = Field(min_length=1, max_length=2800)
+    evidence: list[Handle] = Field(min_length=1, max_length=120)
 
 
 class Answer(Strict):
     action: Literal["answer", "partial"]
-    claims: list[Claim] = Field(min_length=1, max_length=20)
+    claims: list[Claim] = Field(min_length=1, max_length=60)
 
 
 class Stop(Strict):
@@ -58,15 +58,21 @@ LOOKUP = """
 若必须依靠 H 线索，请根据缺失的关系调用 search，不要直接作答。
 仅在确实有多个同名对象时澄清。若证据已否定前提，输出 {"action":"abstain"}。
 工具是服务端在当前空间实际可执行的，首轮没有相关证据不代表工具里没有数据。仅靠相关性排序不能证明完整数量，计数和清单必须先调用对应工具。
+若现有记录里只有泛泛的同类动作或日期、并未出现问题指定的具体项目/科目/资格（例如记录仅写「正式考试拟在6月15日」却完全未提「钢琴考级」），严禁首轮直接硬套作答，必须先调用 search 核查该具体项目是否存在。
+若 payload 包含 retrieval_hints.low_confidence=true，说明首轮用原问句的用词已经搜偏了，切勿轻率拒答，也严禁把原问句的旧词缩减后原样重搜：必须先逐条核对 retrieval_hints.catalog_hints，从中直接选用语义最对应的 1～2 个用户原目录标题词（可配中文同义词）作为新的 search query（或改调 get_profile/query_tasks）补查（正例：问「毛孩子吃啥粮」首轮低分，目录含「小胖猫粮」「宠物就医」→ 改搜「小胖猫粮」，不重复搜「毛孩子 粮」；问「家里大屏看片用啥设备」首轮低分，目录含「客厅投影仪型号」→ 改搜「客厅投影仪型号」；反例：目录与补查结果里仍完全无该事物，则在补查结束后 abstain）。
 直接有据作答或调用一个工具获取所缺资料。前提与记录冲突时使用 abstain。
 """
 FINAL = """
 补查已结束，禁止再调用工具。无法确认时输出 {"action":"abstain"}。同名歧义输出 {"action":"clarify"}。
 只能回答一部分则 action 为 partial 并按 answer 格式给出支持的主张。不要把未索引、待确认、分页和无命中解释为不存在。
+严守对象前提核验：补查结束后，当问题明确指向某个具体项目、科目、资格或事件，而现有记录里只写了泛泛的同类动作或日期却完全未提及该具体对象时，绝不能把泛泛记录硬套到问题里的对象上，必须输出 {"action":"abstain"}（正例：记录写「英语六级正式考试拟在6月15日」，问「英语六级考试几号」可答；反例：记录仅写「正式考试拟在6月15日」且全库无任何「钢琴考级」记录，问「我钢琴考级安排在几月」必须 abstain）。
 禁止在回答中输出「主题名：」「类别：」「主张：」等任何提示词模板或占位字样，始终用自然、直接的中文作答。
 当 lookup.result 包含 preference_themes（已按主题整理的偏好集合）时：
 - 若问题是泛问全部喜好/偏好（如「我喜欢啥」「我有哪些偏好」），按实际主题分组输出 claims（每条直接以该组具体名字开头，如「饮食：……」「运动：……」），完整保留每条偏好的前提条件、时间段、例外与否定限制并引用该组全部对应 E 编号，确保所有主题不遗漏；
 - 若问题只针对某一具体对象或细分方面，直接自然陈述，不要强加主题前缀，且只保留与该对象直接相关的偏好条目，排除同主题下无关对象的条目（正例：问「养狗习惯」只答遛狗、洗护及通用宠物就医/托付，不带猫粮和猫砂；问「喝什么」只答饮品，不带点心；问「拍夜景」只答夜景装备，不带人像后期），同样完整保留前提条件与对应 E 编号。
+关于任务与四象限：Q1/Q2/Q3/Q4 是艾森豪威尔四象限优先级（Q1 紧急且重要、Q2 重要不紧急、Q3 紧急不重要、Q4 不急不重要），绝不是「季度」。当 lookup.result 包含 task_quadrants（按四象限整理好的结构化任务清单）时：
+- 以 task_quadrants 中的真实任务为准，忽略闲聊中仅提及任务名称但无状态依据的干扰原话；若 lookup.result.topic_matched == 0 且原话证据明确说明「未答应/没列入计划/只是闲聊」，直接引用该原话如实否定作答；
+- 若问题指定了具体象限（如 Q1、Q2），按所问象限分组列出该象限下的全部任务（注明截止时间与逾期状态并引用对应 E 编号）；若问已完成/已取消任务，按 `close_reason`（completed 为已完成、cancelled 为已取消）分别列出，不要把 dropped/未提及状态混作已完成或已取消；若泛问未完成待办，按 Q1→Q2→Q3→Q4 顺序列出各象限任务与数量，严禁漏掉任何有句柄的任务。列表较多时按象限或状态合并为少量 claims（每个象限或状态一条 claim），不要逐条拆成几十条 claims。
 """
 
 
@@ -119,7 +125,9 @@ async def decide(payload, allow_lookup, timeout, *, audit=None):
     if not llm.enabled:
         raise RuntimeError("agent model unavailable")
     rules = RULES + (LOOKUP if allow_lookup else FINAL)
-    final_tokens = 2048 if (not allow_lookup and ((payload.get("lookup") or {}).get("result") or {}).get("preference_themes")) else (384 if allow_lookup else 1024)
+    lk_res = (payload.get("lookup") or {}).get("result") or {}
+    has_structured_list = bool(lk_res.get("preference_themes") or lk_res.get("task_quadrants"))
+    final_tokens = 3072 if (not allow_lookup and has_structured_list) else (512 if allow_lookup else 1024)
     body = dict(
         model=llm.model,
         temperature=0,
@@ -135,18 +143,38 @@ async def decide(payload, allow_lookup, timeout, *, audit=None):
         body.update(tools=CONTRACT, parallel_tool_calls=False)
     else:
         body.update(response_format={"type": "json_object"})
-    data = await _request_json(
-        llm.api_base + "/chat/completions",
-        encode(body).encode(),
-        {"Authorization": "Bearer " + llm.api_key, "Content-Type": "application/json"},
-        timeout,
-    )
-    if not data.get("choices"):
-        raise InvalidAction("Missing decision")
-    message = data["choices"][0]["message"]
-    if audit is not None:
-        audit["requested"] = [c["function"]["name"] for c in message.get("tool_calls") or []]
-    return parse_turn(message, allow_lookup), data.get("usage", {}).get("total_tokens")
+    started = time.monotonic()
+    last_exc: Exception | None = None
+    for attempt in range(2):
+        rem = timeout - (time.monotonic() - started)
+        if attempt > 0 and rem < 4.0:
+            break
+        req_body = dict(body)
+        if attempt > 0:
+            req_body["messages"] = list(body["messages"]) + [
+                {
+                    "role": "user",
+                    "content": "上一次回复格式不符合要求。请只输出一次合法函数调用，或严格符合 JSON 格式的单个对象，不要附加解释或 Markdown。",
+                }
+            ]
+        data = await _request_json(
+            llm.api_base + "/chat/completions",
+            encode(req_body).encode(),
+            {"Authorization": "Bearer " + llm.api_key, "Content-Type": "application/json"},
+            max(1.0, rem),
+        )
+        if not data.get("choices"):
+            raise InvalidAction("Missing decision")
+        message = data["choices"][0]["message"]
+        if audit is not None:
+            audit["requested"] = [c["function"]["name"] for c in message.get("tool_calls") or []]
+        try:
+            return parse_turn(message, allow_lookup), data.get("usage", {}).get("total_tokens")
+        except InvalidAction as exc:
+            last_exc = exc
+            if str(exc) != "Malformed model decision":
+                raise
+    raise last_exc or InvalidAction("Malformed model decision")
 
 
 def pack(pieces: list[Piece], *, expanded=None, limit: int = 10, byte_budget: int = 6000, compact: bool = False):
@@ -265,12 +293,25 @@ async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline,
         wide_profile = bool(
             isinstance(action, Profile) and (extra.facts.get("preference_themes") or len(extra.items) > 10)
         )
+        wide_tasks = bool(
+            isinstance(action, Tasks) and (extra.facts.get("task_quadrants") or len(extra.items) > 10)
+        )
+        wide_list = wide_profile or wide_tasks
+        if wide_list:
+            pack_limit = 120
+            pack_budget = 36000
+            pack_compact = len(pieces) > 25
+        else:
+            dyn_k = int((extra.facts if turn else first.facts).get("effective_k") or 10)
+            pack_limit = max(8, min(dyn_k, 20))
+            pack_budget = 11000 if pack_limit > 10 else 6000
+            pack_compact = False
         handles, rows = pack(
             pieces,
             expanded=expanded,
-            limit=120 if wide_profile else 10,
-            byte_budget=36000 if wide_profile else 6000,
-            compact=wide_profile and len(pieces) > 25,
+            limit=pack_limit,
+            byte_budget=pack_budget,
+            compact=pack_compact,
         )
         exposed.extend(handles.values())
         trace["stage"] = "check_sources"
@@ -280,10 +321,16 @@ async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline,
             raise TimeoutError
         allow = turn == 0 and remaining >= 8
         payload = dict(question=question, now=reference, evidence=rows, coverage=coverage)
+        if allow and first.facts.get("low_confidence") and first.facts.get("catalog_hints"):
+            payload["retrieval_hints"] = {
+                "low_confidence": True,
+                "top1_score": first.facts.get("top1_score"),
+                "catalog_hints": first.facts["catalog_hints"],
+            }
         if action:
             lookup_result = dict(extra.facts)
+            card_to_handle = {p.card: h for h, p in handles.items() if p.card and not p.clue}
             if lookup_result.get("preference_themes"):
-                card_to_handle = {p.card: h for h, p in handles.items() if p.card and not p.clue}
                 packed_themes = []
                 for t in lookup_result["preference_themes"]:
                     t_items = []
@@ -294,6 +341,32 @@ async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline,
                     if t_items:
                         packed_themes.append({"theme": t["theme"], "is_dynamic": t["is_dynamic"], "items": t_items})
                 lookup_result["preference_themes"] = packed_themes
+            if lookup_result.get("task_quadrants"):
+                packed_quads = []
+                for qg in lookup_result["task_quadrants"]:
+                    q_items = []
+                    for it in qg.get("items") or []:
+                        h = card_to_handle.get(it.get("memory_id"))
+                        if h:
+                            row_it = {"title": it["title"], "handle": h, "status": it["status"]}
+                            if it.get("close_reason"):
+                                row_it["close_reason"] = it["close_reason"]
+                            if it.get("due_at"):
+                                row_it["due_at"] = it["due_at"]
+                            if it.get("is_overdue"):
+                                row_it["overdue"] = True
+                            if it.get("assignee") and it["assignee"] != "本人":
+                                row_it["assignee"] = it["assignee"]
+                            if it.get("blockers"):
+                                row_it["blockers"] = it["blockers"]
+                            if it.get("progress_notes"):
+                                row_it["progress_notes"] = it["progress_notes"]
+                            if it.get("location"):
+                                row_it["location"] = it["location"]
+                            q_items.append(row_it)
+                    if q_items:
+                        packed_quads.append({"quadrant": qg["quadrant"], "label": qg["label"], "count": len(q_items), "items": q_items})
+                lookup_result["task_quadrants"] = packed_quads
             payload["lookup"] = {"tool": action.tool, "result": lookup_result, "new_evidence": trace["added"]}
         started = time.monotonic()
         budget = min(remaining - 0.25, remaining - 5) if allow else (remaining - 0.25)
@@ -342,18 +415,57 @@ async def run_agent(tools: ReadTools, question, *, read, model=decide, deadline,
         if extra.trace:
             extra.trace["ms"] = trace["tool_ms"]
             trace["retrievals"].append(extra.trace)
-        coverage.update({k: v for k, v in extra.facts.items() if k != "preference_themes"})
+        coverage.update({k: v for k, v in extra.facts.items() if k not in ("preference_themes", "task_quadrants", "catalog_hints")})
         if action.tool == "read_source":
             expanded = extra.items[0]
         # Preserve strong first-hop evidence while making room for the new result.
         kept = [p for p in handles.values() if not p.clue][:2]
         strong = {p.note.note_id for p in extra.items if not p.clue}
         remaining_items = [p for p in handles.values() if not p.clue or p.note.note_id not in strong]
-        if isinstance(action, Profile) and (extra.facts.get("preference_themes") or len(extra.items) > 10):
+        if isinstance(action, Tasks):
+            from memory.profile_view import subject_id
+
+            asking_other = bool(action.subject and action.subject.strip().casefold() != "all" and subject_id(action.subject) != "user")
+            if extra.items:
+                # Put verified structured task cards first; when a specific topic matched 0 tasks in scope,
+                # preserve Stage-1 negative-evidence notes (e.g. "没答应列入计划") at the front so the model
+                # can answer directly with citations instead of drowning them under unrelated tasks.
+                if not asking_other and extra.facts.get("topic_matched") == 0:
+                    pieces = kept + list(extra.items)
+                else:
+                    kept_real_tasks = [
+                        p for p in kept
+                        if p.card and " task " in p.label
+                        and (action.status == "all" or " dropped " not in p.label)
+                        and (not asking_other or not p.label.startswith("主体:本人 "))
+                    ]
+                    pieces = list(extra.items) + kept_real_tasks
+                new_handles, _ = pack(pieces, expanded=expanded, limit=120, byte_budget=36000, compact=len(pieces) > 25)
+            elif asking_other:
+                # Third-party query returned 0 tasks: only retain Stage-1 items that explicitly mention or belong
+                # to the queried person so unlabeled/user-owned notes can never be misattributed to them.
+                subj_raw = str(action.subject or "").strip()
+                pieces = [
+                    p for p in handles.values()
+                    if not p.label.startswith("主体:本人 ")
+                    and subj_raw
+                    and (subj_raw in p.label or subj_raw in p.note.visible_content())
+                ]
+                new_handles, _ = pack(pieces, expanded=expanded)
+            else:
+                pieces = kept + remaining_items
+                new_handles, _ = pack(pieces, expanded=expanded)
+        elif isinstance(action, Profile) and (extra.facts.get("preference_themes") or len(extra.items) > 10):
             pieces = kept + list(extra.items) + remaining_items
             new_handles, _ = pack(pieces, expanded=expanded, limit=120, byte_budget=36000, compact=len(pieces) > 25)
         else:
             pieces = ([expanded] if expanded else []) + kept + extra.items + remaining_items
-            new_handles, _ = pack(pieces, expanded=expanded)
+            dyn_k = int(extra.facts.get("effective_k") or 10)
+            new_handles, _ = pack(
+                pieces,
+                expanded=expanded,
+                limit=max(10, min(dyn_k, 20)),
+                byte_budget=11000 if dyn_k > 10 else 6000,
+            )
         trace["added"] = [k for k, p in new_handles.items() if p not in handles.values()]
     raise InvalidAction("Tool budget exhausted")

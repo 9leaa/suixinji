@@ -105,6 +105,7 @@ class _FactRow:
     valid_from: str | None = None
     valid_until: str | None = None
     entities: list[str] = field(default_factory=list)
+    search_aliases: list[str] = field(default_factory=list)
 
 
 def _to_task_candidate(row: _TaskRow, time: str) -> ExtractedMemoryCandidate:
@@ -158,6 +159,22 @@ def _to_preference_candidate(row: _PreferenceRow, time: str) -> ExtractedMemoryC
     )
 
 
+def _clean_aliases(items: list[str] | None) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in items or []:
+        tok = str(raw or "").strip()
+        if not tok or len(tok) > 24:
+            continue
+        key = tok.casefold()
+        if key not in seen:
+            seen.add(key)
+            out.append(tok)
+        if len(out) >= 6:
+            break
+    return out
+
+
 def _to_fact_candidate(row: _FactRow, time: str) -> ExtractedMemoryCandidate:
     content = row.content.strip()
     if not content:
@@ -176,6 +193,9 @@ def _to_fact_candidate(row: _FactRow, time: str) -> ExtractedMemoryCandidate:
         reference_status="not_applicable",
         event_time=event_time,
     )
+    aliases = _clean_aliases(row.search_aliases)
+    if aliases:
+        payload["search_aliases"] = aliases
     if row.memory_type == "episodic":
         key = f"episode:{subject}:{event_time}:{slugify_permalink('episodic', content)}"
     elif row.predicate in {"residence", "workplace", "work_location"}:
@@ -272,6 +292,7 @@ class NewTask(Wire):
     location: str | None = Field(default=None, description="明确的办事地点，逐字抄录，没写填 null")
     description: str
     intent: Literal["auto", "new"] = "auto"
+    search_aliases: list[str] = Field(default_factory=list, max_length=6, description="用于检索的简短同义词或标准别名，仅辅助召回，不改动原话，没有留空")
     evidence_span: str
 
 
@@ -283,6 +304,7 @@ class Like(Wire):
     withdrawn: bool = Field(default=False, description="是否明确终止旧习惯，普通不喜欢用 false")
     exceptions: list[str] = Field(default_factory=list)
     description: str
+    search_aliases: list[str] = Field(default_factory=list, max_length=6, description="用于检索的简短同义词或标准别名，仅辅助召回，不改动原话，没有留空")
     evidence_span: str
 
 
@@ -300,6 +322,7 @@ class Observation(Wire):
     content: str
     valid_from: str | None = None
     valid_until: str | None = None
+    search_aliases: list[str] = Field(default_factory=list, max_length=6, description="用于检索的简短同义词或标准别名，仅辅助召回，不改动原话，没有留空")
     evidence_span: str
 
 
@@ -307,6 +330,7 @@ class Experience(Wire):
     subject: str
     content: str
     valid_from: str | None = None
+    search_aliases: list[str] = Field(default_factory=list, max_length=6, description="用于检索的简短同义词或标准别名，仅辅助召回，不改动原话，没有留空")
     evidence_span: str
 
 
@@ -334,6 +358,7 @@ _COMMON = SUBJECT_RULES + """
 replacement=true 是重新整理一条被整体改写的记录。仅有新公告、活动最终时间或地点的完整陈述交给 B。明确要求操作其他任务的内容照常由 A 处理。
 [REDACTED] 是被删除的分隔符，绝不能出现在引文中，也不要推测它的内容。仅处理分隔符各侧独立可证的原话。
 每项 evidence_span 是当前原文中支持该项的最短连续完整原话，必须逐字复制。保持主体、否定、例外和原始时间。
+search_aliases 选填 0～6 个简短检索别名（仅用于建立检索索引，绝不改动原话与引用）：若原文包含口语简称、个人称呼或专业术语，可顺手补充常见中文同义词、标准叫法或上级类别（如口语外号补标准实体名、专业缩写补常见中文说法），没有可留空数组。
 同一项只输出一次，逐项检查并列和跨句信息。忽略闲聊、提问、猜测、假设、未发生的条件和敏感凭据。
 只在确实缺少历史才能理解本路独立信息时，把包含对象与变化的完整原话放到 references，不重复输出。没有则列表为空。
 """
@@ -370,7 +395,7 @@ condition 和 exceptions 必须原封不动包含在 evidence_span 内，不要�
 喜好变化的原对象和新对象可以共用完整原话，不得删掉中间的字。例外放 exceptions，不要另起一个无条件偏好。
 条件与动作交错时只填连续的限制原话，完整行为放 description。只描述持有或使用中的物品并未表达偏好，交给 B 路。
 例：“通勤不坐巴士了，改骑单车，雨天除外。”对应
-{"preferences":[{"subject":"用户","preference_object":"巴士","attitude":"不喜欢","condition":"通勤","withdrawn":true,"exceptions":["雨天除外"],"description":"不坐巴士了","evidence_span":"通勤不坐巴士了，改骑单车，雨天除外。"},{"subject":"用户","preference_object":"单车","attitude":"喜欢","condition":"通勤","withdrawn":false,"exceptions":["雨天除外"],"description":"改骑单车","evidence_span":"通勤不坐巴士了，改骑单车，雨天除外。"}],"changes":[],"tasks":[],"plans":[],"references":[]}
+{"preferences":[{"subject":"用户","preference_object":"巴士","attitude":"不喜欢","condition":"通勤","withdrawn":true,"exceptions":["雨天除外"],"description":"不坐巴士了","search_aliases":["公交","大巴"],"evidence_span":"通勤不坐巴士了，改骑单车，雨天除外。"},{"subject":"用户","preference_object":"单车","attitude":"喜欢","condition":"通勤","withdrawn":false,"exceptions":["雨天除外"],"description":"改骑单车","search_aliases":["自行车"],"evidence_span":"通勤不坐巴士了，改骑单车，雨天除外。"}],"changes":[],"tasks":[],"plans":[],"references":[]}
 固定场合的习惯选择可以记录，受健康限制不得使用某物，不等于不喜欢它。
 保留完整喜恶、要求。不同场合分别保留。一次行为不推断偏好。过敏、伤病是客观事实，单凭此不能推断喜恶。
 用户与第三人的明确喜恶都要记。客观行为没有态度就不输出，不能将其标作无所谓或不确定。
@@ -378,7 +403,7 @@ condition 和 exceptions 必须原封不动包含在 evidence_span 内，不要�
 {"preferences":[],"changes":[{"operation":"reschedule","intent":"request","target":{"unit":1,"quote":"场地预订"},"action":{"unit":1,"quote":"改到"},"argument":{"unit":1,"quote":"下周二"}}],"tasks":[],"plans":[],"references":[]}
 例：“报价已提交，演示取消。”是两次 changes，不新增任务。相对挪动填完整偏移如“提前两周”，不要带标点。
 例：“下周五前记得预约体检”是普通新待办。给新任务指定期限不是改期，提醒词不是更新动作。
-{"preferences":[],"changes":[],"tasks":[{"subject":"用户","task":"预约体检","instance":null,"period_expression":null,"due_expression":"下周五前","blockers":[],"location":null,"description":"预约体检","intent":"auto","evidence_span":"下周五前记得预约体检"}],"plans":[],"references":[]}
+{"preferences":[],"changes":[],"tasks":[{"subject":"用户","task":"预约体检","instance":null,"period_expression":null,"due_expression":"下周五前","blockers":[],"location":null,"description":"预约体检","intent":"auto","search_aliases":["健康检查"],"evidence_span":"下周五前记得预约体检"}],"plans":[],"references":[]}
 检查每个 changes 都不能在 tasks 中重复出现。人物事实、转述和过去经历由 B 路处理，A 路所有列表留空，包括 references。仅当任务或偏好的目标必须回查另一条消息时才填 references。
 """,
     "B": _COMMON + """
@@ -408,7 +433,7 @@ valid_from/valid_until 只填证据中的生效/失效时间原话。意向、�
 事实附带的约束一起保留在内容与 evidence_span，不得省略限制。普通“家里”“公司里”不提供居住地址或雇主名。
 例如“下周去出差，我偏爱高铁，报销单改到下月”全部归 A 路，B 路必须输出 {"observations":[],"experiences":[],"references":[]}。
 例如“老顾已跳槽到晨星，我想订票”输出
-{"observations":[{"memory_type":"semantic","state":"current","subject":"老顾","predicate":"workplace","attribute":null,"cardinality":"single","value":"晨星","content":"老顾在晨星工作","valid_from":null,"valid_until":null,"evidence_span":"老顾已跳槽到晨星"}],"experiences":[{"subject":"老顾","content":"老顾跳槽到晨星","valid_from":null,"evidence_span":"老顾已跳槽到晨星"}],"references":[]}
+{"observations":[{"memory_type":"semantic","state":"current","subject":"老顾","predicate":"workplace","attribute":null,"cardinality":"single","value":"晨星","content":"老顾在晨星工作","valid_from":null,"valid_until":null,"search_aliases":["雇主","公司"],"evidence_span":"老顾已跳槽到晨星"}],"experiences":[{"subject":"老顾","content":"老顾跳槽到晨星","valid_from":null,"search_aliases":["换工作"],"evidence_span":"老顾已跳槽到晨星"}],"references":[]}
 最终只保留持久客观状态或已经发生过的独立事件。所有人的偏好（含带条件的喜恶）均归 A，不改写成行为习惯。
 past 存的是旧状态，不能在经历中重复陈述该状态。转变事件必须有单独的变化动作。不得把未来任务改写为经历。
 """,
@@ -1323,7 +1348,7 @@ def convert(name, lane, raw, time):
                 continue
             if any(not b or b not in task.evidence_span for b in task.blockers):
                 raise UnverifiedEvidence("missing blocker")
-            row = _TaskRow(**task.model_dump(exclude={"blockers", "evidence_span", "location"}), evidence_span=_task_span(task, units))
+            row = _TaskRow(**task.model_dump(exclude={"blockers", "evidence_span", "location", "search_aliases"}), evidence_span=_task_span(task, units))
             if not row.due_expression and not row.instance and not row.period_expression:
                 if schedule := explicit_task_schedule(row.description, row.evidence_span, time):
                     row.due_expression = schedule["due_expression"]
@@ -1335,6 +1360,9 @@ def convert(name, lane, raw, time):
             fields = {"blockers": task.blockers} if task.blockers else {}
             if task.location and task.location in row.evidence_span:
                 fields["location"] = task.location
+            task_aliases = _clean_aliases(task.search_aliases)
+            if task_aliases:
+                fields["search_aliases"] = task_aliases
             metadata.append(fields)
         conditional = []
         for r in lane.preferences:
@@ -1386,7 +1414,11 @@ def convert(name, lane, raw, time):
                                  condition="、".join(conditions), exceptions=r.exceptions, description=r.description,
                                  evidence_span=span, is_general=not conditions)
             rows.append(row)
-            metadata.append({"withdrawn": ended and (r.withdrawn or r.attitude == "不喜欢"), "conditions": conditions})
+            pref_meta = {"withdrawn": ended and (r.withdrawn or r.attitude == "不喜欢"), "conditions": conditions}
+            pref_aliases = _clean_aliases(r.search_aliases)
+            if pref_aliases:
+                pref_meta["search_aliases"] = pref_aliases
+            metadata.append(pref_meta)
     else:
         # Never synthesize a state from a missing or paraphrased field. A
         # separate grounded event remains independently verifiable.

@@ -306,11 +306,22 @@ def _record_agent_trace(space_id: str, question: str, result: dict[str, Any]) ->
     stages: list[dict[str, Any]] = []
     if retrievals:
         r0 = retrievals[0]
+        band_labels = {
+            "high_precision": "精准直达",
+            "mid_expand": "胶着放宽",
+            "low_confidence": "低分红灯",
+            "lexical_only": "词法模式",
+        }
+        band_txt = band_labels.get(str(r0.get("confidence_band") or ""), "")
+        hints_n = int(r0.get("catalog_hints_count") or 0)
+        extra_txt = f" · {band_txt}" if band_txt else ""
+        if hints_n:
+            extra_txt += f"（已附个人目录 {hints_n} 条）"
         stages.append({
             "stage": "1. 首轮混合检索（BM25 + 向量 + 精排）",
             "kind": "recall",
             "duration_ms": r0.get("ms", 0),
-            "summary": f"初排 {len(r0.get('pre') or [])} 条，精排前 {len(r0.get('top') or [])} 条",
+            "summary": f"初排 {len(r0.get('pre') or [])} 条，精排前 {len(r0.get('top') or [])} 条{extra_txt}",
         })
     if turns:
         t0 = turns[0]

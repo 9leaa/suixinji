@@ -415,11 +415,20 @@ function renderAskResult(res) {
     </div>
   `).join("") : `<div class="answer-text">${esc(res.answer || "现有记录不足，无法确认。")}</div>`;
 
+  const r0 = res.trace?.retrievals?.[0] || {};
+  const bandMeta = {
+    high_precision: ["精准直达", "tag-teal", "高分领跑，精简窗口减少噪音"],
+    mid_expand: ["胶着放宽", "tag-ochre", "分差胶着，动态放宽并保底记忆卡"],
+    low_confidence: ["低分红灯", "tag-brick", r0.catalog_hints_count ? `全员低分，已递个人短目录 ${r0.catalog_hints_count} 条助改写` : "全员低分，触发换词补查"],
+    lexical_only: ["词法检索", "tag-mono", "词法 + 向量双路召回"],
+  };
+  const [bandLabel, bandCls, bandDesc] = bandMeta[r0.confidence_band] || ["混合检索", "tag-mono", "词法 + 向量双路召回并精排"];
+
   const flowHtml = `
     <div class="agent-flow">
       <div class="flow-step">
-        <div class="flow-step-title"><span>1. 首轮混合检索</span><span class="tag tag-mono">${(res.trace?.retrievals?.[0]?.top || []).length} 条</span></div>
-        <div class="flow-step-body">词法 + 向量双路召回并精排</div>
+        <div class="flow-step-title"><span>1. 首轮混合检索</span><span class="tag ${bandCls}">${esc(bandLabel)} · ${(r0.top || []).length} 条</span></div>
+        <div class="flow-step-body">${esc(bandDesc)}${typeof r0.top1_score === "number" ? `（最高分 ${r0.top1_score.toFixed(2)}）` : ""}</div>
       </div>
       <div class="flow-step">
         <div class="flow-step-title"><span>2. 工具补查</span><span class="tag ${tool ? "tag-plum" : ""}">${tool ? esc(TOOL_LABELS[tool] || tool) : "无需补查"}</span></div>
@@ -741,19 +750,28 @@ function renderQuadrants(tasks) {
     <div class="quad-box ${meta[code][2]}">
       <h4><span>${meta[code][0]}</span><span class="tag ${meta[code][1]}">${items.length} 条</span></h4>
       <div class="stack scroll-col" style="max-height:300px">
-        ${items.length ? items.map((t) => `
+        ${items.length ? items.map((t) => {
+          const st = t.payload.task_status;
+          const cr = t.payload.close_reason || "";
+          const stLabel = st === "done" ? (cr === "cancelled" ? "已取消" : "已完成") : "待办";
+          const stCls = st === "done" ? (cr === "cancelled" ? "" : "tag-teal") : "tag-blue";
+          const assignee = String(t.payload.assignee || "self");
+          const isOther = assignee && !["self", "user", "owner", "我", "本人"].includes(assignee.toLowerCase());
+          return `
           <div class="entry-card">
             <div class="row-between">
               <strong style="font-size:13px">${esc(t.title)}</strong>
               <div class="row">
+                ${isOther ? `<span class="tag tag-ochre">负责人：${esc(assignee)}</span>` : ""}
+                ${t.payload.is_overdue ? `<span class="tag tag-brick">已逾期</span>` : ""}
                 ${t.user_locked ? `<span class="tag tag-ochre">锁定</span>` : ""}
-                <span class="tag ${t.payload.task_status === "done" ? "tag-teal" : "tag-blue"}">${t.payload.task_status === "done" ? "已关" : "待办"}</span>
+                <span class="tag ${stCls}">${stLabel}</span>
               </div>
             </div>
             <div style="font-size:12px;color:var(--ink-secondary);margin-top:4px">${esc(t.summary)}</div>
-            ${t.payload.due_at ? `<div style="font-size:11.5px;color:var(--ochre);margin-top:4px;font-family:var(--font-mono)">截止 ${esc(String(t.payload.due_at).slice(0, 16))} · 优先级 ${t.payload.priority_score}</div>` : ""}
-          </div>
-        `).join("") : `<div class="empty-state" style="padding:18px">当前象限为空</div>`}
+            ${t.payload.due_at ? `<div style="font-size:11.5px;color:${t.payload.is_overdue ? "var(--brick)" : "var(--ochre)"};margin-top:4px;font-family:var(--font-mono)">截止 ${esc(String(t.payload.due_at).slice(0, 16))} · 优先级 ${t.payload.priority_score}</div>` : ""}
+          </div>`;
+        }).join("") : `<div class="empty-state" style="padding:18px">当前象限为空</div>`}
       </div>
     </div>
   `).join("");
