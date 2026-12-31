@@ -119,7 +119,7 @@ export class SuixinjiMemoryClient {
   }
 
   /**
-   * Synchronous read for DSH `ctx.systemPrompt.section` with stale-while-revalidate refresh,
+   * Synchronous read for DSH `ctx.systemPrompt.context` with stale-while-revalidate refresh,
    * keeping prompt assembly completely non-blocking and zero-bloat.
    */
   getCachedPromptContext(): string {
