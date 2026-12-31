@@ -29,6 +29,10 @@ interface CordisLikeContext {
 }
 
 export const name = "suixinji-memory";
+export const inject = {
+  required: ["tools"],
+  optional: ["systemPrompt"],
+};
 
 function registerTool(ctx: CordisLikeContext, toolName: string, spec: ToolSpec): void {
   if (typeof ctx.tools?.register === "function") {
@@ -147,4 +151,4 @@ export function apply(ctx: CordisLikeContext, config: SuixinjiPluginConfig): voi
   }
 }
 
-export default { name, apply };
+export default { name, inject, apply };

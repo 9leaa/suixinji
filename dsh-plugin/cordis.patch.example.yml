@@ -1,10 +1,11 @@
-# 将以下配置片断加入 DSH 的 cordis.patch.yml
-# 强烈建议 endpoint 使用你自己的固定域名（后期迁移/扩容服务器时，用户端无需改任何配置）
+# 1) 先用 dsh CLI 把插件装进目标 profile（例如 desktop 或 web）
+# 2) 再把下面这段追加到 ~/.dsh/profiles/desktop/cordis.patch.yml 末尾并重启 DeepSeek Harness
 
 - id: suixinji-memory
-  name: ./dsh-plugin/dist/index.js
+  name: "dsh-plugin-suixinji-memory"
   config:
-    endpoint: "https://mem.your-domain.com"
+    # 本机试跑先填 http://127.0.0.1:18082；上 406 绑好域名后改成 https://mem.你的域名.com
+    endpoint: "http://127.0.0.1:18082"
     apiKey: "sxj_replace_with_user_api_key"
     injectPrompt: true
     contextCacheMs: 60000
