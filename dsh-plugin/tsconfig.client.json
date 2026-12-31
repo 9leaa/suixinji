@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "dist-client-raw",
+    "rootDir": "client-src",
+    "strict": false,
+    "skipLibCheck": true,
+    "esModuleInterop": false
+  },
+  "include": ["client-src/**/*.ts"]
+}

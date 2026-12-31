@@ -1,13 +1,29 @@
 {
   "name": "dsh-plugin-suixinji-memory",
-  "version": "0.1.0",
-  "description": "DeepSeek Harness (DSH / Cordis) thin plugin connecting to Suixinji multi-user long-term memory service",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness (DSH / Cordis) thin plugin + native visual Memory sidebar connecting to Suixinji multi-user long-term memory service",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client-ui.js"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-session-panel"
+      ]
+    }
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "check": "tsc --noEmit -p tsconfig.json"
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.client.json && node scripts/wrap-client.mjs",
+    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json"
   },
   "engines": {
     "node": ">=18.0.0"
