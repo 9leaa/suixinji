@@ -39,6 +39,7 @@ from memory.preference_themes import (
 )
 from memory.profile_view import subject_id
 from memory.semantic_embedder import NeuralUnavailable, PluggableEmbedder, PluggableReranker
+from memory.user_portrait import UserPortraitOrganizer
 
 PG_URL = os.getenv("TRACETODO_EVAL_PG_URL") or os.getenv("DATABASE_URL") or DATABASE_URL
 if os.getenv("DATABASE_URL") and (PG_URL != os.environ["DATABASE_URL"] or PG_URL != DATABASE_URL):
@@ -57,6 +58,7 @@ store = PostgresEvidenceStore(PG_URL, embedder=_embedder, reranker=_reranker, en
 retriever = PostgresHybridRetriever(store, reranker=_reranker)
 pipeline = Pipeline(store)
 preference_organizer = PreferenceThemeOrganizer(store)
+user_portrait_organizer = UserPortraitOrganizer(store)
 flywheel_pool = FlywheelPool(FLYWHEEL_DIR, engine=_db_engine)
 calendar_store = CalendarStore(_db_engine)
 tenant_auth = TenantAuthManager(_db_engine)
@@ -128,6 +130,7 @@ app.include_router(
         flywheel_pool,
         pipeline=pipeline,
         preference_organizer=preference_organizer,
+        user_portrait_organizer=user_portrait_organizer,
         calendar_store=calendar_store,
         replay_ask_fn=_replay_ask_sync,
     )
@@ -633,8 +636,29 @@ def v1_memory_tasks(
 def v1_memory_profile(request: Request, space_id: str = "", subject: str = "user") -> dict[str, Any]:
     ident = tenant_auth.authenticate(request.headers.get("authorization", ""), requested_space_id=space_id, action="read")
     prof = retriever.profile(ident.space_id, subject)
-    themes = preference_organizer.get_projection(ident.space_id) if subject_id(subject) == "user" else None
-    return {"space_id": ident.space_id, **prof, "preference_themes": themes}
+    is_user = subject_id(subject) == "user"
+    themes = preference_organizer.get_projection(ident.space_id) if is_user else None
+    portrait = user_portrait_organizer.get_projection(ident.space_id) if is_user else None
+    episodic_items: list[dict[str, Any]] = []
+    if is_user:
+        with store.read_conn() as conn:
+            ep_rows = conn.execute(
+                text("""
+                    SELECT * FROM memories
+                    WHERE space_id = :sid AND status = 'active' AND memory_type = 'episodic'
+                    ORDER BY COALESCE(event_time, updated_at) DESC, id
+                    LIMIT 60
+                """),
+                {"sid": ident.space_id},
+            ).mappings().all()
+            episodic_items = [c.to_dict() for c in mappings_to_cards(conn, ep_rows)]
+    return {
+        "space_id": ident.space_id,
+        **prof,
+        "episodic_items": episodic_items,
+        "preference_themes": themes,
+        "portrait": portrait,
+    }
 
 
 @app.post("/api/notes")

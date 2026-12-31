@@ -90,6 +90,22 @@ class V1ConsolidatePrefsReq(BaseModel):
     force: bool = True
 
 
+class V1PortraitRefreshReq(BaseModel):
+    space_id: str = ""
+    force: bool = True
+    reset_locks: bool = False
+
+
+class V1PortraitEditReq(BaseModel):
+    space_id: str = ""
+    action: str = Field(default="update", pattern="^(update|delete|add)$")
+    target: str = Field(pattern="^(headline|section|trait)$")
+    section_id: str = ""
+    label: str = ""
+    content: str = ""
+    trait: str = ""
+
+
 class V1DiagnoseReq(BaseModel):
     space_id: str = ""
     memory_domain: str = ""
@@ -208,6 +224,7 @@ def build_v1_studio_router(
     *,
     pipeline=None,
     preference_organizer=None,
+    user_portrait_organizer=None,
     calendar_store: CalendarStore | None = None,
     replay_ask_fn=None,
 ) -> APIRouter:
@@ -226,18 +243,31 @@ def build_v1_studio_router(
         sid = ident.space_id
 
         with store.read_conn() as conn:
-            t_sql = "AND m.memory_type = :mt" if memory_type else ""
-            params: dict[str, Any] = {"sid": sid, "lim": int(limit)}
             if memory_type:
-                params["mt"] = memory_type
-
-            m_rows = conn.execute(
-                text(
-                    f"SELECT * FROM memories m WHERE m.space_id = :sid AND m.status != 'forgotten' {t_sql} "
-                    "ORDER BY (CASE WHEN m.current_version >= 2 THEN 0 ELSE 1 END), m.updated_at DESC LIMIT :lim"
-                ),
-                params,
-            ).mappings().all()
+                m_rows = conn.execute(
+                    text(
+                        "SELECT * FROM memories m WHERE m.space_id = :sid AND m.status != 'forgotten' "
+                        "AND m.memory_type = :mt "
+                        "ORDER BY (CASE WHEN m.current_version >= 2 THEN 0 ELSE 1 END), m.updated_at DESC LIMIT :lim"
+                    ),
+                    {"sid": sid, "mt": memory_type, "lim": int(limit)},
+                ).mappings().all()
+            else:
+                # Balanced round-robin across all 4 domains so episodic/preference/semantic/task all show up cleanly.
+                m_rows = conn.execute(
+                    text(
+                        "SELECT * FROM ("
+                        "  SELECT m.*, ROW_NUMBER() OVER ("
+                        "    PARTITION BY m.memory_type "
+                        "    ORDER BY (CASE WHEN m.current_version >= 2 THEN 0 ELSE 1 END), m.updated_at DESC"
+                        "  ) AS _rn "
+                        "  FROM memories m WHERE m.space_id = :sid AND m.status != 'forgotten'"
+                        ") sub "
+                        "ORDER BY sub._rn ASC, (CASE WHEN sub.current_version >= 2 THEN 0 ELSE 1 END), sub.updated_at DESC "
+                        "LIMIT :lim"
+                    ),
+                    {"sid": sid, "lim": int(limit)},
+                ).mappings().all()
             cards = [mapping_to_card(conn, r) for r in m_rows]
 
             # Total active breakdown for accurate graph stats
@@ -708,6 +738,39 @@ def build_v1_studio_router(
             raise HTTPException(status_code=503, detail="preference organizer not configured")
         proj = preference_organizer.consolidate(ident.space_id, force=req.force, trigger="manual")
         return {"ok": True, "space_id": ident.space_id, **proj}
+
+    @router.post("/portrait/refresh")
+    def v1_refresh_portrait(req: V1PortraitRefreshReq, request: Request) -> dict[str, Any]:
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write"
+        )
+        if user_portrait_organizer is None:
+            raise HTTPException(status_code=503, detail="user portrait organizer not configured")
+        try:
+            proj = user_portrait_organizer.refresh(
+                ident.space_id, force=req.force, reset_locks=req.reset_locks, trigger="manual"
+            )
+        except Exception as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+        return {"ok": True, "portrait": proj}
+
+    @router.post("/portrait/edit")
+    def v1_edit_portrait(req: V1PortraitEditReq, request: Request) -> dict[str, Any]:
+        ident = tenant_auth.authenticate(
+            request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write"
+        )
+        if user_portrait_organizer is None:
+            raise HTTPException(status_code=503, detail="user portrait organizer not configured")
+        proj = user_portrait_organizer.edit_portrait(
+            ident.space_id,
+            action=req.action,
+            target=req.target,
+            section_id=req.section_id,
+            label=req.label,
+            content=req.content,
+            trait=req.trait,
+        )
+        return {"ok": True, "portrait": proj}
 
     # ==================== UNIFIED CALENDAR (EVENTS + TIMED TASKS) ====================
 

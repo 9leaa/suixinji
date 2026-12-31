@@ -117,6 +117,7 @@ export function registerSuixinjiWebRoutes(
           endpoint: config.endpoint.replace(/\/+$/, ""),
           subject: profile.subject,
           summary: profile.summary,
+          portrait: profile.portrait || null,
           profile_items: profile.profile_items || [],
           themes,
           preferences: profile.preferences,
@@ -433,6 +434,52 @@ export function registerSuixinjiWebRoutes(
         sendJson(res, { ok: true, ...data });
       } catch (err: any) {
         logger?.warn?.("[suixinji-memory] /api/suixinji/calendar/delete failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/portrait/refresh",
+    handler: async (req, res) => {
+      try {
+        const body = await readJsonBody(req);
+        const data = await client.refreshPortrait({
+          force: body?.force !== false,
+          resetLocks: Boolean(body?.reset_locks),
+        });
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/portrait/refresh failed:", err);
+        sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
+      }
+    },
+  });
+
+  webServer.register({
+    method: "POST",
+    path: "/api/suixinji/portrait/edit",
+    handler: async (req, res) => {
+      try {
+        const body = await readJsonBody(req);
+        const target = String(body?.target || "").trim() as "headline" | "section" | "trait";
+        const action = String(body?.action || "update").trim() as "update" | "delete" | "add";
+        if (!target) {
+          sendJson(res, { ok: false, error: "target 不能为空" }, 400);
+          return;
+        }
+        const data = await client.editPortrait({
+          action,
+          target,
+          section_id: body?.section_id ? String(body.section_id) : "",
+          label: body?.label ? String(body.label) : "",
+          content: body?.content ? String(body.content) : "",
+          trait: body?.trait ? String(body.trait) : "",
+        });
+        sendJson(res, { ok: true, ...data });
+      } catch (err: any) {
+        logger?.warn?.("[suixinji-memory] /api/suixinji/portrait/edit failed:", err);
         sendJson(res, { ok: false, error: String(err?.message || err) }, 502);
       }
     },

@@ -170,8 +170,11 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
     }))
     .filter((x) => x.summary);
 
-  const episodics = allItems
-    .filter((x) => x?.memory_type === "episodic")
+  const rawEpisodics: any[] =
+    Array.isArray(raw?.episodic_items) && raw.episodic_items.length > 0
+      ? raw.episodic_items
+      : allItems.filter((x) => x?.memory_type === "episodic");
+  const episodics = rawEpisodics
     .slice(0, 60)
     .map((x) => ({
       id: String(x?.memory_id || x?.id || ""),
@@ -201,6 +204,7 @@ export function compactProfileResult(raw: Record<string, any>): Record<string, a
     space_id: String(raw?.space_id || ""),
     subject,
     summary: String(raw?.summary || ""),
+    portrait: raw?.portrait && typeof raw.portrait === "object" ? raw.portrait : null,
     profile_items: profileItems,
     preference_theme_count: themes.length,
     themes,
@@ -221,6 +225,19 @@ export function renderProfileResult(value: Record<string, any>): ContentBlock[] 
   const conflicts: string[] = Array.isArray(value.conflicts) ? value.conflicts : [];
 
   const lines: string[] = [`画像主体: ${subject}`];
+  const portrait = value.portrait && typeof value.portrait === "object" ? value.portrait : null;
+  if (portrait && (portrait.headline || (Array.isArray(portrait.sections) && portrait.sections.length > 0))) {
+    lines.push("\n## 人物画像侧写");
+    if (portrait.headline) lines.push(`总览：${portrait.headline}`);
+    if (Array.isArray(portrait.traits) && portrait.traits.length > 0) {
+      lines.push(`核心特质：${portrait.traits.join(" / ")}`);
+    }
+    for (const sec of portrait.sections || []) {
+      if (sec?.label && sec?.content) {
+        lines.push(`- **${sec.label}**：${sec.content}`);
+      }
+    }
+  }
 
   if (themes.length > 0) {
     const totalPref = themes.reduce((acc, t) => acc + Number(t.count || t.items?.length || 0), 0);

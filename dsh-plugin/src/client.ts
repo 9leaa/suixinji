@@ -240,6 +240,32 @@ export class SuixinjiMemoryClient {
     });
   }
 
+  async refreshPortrait(opts: { force?: boolean; resetLocks?: boolean } = {}): Promise<Record<string, unknown>> {
+    this.cacheExpiresAt = 0;
+    return this.request("/api/v1/memory/portrait/refresh", {
+      method: "POST",
+      body: JSON.stringify({
+        force: opts.force !== false,
+        reset_locks: Boolean(opts.resetLocks),
+      }),
+    });
+  }
+
+  async editPortrait(payload: {
+    action: "update" | "delete" | "add";
+    target: "headline" | "section" | "trait";
+    section_id?: string;
+    label?: string;
+    content?: string;
+    trait?: string;
+  }): Promise<Record<string, unknown>> {
+    this.cacheExpiresAt = 0;
+    return this.request("/api/v1/memory/portrait/edit", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  }
+
   async fetchContext(): Promise<ContextResponse> {
     const qs = new URLSearchParams({ max_chars: String(this.maxContextChars) });
     return this.request<ContextResponse>(`/api/v1/memory/context?${qs.toString()}`, { method: "GET" });

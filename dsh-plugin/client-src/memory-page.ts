@@ -21,12 +21,13 @@ export function MyMemoryPage(props: { width: number }) {
   const factCards: any[] = data?.fact_cards || [];
   const episodicCards: any[] = data?.episodic_cards || [];
 
-  // 1. Collapsible & expandable full personal portrait (Notion-style flowing editable prose!)
+  // 1. LLM-synthesized Personal Portrait (headline + traits + editable dimensions, collapsible/expandable)
   const [profileState, setProfileState] = useState("compact"); // "collapsed" | "compact" | "expanded"
-  const [profileFilter, setProfileFilter] = useState("all"); // "all" | "semantic" | "preference"
-  const [editingChipId, setEditingChipId] = useState("");
-  const [editingChipText, setEditingChipText] = useState("");
-  const [profileBusyId, setProfileBusyId] = useState("");
+  const [editingTarget, setEditingTarget] = useState(""); // "" | "headline" | section.id
+  const [editingLabel, setEditingLabel] = useState("");
+  const [editingText, setEditingText] = useState("");
+  const [portraitBusy, setPortraitBusy] = useState(false);
+  const [portraitError, setPortraitError] = useState("");
 
   // 2. Center hero 3-in-1 (only 1 of 偏好 | 事实 | 经历 shown!)
   const [heroMode, setHeroMode] = useState("pref");
@@ -44,45 +45,12 @@ export function MyMemoryPage(props: { width: number }) {
   const [barError, setBarError] = useState("");
   const [fbState, setFbState] = useState("");
 
-  const allProfileItems = useMemo(() => {
-    const raw: any[] = Array.isArray(data?.profile_items) ? data.profile_items : [];
-    if (raw.length > 0) {
-      return raw
-        .filter((x) => x && x.summary)
-        .map((x) => ({
-          id: String(x.id || ""),
-          memory_type: String(x.memory_type || "semantic"),
-          title: String(x.title || ""),
-          text: String(x.summary || "").trim(),
-          version: Number(x.version || 1),
-        }));
-    }
-    // Fallback if older host proxy hasn't returned profile_items yet
-    const out: Array<{ id: string; memory_type: string; title: string; text: string; version: number }> = [];
-    for (const f of factCards) {
-      if (f.summary) out.push({ id: f.id || "", memory_type: "semantic", title: f.title || "", text: f.summary, version: Number(f.version || 1) });
-    }
-    for (const t of themes) {
-      for (const r of t.item_records || []) {
-        if (r.summary) out.push({ id: r.memory_ids?.[0] || "", memory_type: "preference", title: t.theme || "", text: r.summary, version: 1 });
-      }
-    }
-    return out;
-  }, [data?.profile_items, factCards, themes]);
-
-  const visibleProfileItems = useMemo(() => {
-    if (profileFilter === "all") return allProfileItems;
-    return allProfileItems.filter((x) => x.memory_type === profileFilter);
-  }, [allProfileItems, profileFilter]);
-
-  const profileFactCount = useMemo(
-    () => allProfileItems.filter((x) => x.memory_type === "semantic").length,
-    [allProfileItems]
-  );
-  const profilePrefCount = useMemo(
-    () => allProfileItems.filter((x) => x.memory_type === "preference").length,
-    [allProfileItems]
-  );
+  const portrait: any = data?.portrait || null;
+  const portraitHeadline: string = String(portrait?.headline || "");
+  const portraitTraits: string[] = Array.isArray(portrait?.traits) ? portrait.traits : [];
+  const portraitSections: Array<{ id: string; label: string; content: string; locked?: boolean }> =
+    Array.isArray(portrait?.sections) ? portrait.sections : [];
+  const hasPortrait = Boolean(portraitHeadline || portraitSections.length > 0);
 
   const activeThemeObj = useMemo(() => {
     if (!themes.length) return null;
@@ -132,41 +100,52 @@ export function MyMemoryPage(props: { width: number }) {
     void sxjStore.fetchHistoryInline(memId);
   }, [isDesktop, selectedItemId]);
 
-  const saveProfileChip = useCallback(async (id: string) => {
-    const next = editingChipText.trim();
-    if (!next || profileBusyId) return;
-    setProfileBusyId(id);
+  const refreshPortrait = useCallback(async (resetLocks = false) => {
+    if (portraitBusy) return;
+    setPortraitBusy(true);
+    setPortraitError("");
     try {
-      const resp = await fetch("/api/suixinji/memory/edit", {
+      const resp = await fetch("/api/suixinji/portrait/refresh", {
         method: "POST",
         credentials: "same-origin",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ memory_id: id, action: "update", summary: next, lock_for_user: true }),
+        body: JSON.stringify({ force: true, reset_locks: resetLocks }),
       });
-      if (resp.ok) {
-        setEditingChipId("");
-        await sxjStore.refreshOverview();
-      }
+      const json = await resp.json();
+      if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
+      setEditingTarget("");
+      await sxjStore.refreshOverview();
+    } catch (e: any) {
+      setPortraitError(friendlyError(String(e?.message || e)));
     } finally {
-      setProfileBusyId("");
+      setPortraitBusy(false);
     }
-  }, [editingChipText, profileBusyId]);
+  }, [portraitBusy]);
 
-  const deleteProfileChip = useCallback(async (id: string) => {
-    if (!id || profileBusyId) return;
-    setProfileBusyId(id);
-    try {
-      const resp = await fetch("/api/suixinji/memory/edit", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ memory_id: id, action: "archive", lock_for_user: true }),
-      });
-      if (resp.ok) await sxjStore.refreshOverview();
-    } finally {
-      setProfileBusyId("");
-    }
-  }, [profileBusyId]);
+  const mutatePortrait = useCallback(
+    async (payload: Record<string, any>) => {
+      if (portraitBusy) return;
+      setPortraitBusy(true);
+      setPortraitError("");
+      try {
+        const resp = await fetch("/api/suixinji/portrait/edit", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await resp.json();
+        if (!resp.ok || !json.ok) throw new Error(json.error || `HTTP ${resp.status}`);
+        setEditingTarget("");
+        await sxjStore.refreshOverview();
+      } catch (e: any) {
+        setPortraitError(friendlyError(String(e?.message || e)));
+      } finally {
+        setPortraitBusy(false);
+      }
+    },
+    [portraitBusy]
+  );
 
   const submitBar = useCallback(async () => {
     const text = barInput.trim();
@@ -341,7 +320,7 @@ export function MyMemoryPage(props: { width: number }) {
     "div",
     { style: { display: "flex", flexDirection: "column", height: "100%", minHeight: 0, overflow: "hidden" } },
 
-    // ==================== 1. TOP STRIP: Full Flowing Editable 个人画像 (ALL 117 assertions, click any sentence to edit/delete) ====================
+    // ==================== 1. TOP STRIP: True LLM-Synthesized Editable 个人画像 ====================
     h(
       "div",
       {
@@ -355,42 +334,48 @@ export function MyMemoryPage(props: { width: number }) {
           background: "var(--sxj-floor)",
         },
       },
+      // Portrait header bar
       h(
         "div",
-        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", flexWrap: "wrap" } },
+        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" } },
         h(
           "div",
-          { style: { display: "flex", alignItems: "center", gap: "8px", minWidth: 0 } },
-          h("span", { style: { fontSize: "13px", fontWeight: 600, color: "var(--sxj-text-1)", letterSpacing: "0.01em" } }, "个人画像"),
-          h(
-            "span",
-            { className: "sxj-num", style: { fontSize: "11.5px", color: "var(--sxj-text-3)" } },
-            `${allProfileItems.length} 条（${profileFactCount} 事实 · ${profilePrefCount} 偏好）`
-          ),
-          isDesktop && profileState !== "collapsed" && !editingChipId
-            ? h("span", { style: { fontSize: "11.5px", color: "var(--sxj-text-3)", opacity: 0.78 } }, "· 点击任意句子可修改或删除")
+          { style: { display: "flex", alignItems: "center", gap: "8px", minWidth: 0, flexWrap: "wrap" } },
+          h("span", { style: { fontSize: "13px", fontWeight: 600, color: "var(--sxj-text-1)", letterSpacing: "0.01em", whiteSpace: "nowrap" } }, "个人画像"),
+          hasPortrait
+            ? h(
+                "span",
+                { className: "sxj-num", style: { fontSize: "11.5px", color: "var(--sxj-text-3)", whiteSpace: "nowrap" } },
+                `提炼自 ${portrait?.source_count ?? 0} 条记忆 · ${portraitSections.length} 维度`
+              )
+            : null,
+          isDesktop && profileState !== "collapsed" && hasPortrait && !editingTarget
+            ? h("span", { style: { fontSize: "11.5px", color: "var(--sxj-text-3)", opacity: 0.78 } }, "· 点击文字可直接修改或删除")
             : null
         ),
         h(
           "div",
           { style: { display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 } },
-          profileState !== "collapsed"
+          hasPortrait && profileState !== "collapsed"
             ? h(
-                "div",
-                { className: "sxj-seg", style: { padding: "1px" } },
-                h("button", { className: `sxj-seg-btn ${profileFilter === "all" ? "active" : ""}`, style: { padding: "2px 7px", fontSize: "11.5px" }, onClick: () => setProfileFilter("all") }, "全部"),
-                h("button", { className: `sxj-seg-btn ${profileFilter === "semantic" ? "active" : ""}`, style: { padding: "2px 7px", fontSize: "11.5px" }, onClick: () => setProfileFilter("semantic") }, "事实"),
-                h("button", { className: `sxj-seg-btn ${profileFilter === "preference" ? "active" : ""}`, style: { padding: "2px 7px", fontSize: "11.5px" }, onClick: () => setProfileFilter("preference") }, "偏好")
+                "button",
+                {
+                  className: "sxj-micro-btn",
+                  disabled: portraitBusy,
+                  title: "基于最新记忆重新提炼画像（保留你手动修改的段落）",
+                  onClick: () => void refreshPortrait(false),
+                },
+                portraitBusy ? "提炼中…" : "↻ 重新提炼"
               )
             : null,
-          profileState !== "collapsed"
+          hasPortrait && profileState !== "collapsed"
             ? h(
                 "button",
                 {
                   className: "sxj-micro-btn",
                   onClick: () => setProfileState((s: string) => (s === "expanded" ? "compact" : "expanded")),
                 },
-                profileState === "expanded" ? "收起高度" : "展开全文"
+                profileState === "expanded" ? "收起" : "展开全貌"
               )
             : null,
           h(
@@ -398,7 +383,7 @@ export function MyMemoryPage(props: { width: number }) {
             {
               className: "sxj-micro-btn",
               onClick: () => {
-                setEditingChipId("");
+                setEditingTarget("");
                 setProfileState((s: string) => (s === "collapsed" ? "compact" : "collapsed"));
               },
             },
@@ -406,93 +391,230 @@ export function MyMemoryPage(props: { width: number }) {
           )
         )
       ),
-      profileState !== "collapsed"
+
+      portraitError ? h("div", { style: { marginTop: "6px", fontSize: "12px", color: "#e85d6b" } }, portraitError) : null,
+
+      // Collapsed single-line preview
+      profileState === "collapsed" && portraitHeadline
         ? h(
             "div",
-            { style: { marginTop: "8px" } },
-            // Inline edit bar when user clicks any sentence in the portrait
-            editingChipId
-              ? h(
-                  "div",
-                  {
-                    style: {
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      marginBottom: "8px",
-                      padding: "6px 8px",
-                      borderRadius: "8px",
-                      background: "var(--sxj-surface-1)",
-                      border: "1px solid rgba(110,123,242,0.4)",
-                    },
-                  },
-                  h("input", {
-                    className: "sxj-input",
-                    value: editingChipText,
-                    autoFocus: true,
-                    onChange: (e: any) => setEditingChipText(e.target.value),
-                    onKeyDown: (e: any) => {
-                      if (e.key === "Enter") void saveProfileChip(editingChipId);
-                      if (e.key === "Escape") setEditingChipId("");
-                    },
-                    style: { padding: "5px 9px", fontSize: "13px", border: "none", background: "transparent" },
-                  }),
-                  h(
-                    "button",
-                    { className: "sxj-btn-primary", style: { padding: "5px 11px", fontSize: "12px" }, disabled: profileBusyId === editingChipId, onClick: () => void saveProfileChip(editingChipId) },
-                    "保存"
+            {
+              style: {
+                marginTop: "4px",
+                fontSize: "12.5px",
+                color: "var(--sxj-text-2)",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              },
+            },
+            portraitHeadline
+          )
+        : null,
+
+      // Active portrait body
+      profileState !== "collapsed"
+        ? !hasPortrait
+          ? h(
+              "div",
+              { style: { marginTop: "8px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", padding: "10px 12px", borderRadius: "9px", background: "var(--sxj-surface-1)", border: "1px solid var(--sxj-hairline)" } },
+              h("span", { style: { fontSize: "13px", color: "var(--sxj-text-2)" } }, "尚未生成人物侧写画像，点击由大模型基于你的长期记忆自动提炼。"),
+              h(
+                "button",
+                { className: "sxj-btn-primary", style: { padding: "6px 12px", fontSize: "12.5px" }, disabled: portraitBusy, onClick: () => void refreshPortrait(false) },
+                portraitBusy ? "提炼中…" : "生成人物画像"
+              )
+            )
+          : h(
+              "div",
+              { style: { marginTop: "7px", display: "flex", flexDirection: "column", gap: "8px" } },
+              // Headline + trait tags row
+              editingTarget === "headline"
+                ? h(
+                    "div",
+                    { style: { display: "flex", alignItems: "center", gap: "6px" } },
+                    h("input", {
+                      className: "sxj-input",
+                      value: editingText,
+                      autoFocus: true,
+                      onChange: (e: any) => setEditingText(e.target.value),
+                      onKeyDown: (e: any) => {
+                        if (e.key === "Enter") void mutatePortrait({ action: "update", target: "headline", content: editingText });
+                        if (e.key === "Escape") setEditingTarget("");
+                      },
+                      style: { padding: "5px 9px", fontSize: "13.5px" },
+                    }),
+                    h("button", { className: "sxj-btn-primary", style: { padding: "5px 11px", fontSize: "12px" }, disabled: portraitBusy, onClick: () => void mutatePortrait({ action: "update", target: "headline", content: editingText }) }, "保存"),
+                    h("button", { className: "sxj-btn-ghost", style: { padding: "5px 8px", fontSize: "12px" }, onClick: () => setEditingTarget("") }, "取消")
+                  )
+                : h(
+                    "div",
+                    { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", flexWrap: "wrap" } },
+                    portraitHeadline
+                      ? h(
+                          "div",
+                          {
+                            className: "sxj-headline-edit",
+                            title: "点击直接修改人物总览",
+                            style: { fontSize: "14px", fontWeight: 500, color: "#f3f5f9", lineHeight: 1.5, flex: "1 1 320px" },
+                            onClick: () => {
+                              setEditingTarget("headline");
+                              setEditingText(portraitHeadline);
+                            },
+                          },
+                          portraitHeadline
+                        )
+                      : null,
+                    portraitTraits.length > 0
+                      ? h(
+                          "div",
+                          { style: { display: "flex", alignItems: "center", gap: "5px", flexWrap: "wrap" } },
+                          ...portraitTraits.map((tr) =>
+                            h(
+                              "span",
+                              { key: tr, className: "sxj-trait-pill" },
+                              tr,
+                              h(
+                                "button",
+                                {
+                                  className: "sxj-trait-del",
+                                  title: `移除标签「${tr}」`,
+                                  disabled: portraitBusy,
+                                  onClick: (ev: any) => {
+                                    ev.stopPropagation();
+                                    void mutatePortrait({ action: "delete", target: "trait", trait: tr });
+                                  },
+                                },
+                                "×"
+                              )
+                            )
+                          )
+                        )
+                      : null
                   ),
-                  h(
-                    "button",
+
+              // Structured Portrait Dimensions Grid (clean hairline cards, directly editable/deletable!)
+              portraitSections.length > 0
+                ? h(
+                    "div",
                     {
-                      className: "sxj-btn-ghost",
-                      style: { padding: "5px 9px", fontSize: "12px", color: "#e85d6b", borderColor: "rgba(232,93,107,0.32)" },
-                      disabled: profileBusyId === editingChipId,
-                      onClick: async () => {
-                        await deleteProfileChip(editingChipId);
-                        setEditingChipId("");
+                      className: "sxj-scroll",
+                      style: {
+                        maxHeight:
+                          profileState === "expanded"
+                            ? isDesktop ? "320px" : "260px"
+                            : isDesktop ? "90px" : "86px",
+                        paddingRight: "4px",
                       },
                     },
-                    "删除"
-                  ),
-                  h("button", { className: "sxj-btn-ghost", style: { padding: "5px 8px", fontSize: "12px" }, onClick: () => setEditingChipId("") }, "取消")
-                )
-              : null,
-            // Flowing natural-language Chinese portrait prose covering ALL assertions cleanly!
-            h(
-              "div",
-              {
-                className: "sxj-bio-prose",
-                style: {
-                  maxHeight:
-                    profileState === "expanded"
-                      ? isDesktop ? "288px" : "240px"
-                      : "96px",
-                },
-              },
-              visibleProfileItems.length === 0
-                ? h("span", { style: { color: "var(--sxj-text-3)" } }, "暂无画像内容，试着在下方记一条关于你的习惯或事实。")
-                : visibleProfileItems.map((item, idx) => {
-                    const clean = item.text.replace(/[。\s]+$/, "");
-                    const punct = /[！？!?]$/.test(clean) ? "" : "。";
-                    const isAct = editingChipId === item.id;
-                    return h(
-                      "span",
+                    h(
+                      "div",
                       {
-                        key: item.id || idx,
-                        className: `sxj-bio-sent ${isAct ? "active" : ""}`,
-                        title: item.id ? "点击直接修改或删除这句话" : "",
-                        onClick: () => {
-                          if (!item.id) return;
-                          setEditingChipId(item.id);
-                          setEditingChipText(item.text);
+                        style: {
+                          display: "grid",
+                          gridTemplateColumns: isDesktop ? "repeat(2, minmax(0, 1fr))" : "1fr",
+                          gap: "7px",
                         },
                       },
-                      clean + punct
-                    );
-                  })
+                      ...portraitSections.map((sec) => {
+                        const isEditing = editingTarget === sec.id;
+                        if (isEditing) {
+                          return h(
+                            "div",
+                            {
+                              key: sec.id,
+                              style: {
+                                padding: "8px 10px",
+                                borderRadius: "8px",
+                                background: "var(--sxj-surface-1)",
+                                border: "1px solid rgba(110,123,242,0.45)",
+                                gridColumn: isDesktop ? "1 / -1" : undefined,
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: "6px",
+                              },
+                            },
+                            h(
+                              "div",
+                              { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" } },
+                              h("span", { style: { fontSize: "12px", fontWeight: 600, color: "#a5b4fc" } }, `编辑「${editingLabel || sec.label}」`),
+                              h(
+                                "div",
+                                { style: { display: "flex", gap: "6px" } },
+                                h(
+                                  "button",
+                                  {
+                                    className: "sxj-btn-primary",
+                                    style: { padding: "3px 10px", fontSize: "12px" },
+                                    disabled: portraitBusy,
+                                    onClick: () =>
+                                      void mutatePortrait({
+                                        action: "update",
+                                        target: "section",
+                                        section_id: sec.id,
+                                        label: editingLabel || sec.label,
+                                        content: editingText,
+                                      }),
+                                  },
+                                  "保存"
+                                ),
+                                h(
+                                  "button",
+                                  {
+                                    className: "sxj-btn-ghost",
+                                    style: { padding: "3px 9px", fontSize: "12px", color: "#e85d6b", borderColor: "rgba(232,93,107,0.32)" },
+                                    disabled: portraitBusy,
+                                    onClick: () => void mutatePortrait({ action: "delete", target: "section", section_id: sec.id }),
+                                  },
+                                  "删除此段"
+                                ),
+                                h("button", { className: "sxj-btn-ghost", style: { padding: "3px 8px", fontSize: "12px" }, onClick: () => setEditingTarget("") }, "取消")
+                              )
+                            ),
+                            h("textarea", {
+                              className: "sxj-input",
+                              rows: 2,
+                              value: editingText,
+                              autoFocus: true,
+                              onChange: (e: any) => setEditingText(e.target.value),
+                              style: { resize: "vertical", padding: "6px 9px", fontSize: "13px", lineHeight: 1.55 },
+                            })
+                          );
+                        }
+                        return h(
+                          "div",
+                          {
+                            key: sec.id,
+                            className: "sxj-portrait-sec",
+                            onClick: () => {
+                              setEditingTarget(sec.id);
+                              setEditingLabel(sec.label);
+                              setEditingText(sec.content);
+                            },
+                          },
+                          h(
+                            "div",
+                            { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", marginBottom: "3px" } },
+                            h(
+                              "span",
+                              { style: { fontSize: "12px", fontWeight: 600, color: "#9aa8e8", display: "inline-flex", alignItems: "center", gap: "5px" } },
+                              sec.label,
+                              sec.locked ? h("span", { title: "你手动修改过，重新提炼时会保留", style: { fontSize: "10.5px", color: "#e5a037", fontWeight: 500 } }, "· 已手改") : null
+                            ),
+                            h(
+                              "span",
+                              { className: "sxj-sec-ops" },
+                              h("button", { className: "sxj-micro-btn", title: "修改", onClick: (ev: any) => { ev.stopPropagation(); setEditingTarget(sec.id); setEditingLabel(sec.label); setEditingText(sec.content); } }, "✎"),
+                              h("button", { className: "sxj-micro-btn", title: "删除此维度", disabled: portraitBusy, onClick: (ev: any) => { ev.stopPropagation(); void mutatePortrait({ action: "delete", target: "section", section_id: sec.id }); } }, "×")
+                            )
+                          ),
+                          h("div", { style: { fontSize: "13px", color: "#d0d6e0", lineHeight: 1.55 } }, sec.content)
+                        );
+                      })
+                    )
+                  )
+                : null
             )
-          )
         : null
     ),
 
