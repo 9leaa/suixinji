@@ -1,5 +1,8 @@
 .env
 .env.bak.*
+deploy/.env.prod
+dsh-plugin/node_modules/
+dsh-plugin/dist/
 *.bak.*
 __pycache__/
 *.py[cod]

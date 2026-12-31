@@ -1,0 +1,143 @@
+/**
+ * Lightweight zero-dependency HTTP client for Suixinji Multi-User Memory API (`/api/v1/memory/*`).
+ * Space isolation is strictly enforced server-side via the per-user Bearer API key (`sxj_...`).
+ */
+
+export interface SuixinjiPluginConfig {
+  /** Public HTTPS domain of your Suixinji memory service, e.g. "https://mem.yourdomain.com" */
+  endpoint: string;
+  /** Per-user Bearer API key issued via POST /api/admin/keys (starts with "sxj_") */
+  apiKey: string;
+  /** Inject compact Q1 todos + preference summary into every turn's dynamic system prompt (default: true) */
+  injectPrompt?: boolean;
+  /** Cache TTL in ms for dynamic prompt context injection (default: 60000 = 1 min) */
+  contextCacheMs?: number;
+  /** Max characters injected into system prompt (default: 1200) */
+  maxContextChars?: number;
+  /** Passively forward qualifying user turns to POST /api/v1/memory/remember (default: false) */
+  autoCapture?: boolean;
+  /** HTTP request timeout in ms (default: 22000) */
+  timeoutMs?: number;
+}
+
+export interface AskResponse {
+  status: "complete" | "partial" | "insufficient" | "clarify";
+  answer: string;
+  claims?: Array<{ text: string; evidence: string[] }>;
+  citations?: Array<{ handle: string; note_id: string; quote: string; revision: number }>;
+  stop_reason?: string;
+}
+
+export interface ContextResponse {
+  space_id: string;
+  user_id: string;
+  q1_count: number;
+  preference_theme_count: number;
+  prompt_text: string;
+}
+
+export class SuixinjiMemoryClient {
+  private readonly baseUrl: string;
+  private readonly apiKey: string;
+  private readonly timeoutMs: number;
+  private readonly contextCacheMs: number;
+  private readonly maxContextChars: number;
+  private cachedPrompt = "";
+  private cacheExpiresAt = 0;
+  private inflightRefresh: Promise<void> | null = null;
+
+  constructor(config: SuixinjiPluginConfig) {
+    this.baseUrl = config.endpoint.replace(/\/+$/, "");
+    this.apiKey = config.apiKey.trim();
+    this.timeoutMs = config.timeoutMs ?? 22000;
+    this.contextCacheMs = config.contextCacheMs ?? 60000;
+    this.maxContextChars = config.maxContextChars ?? 1200;
+  }
+
+  private async request<T>(path: string, init: RequestInit = {}): Promise<T> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    try {
+      const resp = await fetch(`${this.baseUrl}${path}`, {
+        ...init,
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${this.apiKey}`,
+          ...(init.headers || {}),
+        },
+      });
+      if (!resp.ok) {
+        const body = await resp.text().catch(() => "");
+        throw new Error(`Suixinji HTTP ${resp.status}: ${body.slice(0, 200)}`);
+      }
+      return (await resp.json()) as T;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async me(): Promise<{ user_id: string; space_id: string; rpm_limit: number; daily_limit: number }> {
+    return this.request("/api/v1/memory/me", { method: "GET" });
+  }
+
+  async remember(content: string, opts: { eventTime?: string; idempotencyKey?: string } = {}): Promise<Record<string, unknown>> {
+    this.cacheExpiresAt = 0; // Invalidate prompt context cache after a new write.
+    return this.request("/api/v1/memory/remember", {
+      method: "POST",
+      body: JSON.stringify({
+        content,
+        event_time: opts.eventTime || "",
+        idempotency_key: opts.idempotencyKey || "",
+      }),
+    });
+  }
+
+  async ask(question: string): Promise<AskResponse> {
+    return this.request<AskResponse>("/api/v1/memory/ask", {
+      method: "POST",
+      body: JSON.stringify({ question }),
+    });
+  }
+
+  async tasks(opts: { status?: string; quadrant?: string; limit?: number } = {}): Promise<Record<string, unknown>> {
+    const qs = new URLSearchParams();
+    if (opts.status) qs.set("status", opts.status);
+    if (opts.quadrant) qs.set("quadrant", opts.quadrant);
+    if (opts.limit) qs.set("limit", String(opts.limit));
+    return this.request(`/api/v1/memory/tasks?${qs.toString()}`, { method: "GET" });
+  }
+
+  async profile(subject = "user"): Promise<Record<string, unknown>> {
+    const qs = new URLSearchParams({ subject });
+    return this.request(`/api/v1/memory/profile?${qs.toString()}`, { method: "GET" });
+  }
+
+  async fetchContext(): Promise<ContextResponse> {
+    const qs = new URLSearchParams({ max_chars: String(this.maxContextChars) });
+    return this.request<ContextResponse>(`/api/v1/memory/context?${qs.toString()}`, { method: "GET" });
+  }
+
+  /**
+   * Synchronous read for DSH `ctx.systemPrompt.section` with stale-while-revalidate refresh,
+   * keeping prompt assembly completely non-blocking and zero-bloat.
+   */
+  getCachedPromptContext(): string {
+    const now = Date.now();
+    if (now >= this.cacheExpiresAt && !this.inflightRefresh) {
+      this.inflightRefresh = this.fetchContext()
+        .then((res) => {
+          this.cachedPrompt = res.prompt_text || "";
+          this.cacheExpiresAt = Date.now() + this.contextCacheMs;
+        })
+        .catch(() => {
+          // Back off briefly if the remote service is temporarily unreachable.
+          this.cacheExpiresAt = Date.now() + 15000;
+        })
+        .finally(() => {
+          this.inflightRefresh = null;
+        });
+    }
+    return this.cachedPrompt;
+  }
+}

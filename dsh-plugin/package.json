@@ -1,0 +1,25 @@
+{
+  "name": "dsh-plugin-suixinji-memory",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness (DSH / Cordis) thin plugin connecting to Suixinji multi-user long-term memory service",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "memory",
+    "suixinji"
+  ]
+}

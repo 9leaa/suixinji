@@ -1,0 +1,6 @@
+{$MEMORY_DOMAIN:mem.example.com} {
+    encode gzip zstd
+    reverse_proxy memory-api:18080 {
+        header_up X-Real-IP {remote_host}
+    }
+}

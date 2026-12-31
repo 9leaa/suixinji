@@ -26,6 +26,7 @@ from infrastructure.database import get_engine
 from memory.distributed_write import Conflict, Pipeline
 from memory.flywheel_pool import FlywheelPool
 from memory.models import PermissionDeniedError, StaleSourceRevisionError, VersionConflictError, new_id
+from memory.multi_tenant import TenantAuthManager
 from memory.pg_evidence_store import PostgresEvidenceStore, mapping_to_note, mappings_to_cards
 from memory.pg_hybrid_retrieval import PostgresHybridRetriever
 from memory.qa_tools import ReadTools
@@ -54,7 +55,8 @@ store = PostgresEvidenceStore(PG_URL, embedder=_embedder, reranker=_reranker, en
 retriever = PostgresHybridRetriever(store, reranker=_reranker)
 pipeline = Pipeline(store)
 preference_organizer = PreferenceThemeOrganizer(store)
-flywheel_pool = FlywheelPool(FLYWHEEL_DIR)
+flywheel_pool = FlywheelPool(FLYWHEEL_DIR, engine=_db_engine)
+tenant_auth = TenantAuthManager(_db_engine)
 
 
 def _replay_ask_sync(space_id: str, question: str) -> dict[str, Any]:
@@ -156,6 +158,28 @@ class ResolveNonUserReq(BaseModel):
 class ConsolidatePrefsReq(BaseModel):
     space_id: str = "demo"
     force: bool = True
+
+
+class IssueKeyReq(BaseModel):
+    user_id: str = Field(min_length=1, max_length=64)
+    space_id: str = ""
+    label: str = ""
+    rpm_limit: int = Field(default=30, ge=1, le=600)
+    daily_limit: int = Field(default=500, ge=10, le=100000)
+    role: str = Field(default="user", pattern="^(user|admin)$")
+
+
+class MemoryRememberReq(BaseModel):
+    content: str = Field(min_length=1, max_length=4000)
+    event_time: str = ""
+    idempotency_key: str = ""
+    space_id: str = ""
+
+
+class MemoryAskReq(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    after_sequence: int = Field(default=0, ge=0)
+    space_id: str = ""
 
 
 @app.exception_handler(OperationalError)
@@ -452,8 +476,150 @@ def _record_agent_error(space_id: str, question: str, code: int, reason: str, tr
 
 
 app.include_router(
-    build_agent_router(retriever, barrier, on_complete=_record_agent_trace, on_error=_record_agent_error)
+    build_agent_router(
+        retriever,
+        barrier,
+        on_complete=_record_agent_trace,
+        on_error=_record_agent_error,
+        auth_manager=tenant_auth,
+    )
 )
+
+
+@app.post("/api/admin/keys")
+def admin_issue_key(req: IssueKeyReq, request: Request) -> dict[str, Any]:
+    tenant_auth.require_admin(request.headers.get("authorization", ""))
+    return tenant_auth.issue_key(
+        req.user_id,
+        space_id=req.space_id,
+        label=req.label,
+        rpm_limit=req.rpm_limit,
+        daily_limit=req.daily_limit,
+        role=req.role,
+    )
+
+
+@app.get("/api/admin/keys")
+def admin_list_keys(request: Request) -> dict[str, Any]:
+    tenant_auth.require_admin(request.headers.get("authorization", ""))
+    items = tenant_auth.list_keys()
+    return {"total": len(items), "keys": items}
+
+
+@app.post("/api/admin/keys/{key_id}/revoke")
+def admin_revoke_key(key_id: str, request: Request) -> dict[str, Any]:
+    tenant_auth.require_admin(request.headers.get("authorization", ""))
+    ok = tenant_auth.revoke_key(key_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="key not found or already revoked")
+    return {"status": "revoked", "key_id": key_id}
+
+
+@app.get("/api/v1/memory/me")
+def v1_memory_me(request: Request, space_id: str = "") -> dict[str, Any]:
+    ident = tenant_auth.authenticate(request.headers.get("authorization", ""), requested_space_id=space_id, action="meta")
+    return {
+        "key_id": ident.key_id,
+        "user_id": ident.user_id,
+        "space_id": ident.space_id,
+        "role": ident.role,
+        "rpm_limit": ident.rpm_limit,
+        "daily_limit": ident.daily_limit,
+    }
+
+
+@app.post("/api/v1/memory/remember", status_code=202)
+def v1_memory_remember(req: MemoryRememberReq, request: Request) -> dict[str, Any]:
+    ident = tenant_auth.authenticate(request.headers.get("authorization", ""), requested_space_id=req.space_id, action="write")
+    try:
+        rec = pipeline.admit(
+            ident.space_id,
+            req.content,
+            user_id=ident.user_id,
+            event_time=req.event_time,
+            idempotency_key=req.idempotency_key or new_id("dsh"),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Conflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except OverflowError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    return {"status": "accepted", "space_id": ident.space_id, **rec}
+
+
+@app.post("/api/v1/memory/ask")
+def v1_memory_ask(req: MemoryAskReq, request: Request) -> dict[str, Any]:
+    ident = tenant_auth.authenticate(request.headers.get("authorization", ""), requested_space_id=req.space_id, action="ask")
+    res = _replay_ask_sync(ident.space_id, req.question)
+    _record_agent_trace(ident.space_id, req.question, res)
+    return res
+
+
+@app.get("/api/v1/memory/context")
+def v1_memory_context(request: Request, space_id: str = "", max_chars: int = Query(default=1200, ge=200, le=4000)) -> dict[str, Any]:
+    """Compact dynamic prompt-injection payload for DSH `ctx.systemPrompt.section` (zero message bloat)."""
+    ident = tenant_auth.authenticate(request.headers.get("authorization", ""), requested_space_id=space_id, action="context")
+    sid = ident.space_id
+    proj = preference_organizer.get_projection(sid)
+    q1_tasks, _ = retriever.query_tasks(sid, task_status="todo", subjects={"user"}, quadrants=["Q1"], limit=8)
+
+    lines: list[str] = []
+    if q1_tasks:
+        lines.append("【当前紧急待办 Q1】")
+        for t in q1_tasks[:6]:
+            p = t.get("payload") or {}
+            due = str(p.get("due_at") or "")[:16]
+            over = " [已逾期]" if p.get("is_overdue") else ""
+            blk = f"（阻塞：{'; '.join(p['blockers'])}）" if p.get("blockers") else ""
+            lines.append(f"- {t['title']}{f'（截止 {due}）' if due else ''}{over}{blk}")
+
+    themes = proj.get("themes") or []
+    if themes:
+        lines.append("【个人核心偏好摘要】")
+        for th in themes[:8]:
+            summaries = [str(it.get("summary") or "").strip() for it in (th.get("items") or [])[:3] if it.get("summary")]
+            if summaries:
+                lines.append(f"- {th['theme']}：{'；'.join(summaries)}")
+
+    prompt_text = "\n".join(lines)[:max_chars]
+    return {
+        "space_id": sid,
+        "user_id": ident.user_id,
+        "q1_count": len(q1_tasks),
+        "preference_theme_count": len(themes),
+        "prompt_text": prompt_text,
+    }
+
+
+@app.get("/api/v1/memory/tasks")
+def v1_memory_tasks(
+    request: Request,
+    space_id: str = "",
+    status: str = "todo",
+    quadrant: str = "",
+    limit: int = Query(default=60, ge=1, le=120),
+) -> dict[str, Any]:
+    ident = tenant_auth.authenticate(request.headers.get("authorization", ""), requested_space_id=space_id, action="read")
+    quads = [q.strip().upper() for q in quadrant.split(",") if q.strip()] if quadrant else []
+    cancelled = status == "cancelled"
+    cards, total = retriever.query_tasks(
+        ident.space_id,
+        task_status="done" if cancelled or status == "closed" else status,
+        close_reason="cancelled" if cancelled else ("completed" if status == "done" else ""),
+        subjects={"user"},
+        quadrants=quads,
+        limit=limit,
+    )
+    return {"space_id": ident.space_id, "total": total, "tasks": cards}
+
+
+@app.get("/api/v1/memory/profile")
+def v1_memory_profile(request: Request, space_id: str = "", subject: str = "user") -> dict[str, Any]:
+    ident = tenant_auth.authenticate(request.headers.get("authorization", ""), requested_space_id=space_id, action="read")
+    prof = retriever.profile(ident.space_id, subject)
+    themes = preference_organizer.get_projection(ident.space_id) if subject_id(subject) == "user" else None
+    return {"space_id": ident.space_id, **prof, "preference_themes": themes}
 
 
 @app.post("/api/notes")

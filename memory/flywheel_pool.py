@@ -10,11 +10,35 @@ import threading
 import urllib.request
 from typing import Any, Callable
 
+from sqlalchemy import text
+from sqlalchemy.engine import Engine
+
 from core.time_tools import beijing_now_iso
 from memory.llm_helper import LLMHelper
 from memory.models import new_id
 
 DEFAULT_FLYWHEEL_DIR = Path(__file__).resolve().parents[1] / "docs" / "reports" / "flywheel"
+
+_FLYWHEEL_PG_DDL = """
+CREATE TABLE IF NOT EXISTS flywheel_cases (
+    case_id TEXT PRIMARY KEY,
+    space_id TEXT NOT NULL,
+    question TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open_golden_case',
+    created_at TEXT NOT NULL,
+    data_json JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_flywheel_cases_space_status ON flywheel_cases(space_id, status);
+CREATE TABLE IF NOT EXISTS flywheel_diagnoses (
+    diag_id TEXT PRIMARY KEY,
+    created_at TEXT NOT NULL,
+    data_json JSONB NOT NULL
+);
+CREATE TABLE IF NOT EXISTS flywheel_config (
+    config_key TEXT PRIMARY KEY,
+    data_json JSONB NOT NULL
+);
+"""
 
 
 def _norm_q(text: str) -> str:
@@ -66,18 +90,80 @@ _DIAG_PROMPT = """你是记忆问答系统的资深诊断工程师。你会收�
 
 
 class FlywheelPool:
-    """Thread-safe pool for online-to-offline feedback, auto-capture, threshold diagnosis, and batch replay."""
+    """Thread-safe pool for online-to-offline feedback, auto-capture, threshold diagnosis, and batch replay.
 
-    def __init__(self, base_dir: Path | None = None, *, threshold: int | None = None) -> None:
+    Uses PostgreSQL tables (`flywheel_cases`, `flywheel_diagnoses`, `flywheel_config`) when `engine` is provided
+    so multi-replica API containers share state cleanly without local disk files; falls back to JSONL for isolated tests.
+    """
+
+    def __init__(self, base_dir: Path | None = None, *, threshold: int | None = None, engine: Engine | None = None) -> None:
         self.base_dir = Path(base_dir or DEFAULT_FLYWHEEL_DIR)
         self.dataset_path = self.base_dir / "human_eval_dataset.jsonl"
         self.diagnoses_path = self.base_dir / "pool_diagnoses.json"
         self.config_path = self.base_dir / "pool_config.json"
+        self.engine = engine
+        self._pg_ready = False
         self._lock = threading.RLock()
         self._diagnosing = False
         self._default_threshold = max(2, int(threshold or os.getenv("FLYWHEEL_POOL_THRESHOLD", "10")))
 
+    def _ensure_pg(self) -> bool:
+        if self.engine is None:
+            return False
+        if self._pg_ready:
+            return True
+        with self._lock:
+            if self._pg_ready:
+                return True
+            with self.engine.begin() as conn:
+                for stmt in _FLYWHEEL_PG_DDL.strip().split(";"):
+                    s = stmt.strip()
+                    if s:
+                        conn.execute(text(s))
+                # One-time seamless migration of legacy local JSONL into PG if PG table is empty.
+                existing_n = int(conn.execute(text("SELECT count(*) FROM flywheel_cases")).scalar() or 0)
+                if existing_n == 0 and self.dataset_path.exists():
+                    for line in self.dataset_path.read_text(encoding="utf-8").splitlines():
+                        if not line.strip():
+                            continue
+                        try:
+                            row = json.loads(line)
+                            cid = str(row.get("case_id") or new_id("fb"))
+                            row["case_id"] = cid
+                            conn.execute(
+                                text("""
+                                    INSERT INTO flywheel_cases(case_id, space_id, question, status, created_at, data_json)
+                                    VALUES (:cid, :sid, :q, :st, :ca, CAST(:dj AS jsonb))
+                                    ON CONFLICT (case_id) DO NOTHING
+                                """),
+                                {
+                                    "cid": cid,
+                                    "sid": str(row.get("space_id") or "demo"),
+                                    "q": str(row.get("question") or ""),
+                                    "st": str(row.get("status") or "open_golden_case"),
+                                    "ca": str(row.get("created_at") or beijing_now_iso()),
+                                    "dj": json.dumps(row, ensure_ascii=False),
+                                },
+                            )
+                        except Exception:
+                            pass
+            self._pg_ready = True
+            return True
+
     def _read_config(self) -> dict[str, Any]:
+        if self._ensure_pg():
+            with self.engine.connect() as conn:
+                row = conn.execute(
+                    text("SELECT data_json FROM flywheel_config WHERE config_key = 'pool'")
+                ).scalar_one_or_none()
+                if isinstance(row, dict):
+                    return dict(row)
+                if isinstance(row, str):
+                    try:
+                        return json.loads(row)
+                    except Exception:
+                        pass
+            return {"threshold": self._default_threshold, "auto_capture": True}
         if self.config_path.exists():
             try:
                 data = json.loads(self.config_path.read_text(encoding="utf-8"))
@@ -88,6 +174,17 @@ class FlywheelPool:
         return {"threshold": self._default_threshold, "auto_capture": True}
 
     def _write_config(self, cfg: dict[str, Any]) -> None:
+        if self._ensure_pg():
+            with self.engine.begin() as conn:
+                conn.execute(
+                    text("""
+                        INSERT INTO flywheel_config(config_key, data_json)
+                        VALUES ('pool', CAST(:dj AS jsonb))
+                        ON CONFLICT (config_key) DO UPDATE SET data_json = EXCLUDED.data_json
+                    """),
+                    {"dj": json.dumps(cfg, ensure_ascii=False)},
+                )
+            return
         self.base_dir.mkdir(parents=True, exist_ok=True)
         self.config_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -104,20 +201,59 @@ class FlywheelPool:
             self._write_config(cfg)
             return cfg
 
-    def read_all(self) -> list[dict[str, Any]]:
+    def read_all(self, *, space_id: str = "") -> list[dict[str, Any]]:
         with self._lock:
+            if self._ensure_pg():
+                with self.engine.connect() as conn:
+                    if space_id:
+                        rows = conn.execute(
+                            text("SELECT data_json FROM flywheel_cases WHERE space_id = :sid ORDER BY created_at ASC"),
+                            {"sid": space_id},
+                        ).scalars().all()
+                    else:
+                        rows = conn.execute(
+                            text("SELECT data_json FROM flywheel_cases ORDER BY created_at ASC")
+                        ).scalars().all()
+                return [json.loads(r) if isinstance(r, str) else dict(r) for r in rows]
             if not self.dataset_path.exists():
                 return []
             out: list[dict[str, Any]] = []
             for line in self.dataset_path.read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     try:
-                        out.append(json.loads(line))
+                        item = json.loads(line)
+                        if not space_id or item.get("space_id") == space_id:
+                            out.append(item)
                     except Exception:
                         pass
             return out
 
     def _write_all(self, rows: list[dict[str, Any]]) -> None:
+        if self._ensure_pg():
+            with self.engine.begin() as conn:
+                for row in rows:
+                    cid = str(row.get("case_id") or new_id("fb"))
+                    row["case_id"] = cid
+                    conn.execute(
+                        text("""
+                            INSERT INTO flywheel_cases(case_id, space_id, question, status, created_at, data_json)
+                            VALUES (:cid, :sid, :q, :st, :ca, CAST(:dj AS jsonb))
+                            ON CONFLICT (case_id) DO UPDATE SET
+                                space_id = EXCLUDED.space_id,
+                                question = EXCLUDED.question,
+                                status = EXCLUDED.status,
+                                data_json = EXCLUDED.data_json
+                        """),
+                        {
+                            "cid": cid,
+                            "sid": str(row.get("space_id") or "demo"),
+                            "q": str(row.get("question") or ""),
+                            "st": str(row.get("status") or "open_golden_case"),
+                            "ca": str(row.get("created_at") or beijing_now_iso()),
+                            "dj": json.dumps(row, ensure_ascii=False),
+                        },
+                    )
+            return
         self.base_dir.mkdir(parents=True, exist_ok=True)
         tmp = self.dataset_path.with_suffix(".jsonl.tmp")
         with tmp.open("w", encoding="utf-8") as f:
@@ -127,6 +263,12 @@ class FlywheelPool:
 
     def read_diagnoses(self) -> list[dict[str, Any]]:
         with self._lock:
+            if self._ensure_pg():
+                with self.engine.connect() as conn:
+                    rows = conn.execute(
+                        text("SELECT data_json FROM flywheel_diagnoses ORDER BY created_at DESC LIMIT 20")
+                    ).scalars().all()
+                return [json.loads(r) if isinstance(r, str) else dict(r) for r in rows]
             if not self.diagnoses_path.exists():
                 return []
             try:
@@ -137,6 +279,21 @@ class FlywheelPool:
 
     def _save_diagnosis(self, report: dict[str, Any]) -> None:
         with self._lock:
+            if self._ensure_pg():
+                with self.engine.begin() as conn:
+                    conn.execute(
+                        text("""
+                            INSERT INTO flywheel_diagnoses(diag_id, created_at, data_json)
+                            VALUES (:did, :ca, CAST(:dj AS jsonb))
+                            ON CONFLICT (diag_id) DO UPDATE SET data_json = EXCLUDED.data_json
+                        """),
+                        {
+                            "did": str(report.get("diag_id") or new_id("diag")),
+                            "ca": str(report.get("created_at") or beijing_now_iso()),
+                            "dj": json.dumps(report, ensure_ascii=False),
+                        },
+                    )
+                return
             self.base_dir.mkdir(parents=True, exist_ok=True)
             existing = self.read_diagnoses()
             existing.insert(0, report)

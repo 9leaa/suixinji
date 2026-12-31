@@ -55,7 +55,7 @@ def coverage(ret, sid):
         )
 
 
-def build_agent_router(ret, barrier, *, model=decide, on_complete=None, on_error=None):
+def build_agent_router(ret, barrier, *, model=decide, on_complete=None, on_error=None, auth_manager=None):
     router = APIRouter()
     slots = asyncio.BoundedSemaphore(int(os.getenv("M9_INFLIGHT", "4")))
     workers = int(os.getenv("M9_READ_WORKERS", "2"))
@@ -101,7 +101,11 @@ def build_agent_router(ret, barrier, *, model=decide, on_complete=None, on_error
 
     @router.post("/api/ask/agent")
     async def ask(req: AskRequest, request: Request):
-        check_owner(req.space_id, request.headers.get("authorization", ""))
+        auth_header = request.headers.get("authorization", "")
+        if auth_manager is not None:
+            auth_manager.authenticate(auth_header, requested_space_id=req.space_id, action="ask")
+        else:
+            check_owner(req.space_id, auth_header)
         if slots.locked():
             raise HTTPException(429, "Agent busy", headers={"Retry-After": "1"})
         async with slots:

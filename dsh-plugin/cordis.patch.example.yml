@@ -1,0 +1,12 @@
+# 将以下配置片断加入 DSH 的 cordis.patch.yml
+# 强烈建议 endpoint 使用你自己的固定域名（后期迁移/扩容服务器时，用户端无需改任何配置）
+
+- id: suixinji-memory
+  name: ./dsh-plugin/dist/index.js
+  config:
+    endpoint: "https://mem.your-domain.com"
+    apiKey: "sxj_replace_with_user_api_key"
+    injectPrompt: true
+    contextCacheMs: 60000
+    maxContextChars: 1200
+    autoCapture: false
